@@ -31,12 +31,12 @@ async function run() {
   const result = await unifiedTo.transaction.createAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "14cc97e3-4960-4646-804f-c0fb247a8e5b",
+      id: "94cb42b3-47d9-46f4-93cc-4bddd8206635",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "7d4cfcc7-f508-4172-8f97-e60471777738",
+          id: "131fe432-8bb1-4f81-a448-bf93e77d8a3a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -44,11 +44,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
   });
@@ -79,12 +80,12 @@ async function run() {
   const res = await accountingCreateAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "14cc97e3-4960-4646-804f-c0fb247a8e5b",
+      id: "94cb42b3-47d9-46f4-93cc-4bddd8206635",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "7d4cfcc7-f508-4172-8f97-e60471777738",
+          id: "131fe432-8bb1-4f81-a448-bf93e77d8a3a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -92,11 +93,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
   });
@@ -306,12 +308,12 @@ async function run() {
   const result = await unifiedTo.transaction.patchAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "7bf33a1d-e948-4a34-b4cf-8e6840d90c43",
+      id: "f5a4cf41-58d8-4c34-9fe0-eede13c1f5ff",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "62faed55-37df-426d-a95e-2124e63705e3",
+          id: "3ce064b6-0bf1-4088-a5b3-f62ca68dab4a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -319,11 +321,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -355,12 +358,12 @@ async function run() {
   const res = await accountingPatchAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "7bf33a1d-e948-4a34-b4cf-8e6840d90c43",
+      id: "f5a4cf41-58d8-4c34-9fe0-eede13c1f5ff",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "62faed55-37df-426d-a95e-2124e63705e3",
+          id: "3ce064b6-0bf1-4088-a5b3-f62ca68dab4a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -368,11 +371,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -506,12 +510,12 @@ async function run() {
   const result = await unifiedTo.transaction.updateAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "7bf33a1d-e948-4a34-b4cf-8e6840d90c43",
+      id: "f5a4cf41-58d8-4c34-9fe0-eede13c1f5ff",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "62faed55-37df-426d-a95e-2124e63705e3",
+          id: "3ce064b6-0bf1-4088-a5b3-f62ca68dab4a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -519,11 +523,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -555,12 +560,12 @@ async function run() {
   const res = await accountingUpdateAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "7bf33a1d-e948-4a34-b4cf-8e6840d90c43",
+      id: "f5a4cf41-58d8-4c34-9fe0-eede13c1f5ff",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "62faed55-37df-426d-a95e-2124e63705e3",
+          id: "3ce064b6-0bf1-4088-a5b3-f62ca68dab4a",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -568,11 +573,12 @@ async function run() {
         },
       ],
       memo: "withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676.",
+      reconcileStatus: "CLEARED",
       status: "PENDING",
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T12:46:20.363Z"),
+      updatedAt: new Date("2019-10-14T12:55:59.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",

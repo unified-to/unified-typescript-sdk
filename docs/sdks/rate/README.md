@@ -26,7 +26,7 @@ async function run() {
   const result = await unifiedTo.rate.createShippingRate({
     shippingRate: {
       currency: "USD",
-      id: "7fba49b9-77b7-4087-bb50-84ff35341f3c",
+      id: "0b45486f-b438-41ec-ae42-bc3ff5918a91",
       metadata: [],
       rates: [
         {
@@ -73,7 +73,7 @@ async function run() {
   const res = await shippingCreateShippingRate(unifiedTo, {
     shippingRate: {
       currency: "USD",
-      id: "7fba49b9-77b7-4087-bb50-84ff35341f3c",
+      id: "0b45486f-b438-41ec-ae42-bc3ff5918a91",
       metadata: [],
       rates: [
         {

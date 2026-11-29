@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.shipment.createShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "7bc44544-9b07-4b2b-a9c0-c52529bbbff8",
+      id: "cea1bf41-038b-4b66-a31a-a433b01188f8",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -41,7 +41,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.721Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.046Z"),
     },
     connectionId: "<id>",
   });
@@ -72,7 +72,7 @@ async function run() {
   const res = await shippingCreateShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "7bc44544-9b07-4b2b-a9c0-c52529bbbff8",
+      id: "cea1bf41-038b-4b66-a31a-a433b01188f8",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -82,7 +82,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.721Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.046Z"),
     },
     connectionId: "<id>",
   });
@@ -292,7 +292,7 @@ async function run() {
   const result = await unifiedTo.shipment.patchShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "4234daf7-9ec6-4fd0-abf9-9e78ec45d80c",
+      id: "deef22f0-1206-4a1e-bb75-3b2dc47d3e6e",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -302,7 +302,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.725Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -334,7 +334,7 @@ async function run() {
   const res = await shippingPatchShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "4234daf7-9ec6-4fd0-abf9-9e78ec45d80c",
+      id: "deef22f0-1206-4a1e-bb75-3b2dc47d3e6e",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -344,7 +344,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.725Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -478,7 +478,7 @@ async function run() {
   const result = await unifiedTo.shipment.updateShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "4234daf7-9ec6-4fd0-abf9-9e78ec45d80c",
+      id: "deef22f0-1206-4a1e-bb75-3b2dc47d3e6e",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -488,7 +488,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.725Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -520,7 +520,7 @@ async function run() {
   const res = await shippingUpdateShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "4234daf7-9ec6-4fd0-abf9-9e78ec45d80c",
+      id: "deef22f0-1206-4a1e-bb75-3b2dc47d3e6e",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -530,7 +530,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-16T21:47:37.725Z"),
+      updatedAt: new Date("2022-11-16T22:44:23.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",

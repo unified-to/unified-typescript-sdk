@@ -29,6 +29,19 @@ import {
 } from "./accountingtransactionlineitem.js";
 
 /**
+ * Bank reconciliation state of the transaction
+ */
+export const ReconcileStatus = {
+  Unreconciled: "UNRECONCILED",
+  Cleared: "CLEARED",
+  Reconciled: "RECONCILED",
+} as const;
+/**
+ * Bank reconciliation state of the transaction
+ */
+export type ReconcileStatus = OpenEnum<typeof ReconcileStatus>;
+
+/**
  * Posting state of the transaction
  */
 export const AccountingTransactionStatus = {
@@ -73,6 +86,10 @@ export type AccountingTransaction = {
    */
   projectId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  /**
+   * Bank reconciliation state of the transaction
+   */
+  reconcileStatus?: ReconcileStatus | undefined;
   reference?: string | undefined;
   splitAccountId?: string | undefined;
   /**
@@ -101,6 +118,21 @@ export type AccountingTransaction = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const ReconcileStatus$inboundSchema: z.ZodType<
+  ReconcileStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ReconcileStatus));
+/** @internal */
+export const ReconcileStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  ReconcileStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(ReconcileStatus)
+);
 
 /** @internal */
 export const AccountingTransactionStatus$inboundSchema: z.ZodType<
@@ -144,6 +176,7 @@ export const AccountingTransaction$inboundSchema: z.ZodType<
     payment_terms: z.string().optional(),
     project_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    reconcile_status: ReconcileStatus$inboundSchema.optional(),
     reference: z.string().optional(),
     split_account_id: z.string().optional(),
     status: AccountingTransactionStatus$inboundSchema.optional(),
@@ -168,6 +201,7 @@ export const AccountingTransaction$inboundSchema: z.ZodType<
       "payment_method": "paymentMethod",
       "payment_terms": "paymentTerms",
       "project_id": "projectId",
+      "reconcile_status": "reconcileStatus",
       "split_account_id": "splitAccountId",
       "sub_total_amount": "subTotalAmount",
       "tax_amount": "taxAmount",
@@ -195,6 +229,7 @@ export type AccountingTransaction$Outbound = {
   payment_terms?: string | undefined;
   project_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  reconcile_status?: string | undefined;
   reference?: string | undefined;
   split_account_id?: string | undefined;
   status?: string | undefined;
@@ -229,6 +264,7 @@ export const AccountingTransaction$outboundSchema: z.ZodType<
     paymentTerms: z.string().optional(),
     projectId: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    reconcileStatus: ReconcileStatus$outboundSchema.optional(),
     reference: z.string().optional(),
     splitAccountId: z.string().optional(),
     status: AccountingTransactionStatus$outboundSchema.optional(),
@@ -249,6 +285,7 @@ export const AccountingTransaction$outboundSchema: z.ZodType<
       paymentMethod: "payment_method",
       paymentTerms: "payment_terms",
       projectId: "project_id",
+      reconcileStatus: "reconcile_status",
       splitAccountId: "split_account_id",
       subTotalAmount: "sub_total_amount",
       taxAmount: "tax_amount",
