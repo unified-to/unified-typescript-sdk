@@ -84,6 +84,13 @@ export const ListBranchId = {
 } as const;
 export type ListBranchId = OpenEnum<typeof ListBranchId>;
 
+export const ListBuildingId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListBuildingId = OpenEnum<typeof ListBuildingId>;
+
 export const ListCalendarId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -371,6 +378,13 @@ export const ListLeadId = {
 } as const;
 export type ListLeadId = OpenEnum<typeof ListLeadId>;
 
+export const ListLeaseId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLeaseId = OpenEnum<typeof ListLeaseId>;
+
 export const ListLimit = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -602,6 +616,13 @@ export const ListReservationId = {
 } as const;
 export type ListReservationId = OpenEnum<typeof ListReservationId>;
 
+export const ListResidentId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListResidentId = OpenEnum<typeof ListResidentId>;
+
 export const ListRoleId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -762,6 +783,13 @@ export const ListType = {
   NotSupported: "not-supported",
 } as const;
 export type ListType = OpenEnum<typeof ListType>;
+
+export const ListUnitId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListUnitId = OpenEnum<typeof ListUnitId>;
 
 export const ListUnittypeId = {
   SupportedRequired: "supported-required",
@@ -1029,42 +1057,6 @@ export const VirtualWebhookAdId = {
 } as const;
 export type VirtualWebhookAdId = OpenEnum<typeof VirtualWebhookAdId>;
 
-export const VirtualWebhookApplicationId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookApplicationId = OpenEnum<
-  typeof VirtualWebhookApplicationId
->;
-
-export const VirtualWebhookApproverUserId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookApproverUserId = OpenEnum<
-  typeof VirtualWebhookApproverUserId
->;
-
-export const VirtualWebhookAssignedUserId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookAssignedUserId = OpenEnum<
-  typeof VirtualWebhookAssignedUserId
->;
-
-export const VirtualWebhookBankfeedaccountId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookBankfeedaccountId = OpenEnum<
-  typeof VirtualWebhookBankfeedaccountId
->;
-
 /** @internal */
 export const FromWebhook$inboundSchema: z.ZodType<
   FromWebhook,
@@ -1149,6 +1141,13 @@ export const ListBranchId$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListBranchId));
+
+/** @internal */
+export const ListBuildingId$inboundSchema: z.ZodType<
+  ListBuildingId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListBuildingId));
 
 /** @internal */
 export const ListCalendarId$inboundSchema: z.ZodType<
@@ -1448,6 +1447,13 @@ export const ListLeadId$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListLeadId));
 
 /** @internal */
+export const ListLeaseId$inboundSchema: z.ZodType<
+  ListLeaseId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListLeaseId));
+
+/** @internal */
 export const ListLimit$inboundSchema: z.ZodType<
   ListLimit,
   z.ZodTypeDef,
@@ -1685,6 +1691,13 @@ export const ListReservationId$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ListResidentId$inboundSchema: z.ZodType<
+  ListResidentId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListResidentId));
+
+/** @internal */
 export const ListRoleId$inboundSchema: z.ZodType<
   ListRoleId,
   z.ZodTypeDef,
@@ -1850,6 +1863,13 @@ export const ListType$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListType));
+
+/** @internal */
+export const ListUnitId$inboundSchema: z.ZodType<
+  ListUnitId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListUnitId));
 
 /** @internal */
 export const ListUnittypeId$inboundSchema: z.ZodType<
@@ -2173,40 +2193,4 @@ export const VirtualWebhookAdId$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(VirtualWebhookAdId)
-);
-
-/** @internal */
-export const VirtualWebhookApplicationId$inboundSchema: z.ZodType<
-  VirtualWebhookApplicationId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookApplicationId)
-);
-
-/** @internal */
-export const VirtualWebhookApproverUserId$inboundSchema: z.ZodType<
-  VirtualWebhookApproverUserId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookApproverUserId)
-);
-
-/** @internal */
-export const VirtualWebhookAssignedUserId$inboundSchema: z.ZodType<
-  VirtualWebhookAssignedUserId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookAssignedUserId)
-);
-
-/** @internal */
-export const VirtualWebhookBankfeedaccountId$inboundSchema: z.ZodType<
-  VirtualWebhookBankfeedaccountId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookBankfeedaccountId)
 );

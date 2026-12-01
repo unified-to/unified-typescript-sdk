@@ -36,6 +36,8 @@ import {
   ListBillId$inboundSchema,
   ListBranchId,
   ListBranchId$inboundSchema,
+  ListBuildingId,
+  ListBuildingId$inboundSchema,
   ListCalendarId,
   ListCalendarId$inboundSchema,
   ListCallId,
@@ -118,6 +120,8 @@ import {
   ListLabelId$inboundSchema,
   ListLeadId,
   ListLeadId$inboundSchema,
+  ListLeaseId,
+  ListLeaseId$inboundSchema,
   ListLimit,
   ListLimit$inboundSchema,
   ListLinkId,
@@ -184,6 +188,8 @@ import {
   ListRepoId$inboundSchema,
   ListReservationId,
   ListReservationId$inboundSchema,
+  ListResidentId,
+  ListResidentId$inboundSchema,
   ListRoleId,
   ListRoleId$inboundSchema,
   ListRoomId,
@@ -230,6 +236,8 @@ import {
   ListTicketId$inboundSchema,
   ListType,
   ListType$inboundSchema,
+  ListUnitId,
+  ListUnitId$inboundSchema,
   ListUnittypeId,
   ListUnittypeId$inboundSchema,
   ListUpdatedGte,
@@ -306,15 +314,43 @@ import {
   VirtualWebhookAccountId$inboundSchema,
   VirtualWebhookAdId,
   VirtualWebhookAdId$inboundSchema,
-  VirtualWebhookApplicationId,
-  VirtualWebhookApplicationId$inboundSchema,
-  VirtualWebhookApproverUserId,
-  VirtualWebhookApproverUserId$inboundSchema,
-  VirtualWebhookAssignedUserId,
-  VirtualWebhookAssignedUserId$inboundSchema,
-  VirtualWebhookBankfeedaccountId,
-  VirtualWebhookBankfeedaccountId$inboundSchema,
-} from "./virtualwebhookbankfeedaccountid.js";
+} from "./virtualwebhookadid.js";
+
+export const VirtualWebhookApplicationId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookApplicationId = OpenEnum<
+  typeof VirtualWebhookApplicationId
+>;
+
+export const VirtualWebhookApproverUserId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookApproverUserId = OpenEnum<
+  typeof VirtualWebhookApproverUserId
+>;
+
+export const VirtualWebhookAssignedUserId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookAssignedUserId = OpenEnum<
+  typeof VirtualWebhookAssignedUserId
+>;
+
+export const VirtualWebhookBankfeedaccountId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookBankfeedaccountId = OpenEnum<
+  typeof VirtualWebhookBankfeedaccountId
+>;
 
 export const VirtualWebhookBenefitId = {
   SupportedRequired: "supported-required",
@@ -336,6 +372,15 @@ export const VirtualWebhookBranchId = {
   NotSupported: "not-supported",
 } as const;
 export type VirtualWebhookBranchId = OpenEnum<typeof VirtualWebhookBranchId>;
+
+export const VirtualWebhookBuildingId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookBuildingId = OpenEnum<
+  typeof VirtualWebhookBuildingId
+>;
 
 export const VirtualWebhookCalendarId = {
   SupportedRequired: "supported-required",
@@ -563,6 +608,13 @@ export const VirtualWebhookLeadId = {
 } as const;
 export type VirtualWebhookLeadId = OpenEnum<typeof VirtualWebhookLeadId>;
 
+export const VirtualWebhookLeaseId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookLeaseId = OpenEnum<typeof VirtualWebhookLeaseId>;
+
 export const VirtualWebhookLimit = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -743,6 +795,15 @@ export type VirtualWebhookReservationId = OpenEnum<
   typeof VirtualWebhookReservationId
 >;
 
+export const VirtualWebhookResidentId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookResidentId = OpenEnum<
+  typeof VirtualWebhookResidentId
+>;
+
 export const VirtualWebhookSaleschannelId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -833,6 +894,13 @@ export const VirtualWebhookType = {
 } as const;
 export type VirtualWebhookType = OpenEnum<typeof VirtualWebhookType>;
 
+export const VirtualWebhookUnitId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookUnitId = OpenEnum<typeof VirtualWebhookUnitId>;
+
 export const VirtualWebhookUpdatedGte = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -885,6 +953,7 @@ export type IntegrationSupport = {
   listBenefitId?: ListBenefitId | undefined;
   listBillId?: ListBillId | undefined;
   listBranchId?: ListBranchId | undefined;
+  listBuildingId?: ListBuildingId | undefined;
   listCalendarId?: ListCalendarId | undefined;
   listCallId?: ListCallId | undefined;
   listCampaignId?: ListCampaignId | undefined;
@@ -926,6 +995,7 @@ export type IntegrationSupport = {
   listJobId?: ListJobId | undefined;
   listLabelId?: ListLabelId | undefined;
   listLeadId?: ListLeadId | undefined;
+  listLeaseId?: ListLeaseId | undefined;
   listLimit?: ListLimit | undefined;
   listLinkId?: ListLinkId | undefined;
   listListId?: ListListId | undefined;
@@ -959,6 +1029,7 @@ export type IntegrationSupport = {
   listRegionId?: ListRegionId | undefined;
   listRepoId?: ListRepoId | undefined;
   listReservationId?: ListReservationId | undefined;
+  listResidentId?: ListResidentId | undefined;
   listRoleId?: ListRoleId | undefined;
   listRoomId?: ListRoomId | undefined;
   listRootId?: ListRootId | undefined;
@@ -982,6 +1053,7 @@ export type IntegrationSupport = {
   listTemplateId?: ListTemplateId | undefined;
   listTicketId?: ListTicketId | undefined;
   listType?: ListType | undefined;
+  listUnitId?: ListUnitId | undefined;
   listUnittypeId?: ListUnittypeId | undefined;
   listUpdatedGte?: ListUpdatedGte | undefined;
   listUserId?: ListUserId | undefined;
@@ -1034,6 +1106,7 @@ export type IntegrationSupport = {
   virtualWebhookBenefitId?: VirtualWebhookBenefitId | undefined;
   virtualWebhookBillId?: VirtualWebhookBillId | undefined;
   virtualWebhookBranchId?: VirtualWebhookBranchId | undefined;
+  virtualWebhookBuildingId?: VirtualWebhookBuildingId | undefined;
   virtualWebhookCalendarId?: VirtualWebhookCalendarId | undefined;
   virtualWebhookCallId?: VirtualWebhookCallId | undefined;
   virtualWebhookCampaignId?: VirtualWebhookCampaignId | undefined;
@@ -1064,6 +1137,7 @@ export type IntegrationSupport = {
   virtualWebhookJobId?: VirtualWebhookJobId | undefined;
   virtualWebhookLabelId?: VirtualWebhookLabelId | undefined;
   virtualWebhookLeadId?: VirtualWebhookLeadId | undefined;
+  virtualWebhookLeaseId?: VirtualWebhookLeaseId | undefined;
   virtualWebhookLimit?: VirtualWebhookLimit | undefined;
   virtualWebhookLinkId?: VirtualWebhookLinkId | undefined;
   virtualWebhookListId?: VirtualWebhookListId | undefined;
@@ -1088,6 +1162,7 @@ export type IntegrationSupport = {
   virtualWebhookReference?: VirtualWebhookReference | undefined;
   virtualWebhookRepoId?: VirtualWebhookRepoId | undefined;
   virtualWebhookReservationId?: VirtualWebhookReservationId | undefined;
+  virtualWebhookResidentId?: VirtualWebhookResidentId | undefined;
   virtualWebhookSaleschannelId?: VirtualWebhookSaleschannelId | undefined;
   virtualWebhookSessionId?: VirtualWebhookSessionId | undefined;
   virtualWebhookShipmentId?: VirtualWebhookShipmentId | undefined;
@@ -1100,6 +1175,7 @@ export type IntegrationSupport = {
   virtualWebhookTemplateId?: VirtualWebhookTemplateId | undefined;
   virtualWebhookTicketId?: VirtualWebhookTicketId | undefined;
   virtualWebhookType?: VirtualWebhookType | undefined;
+  virtualWebhookUnitId?: VirtualWebhookUnitId | undefined;
   virtualWebhookUpdatedGte?: VirtualWebhookUpdatedGte | undefined;
   virtualWebhookUserId?: VirtualWebhookUserId | undefined;
   virtualWebhookUserMentionedId?: VirtualWebhookUserMentionedId | undefined;
@@ -1107,6 +1183,42 @@ export type IntegrationSupport = {
   virtualWebhookVisitorId?: VirtualWebhookVisitorId | undefined;
   webhookEvents?: PropertyIntegrationSupportWebhookEvents | undefined;
 };
+
+/** @internal */
+export const VirtualWebhookApplicationId$inboundSchema: z.ZodType<
+  VirtualWebhookApplicationId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookApplicationId)
+);
+
+/** @internal */
+export const VirtualWebhookApproverUserId$inboundSchema: z.ZodType<
+  VirtualWebhookApproverUserId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookApproverUserId)
+);
+
+/** @internal */
+export const VirtualWebhookAssignedUserId$inboundSchema: z.ZodType<
+  VirtualWebhookAssignedUserId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookAssignedUserId)
+);
+
+/** @internal */
+export const VirtualWebhookBankfeedaccountId$inboundSchema: z.ZodType<
+  VirtualWebhookBankfeedaccountId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookBankfeedaccountId)
+);
 
 /** @internal */
 export const VirtualWebhookBenefitId$inboundSchema: z.ZodType<
@@ -1133,6 +1245,15 @@ export const VirtualWebhookBranchId$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(VirtualWebhookBranchId)
+);
+
+/** @internal */
+export const VirtualWebhookBuildingId$inboundSchema: z.ZodType<
+  VirtualWebhookBuildingId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookBuildingId)
 );
 
 /** @internal */
@@ -1406,6 +1527,15 @@ export const VirtualWebhookLeadId$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const VirtualWebhookLeaseId$inboundSchema: z.ZodType<
+  VirtualWebhookLeaseId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookLeaseId)
+);
+
+/** @internal */
 export const VirtualWebhookLimit$inboundSchema: z.ZodType<
   VirtualWebhookLimit,
   z.ZodTypeDef,
@@ -1622,6 +1752,15 @@ export const VirtualWebhookReservationId$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const VirtualWebhookResidentId$inboundSchema: z.ZodType<
+  VirtualWebhookResidentId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookResidentId)
+);
+
+/** @internal */
 export const VirtualWebhookSaleschannelId$inboundSchema: z.ZodType<
   VirtualWebhookSaleschannelId,
   z.ZodTypeDef,
@@ -1730,6 +1869,15 @@ export const VirtualWebhookType$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const VirtualWebhookUnitId$inboundSchema: z.ZodType<
+  VirtualWebhookUnitId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookUnitId)
+);
+
+/** @internal */
 export const VirtualWebhookUpdatedGte$inboundSchema: z.ZodType<
   VirtualWebhookUpdatedGte,
   z.ZodTypeDef,
@@ -1793,6 +1941,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_benefit_id: ListBenefitId$inboundSchema.optional(),
     list_bill_id: ListBillId$inboundSchema.optional(),
     list_branch_id: ListBranchId$inboundSchema.optional(),
+    list_building_id: ListBuildingId$inboundSchema.optional(),
     list_calendar_id: ListCalendarId$inboundSchema.optional(),
     list_call_id: ListCallId$inboundSchema.optional(),
     list_campaign_id: ListCampaignId$inboundSchema.optional(),
@@ -1834,6 +1983,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_job_id: ListJobId$inboundSchema.optional(),
     list_label_id: ListLabelId$inboundSchema.optional(),
     list_lead_id: ListLeadId$inboundSchema.optional(),
+    list_lease_id: ListLeaseId$inboundSchema.optional(),
     list_limit: ListLimit$inboundSchema.optional(),
     list_link_id: ListLinkId$inboundSchema.optional(),
     list_list_id: ListListId$inboundSchema.optional(),
@@ -1867,6 +2017,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_region_id: ListRegionId$inboundSchema.optional(),
     list_repo_id: ListRepoId$inboundSchema.optional(),
     list_reservation_id: ListReservationId$inboundSchema.optional(),
+    list_resident_id: ListResidentId$inboundSchema.optional(),
     list_role_id: ListRoleId$inboundSchema.optional(),
     list_room_id: ListRoomId$inboundSchema.optional(),
     list_root_id: ListRootId$inboundSchema.optional(),
@@ -1890,6 +2041,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_template_id: ListTemplateId$inboundSchema.optional(),
     list_ticket_id: ListTicketId$inboundSchema.optional(),
     list_type: ListType$inboundSchema.optional(),
+    list_unit_id: ListUnitId$inboundSchema.optional(),
     list_unittype_id: ListUnittypeId$inboundSchema.optional(),
     list_updated_gte: ListUpdatedGte$inboundSchema.optional(),
     list_user_id: ListUserId$inboundSchema.optional(),
@@ -1951,6 +2103,8 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       .optional(),
     virtual_webhook_bill_id: VirtualWebhookBillId$inboundSchema.optional(),
     virtual_webhook_branch_id: VirtualWebhookBranchId$inboundSchema.optional(),
+    virtual_webhook_building_id: VirtualWebhookBuildingId$inboundSchema
+      .optional(),
     virtual_webhook_calendar_id: VirtualWebhookCalendarId$inboundSchema
       .optional(),
     virtual_webhook_call_id: VirtualWebhookCallId$inboundSchema.optional(),
@@ -1994,6 +2148,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     virtual_webhook_job_id: VirtualWebhookJobId$inboundSchema.optional(),
     virtual_webhook_label_id: VirtualWebhookLabelId$inboundSchema.optional(),
     virtual_webhook_lead_id: VirtualWebhookLeadId$inboundSchema.optional(),
+    virtual_webhook_lease_id: VirtualWebhookLeaseId$inboundSchema.optional(),
     virtual_webhook_limit: VirtualWebhookLimit$inboundSchema.optional(),
     virtual_webhook_link_id: VirtualWebhookLinkId$inboundSchema.optional(),
     virtual_webhook_list_id: VirtualWebhookListId$inboundSchema.optional(),
@@ -2029,6 +2184,8 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     virtual_webhook_repo_id: VirtualWebhookRepoId$inboundSchema.optional(),
     virtual_webhook_reservation_id: VirtualWebhookReservationId$inboundSchema
       .optional(),
+    virtual_webhook_resident_id: VirtualWebhookResidentId$inboundSchema
+      .optional(),
     virtual_webhook_saleschannel_id: VirtualWebhookSaleschannelId$inboundSchema
       .optional(),
     virtual_webhook_session_id: VirtualWebhookSessionId$inboundSchema
@@ -2046,6 +2203,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       .optional(),
     virtual_webhook_ticket_id: VirtualWebhookTicketId$inboundSchema.optional(),
     virtual_webhook_type: VirtualWebhookType$inboundSchema.optional(),
+    virtual_webhook_unit_id: VirtualWebhookUnitId$inboundSchema.optional(),
     virtual_webhook_updated_gte: VirtualWebhookUpdatedGte$inboundSchema
       .optional(),
     virtual_webhook_user_id: VirtualWebhookUserId$inboundSchema.optional(),
@@ -2071,6 +2229,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_benefit_id": "listBenefitId",
       "list_bill_id": "listBillId",
       "list_branch_id": "listBranchId",
+      "list_building_id": "listBuildingId",
       "list_calendar_id": "listCalendarId",
       "list_call_id": "listCallId",
       "list_campaign_id": "listCampaignId",
@@ -2112,6 +2271,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_job_id": "listJobId",
       "list_label_id": "listLabelId",
       "list_lead_id": "listLeadId",
+      "list_lease_id": "listLeaseId",
       "list_limit": "listLimit",
       "list_link_id": "listLinkId",
       "list_list_id": "listListId",
@@ -2145,6 +2305,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_region_id": "listRegionId",
       "list_repo_id": "listRepoId",
       "list_reservation_id": "listReservationId",
+      "list_resident_id": "listResidentId",
       "list_role_id": "listRoleId",
       "list_room_id": "listRoomId",
       "list_root_id": "listRootId",
@@ -2168,6 +2329,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_template_id": "listTemplateId",
       "list_ticket_id": "listTicketId",
       "list_type": "listType",
+      "list_unit_id": "listUnitId",
       "list_unittype_id": "listUnittypeId",
       "list_updated_gte": "listUpdatedGte",
       "list_user_id": "listUserId",
@@ -2216,6 +2378,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "virtual_webhook_benefit_id": "virtualWebhookBenefitId",
       "virtual_webhook_bill_id": "virtualWebhookBillId",
       "virtual_webhook_branch_id": "virtualWebhookBranchId",
+      "virtual_webhook_building_id": "virtualWebhookBuildingId",
       "virtual_webhook_calendar_id": "virtualWebhookCalendarId",
       "virtual_webhook_call_id": "virtualWebhookCallId",
       "virtual_webhook_campaign_id": "virtualWebhookCampaignId",
@@ -2246,6 +2409,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "virtual_webhook_job_id": "virtualWebhookJobId",
       "virtual_webhook_label_id": "virtualWebhookLabelId",
       "virtual_webhook_lead_id": "virtualWebhookLeadId",
+      "virtual_webhook_lease_id": "virtualWebhookLeaseId",
       "virtual_webhook_limit": "virtualWebhookLimit",
       "virtual_webhook_link_id": "virtualWebhookLinkId",
       "virtual_webhook_list_id": "virtualWebhookListId",
@@ -2270,6 +2434,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "virtual_webhook_reference": "virtualWebhookReference",
       "virtual_webhook_repo_id": "virtualWebhookRepoId",
       "virtual_webhook_reservation_id": "virtualWebhookReservationId",
+      "virtual_webhook_resident_id": "virtualWebhookResidentId",
       "virtual_webhook_saleschannel_id": "virtualWebhookSaleschannelId",
       "virtual_webhook_session_id": "virtualWebhookSessionId",
       "virtual_webhook_shipment_id": "virtualWebhookShipmentId",
@@ -2282,6 +2447,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "virtual_webhook_template_id": "virtualWebhookTemplateId",
       "virtual_webhook_ticket_id": "virtualWebhookTicketId",
       "virtual_webhook_type": "virtualWebhookType",
+      "virtual_webhook_unit_id": "virtualWebhookUnitId",
       "virtual_webhook_updated_gte": "virtualWebhookUpdatedGte",
       "virtual_webhook_user_id": "virtualWebhookUserId",
       "virtual_webhook_user_mentioned_id": "virtualWebhookUserMentionedId",

@@ -9,7 +9,7 @@ let value: PatchUnifiedWebhookRequest = {
   webhook: {
     connectionId: "<id>",
     event: "updated",
-    objectType: "cdp_segment",
+    objectType: "performance_review",
   },
   id: "<id>",
 };

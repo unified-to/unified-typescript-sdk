@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+      id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+      updatedAt: new Date("2023-08-17T07:43:10.594Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+      id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+      updatedAt: new Date("2023-08-17T07:43:10.594Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+      id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+      updatedAt: new Date("2023-08-17T07:43:10.594Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+        id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+        updatedAt: new Date("2023-08-17T07:43:10.594Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+      id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+      updatedAt: new Date("2023-08-17T07:43:10.594Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "affec080-c4f0-4c28-b45f-08a7db127acf",
+      id: "e73a266d-4de6-45eb-baa8-fabccb427ed7",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-16T19:13:21.304Z"),
+      updatedAt: new Date("2023-08-17T07:43:10.594Z"),
     },
     connectionId: "<id>",
   });
@@ -2554,62 +2554,158 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`projectRemoveTaskProject`](docs/sdks/task/README.md#removetaskproject) - Remove a project
 - [`projectUpdateTaskProject`](docs/sdks/project/README.md#updatetaskproject) - Update a project
 - [`projectUpdateTaskProject`](docs/sdks/task/README.md#updatetaskproject) - Update a project
+- [`propertyCreatePropertyBuilding`](docs/sdks/building/README.md#createpropertybuilding) - Create a building
+- [`propertyCreatePropertyBuilding`](docs/sdks/property/README.md#createpropertybuilding) - Create a building
+- [`propertyCreatePropertyCharge`](docs/sdks/charge/README.md#createpropertycharge) - Create a charge
+- [`propertyCreatePropertyCharge`](docs/sdks/property/README.md#createpropertycharge) - Create a charge
 - [`propertyCreatePropertyConversation`](docs/sdks/conversation/README.md#createpropertyconversation) - Create a conversation
 - [`propertyCreatePropertyConversation`](docs/sdks/property/README.md#createpropertyconversation) - Create a conversation
 - [`propertyCreatePropertyGuest`](docs/sdks/guest/README.md#createpropertyguest) - Create a guest
 - [`propertyCreatePropertyGuest`](docs/sdks/property/README.md#createpropertyguest) - Create a guest
+- [`propertyCreatePropertyLease`](docs/sdks/lease/README.md#createpropertylease) - Create a lease
+- [`propertyCreatePropertyLease`](docs/sdks/property/README.md#createpropertylease) - Create a lease
 - [`propertyCreatePropertyListing`](docs/sdks/listing/README.md#createpropertylisting) - Create a listing
 - [`propertyCreatePropertyListing`](docs/sdks/property/README.md#createpropertylisting) - Create a listing
+- [`propertyCreatePropertyPayment`](docs/sdks/payment/README.md#createpropertypayment) - Create a payment
+- [`propertyCreatePropertyPayment`](docs/sdks/property/README.md#createpropertypayment) - Create a payment
+- [`propertyCreatePropertyProspect`](docs/sdks/property/README.md#createpropertyprospect) - Create a prospect
+- [`propertyCreatePropertyProspect`](docs/sdks/prospect/README.md#createpropertyprospect) - Create a prospect
 - [`propertyCreatePropertyReservation`](docs/sdks/property/README.md#createpropertyreservation) - Create a reservation
 - [`propertyCreatePropertyReservation`](docs/sdks/reservation/README.md#createpropertyreservation) - Create a reservation
+- [`propertyCreatePropertyResident`](docs/sdks/property/README.md#createpropertyresident) - Create a resident
+- [`propertyCreatePropertyResident`](docs/sdks/resident/README.md#createpropertyresident) - Create a resident
+- [`propertyCreatePropertyUnit`](docs/sdks/property/README.md#createpropertyunit) - Create an unit
+- [`propertyCreatePropertyUnit`](docs/sdks/unit/README.md#createpropertyunit) - Create an unit
+- [`propertyCreatePropertyWorkorder`](docs/sdks/property/README.md#createpropertyworkorder) - Create a workorder
+- [`propertyCreatePropertyWorkorder`](docs/sdks/workorder/README.md#createpropertyworkorder) - Create a workorder
+- [`propertyGetPropertyBuilding`](docs/sdks/building/README.md#getpropertybuilding) - Retrieve a building
+- [`propertyGetPropertyBuilding`](docs/sdks/property/README.md#getpropertybuilding) - Retrieve a building
+- [`propertyGetPropertyCharge`](docs/sdks/charge/README.md#getpropertycharge) - Retrieve a charge
+- [`propertyGetPropertyCharge`](docs/sdks/property/README.md#getpropertycharge) - Retrieve a charge
 - [`propertyGetPropertyConversation`](docs/sdks/conversation/README.md#getpropertyconversation) - Retrieve a conversation
 - [`propertyGetPropertyConversation`](docs/sdks/property/README.md#getpropertyconversation) - Retrieve a conversation
 - [`propertyGetPropertyGuest`](docs/sdks/guest/README.md#getpropertyguest) - Retrieve a guest
 - [`propertyGetPropertyGuest`](docs/sdks/property/README.md#getpropertyguest) - Retrieve a guest
+- [`propertyGetPropertyLease`](docs/sdks/lease/README.md#getpropertylease) - Retrieve a lease
+- [`propertyGetPropertyLease`](docs/sdks/property/README.md#getpropertylease) - Retrieve a lease
 - [`propertyGetPropertyListing`](docs/sdks/listing/README.md#getpropertylisting) - Retrieve a listing
 - [`propertyGetPropertyListing`](docs/sdks/property/README.md#getpropertylisting) - Retrieve a listing
+- [`propertyGetPropertyPayment`](docs/sdks/payment/README.md#getpropertypayment) - Retrieve a payment
+- [`propertyGetPropertyPayment`](docs/sdks/property/README.md#getpropertypayment) - Retrieve a payment
+- [`propertyGetPropertyProspect`](docs/sdks/property/README.md#getpropertyprospect) - Retrieve a prospect
+- [`propertyGetPropertyProspect`](docs/sdks/prospect/README.md#getpropertyprospect) - Retrieve a prospect
 - [`propertyGetPropertyReservation`](docs/sdks/property/README.md#getpropertyreservation) - Retrieve a reservation
 - [`propertyGetPropertyReservation`](docs/sdks/reservation/README.md#getpropertyreservation) - Retrieve a reservation
+- [`propertyGetPropertyResident`](docs/sdks/property/README.md#getpropertyresident) - Retrieve a resident
+- [`propertyGetPropertyResident`](docs/sdks/resident/README.md#getpropertyresident) - Retrieve a resident
 - [`propertyGetPropertyReview`](docs/sdks/property/README.md#getpropertyreview) - Retrieve a review
 - [`propertyGetPropertyReview`](docs/sdks/review/README.md#getpropertyreview) - Retrieve a review
+- [`propertyGetPropertyUnit`](docs/sdks/property/README.md#getpropertyunit) - Retrieve an unit
+- [`propertyGetPropertyUnit`](docs/sdks/unit/README.md#getpropertyunit) - Retrieve an unit
 - [`propertyGetPropertyUnittype`](docs/sdks/property/README.md#getpropertyunittype) - Retrieve an unittype
 - [`propertyGetPropertyUnittype`](docs/sdks/unittype/README.md#getpropertyunittype) - Retrieve an unittype
+- [`propertyGetPropertyWorkorder`](docs/sdks/property/README.md#getpropertyworkorder) - Retrieve a workorder
+- [`propertyGetPropertyWorkorder`](docs/sdks/workorder/README.md#getpropertyworkorder) - Retrieve a workorder
 - [`propertyListPropertyAvailabilities`](docs/sdks/availability/README.md#listpropertyavailabilities) - List all availabilities
 - [`propertyListPropertyAvailabilities`](docs/sdks/property/README.md#listpropertyavailabilities) - List all availabilities
+- [`propertyListPropertyBuildings`](docs/sdks/building/README.md#listpropertybuildings) - List all buildings
+- [`propertyListPropertyBuildings`](docs/sdks/property/README.md#listpropertybuildings) - List all buildings
+- [`propertyListPropertyCharges`](docs/sdks/charge/README.md#listpropertycharges) - List all charges
+- [`propertyListPropertyCharges`](docs/sdks/property/README.md#listpropertycharges) - List all charges
 - [`propertyListPropertyConversations`](docs/sdks/conversation/README.md#listpropertyconversations) - List all conversations
 - [`propertyListPropertyConversations`](docs/sdks/property/README.md#listpropertyconversations) - List all conversations
 - [`propertyListPropertyGuests`](docs/sdks/guest/README.md#listpropertyguests) - List all guests
 - [`propertyListPropertyGuests`](docs/sdks/property/README.md#listpropertyguests) - List all guests
+- [`propertyListPropertyLeases`](docs/sdks/lease/README.md#listpropertyleases) - List all leases
+- [`propertyListPropertyLeases`](docs/sdks/property/README.md#listpropertyleases) - List all leases
 - [`propertyListPropertyListings`](docs/sdks/listing/README.md#listpropertylistings) - List all listings
 - [`propertyListPropertyListings`](docs/sdks/property/README.md#listpropertylistings) - List all listings
+- [`propertyListPropertyPayments`](docs/sdks/payment/README.md#listpropertypayments) - List all payments
+- [`propertyListPropertyPayments`](docs/sdks/property/README.md#listpropertypayments) - List all payments
+- [`propertyListPropertyProspects`](docs/sdks/property/README.md#listpropertyprospects) - List all prospects
+- [`propertyListPropertyProspects`](docs/sdks/prospect/README.md#listpropertyprospects) - List all prospects
 - [`propertyListPropertyReservations`](docs/sdks/property/README.md#listpropertyreservations) - List all reservations
 - [`propertyListPropertyReservations`](docs/sdks/reservation/README.md#listpropertyreservations) - List all reservations
+- [`propertyListPropertyResidents`](docs/sdks/property/README.md#listpropertyresidents) - List all residents
+- [`propertyListPropertyResidents`](docs/sdks/resident/README.md#listpropertyresidents) - List all residents
 - [`propertyListPropertyReviews`](docs/sdks/property/README.md#listpropertyreviews) - List all reviews
 - [`propertyListPropertyReviews`](docs/sdks/review/README.md#listpropertyreviews) - List all reviews
+- [`propertyListPropertyUnits`](docs/sdks/property/README.md#listpropertyunits) - List all units
+- [`propertyListPropertyUnits`](docs/sdks/unit/README.md#listpropertyunits) - List all units
 - [`propertyListPropertyUnittypes`](docs/sdks/property/README.md#listpropertyunittypes) - List all unittypes
 - [`propertyListPropertyUnittypes`](docs/sdks/unittype/README.md#listpropertyunittypes) - List all unittypes
+- [`propertyListPropertyWorkorders`](docs/sdks/property/README.md#listpropertyworkorders) - List all workorders
+- [`propertyListPropertyWorkorders`](docs/sdks/workorder/README.md#listpropertyworkorders) - List all workorders
+- [`propertyPatchPropertyBuilding`](docs/sdks/building/README.md#patchpropertybuilding) - Update a building
+- [`propertyPatchPropertyBuilding`](docs/sdks/property/README.md#patchpropertybuilding) - Update a building
+- [`propertyPatchPropertyCharge`](docs/sdks/charge/README.md#patchpropertycharge) - Update a charge
+- [`propertyPatchPropertyCharge`](docs/sdks/property/README.md#patchpropertycharge) - Update a charge
 - [`propertyPatchPropertyGuest`](docs/sdks/guest/README.md#patchpropertyguest) - Update a guest
 - [`propertyPatchPropertyGuest`](docs/sdks/property/README.md#patchpropertyguest) - Update a guest
+- [`propertyPatchPropertyLease`](docs/sdks/lease/README.md#patchpropertylease) - Update a lease
+- [`propertyPatchPropertyLease`](docs/sdks/property/README.md#patchpropertylease) - Update a lease
 - [`propertyPatchPropertyListing`](docs/sdks/listing/README.md#patchpropertylisting) - Update a listing
 - [`propertyPatchPropertyListing`](docs/sdks/property/README.md#patchpropertylisting) - Update a listing
+- [`propertyPatchPropertyPayment`](docs/sdks/payment/README.md#patchpropertypayment) - Update a payment
+- [`propertyPatchPropertyPayment`](docs/sdks/property/README.md#patchpropertypayment) - Update a payment
+- [`propertyPatchPropertyProspect`](docs/sdks/property/README.md#patchpropertyprospect) - Update a prospect
+- [`propertyPatchPropertyProspect`](docs/sdks/prospect/README.md#patchpropertyprospect) - Update a prospect
 - [`propertyPatchPropertyReservation`](docs/sdks/property/README.md#patchpropertyreservation) - Update a reservation
 - [`propertyPatchPropertyReservation`](docs/sdks/reservation/README.md#patchpropertyreservation) - Update a reservation
+- [`propertyPatchPropertyResident`](docs/sdks/property/README.md#patchpropertyresident) - Update a resident
+- [`propertyPatchPropertyResident`](docs/sdks/resident/README.md#patchpropertyresident) - Update a resident
 - [`propertyPatchPropertyReview`](docs/sdks/property/README.md#patchpropertyreview) - Update a review
 - [`propertyPatchPropertyReview`](docs/sdks/review/README.md#patchpropertyreview) - Update a review
+- [`propertyPatchPropertyUnit`](docs/sdks/property/README.md#patchpropertyunit) - Update an unit
+- [`propertyPatchPropertyUnit`](docs/sdks/unit/README.md#patchpropertyunit) - Update an unit
+- [`propertyPatchPropertyWorkorder`](docs/sdks/property/README.md#patchpropertyworkorder) - Update a workorder
+- [`propertyPatchPropertyWorkorder`](docs/sdks/workorder/README.md#patchpropertyworkorder) - Update a workorder
+- [`propertyRemovePropertyBuilding`](docs/sdks/building/README.md#removepropertybuilding) - Remove a building
+- [`propertyRemovePropertyBuilding`](docs/sdks/property/README.md#removepropertybuilding) - Remove a building
+- [`propertyRemovePropertyCharge`](docs/sdks/charge/README.md#removepropertycharge) - Remove a charge
+- [`propertyRemovePropertyCharge`](docs/sdks/property/README.md#removepropertycharge) - Remove a charge
 - [`propertyRemovePropertyGuest`](docs/sdks/guest/README.md#removepropertyguest) - Remove a guest
 - [`propertyRemovePropertyGuest`](docs/sdks/property/README.md#removepropertyguest) - Remove a guest
+- [`propertyRemovePropertyLease`](docs/sdks/lease/README.md#removepropertylease) - Remove a lease
+- [`propertyRemovePropertyLease`](docs/sdks/property/README.md#removepropertylease) - Remove a lease
 - [`propertyRemovePropertyListing`](docs/sdks/listing/README.md#removepropertylisting) - Remove a listing
 - [`propertyRemovePropertyListing`](docs/sdks/property/README.md#removepropertylisting) - Remove a listing
+- [`propertyRemovePropertyPayment`](docs/sdks/payment/README.md#removepropertypayment) - Remove a payment
+- [`propertyRemovePropertyPayment`](docs/sdks/property/README.md#removepropertypayment) - Remove a payment
+- [`propertyRemovePropertyProspect`](docs/sdks/property/README.md#removepropertyprospect) - Remove a prospect
+- [`propertyRemovePropertyProspect`](docs/sdks/prospect/README.md#removepropertyprospect) - Remove a prospect
 - [`propertyRemovePropertyReservation`](docs/sdks/property/README.md#removepropertyreservation) - Remove a reservation
 - [`propertyRemovePropertyReservation`](docs/sdks/reservation/README.md#removepropertyreservation) - Remove a reservation
+- [`propertyRemovePropertyResident`](docs/sdks/property/README.md#removepropertyresident) - Remove a resident
+- [`propertyRemovePropertyResident`](docs/sdks/resident/README.md#removepropertyresident) - Remove a resident
+- [`propertyRemovePropertyUnit`](docs/sdks/property/README.md#removepropertyunit) - Remove an unit
+- [`propertyRemovePropertyUnit`](docs/sdks/unit/README.md#removepropertyunit) - Remove an unit
+- [`propertyRemovePropertyWorkorder`](docs/sdks/property/README.md#removepropertyworkorder) - Remove a workorder
+- [`propertyRemovePropertyWorkorder`](docs/sdks/workorder/README.md#removepropertyworkorder) - Remove a workorder
+- [`propertyUpdatePropertyBuilding`](docs/sdks/building/README.md#updatepropertybuilding) - Update a building
+- [`propertyUpdatePropertyBuilding`](docs/sdks/property/README.md#updatepropertybuilding) - Update a building
+- [`propertyUpdatePropertyCharge`](docs/sdks/charge/README.md#updatepropertycharge) - Update a charge
+- [`propertyUpdatePropertyCharge`](docs/sdks/property/README.md#updatepropertycharge) - Update a charge
 - [`propertyUpdatePropertyGuest`](docs/sdks/guest/README.md#updatepropertyguest) - Update a guest
 - [`propertyUpdatePropertyGuest`](docs/sdks/property/README.md#updatepropertyguest) - Update a guest
+- [`propertyUpdatePropertyLease`](docs/sdks/lease/README.md#updatepropertylease) - Update a lease
+- [`propertyUpdatePropertyLease`](docs/sdks/property/README.md#updatepropertylease) - Update a lease
 - [`propertyUpdatePropertyListing`](docs/sdks/listing/README.md#updatepropertylisting) - Update a listing
 - [`propertyUpdatePropertyListing`](docs/sdks/property/README.md#updatepropertylisting) - Update a listing
+- [`propertyUpdatePropertyPayment`](docs/sdks/payment/README.md#updatepropertypayment) - Update a payment
+- [`propertyUpdatePropertyPayment`](docs/sdks/property/README.md#updatepropertypayment) - Update a payment
+- [`propertyUpdatePropertyProspect`](docs/sdks/property/README.md#updatepropertyprospect) - Update a prospect
+- [`propertyUpdatePropertyProspect`](docs/sdks/prospect/README.md#updatepropertyprospect) - Update a prospect
 - [`propertyUpdatePropertyReservation`](docs/sdks/property/README.md#updatepropertyreservation) - Update a reservation
 - [`propertyUpdatePropertyReservation`](docs/sdks/reservation/README.md#updatepropertyreservation) - Update a reservation
+- [`propertyUpdatePropertyResident`](docs/sdks/property/README.md#updatepropertyresident) - Update a resident
+- [`propertyUpdatePropertyResident`](docs/sdks/resident/README.md#updatepropertyresident) - Update a resident
 - [`propertyUpdatePropertyReview`](docs/sdks/property/README.md#updatepropertyreview) - Update a review
 - [`propertyUpdatePropertyReview`](docs/sdks/review/README.md#updatepropertyreview) - Update a review
+- [`propertyUpdatePropertyUnit`](docs/sdks/property/README.md#updatepropertyunit) - Update an unit
+- [`propertyUpdatePropertyUnit`](docs/sdks/unit/README.md#updatepropertyunit) - Update an unit
+- [`propertyUpdatePropertyWorkorder`](docs/sdks/property/README.md#updatepropertyworkorder) - Update a workorder
+- [`propertyUpdatePropertyWorkorder`](docs/sdks/workorder/README.md#updatepropertyworkorder) - Update a workorder
 - [`qmsCreateQmsAction`](docs/sdks/action/README.md#createqmsaction) - Create an action
 - [`qmsCreateQmsAction`](docs/sdks/qms/README.md#createqmsaction) - Create an action
 - [`qmsCreateQmsAudit`](docs/sdks/audit/README.md#createqmsaudit) - Create an audit

@@ -10,12 +10,14 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export const Priority = {
+export const PropertyCrmEventTaskPriority = {
   High: "HIGH",
   Medium: "MEDIUM",
   Low: "LOW",
 } as const;
-export type Priority = OpenEnum<typeof Priority>;
+export type PropertyCrmEventTaskPriority = OpenEnum<
+  typeof PropertyCrmEventTaskPriority
+>;
 
 /**
  * The event task's status
@@ -49,7 +51,7 @@ export type PropertyCrmEventTask = {
    * The event task's nametitle/subject
    */
   name?: string | undefined;
-  priority?: Priority | undefined;
+  priority?: PropertyCrmEventTaskPriority | undefined;
   /**
    * The event task's status
    */
@@ -57,17 +59,21 @@ export type PropertyCrmEventTask = {
 };
 
 /** @internal */
-export const Priority$inboundSchema: z.ZodType<
-  Priority,
+export const PropertyCrmEventTaskPriority$inboundSchema: z.ZodType<
+  PropertyCrmEventTaskPriority,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Priority));
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PropertyCrmEventTaskPriority)
+);
 /** @internal */
-export const Priority$outboundSchema: z.ZodType<
+export const PropertyCrmEventTaskPriority$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
-  Priority
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Priority));
+  PropertyCrmEventTaskPriority
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(PropertyCrmEventTaskPriority)
+);
 
 /** @internal */
 export const PropertyCrmEventTaskStatus$inboundSchema: z.ZodType<
@@ -97,7 +103,7 @@ export const PropertyCrmEventTask$inboundSchema: z.ZodType<
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     name: z.string().optional(),
-    priority: Priority$inboundSchema.optional(),
+    priority: PropertyCrmEventTaskPriority$inboundSchema.optional(),
     status: PropertyCrmEventTaskStatus$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -124,7 +130,7 @@ export const PropertyCrmEventTask$outboundSchema: z.ZodType<
     description: z.string().optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     name: z.string().optional(),
-    priority: Priority$outboundSchema.optional(),
+    priority: PropertyCrmEventTaskPriority$outboundSchema.optional(),
     status: PropertyCrmEventTaskStatus$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {

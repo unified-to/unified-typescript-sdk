@@ -36,6 +36,7 @@ import { Bill } from "./bill.js";
 import { Bomline } from "./bomline.js";
 import { Bot } from "./bot.js";
 import { Branch } from "./branch.js";
+import { Building } from "./building.js";
 import { Busy } from "./busy.js";
 import { Calendar } from "./calendar.js";
 import { Call } from "./call.js";
@@ -48,6 +49,7 @@ import { Category } from "./category.js";
 import { Cdp } from "./cdp.js";
 import { Change } from "./change.js";
 import { Channel } from "./channel.js";
+import { Charge } from "./charge.js";
 import { Class } from "./class.js";
 import { Clubs } from "./clubs.js";
 import { Collection } from "./collection.js";
@@ -121,6 +123,7 @@ import { Key } from "./key.js";
 import { Kms } from "./kms.js";
 import { Label } from "./label.js";
 import { Lead } from "./lead.js";
+import { Lease } from "./lease.js";
 import { Legal } from "./legal.js";
 import { Link } from "./link.js";
 import { List } from "./list.js";
@@ -172,6 +175,7 @@ import { Project } from "./project.js";
 import { Promoted } from "./promoted.js";
 import { Prompt } from "./prompt.js";
 import { Property } from "./property.js";
+import { Prospect } from "./prospect.js";
 import { Pullrequest } from "./pullrequest.js";
 import { Purchaseorder } from "./purchaseorder.js";
 import { Purchasereceipt } from "./purchasereceipt.js";
@@ -189,6 +193,7 @@ import { Report } from "./report.js";
 import { Repository } from "./repository.js";
 import { RequestT } from "./request.js";
 import { Reservation } from "./reservation.js";
+import { Resident } from "./resident.js";
 import { Return } from "./return.js";
 import { Review } from "./review.js";
 import { Room } from "./room.js";
@@ -234,6 +239,7 @@ import { Transaction } from "./transaction.js";
 import { Trialbalance } from "./trialbalance.js";
 import { Uc } from "./uc.js";
 import { Unified } from "./unified.js";
+import { Unit } from "./unit.js";
 import { Unittype } from "./unittype.js";
 import { Usage } from "./usage.js";
 import { User } from "./user.js";
@@ -245,6 +251,7 @@ import { Visitor } from "./visitor.js";
 import { Volume } from "./volume.js";
 import { Webhook } from "./webhook.js";
 import { Webinar } from "./webinar.js";
+import { Workorder } from "./workorder.js";
 import { Workspaceintegration } from "./workspaceintegration.js";
 
 export class UnifiedTo extends ClientSDK {
@@ -1215,6 +1222,16 @@ export class UnifiedTo extends ClientSDK {
     return (this._product ??= new Product(this._options));
   }
 
+  private _building?: Building;
+  get building(): Building {
+    return (this._building ??= new Building(this._options));
+  }
+
+  private _charge?: Charge;
+  get charge(): Charge {
+    return (this._charge ??= new Charge(this._options));
+  }
+
   private _conversation?: Conversation;
   get conversation(): Conversation {
     return (this._conversation ??= new Conversation(this._options));
@@ -1225,14 +1242,39 @@ export class UnifiedTo extends ClientSDK {
     return (this._guest ??= new Guest(this._options));
   }
 
+  private _lease?: Lease;
+  get lease(): Lease {
+    return (this._lease ??= new Lease(this._options));
+  }
+
   private _listing?: Listing;
   get listing(): Listing {
     return (this._listing ??= new Listing(this._options));
   }
 
+  private _prospect?: Prospect;
+  get prospect(): Prospect {
+    return (this._prospect ??= new Prospect(this._options));
+  }
+
+  private _resident?: Resident;
+  get resident(): Resident {
+    return (this._resident ??= new Resident(this._options));
+  }
+
+  private _unit?: Unit;
+  get unit(): Unit {
+    return (this._unit ??= new Unit(this._options));
+  }
+
   private _unittype?: Unittype;
   get unittype(): Unittype {
     return (this._unittype ??= new Unittype(this._options));
+  }
+
+  private _workorder?: Workorder;
+  get workorder(): Workorder {
+    return (this._workorder ??= new Workorder(this._options));
   }
 
   private _qms?: Qms;

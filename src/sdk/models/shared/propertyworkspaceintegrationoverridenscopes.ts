@@ -399,19 +399,35 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   printingTemplateRead?: string | undefined;
   printingTemplateWrite?: string | undefined;
   propertyAvailabilityRead?: string | undefined;
+  propertyBuildingRead?: string | undefined;
+  propertyBuildingWrite?: string | undefined;
+  propertyChargeRead?: string | undefined;
+  propertyChargeWrite?: string | undefined;
   propertyConversationRead?: string | undefined;
   propertyConversationWrite?: string | undefined;
   propertyGuestRead?: string | undefined;
   propertyGuestWrite?: string | undefined;
+  propertyLeaseRead?: string | undefined;
+  propertyLeaseWrite?: string | undefined;
   propertyListingRead?: string | undefined;
   propertyListingWrite?: string | undefined;
+  propertyPaymentRead?: string | undefined;
+  propertyPaymentWrite?: string | undefined;
+  propertyProspectRead?: string | undefined;
+  propertyProspectWrite?: string | undefined;
   propertyQuoteRead?: string | undefined;
   propertyQuoteWrite?: string | undefined;
   propertyReservationRead?: string | undefined;
   propertyReservationWrite?: string | undefined;
+  propertyResidentRead?: string | undefined;
+  propertyResidentWrite?: string | undefined;
   propertyReviewRead?: string | undefined;
   propertyReviewWrite?: string | undefined;
+  propertyUnitRead?: string | undefined;
+  propertyUnitWrite?: string | undefined;
   propertyUnittypeRead?: string | undefined;
+  propertyWorkorderRead?: string | undefined;
+  propertyWorkorderWrite?: string | undefined;
   qmsActionRead?: string | undefined;
   qmsActionWrite?: string | undefined;
   qmsAuditRead?: string | undefined;
@@ -890,19 +906,35 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       printing_template_read: z.string().optional(),
       printing_template_write: z.string().optional(),
       property_availability_read: z.string().optional(),
+      property_building_read: z.string().optional(),
+      property_building_write: z.string().optional(),
+      property_charge_read: z.string().optional(),
+      property_charge_write: z.string().optional(),
       property_conversation_read: z.string().optional(),
       property_conversation_write: z.string().optional(),
       property_guest_read: z.string().optional(),
       property_guest_write: z.string().optional(),
+      property_lease_read: z.string().optional(),
+      property_lease_write: z.string().optional(),
       property_listing_read: z.string().optional(),
       property_listing_write: z.string().optional(),
+      property_payment_read: z.string().optional(),
+      property_payment_write: z.string().optional(),
+      property_prospect_read: z.string().optional(),
+      property_prospect_write: z.string().optional(),
       property_quote_read: z.string().optional(),
       property_quote_write: z.string().optional(),
       property_reservation_read: z.string().optional(),
       property_reservation_write: z.string().optional(),
+      property_resident_read: z.string().optional(),
+      property_resident_write: z.string().optional(),
       property_review_read: z.string().optional(),
       property_review_write: z.string().optional(),
+      property_unit_read: z.string().optional(),
+      property_unit_write: z.string().optional(),
       property_unittype_read: z.string().optional(),
+      property_workorder_read: z.string().optional(),
+      property_workorder_write: z.string().optional(),
       qms_action_read: z.string().optional(),
       qms_action_write: z.string().optional(),
       qms_audit_read: z.string().optional(),
@@ -1375,19 +1407,35 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "printing_template_read": "printingTemplateRead",
         "printing_template_write": "printingTemplateWrite",
         "property_availability_read": "propertyAvailabilityRead",
+        "property_building_read": "propertyBuildingRead",
+        "property_building_write": "propertyBuildingWrite",
+        "property_charge_read": "propertyChargeRead",
+        "property_charge_write": "propertyChargeWrite",
         "property_conversation_read": "propertyConversationRead",
         "property_conversation_write": "propertyConversationWrite",
         "property_guest_read": "propertyGuestRead",
         "property_guest_write": "propertyGuestWrite",
+        "property_lease_read": "propertyLeaseRead",
+        "property_lease_write": "propertyLeaseWrite",
         "property_listing_read": "propertyListingRead",
         "property_listing_write": "propertyListingWrite",
+        "property_payment_read": "propertyPaymentRead",
+        "property_payment_write": "propertyPaymentWrite",
+        "property_prospect_read": "propertyProspectRead",
+        "property_prospect_write": "propertyProspectWrite",
         "property_quote_read": "propertyQuoteRead",
         "property_quote_write": "propertyQuoteWrite",
         "property_reservation_read": "propertyReservationRead",
         "property_reservation_write": "propertyReservationWrite",
+        "property_resident_read": "propertyResidentRead",
+        "property_resident_write": "propertyResidentWrite",
         "property_review_read": "propertyReviewRead",
         "property_review_write": "propertyReviewWrite",
+        "property_unit_read": "propertyUnitRead",
+        "property_unit_write": "propertyUnitWrite",
         "property_unittype_read": "propertyUnittypeRead",
+        "property_workorder_read": "propertyWorkorderRead",
+        "property_workorder_write": "propertyWorkorderWrite",
         "qms_action_read": "qmsActionRead",
         "qms_action_write": "qmsActionWrite",
         "qms_audit_read": "qmsAuditRead",
@@ -1860,19 +1908,35 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   printing_template_read?: string | undefined;
   printing_template_write?: string | undefined;
   property_availability_read?: string | undefined;
+  property_building_read?: string | undefined;
+  property_building_write?: string | undefined;
+  property_charge_read?: string | undefined;
+  property_charge_write?: string | undefined;
   property_conversation_read?: string | undefined;
   property_conversation_write?: string | undefined;
   property_guest_read?: string | undefined;
   property_guest_write?: string | undefined;
+  property_lease_read?: string | undefined;
+  property_lease_write?: string | undefined;
   property_listing_read?: string | undefined;
   property_listing_write?: string | undefined;
+  property_payment_read?: string | undefined;
+  property_payment_write?: string | undefined;
+  property_prospect_read?: string | undefined;
+  property_prospect_write?: string | undefined;
   property_quote_read?: string | undefined;
   property_quote_write?: string | undefined;
   property_reservation_read?: string | undefined;
   property_reservation_write?: string | undefined;
+  property_resident_read?: string | undefined;
+  property_resident_write?: string | undefined;
   property_review_read?: string | undefined;
   property_review_write?: string | undefined;
+  property_unit_read?: string | undefined;
+  property_unit_write?: string | undefined;
   property_unittype_read?: string | undefined;
+  property_workorder_read?: string | undefined;
+  property_workorder_write?: string | undefined;
   qms_action_read?: string | undefined;
   qms_action_write?: string | undefined;
   qms_audit_read?: string | undefined;
@@ -2351,19 +2415,35 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       printingTemplateRead: z.string().optional(),
       printingTemplateWrite: z.string().optional(),
       propertyAvailabilityRead: z.string().optional(),
+      propertyBuildingRead: z.string().optional(),
+      propertyBuildingWrite: z.string().optional(),
+      propertyChargeRead: z.string().optional(),
+      propertyChargeWrite: z.string().optional(),
       propertyConversationRead: z.string().optional(),
       propertyConversationWrite: z.string().optional(),
       propertyGuestRead: z.string().optional(),
       propertyGuestWrite: z.string().optional(),
+      propertyLeaseRead: z.string().optional(),
+      propertyLeaseWrite: z.string().optional(),
       propertyListingRead: z.string().optional(),
       propertyListingWrite: z.string().optional(),
+      propertyPaymentRead: z.string().optional(),
+      propertyPaymentWrite: z.string().optional(),
+      propertyProspectRead: z.string().optional(),
+      propertyProspectWrite: z.string().optional(),
       propertyQuoteRead: z.string().optional(),
       propertyQuoteWrite: z.string().optional(),
       propertyReservationRead: z.string().optional(),
       propertyReservationWrite: z.string().optional(),
+      propertyResidentRead: z.string().optional(),
+      propertyResidentWrite: z.string().optional(),
       propertyReviewRead: z.string().optional(),
       propertyReviewWrite: z.string().optional(),
+      propertyUnitRead: z.string().optional(),
+      propertyUnitWrite: z.string().optional(),
       propertyUnittypeRead: z.string().optional(),
+      propertyWorkorderRead: z.string().optional(),
+      propertyWorkorderWrite: z.string().optional(),
       qmsActionRead: z.string().optional(),
       qmsActionWrite: z.string().optional(),
       qmsAuditRead: z.string().optional(),
@@ -2836,19 +2916,35 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         printingTemplateRead: "printing_template_read",
         printingTemplateWrite: "printing_template_write",
         propertyAvailabilityRead: "property_availability_read",
+        propertyBuildingRead: "property_building_read",
+        propertyBuildingWrite: "property_building_write",
+        propertyChargeRead: "property_charge_read",
+        propertyChargeWrite: "property_charge_write",
         propertyConversationRead: "property_conversation_read",
         propertyConversationWrite: "property_conversation_write",
         propertyGuestRead: "property_guest_read",
         propertyGuestWrite: "property_guest_write",
+        propertyLeaseRead: "property_lease_read",
+        propertyLeaseWrite: "property_lease_write",
         propertyListingRead: "property_listing_read",
         propertyListingWrite: "property_listing_write",
+        propertyPaymentRead: "property_payment_read",
+        propertyPaymentWrite: "property_payment_write",
+        propertyProspectRead: "property_prospect_read",
+        propertyProspectWrite: "property_prospect_write",
         propertyQuoteRead: "property_quote_read",
         propertyQuoteWrite: "property_quote_write",
         propertyReservationRead: "property_reservation_read",
         propertyReservationWrite: "property_reservation_write",
+        propertyResidentRead: "property_resident_read",
+        propertyResidentWrite: "property_resident_write",
         propertyReviewRead: "property_review_read",
         propertyReviewWrite: "property_review_write",
+        propertyUnitRead: "property_unit_read",
+        propertyUnitWrite: "property_unit_write",
         propertyUnittypeRead: "property_unittype_read",
+        propertyWorkorderRead: "property_workorder_read",
+        propertyWorkorderWrite: "property_workorder_write",
         qmsActionRead: "qms_action_read",
         qmsActionWrite: "qms_action_write",
         qmsAuditRead: "qms_audit_read",

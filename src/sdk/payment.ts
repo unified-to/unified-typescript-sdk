@@ -24,6 +24,12 @@ import { paymentRemovePaymentPayment } from "../funcs/paymentRemovePaymentPaymen
 import { paymentRemovePaymentSubscription } from "../funcs/paymentRemovePaymentSubscription.js";
 import { paymentUpdatePaymentPayment } from "../funcs/paymentUpdatePaymentPayment.js";
 import { paymentUpdatePaymentSubscription } from "../funcs/paymentUpdatePaymentSubscription.js";
+import { propertyCreatePropertyPayment } from "../funcs/propertyCreatePropertyPayment.js";
+import { propertyGetPropertyPayment } from "../funcs/propertyGetPropertyPayment.js";
+import { propertyListPropertyPayments } from "../funcs/propertyListPropertyPayments.js";
+import { propertyPatchPropertyPayment } from "../funcs/propertyPatchPropertyPayment.js";
+import { propertyRemovePropertyPayment } from "../funcs/propertyRemovePropertyPayment.js";
+import { propertyUpdatePropertyPayment } from "../funcs/propertyUpdatePropertyPayment.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
 import * as shared from "./models/shared/index.js";
@@ -75,6 +81,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentCreatePaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a payment
+   *
+   * @remarks
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   */
+  async createPropertyPayment(
+    request: operations.CreatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyCreatePropertyPayment(
       this,
       request,
       options,
@@ -167,6 +190,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * Retrieve a payment
+   *
+   * @remarks
+   * Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyPayment(
+    request: operations.GetPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyGetPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all links
    *
    * @remarks
@@ -252,6 +292,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * List all payments
+   *
+   * @remarks
+   * Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyPayments(
+    request: operations.ListPropertyPaymentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyPayment>> {
+    return unwrapAsync(propertyListPropertyPayments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a link
    *
    * @remarks
@@ -296,6 +353,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentPatchPaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async patchPropertyPayment(
+    request: operations.PatchPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyPatchPropertyPayment(
       this,
       request,
       options,
@@ -354,6 +428,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * Remove a payment
+   *
+   * @remarks
+   * Deletes the PropertyPayment identified by `id`.
+   */
+  async removePropertyPayment(
+    request: operations.RemovePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyPaymentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a link
    *
    * @remarks
@@ -398,6 +489,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentUpdatePaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async updatePropertyPayment(
+    request: operations.UpdatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyUpdatePropertyPayment(
       this,
       request,
       options,

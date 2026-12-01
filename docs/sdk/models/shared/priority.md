@@ -1,11 +1,13 @@
 # Priority
 
+the work order priority
+
 ## Example Usage
 
 ```typescript
 import { Priority } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: Priority = "MEDIUM";
+let value: Priority = "HIGH";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +15,5 @@ let value: Priority = "MEDIUM";
 ## Values
 
 ```typescript
-"HIGH" | "MEDIUM" | "LOW" | Unrecognized<string>
+"LOW" | "MEDIUM" | "HIGH" | "EMERGENCY" | Unrecognized<string>
 ```

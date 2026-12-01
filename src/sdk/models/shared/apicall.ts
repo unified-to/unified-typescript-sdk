@@ -11,6 +11,22 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
+ * How the call was authenticated
+ */
+export const AuthMethod = {
+  Session: "session",
+  EnterpriseManaged: "enterprise_managed",
+  ServiceKey: "service_key",
+  ApiKey: "api_key",
+  LegacyApiKey: "legacy_api_key",
+  McpConnectionToken: "mcp_connection_token",
+} as const;
+/**
+ * How the call was authenticated
+ */
+export type AuthMethod = OpenEnum<typeof AuthMethod>;
+
+/**
  * The type of API Call being logged
  */
 export const ApiCallType = {
@@ -25,6 +41,10 @@ export const ApiCallType = {
 export type ApiCallType = OpenEnum<typeof ApiCallType>;
 
 export type ApiCall = {
+  /**
+   * How the call was authenticated
+   */
+  authMethod?: AuthMethod | undefined;
   connectionId?: string | undefined;
   /**
    * The date that this object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -50,6 +70,10 @@ export type ApiCall = {
   integrationType: string;
   ipAddress?: string | undefined;
   isBillable?: boolean | undefined;
+  /**
+   * The ID of the API key that made this call (never the key itself)
+   */
+  keyId?: string | undefined;
   method: string;
   /**
    * The called name of the API method
@@ -77,12 +101,23 @@ export type ApiCall = {
   type: ApiCallType;
   unifiedResponseTime?: number | undefined;
   userAgent?: string | undefined;
+  /**
+   * The workspace user ID for the caller when known (omitted for service keys) (reference to HrisEmployee)
+   */
+  userId?: string | undefined;
   webhookId?: string | undefined;
   /**
    * (reference to KmsSpace)
    */
   workspaceId?: string | undefined;
 };
+
+/** @internal */
+export const AuthMethod$inboundSchema: z.ZodType<
+  AuthMethod,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AuthMethod));
 
 /** @internal */
 export const ApiCallType$inboundSchema: z.ZodType<
@@ -95,6 +130,7 @@ export const ApiCallType$inboundSchema: z.ZodType<
 export const ApiCall$inboundSchema: z.ZodType<ApiCall, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      auth_method: AuthMethod$inboundSchema.optional(),
       connection_id: z.string().optional(),
       created_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
@@ -107,6 +143,7 @@ export const ApiCall$inboundSchema: z.ZodType<ApiCall, z.ZodTypeDef, unknown> =
       integration_type: z.string(),
       ip_address: z.string().optional(),
       is_billable: z.boolean().optional(),
+      key_id: z.string().optional(),
       method: z.string(),
       name: z.string(),
       path: z.string(),
@@ -116,10 +153,12 @@ export const ApiCall$inboundSchema: z.ZodType<ApiCall, z.ZodTypeDef, unknown> =
       type: ApiCallType$inboundSchema,
       unified_response_time: z.number().optional(),
       user_agent: z.string().optional(),
+      user_id: z.string().optional(),
       webhook_id: z.string().optional(),
       workspace_id: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
+        "auth_method": "authMethod",
         "connection_id": "connectionId",
         "created_at": "createdAt",
         "endapi_response_time": "endapiResponseTime",
@@ -127,9 +166,11 @@ export const ApiCall$inboundSchema: z.ZodType<ApiCall, z.ZodTypeDef, unknown> =
         "integration_type": "integrationType",
         "ip_address": "ipAddress",
         "is_billable": "isBillable",
+        "key_id": "keyId",
         "query_params": "queryParams",
         "unified_response_time": "unifiedResponseTime",
         "user_agent": "userAgent",
+        "user_id": "userId",
         "webhook_id": "webhookId",
         "workspace_id": "workspaceId",
       });

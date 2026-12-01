@@ -28,6 +28,46 @@ const analyticsCreateAnalyticsProperty =
       ),
     )) as typeof import("../funcs/analyticsCreateAnalyticsProperty.js").analyticsCreateAnalyticsProperty;
 
+let propertyCreatePropertyBuilding$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyBuilding.js")>
+  | undefined;
+const propertyCreatePropertyBuilding =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyBuilding.js").propertyCreatePropertyBuilding
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyBuilding$module ??= import(
+        "../funcs/propertyCreatePropertyBuilding.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyBuilding$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyBuilding(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyBuilding.js").propertyCreatePropertyBuilding;
+
+let propertyCreatePropertyCharge$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyCharge.js")>
+  | undefined;
+const propertyCreatePropertyCharge =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyCharge.js").propertyCreatePropertyCharge
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyCharge$module ??= import(
+        "../funcs/propertyCreatePropertyCharge.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyCharge$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyCharge(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyCharge.js").propertyCreatePropertyCharge;
+
 let propertyCreatePropertyConversation$module:
   | Promise<typeof import("../funcs/propertyCreatePropertyConversation.js")>
   | undefined;
@@ -68,6 +108,26 @@ const propertyCreatePropertyGuest =
       ),
     )) as typeof import("../funcs/propertyCreatePropertyGuest.js").propertyCreatePropertyGuest;
 
+let propertyCreatePropertyLease$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyLease.js")>
+  | undefined;
+const propertyCreatePropertyLease =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyLease.js").propertyCreatePropertyLease
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyLease$module ??= import(
+        "../funcs/propertyCreatePropertyLease.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyLease$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyLease(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyLease.js").propertyCreatePropertyLease;
+
 let propertyCreatePropertyListing$module:
   | Promise<typeof import("../funcs/propertyCreatePropertyListing.js")>
   | undefined;
@@ -87,6 +147,46 @@ const propertyCreatePropertyListing =
         module.propertyCreatePropertyListing(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyCreatePropertyListing.js").propertyCreatePropertyListing;
+
+let propertyCreatePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyPayment.js")>
+  | undefined;
+const propertyCreatePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyPayment.js").propertyCreatePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyPayment$module ??= import(
+        "../funcs/propertyCreatePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyPayment.js").propertyCreatePropertyPayment;
+
+let propertyCreatePropertyProspect$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyProspect.js")>
+  | undefined;
+const propertyCreatePropertyProspect =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyProspect.js").propertyCreatePropertyProspect
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyProspect$module ??= import(
+        "../funcs/propertyCreatePropertyProspect.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyProspect$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyProspect(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyProspect.js").propertyCreatePropertyProspect;
 
 let quoteCreatePropertyQuote$module:
   | Promise<typeof import("../funcs/quoteCreatePropertyQuote.js")>
@@ -126,6 +226,66 @@ const propertyCreatePropertyReservation =
       ),
     )) as typeof import("../funcs/propertyCreatePropertyReservation.js").propertyCreatePropertyReservation;
 
+let propertyCreatePropertyResident$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyResident.js")>
+  | undefined;
+const propertyCreatePropertyResident =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyResident.js").propertyCreatePropertyResident
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyResident$module ??= import(
+        "../funcs/propertyCreatePropertyResident.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyResident$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyResident(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyResident.js").propertyCreatePropertyResident;
+
+let propertyCreatePropertyUnit$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyUnit.js")>
+  | undefined;
+const propertyCreatePropertyUnit =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyUnit.js").propertyCreatePropertyUnit
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyUnit$module ??= import(
+        "../funcs/propertyCreatePropertyUnit.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyUnit$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyUnit(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyUnit.js").propertyCreatePropertyUnit;
+
+let propertyCreatePropertyWorkorder$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyWorkorder.js")>
+  | undefined;
+const propertyCreatePropertyWorkorder =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyWorkorder.js").propertyCreatePropertyWorkorder
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyWorkorder$module ??= import(
+        "../funcs/propertyCreatePropertyWorkorder.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyWorkorder$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyWorkorder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyWorkorder.js").propertyCreatePropertyWorkorder;
+
 let analyticsGetAnalyticsProperty$module:
   | Promise<typeof import("../funcs/analyticsGetAnalyticsProperty.js")>
   | undefined;
@@ -145,6 +305,46 @@ const analyticsGetAnalyticsProperty =
         module.analyticsGetAnalyticsProperty(...args).$inspect()
       ),
     )) as typeof import("../funcs/analyticsGetAnalyticsProperty.js").analyticsGetAnalyticsProperty;
+
+let propertyGetPropertyBuilding$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyBuilding.js")>
+  | undefined;
+const propertyGetPropertyBuilding =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyBuilding.js").propertyGetPropertyBuilding
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyBuilding$module ??= import(
+        "../funcs/propertyGetPropertyBuilding.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyBuilding$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyBuilding(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyBuilding.js").propertyGetPropertyBuilding;
+
+let propertyGetPropertyCharge$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyCharge.js")>
+  | undefined;
+const propertyGetPropertyCharge =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyCharge.js").propertyGetPropertyCharge
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyCharge$module ??= import(
+        "../funcs/propertyGetPropertyCharge.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyCharge$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyCharge(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyCharge.js").propertyGetPropertyCharge;
 
 let propertyGetPropertyConversation$module:
   | Promise<typeof import("../funcs/propertyGetPropertyConversation.js")>
@@ -184,6 +384,24 @@ const propertyGetPropertyGuest =
       })).then((module) => module.propertyGetPropertyGuest(...args).$inspect()),
     )) as typeof import("../funcs/propertyGetPropertyGuest.js").propertyGetPropertyGuest;
 
+let propertyGetPropertyLease$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyLease.js")>
+  | undefined;
+const propertyGetPropertyLease =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyLease.js").propertyGetPropertyLease
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyLease$module ??= import(
+        "../funcs/propertyGetPropertyLease.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyLease$module = undefined;
+        throw error;
+      })).then((module) => module.propertyGetPropertyLease(...args).$inspect()),
+    )) as typeof import("../funcs/propertyGetPropertyLease.js").propertyGetPropertyLease;
+
 let propertyGetPropertyListing$module:
   | Promise<typeof import("../funcs/propertyGetPropertyListing.js")>
   | undefined;
@@ -203,6 +421,46 @@ const propertyGetPropertyListing =
         module.propertyGetPropertyListing(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyGetPropertyListing.js").propertyGetPropertyListing;
+
+let propertyGetPropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyPayment.js")>
+  | undefined;
+const propertyGetPropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyPayment.js").propertyGetPropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyPayment$module ??= import(
+        "../funcs/propertyGetPropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyPayment.js").propertyGetPropertyPayment;
+
+let propertyGetPropertyProspect$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyProspect.js")>
+  | undefined;
+const propertyGetPropertyProspect =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyProspect.js").propertyGetPropertyProspect
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyProspect$module ??= import(
+        "../funcs/propertyGetPropertyProspect.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyProspect$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyProspect(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyProspect.js").propertyGetPropertyProspect;
 
 let propertyGetPropertyReservation$module:
   | Promise<typeof import("../funcs/propertyGetPropertyReservation.js")>
@@ -224,6 +482,26 @@ const propertyGetPropertyReservation =
       ),
     )) as typeof import("../funcs/propertyGetPropertyReservation.js").propertyGetPropertyReservation;
 
+let propertyGetPropertyResident$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyResident.js")>
+  | undefined;
+const propertyGetPropertyResident =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyResident.js").propertyGetPropertyResident
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyResident$module ??= import(
+        "../funcs/propertyGetPropertyResident.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyResident$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyResident(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyResident.js").propertyGetPropertyResident;
+
 let propertyGetPropertyReview$module:
   | Promise<typeof import("../funcs/propertyGetPropertyReview.js")>
   | undefined;
@@ -244,6 +522,24 @@ const propertyGetPropertyReview =
       ),
     )) as typeof import("../funcs/propertyGetPropertyReview.js").propertyGetPropertyReview;
 
+let propertyGetPropertyUnit$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyUnit.js")>
+  | undefined;
+const propertyGetPropertyUnit =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyUnit.js").propertyGetPropertyUnit
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyUnit$module ??= import(
+        "../funcs/propertyGetPropertyUnit.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyUnit$module = undefined;
+        throw error;
+      })).then((module) => module.propertyGetPropertyUnit(...args).$inspect()),
+    )) as typeof import("../funcs/propertyGetPropertyUnit.js").propertyGetPropertyUnit;
+
 let propertyGetPropertyUnittype$module:
   | Promise<typeof import("../funcs/propertyGetPropertyUnittype.js")>
   | undefined;
@@ -263,6 +559,26 @@ const propertyGetPropertyUnittype =
         module.propertyGetPropertyUnittype(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyGetPropertyUnittype.js").propertyGetPropertyUnittype;
+
+let propertyGetPropertyWorkorder$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyWorkorder.js")>
+  | undefined;
+const propertyGetPropertyWorkorder =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyWorkorder.js").propertyGetPropertyWorkorder
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyWorkorder$module ??= import(
+        "../funcs/propertyGetPropertyWorkorder.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyWorkorder$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyWorkorder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyWorkorder.js").propertyGetPropertyWorkorder;
 
 let analyticsListAnalyticsProperties$module:
   | Promise<typeof import("../funcs/analyticsListAnalyticsProperties.js")>
@@ -304,6 +620,46 @@ const propertyListPropertyAvailabilities =
       ),
     )) as typeof import("../funcs/propertyListPropertyAvailabilities.js").propertyListPropertyAvailabilities;
 
+let propertyListPropertyBuildings$module:
+  | Promise<typeof import("../funcs/propertyListPropertyBuildings.js")>
+  | undefined;
+const propertyListPropertyBuildings =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyBuildings.js").propertyListPropertyBuildings
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyBuildings$module ??= import(
+        "../funcs/propertyListPropertyBuildings.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyBuildings$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyBuildings(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyBuildings.js").propertyListPropertyBuildings;
+
+let propertyListPropertyCharges$module:
+  | Promise<typeof import("../funcs/propertyListPropertyCharges.js")>
+  | undefined;
+const propertyListPropertyCharges =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyCharges.js").propertyListPropertyCharges
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyCharges$module ??= import(
+        "../funcs/propertyListPropertyCharges.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyCharges$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyCharges(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyCharges.js").propertyListPropertyCharges;
+
 let propertyListPropertyConversations$module:
   | Promise<typeof import("../funcs/propertyListPropertyConversations.js")>
   | undefined;
@@ -344,6 +700,26 @@ const propertyListPropertyGuests =
       ),
     )) as typeof import("../funcs/propertyListPropertyGuests.js").propertyListPropertyGuests;
 
+let propertyListPropertyLeases$module:
+  | Promise<typeof import("../funcs/propertyListPropertyLeases.js")>
+  | undefined;
+const propertyListPropertyLeases =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyLeases.js").propertyListPropertyLeases
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyLeases$module ??= import(
+        "../funcs/propertyListPropertyLeases.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyLeases$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyLeases(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyLeases.js").propertyListPropertyLeases;
+
 let propertyListPropertyListings$module:
   | Promise<typeof import("../funcs/propertyListPropertyListings.js")>
   | undefined;
@@ -363,6 +739,46 @@ const propertyListPropertyListings =
         module.propertyListPropertyListings(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyListPropertyListings.js").propertyListPropertyListings;
+
+let propertyListPropertyPayments$module:
+  | Promise<typeof import("../funcs/propertyListPropertyPayments.js")>
+  | undefined;
+const propertyListPropertyPayments =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyPayments.js").propertyListPropertyPayments
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyPayments$module ??= import(
+        "../funcs/propertyListPropertyPayments.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyPayments$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyPayments(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyPayments.js").propertyListPropertyPayments;
+
+let propertyListPropertyProspects$module:
+  | Promise<typeof import("../funcs/propertyListPropertyProspects.js")>
+  | undefined;
+const propertyListPropertyProspects =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyProspects.js").propertyListPropertyProspects
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyProspects$module ??= import(
+        "../funcs/propertyListPropertyProspects.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyProspects$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyProspects(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyProspects.js").propertyListPropertyProspects;
 
 let propertyListPropertyReservations$module:
   | Promise<typeof import("../funcs/propertyListPropertyReservations.js")>
@@ -384,6 +800,26 @@ const propertyListPropertyReservations =
       ),
     )) as typeof import("../funcs/propertyListPropertyReservations.js").propertyListPropertyReservations;
 
+let propertyListPropertyResidents$module:
+  | Promise<typeof import("../funcs/propertyListPropertyResidents.js")>
+  | undefined;
+const propertyListPropertyResidents =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyResidents.js").propertyListPropertyResidents
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyResidents$module ??= import(
+        "../funcs/propertyListPropertyResidents.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyResidents$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyResidents(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyResidents.js").propertyListPropertyResidents;
+
 let propertyListPropertyReviews$module:
   | Promise<typeof import("../funcs/propertyListPropertyReviews.js")>
   | undefined;
@@ -403,6 +839,26 @@ const propertyListPropertyReviews =
         module.propertyListPropertyReviews(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyListPropertyReviews.js").propertyListPropertyReviews;
+
+let propertyListPropertyUnits$module:
+  | Promise<typeof import("../funcs/propertyListPropertyUnits.js")>
+  | undefined;
+const propertyListPropertyUnits =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyUnits.js").propertyListPropertyUnits
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyUnits$module ??= import(
+        "../funcs/propertyListPropertyUnits.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyUnits$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyUnits(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyUnits.js").propertyListPropertyUnits;
 
 let propertyListPropertyUnittypes$module:
   | Promise<typeof import("../funcs/propertyListPropertyUnittypes.js")>
@@ -424,6 +880,26 @@ const propertyListPropertyUnittypes =
       ),
     )) as typeof import("../funcs/propertyListPropertyUnittypes.js").propertyListPropertyUnittypes;
 
+let propertyListPropertyWorkorders$module:
+  | Promise<typeof import("../funcs/propertyListPropertyWorkorders.js")>
+  | undefined;
+const propertyListPropertyWorkorders =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyWorkorders.js").propertyListPropertyWorkorders
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyWorkorders$module ??= import(
+        "../funcs/propertyListPropertyWorkorders.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyWorkorders$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyWorkorders(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyWorkorders.js").propertyListPropertyWorkorders;
+
 let analyticsPatchAnalyticsProperty$module:
   | Promise<typeof import("../funcs/analyticsPatchAnalyticsProperty.js")>
   | undefined;
@@ -443,6 +919,46 @@ const analyticsPatchAnalyticsProperty =
         module.analyticsPatchAnalyticsProperty(...args).$inspect()
       ),
     )) as typeof import("../funcs/analyticsPatchAnalyticsProperty.js").analyticsPatchAnalyticsProperty;
+
+let propertyPatchPropertyBuilding$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyBuilding.js")>
+  | undefined;
+const propertyPatchPropertyBuilding =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyBuilding.js").propertyPatchPropertyBuilding
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyBuilding$module ??= import(
+        "../funcs/propertyPatchPropertyBuilding.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyBuilding$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyBuilding(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyBuilding.js").propertyPatchPropertyBuilding;
+
+let propertyPatchPropertyCharge$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyCharge.js")>
+  | undefined;
+const propertyPatchPropertyCharge =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyCharge.js").propertyPatchPropertyCharge
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyCharge$module ??= import(
+        "../funcs/propertyPatchPropertyCharge.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyCharge$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyCharge(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyCharge.js").propertyPatchPropertyCharge;
 
 let propertyPatchPropertyGuest$module:
   | Promise<typeof import("../funcs/propertyPatchPropertyGuest.js")>
@@ -464,6 +980,26 @@ const propertyPatchPropertyGuest =
       ),
     )) as typeof import("../funcs/propertyPatchPropertyGuest.js").propertyPatchPropertyGuest;
 
+let propertyPatchPropertyLease$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyLease.js")>
+  | undefined;
+const propertyPatchPropertyLease =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyLease.js").propertyPatchPropertyLease
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyLease$module ??= import(
+        "../funcs/propertyPatchPropertyLease.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyLease$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyLease(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyLease.js").propertyPatchPropertyLease;
+
 let propertyPatchPropertyListing$module:
   | Promise<typeof import("../funcs/propertyPatchPropertyListing.js")>
   | undefined;
@@ -483,6 +1019,46 @@ const propertyPatchPropertyListing =
         module.propertyPatchPropertyListing(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyPatchPropertyListing.js").propertyPatchPropertyListing;
+
+let propertyPatchPropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyPayment.js")>
+  | undefined;
+const propertyPatchPropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyPayment.js").propertyPatchPropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyPayment$module ??= import(
+        "../funcs/propertyPatchPropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyPayment.js").propertyPatchPropertyPayment;
+
+let propertyPatchPropertyProspect$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyProspect.js")>
+  | undefined;
+const propertyPatchPropertyProspect =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyProspect.js").propertyPatchPropertyProspect
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyProspect$module ??= import(
+        "../funcs/propertyPatchPropertyProspect.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyProspect$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyProspect(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyProspect.js").propertyPatchPropertyProspect;
 
 let propertyPatchPropertyReservation$module:
   | Promise<typeof import("../funcs/propertyPatchPropertyReservation.js")>
@@ -504,6 +1080,26 @@ const propertyPatchPropertyReservation =
       ),
     )) as typeof import("../funcs/propertyPatchPropertyReservation.js").propertyPatchPropertyReservation;
 
+let propertyPatchPropertyResident$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyResident.js")>
+  | undefined;
+const propertyPatchPropertyResident =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyResident.js").propertyPatchPropertyResident
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyResident$module ??= import(
+        "../funcs/propertyPatchPropertyResident.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyResident$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyResident(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyResident.js").propertyPatchPropertyResident;
+
 let propertyPatchPropertyReview$module:
   | Promise<typeof import("../funcs/propertyPatchPropertyReview.js")>
   | undefined;
@@ -523,6 +1119,46 @@ const propertyPatchPropertyReview =
         module.propertyPatchPropertyReview(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyPatchPropertyReview.js").propertyPatchPropertyReview;
+
+let propertyPatchPropertyUnit$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyUnit.js")>
+  | undefined;
+const propertyPatchPropertyUnit =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyUnit.js").propertyPatchPropertyUnit
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyUnit$module ??= import(
+        "../funcs/propertyPatchPropertyUnit.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyUnit$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyUnit(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyUnit.js").propertyPatchPropertyUnit;
+
+let propertyPatchPropertyWorkorder$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyWorkorder.js")>
+  | undefined;
+const propertyPatchPropertyWorkorder =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyWorkorder.js").propertyPatchPropertyWorkorder
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyWorkorder$module ??= import(
+        "../funcs/propertyPatchPropertyWorkorder.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyWorkorder$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyWorkorder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyWorkorder.js").propertyPatchPropertyWorkorder;
 
 let analyticsRemoveAnalyticsProperty$module:
   | Promise<typeof import("../funcs/analyticsRemoveAnalyticsProperty.js")>
@@ -544,6 +1180,46 @@ const analyticsRemoveAnalyticsProperty =
       ),
     )) as typeof import("../funcs/analyticsRemoveAnalyticsProperty.js").analyticsRemoveAnalyticsProperty;
 
+let propertyRemovePropertyBuilding$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyBuilding.js")>
+  | undefined;
+const propertyRemovePropertyBuilding =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyBuilding.js").propertyRemovePropertyBuilding
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyBuilding$module ??= import(
+        "../funcs/propertyRemovePropertyBuilding.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyBuilding$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyBuilding(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyBuilding.js").propertyRemovePropertyBuilding;
+
+let propertyRemovePropertyCharge$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyCharge.js")>
+  | undefined;
+const propertyRemovePropertyCharge =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyCharge.js").propertyRemovePropertyCharge
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyCharge$module ??= import(
+        "../funcs/propertyRemovePropertyCharge.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyCharge$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyCharge(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyCharge.js").propertyRemovePropertyCharge;
+
 let propertyRemovePropertyGuest$module:
   | Promise<typeof import("../funcs/propertyRemovePropertyGuest.js")>
   | undefined;
@@ -563,6 +1239,26 @@ const propertyRemovePropertyGuest =
         module.propertyRemovePropertyGuest(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyRemovePropertyGuest.js").propertyRemovePropertyGuest;
+
+let propertyRemovePropertyLease$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyLease.js")>
+  | undefined;
+const propertyRemovePropertyLease =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyLease.js").propertyRemovePropertyLease
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyLease$module ??= import(
+        "../funcs/propertyRemovePropertyLease.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyLease$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyLease(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyLease.js").propertyRemovePropertyLease;
 
 let propertyRemovePropertyListing$module:
   | Promise<typeof import("../funcs/propertyRemovePropertyListing.js")>
@@ -584,6 +1280,46 @@ const propertyRemovePropertyListing =
       ),
     )) as typeof import("../funcs/propertyRemovePropertyListing.js").propertyRemovePropertyListing;
 
+let propertyRemovePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyPayment.js")>
+  | undefined;
+const propertyRemovePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyPayment.js").propertyRemovePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyPayment$module ??= import(
+        "../funcs/propertyRemovePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyPayment.js").propertyRemovePropertyPayment;
+
+let propertyRemovePropertyProspect$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyProspect.js")>
+  | undefined;
+const propertyRemovePropertyProspect =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyProspect.js").propertyRemovePropertyProspect
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyProspect$module ??= import(
+        "../funcs/propertyRemovePropertyProspect.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyProspect$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyProspect(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyProspect.js").propertyRemovePropertyProspect;
+
 let propertyRemovePropertyReservation$module:
   | Promise<typeof import("../funcs/propertyRemovePropertyReservation.js")>
   | undefined;
@@ -603,6 +1339,66 @@ const propertyRemovePropertyReservation =
         module.propertyRemovePropertyReservation(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyRemovePropertyReservation.js").propertyRemovePropertyReservation;
+
+let propertyRemovePropertyResident$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyResident.js")>
+  | undefined;
+const propertyRemovePropertyResident =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyResident.js").propertyRemovePropertyResident
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyResident$module ??= import(
+        "../funcs/propertyRemovePropertyResident.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyResident$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyResident(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyResident.js").propertyRemovePropertyResident;
+
+let propertyRemovePropertyUnit$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyUnit.js")>
+  | undefined;
+const propertyRemovePropertyUnit =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyUnit.js").propertyRemovePropertyUnit
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyUnit$module ??= import(
+        "../funcs/propertyRemovePropertyUnit.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyUnit$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyUnit(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyUnit.js").propertyRemovePropertyUnit;
+
+let propertyRemovePropertyWorkorder$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyWorkorder.js")>
+  | undefined;
+const propertyRemovePropertyWorkorder =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyWorkorder.js").propertyRemovePropertyWorkorder
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyWorkorder$module ??= import(
+        "../funcs/propertyRemovePropertyWorkorder.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyWorkorder$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyWorkorder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyWorkorder.js").propertyRemovePropertyWorkorder;
 
 let analyticsUpdateAnalyticsProperty$module:
   | Promise<typeof import("../funcs/analyticsUpdateAnalyticsProperty.js")>
@@ -624,6 +1420,46 @@ const analyticsUpdateAnalyticsProperty =
       ),
     )) as typeof import("../funcs/analyticsUpdateAnalyticsProperty.js").analyticsUpdateAnalyticsProperty;
 
+let propertyUpdatePropertyBuilding$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyBuilding.js")>
+  | undefined;
+const propertyUpdatePropertyBuilding =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyBuilding.js").propertyUpdatePropertyBuilding
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyBuilding$module ??= import(
+        "../funcs/propertyUpdatePropertyBuilding.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyBuilding$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyBuilding(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyBuilding.js").propertyUpdatePropertyBuilding;
+
+let propertyUpdatePropertyCharge$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyCharge.js")>
+  | undefined;
+const propertyUpdatePropertyCharge =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyCharge.js").propertyUpdatePropertyCharge
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyCharge$module ??= import(
+        "../funcs/propertyUpdatePropertyCharge.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyCharge$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyCharge(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyCharge.js").propertyUpdatePropertyCharge;
+
 let propertyUpdatePropertyGuest$module:
   | Promise<typeof import("../funcs/propertyUpdatePropertyGuest.js")>
   | undefined;
@@ -643,6 +1479,26 @@ const propertyUpdatePropertyGuest =
         module.propertyUpdatePropertyGuest(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyUpdatePropertyGuest.js").propertyUpdatePropertyGuest;
+
+let propertyUpdatePropertyLease$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyLease.js")>
+  | undefined;
+const propertyUpdatePropertyLease =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyLease.js").propertyUpdatePropertyLease
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyLease$module ??= import(
+        "../funcs/propertyUpdatePropertyLease.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyLease$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyLease(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyLease.js").propertyUpdatePropertyLease;
 
 let propertyUpdatePropertyListing$module:
   | Promise<typeof import("../funcs/propertyUpdatePropertyListing.js")>
@@ -664,6 +1520,46 @@ const propertyUpdatePropertyListing =
       ),
     )) as typeof import("../funcs/propertyUpdatePropertyListing.js").propertyUpdatePropertyListing;
 
+let propertyUpdatePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyPayment.js")>
+  | undefined;
+const propertyUpdatePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyPayment.js").propertyUpdatePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyPayment$module ??= import(
+        "../funcs/propertyUpdatePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyPayment.js").propertyUpdatePropertyPayment;
+
+let propertyUpdatePropertyProspect$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyProspect.js")>
+  | undefined;
+const propertyUpdatePropertyProspect =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyProspect.js").propertyUpdatePropertyProspect
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyProspect$module ??= import(
+        "../funcs/propertyUpdatePropertyProspect.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyProspect$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyProspect(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyProspect.js").propertyUpdatePropertyProspect;
+
 let propertyUpdatePropertyReservation$module:
   | Promise<typeof import("../funcs/propertyUpdatePropertyReservation.js")>
   | undefined;
@@ -683,6 +1579,26 @@ const propertyUpdatePropertyReservation =
         module.propertyUpdatePropertyReservation(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyUpdatePropertyReservation.js").propertyUpdatePropertyReservation;
+
+let propertyUpdatePropertyResident$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyResident.js")>
+  | undefined;
+const propertyUpdatePropertyResident =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyResident.js").propertyUpdatePropertyResident
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyResident$module ??= import(
+        "../funcs/propertyUpdatePropertyResident.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyResident$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyResident(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyResident.js").propertyUpdatePropertyResident;
 
 let propertyUpdatePropertyReview$module:
   | Promise<typeof import("../funcs/propertyUpdatePropertyReview.js")>
@@ -704,6 +1620,46 @@ const propertyUpdatePropertyReview =
       ),
     )) as typeof import("../funcs/propertyUpdatePropertyReview.js").propertyUpdatePropertyReview;
 
+let propertyUpdatePropertyUnit$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyUnit.js")>
+  | undefined;
+const propertyUpdatePropertyUnit =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyUnit.js").propertyUpdatePropertyUnit
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyUnit$module ??= import(
+        "../funcs/propertyUpdatePropertyUnit.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyUnit$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyUnit(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyUnit.js").propertyUpdatePropertyUnit;
+
+let propertyUpdatePropertyWorkorder$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyWorkorder.js")>
+  | undefined;
+const propertyUpdatePropertyWorkorder =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyWorkorder.js").propertyUpdatePropertyWorkorder
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyWorkorder$module ??= import(
+        "../funcs/propertyUpdatePropertyWorkorder.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyWorkorder$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyWorkorder(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyWorkorder.js").propertyUpdatePropertyWorkorder;
+
 export class Property extends ClientSDK {
   /**
    * Create a property
@@ -716,6 +1672,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsCreateAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a building
+   *
+   * @remarks
+   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+   */
+  async createPropertyBuilding(
+    request: operations.CreatePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyCreatePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a charge
+   *
+   * @remarks
+   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+   */
+  async createPropertyCharge(
+    request: operations.CreatePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyCreatePropertyCharge(
       this,
       request,
       options,
@@ -757,6 +1747,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Create a lease
+   *
+   * @remarks
+   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+   */
+  async createPropertyLease(
+    request: operations.CreatePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyCreatePropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create a listing
    *
    * @remarks
@@ -767,6 +1774,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyCreatePropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a payment
+   *
+   * @remarks
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   */
+  async createPropertyPayment(
+    request: operations.CreatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyCreatePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a prospect
+   *
+   * @remarks
+   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+   */
+  async createPropertyProspect(
+    request: operations.CreatePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyCreatePropertyProspect(
       this,
       request,
       options,
@@ -808,6 +1849,57 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Create a resident
+   *
+   * @remarks
+   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+   */
+  async createPropertyResident(
+    request: operations.CreatePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyCreatePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an unit
+   *
+   * @remarks
+   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+   */
+  async createPropertyUnit(
+    request: operations.CreatePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyCreatePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a workorder
+   *
+   * @remarks
+   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+   */
+  async createPropertyWorkorder(
+    request: operations.CreatePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyCreatePropertyWorkorder(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a property
    *
    * @remarks
@@ -818,6 +1910,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsGetAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a building
+   *
+   * @remarks
+   * Retrieves a single PropertyBuilding by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyBuilding(
+    request: operations.GetPropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyGetPropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a charge
+   *
+   * @remarks
+   * Retrieves a single PropertyCharge by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyCharge(
+    request: operations.GetPropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyGetPropertyCharge(
       this,
       request,
       options,
@@ -859,6 +1985,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a lease
+   *
+   * @remarks
+   * Retrieves a single PropertyLease by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyLease(
+    request: operations.GetPropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyGetPropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a listing
    *
    * @remarks
@@ -869,6 +2012,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyGetPropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a payment
+   *
+   * @remarks
+   * Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyPayment(
+    request: operations.GetPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyGetPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a prospect
+   *
+   * @remarks
+   * Retrieves a single PropertyProspect by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyProspect(
+    request: operations.GetPropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyGetPropertyProspect(
       this,
       request,
       options,
@@ -893,6 +2070,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a resident
+   *
+   * @remarks
+   * Retrieves a single PropertyResident by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyResident(
+    request: operations.GetPropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyGetPropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a review
    *
    * @remarks
@@ -910,6 +2104,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve an unit
+   *
+   * @remarks
+   * Retrieves a single PropertyUnit by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyUnit(
+    request: operations.GetPropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyGetPropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve an unittype
    *
    * @remarks
@@ -920,6 +2131,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyUnittype> {
     return unwrapAsync(propertyGetPropertyUnittype(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a workorder
+   *
+   * @remarks
+   * Retrieves a single PropertyWorkorder by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyWorkorder(
+    request: operations.GetPropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyGetPropertyWorkorder(
       this,
       request,
       options,
@@ -961,6 +2189,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all buildings
+   *
+   * @remarks
+   * Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyBuildings(
+    request: operations.ListPropertyBuildingsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyBuilding>> {
+    return unwrapAsync(propertyListPropertyBuildings(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all charges
+   *
+   * @remarks
+   * Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyCharges(
+    request: operations.ListPropertyChargesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyCharge>> {
+    return unwrapAsync(propertyListPropertyCharges(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all conversations
    *
    * @remarks
@@ -995,6 +2257,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all leases
+   *
+   * @remarks
+   * Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyLeases(
+    request: operations.ListPropertyLeasesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyLease>> {
+    return unwrapAsync(propertyListPropertyLeases(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all listings
    *
    * @remarks
@@ -1005,6 +2284,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyListing>> {
     return unwrapAsync(propertyListPropertyListings(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all payments
+   *
+   * @remarks
+   * Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyPayments(
+    request: operations.ListPropertyPaymentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyPayment>> {
+    return unwrapAsync(propertyListPropertyPayments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all prospects
+   *
+   * @remarks
+   * Returns a list of PropertyProspects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyProspects(
+    request: operations.ListPropertyProspectsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyProspect>> {
+    return unwrapAsync(propertyListPropertyProspects(
       this,
       request,
       options,
@@ -1029,6 +2342,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all residents
+   *
+   * @remarks
+   * Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyResidents(
+    request: operations.ListPropertyResidentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyResident>> {
+    return unwrapAsync(propertyListPropertyResidents(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all reviews
    *
    * @remarks
@@ -1039,6 +2369,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyReview>> {
     return unwrapAsync(propertyListPropertyReviews(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all units
+   *
+   * @remarks
+   * Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyUnits(
+    request: operations.ListPropertyUnitsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyUnit>> {
+    return unwrapAsync(propertyListPropertyUnits(
       this,
       request,
       options,
@@ -1063,6 +2410,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all workorders
+   *
+   * @remarks
+   * Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyWorkorders(
+    request: operations.ListPropertyWorkordersRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyWorkorder>> {
+    return unwrapAsync(propertyListPropertyWorkorders(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a property
    *
    * @remarks
@@ -1073,6 +2437,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsPatchAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a building
+   *
+   * @remarks
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   */
+  async patchPropertyBuilding(
+    request: operations.PatchPropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyPatchPropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a charge
+   *
+   * @remarks
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   */
+  async patchPropertyCharge(
+    request: operations.PatchPropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyPatchPropertyCharge(
       this,
       request,
       options,
@@ -1097,6 +2495,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a lease
+   *
+   * @remarks
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   */
+  async patchPropertyLease(
+    request: operations.PatchPropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyPatchPropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a listing
    *
    * @remarks
@@ -1107,6 +2522,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyPatchPropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async patchPropertyPayment(
+    request: operations.PatchPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyPatchPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a prospect
+   *
+   * @remarks
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   */
+  async patchPropertyProspect(
+    request: operations.PatchPropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyPatchPropertyProspect(
       this,
       request,
       options,
@@ -1131,6 +2580,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a resident
+   *
+   * @remarks
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   */
+  async patchPropertyResident(
+    request: operations.PatchPropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyPatchPropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a review
    *
    * @remarks
@@ -1141,6 +2607,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyReview> {
     return unwrapAsync(propertyPatchPropertyReview(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an unit
+   *
+   * @remarks
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   */
+  async patchPropertyUnit(
+    request: operations.PatchPropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyPatchPropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a workorder
+   *
+   * @remarks
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   */
+  async patchPropertyWorkorder(
+    request: operations.PatchPropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyPatchPropertyWorkorder(
       this,
       request,
       options,
@@ -1165,6 +2665,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Remove a building
+   *
+   * @remarks
+   * Deletes the PropertyBuilding identified by `id`.
+   */
+  async removePropertyBuilding(
+    request: operations.RemovePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyBuildingResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a charge
+   *
+   * @remarks
+   * Deletes the PropertyCharge identified by `id`.
+   */
+  async removePropertyCharge(
+    request: operations.RemovePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyChargeResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyCharge(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a guest
    *
    * @remarks
@@ -1175,6 +2709,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemovePropertyGuestResponse | undefined> {
     return unwrapAsync(propertyRemovePropertyGuest(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a lease
+   *
+   * @remarks
+   * Deletes the PropertyLease identified by `id`.
+   */
+  async removePropertyLease(
+    request: operations.RemovePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyLeaseResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyLease(
       this,
       request,
       options,
@@ -1199,6 +2750,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Remove a payment
+   *
+   * @remarks
+   * Deletes the PropertyPayment identified by `id`.
+   */
+  async removePropertyPayment(
+    request: operations.RemovePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyPaymentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a prospect
+   *
+   * @remarks
+   * Deletes the PropertyProspect identified by `id`.
+   */
+  async removePropertyProspect(
+    request: operations.RemovePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyProspectResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyProspect(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a reservation
    *
    * @remarks
@@ -1209,6 +2794,57 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemovePropertyReservationResponse | undefined> {
     return unwrapAsync(propertyRemovePropertyReservation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a resident
+   *
+   * @remarks
+   * Deletes the PropertyResident identified by `id`.
+   */
+  async removePropertyResident(
+    request: operations.RemovePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyResidentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove an unit
+   *
+   * @remarks
+   * Deletes the PropertyUnit identified by `id`.
+   */
+  async removePropertyUnit(
+    request: operations.RemovePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyUnitResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a workorder
+   *
+   * @remarks
+   * Deletes the PropertyWorkorder identified by `id`.
+   */
+  async removePropertyWorkorder(
+    request: operations.RemovePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyWorkorderResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyWorkorder(
       this,
       request,
       options,
@@ -1233,6 +2869,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a building
+   *
+   * @remarks
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   */
+  async updatePropertyBuilding(
+    request: operations.UpdatePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyUpdatePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a charge
+   *
+   * @remarks
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   */
+  async updatePropertyCharge(
+    request: operations.UpdatePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyUpdatePropertyCharge(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a guest
    *
    * @remarks
@@ -1243,6 +2913,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyGuest> {
     return unwrapAsync(propertyUpdatePropertyGuest(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a lease
+   *
+   * @remarks
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   */
+  async updatePropertyLease(
+    request: operations.UpdatePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyUpdatePropertyLease(
       this,
       request,
       options,
@@ -1267,6 +2954,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async updatePropertyPayment(
+    request: operations.UpdatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyUpdatePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a prospect
+   *
+   * @remarks
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   */
+  async updatePropertyProspect(
+    request: operations.UpdatePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyUpdatePropertyProspect(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a reservation
    *
    * @remarks
@@ -1284,6 +3005,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a resident
+   *
+   * @remarks
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   */
+  async updatePropertyResident(
+    request: operations.UpdatePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyUpdatePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a review
    *
    * @remarks
@@ -1294,6 +3032,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyReview> {
     return unwrapAsync(propertyUpdatePropertyReview(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an unit
+   *
+   * @remarks
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   */
+  async updatePropertyUnit(
+    request: operations.UpdatePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyUpdatePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a workorder
+   *
+   * @remarks
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   */
+  async updatePropertyWorkorder(
+    request: operations.UpdatePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyUpdatePropertyWorkorder(
       this,
       request,
       options,

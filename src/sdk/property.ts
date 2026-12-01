@@ -8,34 +8,82 @@ import { analyticsListAnalyticsProperties } from "../funcs/analyticsListAnalytic
 import { analyticsPatchAnalyticsProperty } from "../funcs/analyticsPatchAnalyticsProperty.js";
 import { analyticsRemoveAnalyticsProperty } from "../funcs/analyticsRemoveAnalyticsProperty.js";
 import { analyticsUpdateAnalyticsProperty } from "../funcs/analyticsUpdateAnalyticsProperty.js";
+import { propertyCreatePropertyBuilding } from "../funcs/propertyCreatePropertyBuilding.js";
+import { propertyCreatePropertyCharge } from "../funcs/propertyCreatePropertyCharge.js";
 import { propertyCreatePropertyConversation } from "../funcs/propertyCreatePropertyConversation.js";
 import { propertyCreatePropertyGuest } from "../funcs/propertyCreatePropertyGuest.js";
+import { propertyCreatePropertyLease } from "../funcs/propertyCreatePropertyLease.js";
 import { propertyCreatePropertyListing } from "../funcs/propertyCreatePropertyListing.js";
+import { propertyCreatePropertyPayment } from "../funcs/propertyCreatePropertyPayment.js";
+import { propertyCreatePropertyProspect } from "../funcs/propertyCreatePropertyProspect.js";
 import { propertyCreatePropertyReservation } from "../funcs/propertyCreatePropertyReservation.js";
+import { propertyCreatePropertyResident } from "../funcs/propertyCreatePropertyResident.js";
+import { propertyCreatePropertyUnit } from "../funcs/propertyCreatePropertyUnit.js";
+import { propertyCreatePropertyWorkorder } from "../funcs/propertyCreatePropertyWorkorder.js";
+import { propertyGetPropertyBuilding } from "../funcs/propertyGetPropertyBuilding.js";
+import { propertyGetPropertyCharge } from "../funcs/propertyGetPropertyCharge.js";
 import { propertyGetPropertyConversation } from "../funcs/propertyGetPropertyConversation.js";
 import { propertyGetPropertyGuest } from "../funcs/propertyGetPropertyGuest.js";
+import { propertyGetPropertyLease } from "../funcs/propertyGetPropertyLease.js";
 import { propertyGetPropertyListing } from "../funcs/propertyGetPropertyListing.js";
+import { propertyGetPropertyPayment } from "../funcs/propertyGetPropertyPayment.js";
+import { propertyGetPropertyProspect } from "../funcs/propertyGetPropertyProspect.js";
 import { propertyGetPropertyReservation } from "../funcs/propertyGetPropertyReservation.js";
+import { propertyGetPropertyResident } from "../funcs/propertyGetPropertyResident.js";
 import { propertyGetPropertyReview } from "../funcs/propertyGetPropertyReview.js";
+import { propertyGetPropertyUnit } from "../funcs/propertyGetPropertyUnit.js";
 import { propertyGetPropertyUnittype } from "../funcs/propertyGetPropertyUnittype.js";
+import { propertyGetPropertyWorkorder } from "../funcs/propertyGetPropertyWorkorder.js";
 import { propertyListPropertyAvailabilities } from "../funcs/propertyListPropertyAvailabilities.js";
+import { propertyListPropertyBuildings } from "../funcs/propertyListPropertyBuildings.js";
+import { propertyListPropertyCharges } from "../funcs/propertyListPropertyCharges.js";
 import { propertyListPropertyConversations } from "../funcs/propertyListPropertyConversations.js";
 import { propertyListPropertyGuests } from "../funcs/propertyListPropertyGuests.js";
+import { propertyListPropertyLeases } from "../funcs/propertyListPropertyLeases.js";
 import { propertyListPropertyListings } from "../funcs/propertyListPropertyListings.js";
+import { propertyListPropertyPayments } from "../funcs/propertyListPropertyPayments.js";
+import { propertyListPropertyProspects } from "../funcs/propertyListPropertyProspects.js";
 import { propertyListPropertyReservations } from "../funcs/propertyListPropertyReservations.js";
+import { propertyListPropertyResidents } from "../funcs/propertyListPropertyResidents.js";
 import { propertyListPropertyReviews } from "../funcs/propertyListPropertyReviews.js";
+import { propertyListPropertyUnits } from "../funcs/propertyListPropertyUnits.js";
 import { propertyListPropertyUnittypes } from "../funcs/propertyListPropertyUnittypes.js";
+import { propertyListPropertyWorkorders } from "../funcs/propertyListPropertyWorkorders.js";
+import { propertyPatchPropertyBuilding } from "../funcs/propertyPatchPropertyBuilding.js";
+import { propertyPatchPropertyCharge } from "../funcs/propertyPatchPropertyCharge.js";
 import { propertyPatchPropertyGuest } from "../funcs/propertyPatchPropertyGuest.js";
+import { propertyPatchPropertyLease } from "../funcs/propertyPatchPropertyLease.js";
 import { propertyPatchPropertyListing } from "../funcs/propertyPatchPropertyListing.js";
+import { propertyPatchPropertyPayment } from "../funcs/propertyPatchPropertyPayment.js";
+import { propertyPatchPropertyProspect } from "../funcs/propertyPatchPropertyProspect.js";
 import { propertyPatchPropertyReservation } from "../funcs/propertyPatchPropertyReservation.js";
+import { propertyPatchPropertyResident } from "../funcs/propertyPatchPropertyResident.js";
 import { propertyPatchPropertyReview } from "../funcs/propertyPatchPropertyReview.js";
+import { propertyPatchPropertyUnit } from "../funcs/propertyPatchPropertyUnit.js";
+import { propertyPatchPropertyWorkorder } from "../funcs/propertyPatchPropertyWorkorder.js";
+import { propertyRemovePropertyBuilding } from "../funcs/propertyRemovePropertyBuilding.js";
+import { propertyRemovePropertyCharge } from "../funcs/propertyRemovePropertyCharge.js";
 import { propertyRemovePropertyGuest } from "../funcs/propertyRemovePropertyGuest.js";
+import { propertyRemovePropertyLease } from "../funcs/propertyRemovePropertyLease.js";
 import { propertyRemovePropertyListing } from "../funcs/propertyRemovePropertyListing.js";
+import { propertyRemovePropertyPayment } from "../funcs/propertyRemovePropertyPayment.js";
+import { propertyRemovePropertyProspect } from "../funcs/propertyRemovePropertyProspect.js";
 import { propertyRemovePropertyReservation } from "../funcs/propertyRemovePropertyReservation.js";
+import { propertyRemovePropertyResident } from "../funcs/propertyRemovePropertyResident.js";
+import { propertyRemovePropertyUnit } from "../funcs/propertyRemovePropertyUnit.js";
+import { propertyRemovePropertyWorkorder } from "../funcs/propertyRemovePropertyWorkorder.js";
+import { propertyUpdatePropertyBuilding } from "../funcs/propertyUpdatePropertyBuilding.js";
+import { propertyUpdatePropertyCharge } from "../funcs/propertyUpdatePropertyCharge.js";
 import { propertyUpdatePropertyGuest } from "../funcs/propertyUpdatePropertyGuest.js";
+import { propertyUpdatePropertyLease } from "../funcs/propertyUpdatePropertyLease.js";
 import { propertyUpdatePropertyListing } from "../funcs/propertyUpdatePropertyListing.js";
+import { propertyUpdatePropertyPayment } from "../funcs/propertyUpdatePropertyPayment.js";
+import { propertyUpdatePropertyProspect } from "../funcs/propertyUpdatePropertyProspect.js";
 import { propertyUpdatePropertyReservation } from "../funcs/propertyUpdatePropertyReservation.js";
+import { propertyUpdatePropertyResident } from "../funcs/propertyUpdatePropertyResident.js";
 import { propertyUpdatePropertyReview } from "../funcs/propertyUpdatePropertyReview.js";
+import { propertyUpdatePropertyUnit } from "../funcs/propertyUpdatePropertyUnit.js";
+import { propertyUpdatePropertyWorkorder } from "../funcs/propertyUpdatePropertyWorkorder.js";
 import { quoteCreatePropertyQuote } from "../funcs/quoteCreatePropertyQuote.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
@@ -54,6 +102,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsCreateAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a building
+   *
+   * @remarks
+   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+   */
+  async createPropertyBuilding(
+    request: operations.CreatePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyCreatePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a charge
+   *
+   * @remarks
+   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+   */
+  async createPropertyCharge(
+    request: operations.CreatePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyCreatePropertyCharge(
       this,
       request,
       options,
@@ -95,6 +177,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Create a lease
+   *
+   * @remarks
+   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+   */
+  async createPropertyLease(
+    request: operations.CreatePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyCreatePropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create a listing
    *
    * @remarks
@@ -105,6 +204,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyCreatePropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a payment
+   *
+   * @remarks
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   */
+  async createPropertyPayment(
+    request: operations.CreatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyCreatePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a prospect
+   *
+   * @remarks
+   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+   */
+  async createPropertyProspect(
+    request: operations.CreatePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyCreatePropertyProspect(
       this,
       request,
       options,
@@ -146,6 +279,57 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Create a resident
+   *
+   * @remarks
+   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+   */
+  async createPropertyResident(
+    request: operations.CreatePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyCreatePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an unit
+   *
+   * @remarks
+   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+   */
+  async createPropertyUnit(
+    request: operations.CreatePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyCreatePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a workorder
+   *
+   * @remarks
+   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+   */
+  async createPropertyWorkorder(
+    request: operations.CreatePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyCreatePropertyWorkorder(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a property
    *
    * @remarks
@@ -156,6 +340,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsGetAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a building
+   *
+   * @remarks
+   * Retrieves a single PropertyBuilding by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyBuilding(
+    request: operations.GetPropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyGetPropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a charge
+   *
+   * @remarks
+   * Retrieves a single PropertyCharge by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyCharge(
+    request: operations.GetPropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyGetPropertyCharge(
       this,
       request,
       options,
@@ -197,6 +415,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a lease
+   *
+   * @remarks
+   * Retrieves a single PropertyLease by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyLease(
+    request: operations.GetPropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyGetPropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a listing
    *
    * @remarks
@@ -207,6 +442,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyGetPropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a payment
+   *
+   * @remarks
+   * Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyPayment(
+    request: operations.GetPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyGetPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a prospect
+   *
+   * @remarks
+   * Retrieves a single PropertyProspect by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyProspect(
+    request: operations.GetPropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyGetPropertyProspect(
       this,
       request,
       options,
@@ -231,6 +500,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a resident
+   *
+   * @remarks
+   * Retrieves a single PropertyResident by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyResident(
+    request: operations.GetPropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyGetPropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a review
    *
    * @remarks
@@ -248,6 +534,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve an unit
+   *
+   * @remarks
+   * Retrieves a single PropertyUnit by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyUnit(
+    request: operations.GetPropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyGetPropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve an unittype
    *
    * @remarks
@@ -258,6 +561,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyUnittype> {
     return unwrapAsync(propertyGetPropertyUnittype(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a workorder
+   *
+   * @remarks
+   * Retrieves a single PropertyWorkorder by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyWorkorder(
+    request: operations.GetPropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyGetPropertyWorkorder(
       this,
       request,
       options,
@@ -299,6 +619,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all buildings
+   *
+   * @remarks
+   * Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyBuildings(
+    request: operations.ListPropertyBuildingsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyBuilding>> {
+    return unwrapAsync(propertyListPropertyBuildings(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all charges
+   *
+   * @remarks
+   * Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyCharges(
+    request: operations.ListPropertyChargesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyCharge>> {
+    return unwrapAsync(propertyListPropertyCharges(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all conversations
    *
    * @remarks
@@ -333,6 +687,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all leases
+   *
+   * @remarks
+   * Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyLeases(
+    request: operations.ListPropertyLeasesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyLease>> {
+    return unwrapAsync(propertyListPropertyLeases(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all listings
    *
    * @remarks
@@ -343,6 +714,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyListing>> {
     return unwrapAsync(propertyListPropertyListings(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all payments
+   *
+   * @remarks
+   * Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyPayments(
+    request: operations.ListPropertyPaymentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyPayment>> {
+    return unwrapAsync(propertyListPropertyPayments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all prospects
+   *
+   * @remarks
+   * Returns a list of PropertyProspects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyProspects(
+    request: operations.ListPropertyProspectsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyProspect>> {
+    return unwrapAsync(propertyListPropertyProspects(
       this,
       request,
       options,
@@ -367,6 +772,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all residents
+   *
+   * @remarks
+   * Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyResidents(
+    request: operations.ListPropertyResidentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyResident>> {
+    return unwrapAsync(propertyListPropertyResidents(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all reviews
    *
    * @remarks
@@ -377,6 +799,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyReview>> {
     return unwrapAsync(propertyListPropertyReviews(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all units
+   *
+   * @remarks
+   * Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyUnits(
+    request: operations.ListPropertyUnitsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyUnit>> {
+    return unwrapAsync(propertyListPropertyUnits(
       this,
       request,
       options,
@@ -401,6 +840,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * List all workorders
+   *
+   * @remarks
+   * Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyWorkorders(
+    request: operations.ListPropertyWorkordersRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyWorkorder>> {
+    return unwrapAsync(propertyListPropertyWorkorders(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a property
    *
    * @remarks
@@ -411,6 +867,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AnalyticsProperty> {
     return unwrapAsync(analyticsPatchAnalyticsProperty(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a building
+   *
+   * @remarks
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   */
+  async patchPropertyBuilding(
+    request: operations.PatchPropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyPatchPropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a charge
+   *
+   * @remarks
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   */
+  async patchPropertyCharge(
+    request: operations.PatchPropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyPatchPropertyCharge(
       this,
       request,
       options,
@@ -435,6 +925,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a lease
+   *
+   * @remarks
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   */
+  async patchPropertyLease(
+    request: operations.PatchPropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyPatchPropertyLease(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a listing
    *
    * @remarks
@@ -445,6 +952,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyListing> {
     return unwrapAsync(propertyPatchPropertyListing(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async patchPropertyPayment(
+    request: operations.PatchPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyPatchPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a prospect
+   *
+   * @remarks
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   */
+  async patchPropertyProspect(
+    request: operations.PatchPropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyPatchPropertyProspect(
       this,
       request,
       options,
@@ -469,6 +1010,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a resident
+   *
+   * @remarks
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   */
+  async patchPropertyResident(
+    request: operations.PatchPropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyPatchPropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a review
    *
    * @remarks
@@ -479,6 +1037,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyReview> {
     return unwrapAsync(propertyPatchPropertyReview(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an unit
+   *
+   * @remarks
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   */
+  async patchPropertyUnit(
+    request: operations.PatchPropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyPatchPropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a workorder
+   *
+   * @remarks
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   */
+  async patchPropertyWorkorder(
+    request: operations.PatchPropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyPatchPropertyWorkorder(
       this,
       request,
       options,
@@ -503,6 +1095,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Remove a building
+   *
+   * @remarks
+   * Deletes the PropertyBuilding identified by `id`.
+   */
+  async removePropertyBuilding(
+    request: operations.RemovePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyBuildingResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a charge
+   *
+   * @remarks
+   * Deletes the PropertyCharge identified by `id`.
+   */
+  async removePropertyCharge(
+    request: operations.RemovePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyChargeResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyCharge(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a guest
    *
    * @remarks
@@ -513,6 +1139,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemovePropertyGuestResponse | undefined> {
     return unwrapAsync(propertyRemovePropertyGuest(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a lease
+   *
+   * @remarks
+   * Deletes the PropertyLease identified by `id`.
+   */
+  async removePropertyLease(
+    request: operations.RemovePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyLeaseResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyLease(
       this,
       request,
       options,
@@ -537,6 +1180,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Remove a payment
+   *
+   * @remarks
+   * Deletes the PropertyPayment identified by `id`.
+   */
+  async removePropertyPayment(
+    request: operations.RemovePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyPaymentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a prospect
+   *
+   * @remarks
+   * Deletes the PropertyProspect identified by `id`.
+   */
+  async removePropertyProspect(
+    request: operations.RemovePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyProspectResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyProspect(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a reservation
    *
    * @remarks
@@ -547,6 +1224,57 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemovePropertyReservationResponse | undefined> {
     return unwrapAsync(propertyRemovePropertyReservation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a resident
+   *
+   * @remarks
+   * Deletes the PropertyResident identified by `id`.
+   */
+  async removePropertyResident(
+    request: operations.RemovePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyResidentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove an unit
+   *
+   * @remarks
+   * Deletes the PropertyUnit identified by `id`.
+   */
+  async removePropertyUnit(
+    request: operations.RemovePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyUnitResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a workorder
+   *
+   * @remarks
+   * Deletes the PropertyWorkorder identified by `id`.
+   */
+  async removePropertyWorkorder(
+    request: operations.RemovePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyWorkorderResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyWorkorder(
       this,
       request,
       options,
@@ -571,6 +1299,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a building
+   *
+   * @remarks
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   */
+  async updatePropertyBuilding(
+    request: operations.UpdatePropertyBuildingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyBuilding> {
+    return unwrapAsync(propertyUpdatePropertyBuilding(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a charge
+   *
+   * @remarks
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   */
+  async updatePropertyCharge(
+    request: operations.UpdatePropertyChargeRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyCharge> {
+    return unwrapAsync(propertyUpdatePropertyCharge(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a guest
    *
    * @remarks
@@ -581,6 +1343,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyGuest> {
     return unwrapAsync(propertyUpdatePropertyGuest(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a lease
+   *
+   * @remarks
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   */
+  async updatePropertyLease(
+    request: operations.UpdatePropertyLeaseRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyLease> {
+    return unwrapAsync(propertyUpdatePropertyLease(
       this,
       request,
       options,
@@ -605,6 +1384,40 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async updatePropertyPayment(
+    request: operations.UpdatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyUpdatePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a prospect
+   *
+   * @remarks
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   */
+  async updatePropertyProspect(
+    request: operations.UpdatePropertyProspectRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyProspect> {
+    return unwrapAsync(propertyUpdatePropertyProspect(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a reservation
    *
    * @remarks
@@ -622,6 +1435,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Update a resident
+   *
+   * @remarks
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   */
+  async updatePropertyResident(
+    request: operations.UpdatePropertyResidentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyResident> {
+    return unwrapAsync(propertyUpdatePropertyResident(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a review
    *
    * @remarks
@@ -632,6 +1462,40 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyReview> {
     return unwrapAsync(propertyUpdatePropertyReview(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an unit
+   *
+   * @remarks
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   */
+  async updatePropertyUnit(
+    request: operations.UpdatePropertyUnitRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyUnit> {
+    return unwrapAsync(propertyUpdatePropertyUnit(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a workorder
+   *
+   * @remarks
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   */
+  async updatePropertyWorkorder(
+    request: operations.UpdatePropertyWorkorderRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyWorkorder> {
+    return unwrapAsync(propertyUpdatePropertyWorkorder(
       this,
       request,
       options,

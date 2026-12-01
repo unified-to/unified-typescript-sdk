@@ -7,25 +7,31 @@
 * [createPaymentLink](#createpaymentlink) - Create a link
 * [createPaymentPayment](#createpaymentpayment) - Create a payment
 * [createPaymentSubscription](#createpaymentsubscription) - Create a subscription
+* [createPropertyPayment](#createpropertypayment) - Create a payment
 * [getPaymentLink](#getpaymentlink) - Retrieve a link
 * [getPaymentPayment](#getpaymentpayment) - Retrieve a payment
 * [getPaymentPayout](#getpaymentpayout) - Retrieve a payout
 * [getPaymentRefund](#getpaymentrefund) - Retrieve a refund
 * [getPaymentSubscription](#getpaymentsubscription) - Retrieve a subscription
+* [getPropertyPayment](#getpropertypayment) - Retrieve a payment
 * [listPaymentLinks](#listpaymentlinks) - List all links
 * [listPaymentPayments](#listpaymentpayments) - List all payments
 * [listPaymentPayouts](#listpaymentpayouts) - List all payouts
 * [listPaymentRefunds](#listpaymentrefunds) - List all refunds
 * [listPaymentSubscriptions](#listpaymentsubscriptions) - List all subscriptions
+* [listPropertyPayments](#listpropertypayments) - List all payments
 * [patchPaymentLink](#patchpaymentlink) - Update a link
 * [patchPaymentPayment](#patchpaymentpayment) - Update a payment
 * [patchPaymentSubscription](#patchpaymentsubscription) - Update a subscription
+* [patchPropertyPayment](#patchpropertypayment) - Update a payment
 * [removePaymentLink](#removepaymentlink) - Remove a link
 * [removePaymentPayment](#removepaymentpayment) - Remove a payment
 * [removePaymentSubscription](#removepaymentsubscription) - Remove a subscription
+* [removePropertyPayment](#removepropertypayment) - Remove a payment
 * [updatePaymentLink](#updatepaymentlink) - Update a link
 * [updatePaymentPayment](#updatepaymentpayment) - Update a payment
 * [updatePaymentSubscription](#updatepaymentsubscription) - Update a subscription
+* [updatePropertyPayment](#updatepropertypayment) - Update a payment
 
 ## createPaymentLink
 
@@ -53,13 +59,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "63dc96cf-f102-4563-8956-01c85d43e837",
+      id: "8df51cf5-8f5a-4d2a-945d-e6c78d758960",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "1e0e6aa5-37fb-4a0c-94f1-b49280dad3e3",
+          id: "44534d8e-852b-4920-b4ce-ad9599393424",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -71,7 +77,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "bd24acf1-6a53-4b3e-9077-febf871c8e38",
+          id: "9bcc5c6f-73d1-400d-8493-cdbedd659788",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -83,7 +89,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "87d171db-0d41-4420-b4f3-ff0691c57db0",
+          id: "623e285b-c145-455e-aa85-fe59fffdb898",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -96,8 +102,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.286Z"),
-      url: "https://pay.example.com/63dc96cf-f102-4563-8956-01c85d43e837",
+      updatedAt: new Date("2024-04-23T19:31:46.740Z"),
+      url: "https://pay.example.com/8df51cf5-8f5a-4d2a-945d-e6c78d758960",
     },
     connectionId: "<id>",
   });
@@ -134,13 +140,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "63dc96cf-f102-4563-8956-01c85d43e837",
+      id: "8df51cf5-8f5a-4d2a-945d-e6c78d758960",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "1e0e6aa5-37fb-4a0c-94f1-b49280dad3e3",
+          id: "44534d8e-852b-4920-b4ce-ad9599393424",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -152,7 +158,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "bd24acf1-6a53-4b3e-9077-febf871c8e38",
+          id: "9bcc5c6f-73d1-400d-8493-cdbedd659788",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -164,7 +170,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "87d171db-0d41-4420-b4f3-ff0691c57db0",
+          id: "623e285b-c145-455e-aa85-fe59fffdb898",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -177,8 +183,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.286Z"),
-      url: "https://pay.example.com/63dc96cf-f102-4563-8956-01c85d43e837",
+      updatedAt: new Date("2024-04-23T19:31:46.740Z"),
+      url: "https://pay.example.com/8df51cf5-8f5a-4d2a-945d-e6c78d758960",
     },
     connectionId: "<id>",
   });
@@ -238,7 +244,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "29825ce1-8c59-4aa3-85d7-5f1516d63719",
+      id: "0651c252-9d7f-4491-9875-55d8ef20fe73",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -250,7 +256,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.489Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.762Z"),
     },
     connectionId: "<id>",
   });
@@ -287,7 +293,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "29825ce1-8c59-4aa3-85d7-5f1516d63719",
+      id: "0651c252-9d7f-4491-9875-55d8ef20fe73",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -299,7 +305,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.489Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.762Z"),
     },
     connectionId: "<id>",
   });
@@ -358,7 +364,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "7daf2499-2a6d-4092-8336-954c600b3b6a",
+      id: "e649b520-97b2-42e9-ab4c-bcb620838829",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -367,7 +373,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.606Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.448Z"),
     },
     connectionId: "<id>",
   });
@@ -403,7 +409,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "7daf2499-2a6d-4092-8336-954c600b3b6a",
+      id: "e649b520-97b2-42e9-ab4c-bcb620838829",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -412,7 +418,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.606Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.448Z"),
     },
     connectionId: "<id>",
   });
@@ -439,6 +445,107 @@ run();
 ### Response
 
 **Promise\<[shared.PaymentSubscription](../../sdk/models/shared/paymentsubscription.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## createPropertyPayment
+
+Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createPropertyPayment" method="post" path="/property/{connection_id}/payment" example="property_payment" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.createPropertyPayment({
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "46feffa3-158c-41ae-94aa-f15a791f8099",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.195Z"),
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyCreatePropertyPayment } from "@unified-api/typescript-sdk/funcs/propertyCreatePropertyPayment.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyCreatePropertyPayment(unifiedTo, {
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "46feffa3-158c-41ae-94aa-f15a791f8099",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.195Z"),
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyCreatePropertyPayment failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreatePropertyPaymentRequest](../../sdk/models/operations/createpropertypaymentrequest.md)                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyPayment](../../sdk/models/shared/propertypayment.md)\>**
 
 ### Errors
 
@@ -841,6 +948,85 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## getPropertyPayment
+
+Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getPropertyPayment" method="get" path="/property/{connection_id}/payment/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.getPropertyPayment({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyGetPropertyPayment } from "@unified-api/typescript-sdk/funcs/propertyGetPropertyPayment.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyGetPropertyPayment(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyGetPropertyPayment failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetPropertyPaymentRequest](../../sdk/models/operations/getpropertypaymentrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyPayment](../../sdk/models/shared/propertypayment.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listPaymentLinks
 
 Returns a list of PaymentLinks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -1226,6 +1412,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listPropertyPayments
+
+Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listPropertyPayments" method="get" path="/property/{connection_id}/payment" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.listPropertyPayments({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyListPropertyPayments } from "@unified-api/typescript-sdk/funcs/propertyListPropertyPayments.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyListPropertyPayments(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyListPropertyPayments failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListPropertyPaymentsRequest](../../sdk/models/operations/listpropertypaymentsrequest.md)                                                                           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyPayment[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## patchPaymentLink
 
 Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
@@ -1252,13 +1515,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "4c391fdb-93fb-4538-8109-89b98e7b6524",
+      id: "67755945-85ec-43fd-a874-4d14cbbeb8f8",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "3d8b8530-3a1c-426e-95cc-4caa92f94cb8",
+          id: "bc730478-0613-4818-ab95-2fcfa93b2f34",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -1270,7 +1533,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "58bf13e6-531e-4c73-a83d-896abe09d09a",
+          id: "defcb191-92bd-4981-b8ef-fac22cd9e840",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -1282,7 +1545,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "4690a55c-bb05-4c4a-afc7-d2c82e044248",
+          id: "6fa58e5a-a805-4b63-9c40-f18a0290526f",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -1295,8 +1558,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.292Z"),
-      url: "https://pay.example.com/4c391fdb-93fb-4538-8109-89b98e7b6524",
+      updatedAt: new Date("2024-04-23T19:31:46.744Z"),
+      url: "https://pay.example.com/67755945-85ec-43fd-a874-4d14cbbeb8f8",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1334,13 +1597,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "4c391fdb-93fb-4538-8109-89b98e7b6524",
+      id: "67755945-85ec-43fd-a874-4d14cbbeb8f8",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "3d8b8530-3a1c-426e-95cc-4caa92f94cb8",
+          id: "bc730478-0613-4818-ab95-2fcfa93b2f34",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -1352,7 +1615,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "58bf13e6-531e-4c73-a83d-896abe09d09a",
+          id: "defcb191-92bd-4981-b8ef-fac22cd9e840",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -1364,7 +1627,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "4690a55c-bb05-4c4a-afc7-d2c82e044248",
+          id: "6fa58e5a-a805-4b63-9c40-f18a0290526f",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -1377,8 +1640,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.292Z"),
-      url: "https://pay.example.com/4c391fdb-93fb-4538-8109-89b98e7b6524",
+      updatedAt: new Date("2024-04-23T19:31:46.744Z"),
+      url: "https://pay.example.com/67755945-85ec-43fd-a874-4d14cbbeb8f8",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1439,7 +1702,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "767a5433-c0ef-4cdb-b0b8-ae44f95debd9",
+      id: "9a643233-e92a-4dde-8229-820ea032f914",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -1451,7 +1714,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.509Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.777Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1489,7 +1752,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "767a5433-c0ef-4cdb-b0b8-ae44f95debd9",
+      id: "9a643233-e92a-4dde-8229-820ea032f914",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -1501,7 +1764,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.509Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.777Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1561,7 +1824,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "bdb3d800-e202-4edc-af1b-35ff912e19c7",
+      id: "198a2e6b-917b-45f8-bed8-ce2845093d63",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -1570,7 +1833,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.608Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.450Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1607,7 +1870,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "bdb3d800-e202-4edc-af1b-35ff912e19c7",
+      id: "198a2e6b-917b-45f8-bed8-ce2845093d63",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -1616,7 +1879,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.608Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.450Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1644,6 +1907,109 @@ run();
 ### Response
 
 **Promise\<[shared.PaymentSubscription](../../sdk/models/shared/paymentsubscription.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## patchPropertyPayment
+
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patchPropertyPayment" method="patch" path="/property/{connection_id}/payment/{id}" example="property_payment" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.patchPropertyPayment({
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "4d562c53-2746-4272-9d54-9b80631c71b3",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.197Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyPatchPropertyPayment } from "@unified-api/typescript-sdk/funcs/propertyPatchPropertyPayment.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyPatchPropertyPayment(unifiedTo, {
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "4d562c53-2746-4272-9d54-9b80631c71b3",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.197Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyPatchPropertyPayment failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchPropertyPaymentRequest](../../sdk/models/operations/patchpropertypaymentrequest.md)                                                                           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyPayment](../../sdk/models/shared/propertypayment.md)\>**
 
 ### Errors
 
@@ -1888,6 +2254,85 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## removePropertyPayment
+
+Deletes the PropertyPayment identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="removePropertyPayment" method="delete" path="/property/{connection_id}/payment/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.removePropertyPayment({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyRemovePropertyPayment } from "@unified-api/typescript-sdk/funcs/propertyRemovePropertyPayment.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyRemovePropertyPayment(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyRemovePropertyPayment failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.RemovePropertyPaymentRequest](../../sdk/models/operations/removepropertypaymentrequest.md)                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.RemovePropertyPaymentResponse](../../sdk/models/operations/removepropertypaymentresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## updatePaymentLink
 
 Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
@@ -1914,13 +2359,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "4c391fdb-93fb-4538-8109-89b98e7b6524",
+      id: "67755945-85ec-43fd-a874-4d14cbbeb8f8",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "3d8b8530-3a1c-426e-95cc-4caa92f94cb8",
+          id: "bc730478-0613-4818-ab95-2fcfa93b2f34",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -1932,7 +2377,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "58bf13e6-531e-4c73-a83d-896abe09d09a",
+          id: "defcb191-92bd-4981-b8ef-fac22cd9e840",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -1944,7 +2389,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "4690a55c-bb05-4c4a-afc7-d2c82e044248",
+          id: "6fa58e5a-a805-4b63-9c40-f18a0290526f",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -1957,8 +2402,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.292Z"),
-      url: "https://pay.example.com/4c391fdb-93fb-4538-8109-89b98e7b6524",
+      updatedAt: new Date("2024-04-23T19:31:46.744Z"),
+      url: "https://pay.example.com/67755945-85ec-43fd-a874-4d14cbbeb8f8",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1996,13 +2441,13 @@ async function run() {
       createdAt: new Date("2023-06-04T16:11:45.685Z"),
       currency: "CAD",
       description: "The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen",
-      id: "4c391fdb-93fb-4538-8109-89b98e7b6524",
+      id: "67755945-85ec-43fd-a874-4d14cbbeb8f8",
       isActive: true,
       isChargeableNow: true,
       lineitems: [
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "3d8b8530-3a1c-426e-95cc-4caa92f94cb8",
+          id: "bc730478-0613-4818-ab95-2fcfa93b2f34",
           itemDescription: "Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship",
           itemName: "Electronic Metal Tuna",
           taxAmount: 0,
@@ -2014,7 +2459,7 @@ async function run() {
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
           discountAmount: 424.32,
-          id: "58bf13e6-531e-4c73-a83d-896abe09d09a",
+          id: "defcb191-92bd-4981-b8ef-fac22cd9e840",
           itemDescription: "Soft Computer designed with Bronze for junior performance",
           itemName: "Rustic Concrete Shoes",
           notes: "Doloremque appositus cito cursim bellicus rerum ubi voluptatibus.",
@@ -2026,7 +2471,7 @@ async function run() {
         },
         {
           createdAt: new Date("2023-06-04T16:11:45.685Z"),
-          id: "4690a55c-bb05-4c4a-afc7-d2c82e044248",
+          id: "6fa58e5a-a805-4b63-9c40-f18a0290526f",
           itemDescription: "The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons",
           itemName: "Intelligent Marble Keyboard",
           notes: "Damnatio aut bene.",
@@ -2039,8 +2484,8 @@ async function run() {
       ],
       metadata: [],
       successUrl: "https://finished-retention.com",
-      updatedAt: new Date("2024-04-23T07:02:03.292Z"),
-      url: "https://pay.example.com/4c391fdb-93fb-4538-8109-89b98e7b6524",
+      updatedAt: new Date("2024-04-23T19:31:46.744Z"),
+      url: "https://pay.example.com/67755945-85ec-43fd-a874-4d14cbbeb8f8",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2101,7 +2546,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "767a5433-c0ef-4cdb-b0b8-ae44f95debd9",
+      id: "9a643233-e92a-4dde-8229-820ea032f914",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -2113,7 +2558,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.509Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.777Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2151,7 +2596,7 @@ async function run() {
       createdAt: new Date("2022-03-10T00:19:42.086Z"),
       currency: "EUR",
       feeAmount: 2055.82,
-      id: "767a5433-c0ef-4cdb-b0b8-ae44f95debd9",
+      id: "9a643233-e92a-4dde-8229-820ea032f914",
       metadata: [],
       netAmount: 68824.18,
       notes: "Auctus patruus causa vulnus decet thymum curvo eligendi.",
@@ -2163,7 +2608,7 @@ async function run() {
       tipAmount: 0,
       totalAmount: 70880,
       type: "INVOICE",
-      updatedAt: new Date("2025-11-07T05:34:13.509Z"),
+      updatedAt: new Date("2025-11-08T19:42:40.777Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2223,7 +2668,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "bdb3d800-e202-4edc-af1b-35ff912e19c7",
+      id: "198a2e6b-917b-45f8-bed8-ce2845093d63",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -2232,7 +2677,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.608Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.450Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2269,7 +2714,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "bdb3d800-e202-4edc-af1b-35ff912e19c7",
+      id: "198a2e6b-917b-45f8-bed8-ce2845093d63",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -2278,7 +2723,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-09T03:19:54.608Z"),
+      updatedAt: new Date("2023-10-09T09:08:33.450Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2306,6 +2751,109 @@ run();
 ### Response
 
 **Promise\<[shared.PaymentSubscription](../../sdk/models/shared/paymentsubscription.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## updatePropertyPayment
+
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="updatePropertyPayment" method="put" path="/property/{connection_id}/payment/{id}" example="property_payment" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.payment.updatePropertyPayment({
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "4d562c53-2746-4272-9d54-9b80631c71b3",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.197Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyUpdatePropertyPayment } from "@unified-api/typescript-sdk/funcs/propertyUpdatePropertyPayment.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyUpdatePropertyPayment(unifiedTo, {
+    propertyPayment: {
+      createdAt: new Date("2021-04-12T17:20:54.352Z"),
+      currency: "USD",
+      id: "4d562c53-2746-4272-9d54-9b80631c71b3",
+      metadata: [],
+      method: "DEBIT_CARD",
+      notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
+      paidAt: new Date("2023-12-18T07:11:07.579Z"),
+      status: "OTHER",
+      totalAmount: 4484,
+      updatedAt: new Date("2021-12-21T09:27:01.197Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyUpdatePropertyPayment failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UpdatePropertyPaymentRequest](../../sdk/models/operations/updatepropertypaymentrequest.md)                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyPayment](../../sdk/models/shared/propertypayment.md)\>**
 
 ### Errors
 

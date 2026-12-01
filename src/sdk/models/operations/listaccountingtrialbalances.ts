@@ -42,6 +42,10 @@ export type ListAccountingTrialbalancesRequest = {
   offset?: number | undefined;
   order?: string | undefined;
   /**
+   * The org ID to filter by (reference to AccountingOrganization)
+   */
+  orgId?: string | undefined;
+  /**
    * Query string to search. eg. email address or name
    */
   query?: string | undefined;
@@ -75,6 +79,7 @@ export type ListAccountingTrialbalancesRequest$Outbound = {
   limit?: number | undefined;
   offset?: number | undefined;
   order?: string | undefined;
+  org_id?: string | undefined;
   query?: string | undefined;
   raw?: string | undefined;
   sort?: string | undefined;
@@ -96,6 +101,7 @@ export const ListAccountingTrialbalancesRequest$outboundSchema: z.ZodType<
     limit: z.number().optional(),
     offset: z.number().optional(),
     order: z.string().optional(),
+    orgId: z.string().optional(),
     query: z.string().optional(),
     raw: z.string().optional(),
     sort: z.string().optional(),
@@ -105,6 +111,7 @@ export const ListAccountingTrialbalancesRequest$outboundSchema: z.ZodType<
     return remap$(v, {
       connectionId: "connection_id",
       endLt: "end_lt",
+      orgId: "org_id",
       startGte: "start_gte",
       updatedGte: "updated_gte",
     });

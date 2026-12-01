@@ -34,7 +34,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "03394097-9881-4f5f-aa06-5323a107b07c",
+      id: "fe67cc07-d6fe-45e0-bdbf-df273fcef991",
       metadata: [],
       questions: [
         {
@@ -48,7 +48,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.756Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.401Z"),
     },
     connectionId: "<id>",
   });
@@ -80,7 +80,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "03394097-9881-4f5f-aa06-5323a107b07c",
+      id: "fe67cc07-d6fe-45e0-bdbf-df273fcef991",
       metadata: [],
       questions: [
         {
@@ -94,7 +94,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.756Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.401Z"),
     },
     connectionId: "<id>",
   });
@@ -461,7 +461,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "a38d682b-590a-4d0a-b831-268fa6f35bfb",
+      id: "f766afdd-94bf-442f-8b30-d5209e3ce521",
       metadata: [],
       questions: [
         {
@@ -475,7 +475,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.760Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.403Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -508,7 +508,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "a38d682b-590a-4d0a-b831-268fa6f35bfb",
+      id: "f766afdd-94bf-442f-8b30-d5209e3ce521",
       metadata: [],
       questions: [
         {
@@ -522,7 +522,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.760Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.403Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -657,7 +657,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "a38d682b-590a-4d0a-b831-268fa6f35bfb",
+      id: "f766afdd-94bf-442f-8b30-d5209e3ce521",
       metadata: [],
       questions: [
         {
@@ -671,7 +671,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.760Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.403Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -704,7 +704,7 @@ async function run() {
     atsScorecard: {
       comment: "Aliquam.",
       createdAt: new Date("2022-02-20T17:09:45.498Z"),
-      id: "a38d682b-590a-4d0a-b831-268fa6f35bfb",
+      id: "f766afdd-94bf-442f-8b30-d5209e3ce521",
       metadata: [],
       questions: [
         {
@@ -718,7 +718,7 @@ async function run() {
         },
       ],
       recommendation: "STRONG_YES",
-      updatedAt: new Date("2023-06-16T07:26:35.760Z"),
+      updatedAt: new Date("2023-06-16T21:00:17.403Z"),
     },
     connectionId: "<id>",
     id: "<id>",

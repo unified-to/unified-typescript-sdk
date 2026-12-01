@@ -66,6 +66,26 @@ const paymentCreatePaymentSubscription =
       ),
     )) as typeof import("../funcs/paymentCreatePaymentSubscription.js").paymentCreatePaymentSubscription;
 
+let propertyCreatePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyCreatePropertyPayment.js")>
+  | undefined;
+const propertyCreatePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyCreatePropertyPayment.js").propertyCreatePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyCreatePropertyPayment$module ??= import(
+        "../funcs/propertyCreatePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyCreatePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyCreatePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyCreatePropertyPayment.js").propertyCreatePropertyPayment;
+
 let linkGetPaymentLink$module:
   | Promise<typeof import("../funcs/linkGetPaymentLink.js")>
   | undefined;
@@ -156,6 +176,26 @@ const paymentGetPaymentSubscription =
         module.paymentGetPaymentSubscription(...args).$inspect()
       ),
     )) as typeof import("../funcs/paymentGetPaymentSubscription.js").paymentGetPaymentSubscription;
+
+let propertyGetPropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyPayment.js")>
+  | undefined;
+const propertyGetPropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyPayment.js").propertyGetPropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyPayment$module ??= import(
+        "../funcs/propertyGetPropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyPayment.js").propertyGetPropertyPayment;
 
 let linkListPaymentLinks$module:
   | Promise<typeof import("../funcs/linkListPaymentLinks.js")>
@@ -255,6 +295,26 @@ const paymentListPaymentSubscriptions =
       ),
     )) as typeof import("../funcs/paymentListPaymentSubscriptions.js").paymentListPaymentSubscriptions;
 
+let propertyListPropertyPayments$module:
+  | Promise<typeof import("../funcs/propertyListPropertyPayments.js")>
+  | undefined;
+const propertyListPropertyPayments =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyPayments.js").propertyListPropertyPayments
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyPayments$module ??= import(
+        "../funcs/propertyListPropertyPayments.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyPayments$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyPayments(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyPayments.js").propertyListPropertyPayments;
+
 let linkPatchPaymentLink$module:
   | Promise<typeof import("../funcs/linkPatchPaymentLink.js")>
   | undefined;
@@ -312,6 +372,26 @@ const paymentPatchPaymentSubscription =
         module.paymentPatchPaymentSubscription(...args).$inspect()
       ),
     )) as typeof import("../funcs/paymentPatchPaymentSubscription.js").paymentPatchPaymentSubscription;
+
+let propertyPatchPropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyPatchPropertyPayment.js")>
+  | undefined;
+const propertyPatchPropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyPatchPropertyPayment.js").propertyPatchPropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyPatchPropertyPayment$module ??= import(
+        "../funcs/propertyPatchPropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyPatchPropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyPatchPropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyPatchPropertyPayment.js").propertyPatchPropertyPayment;
 
 let linkRemovePaymentLink$module:
   | Promise<typeof import("../funcs/linkRemovePaymentLink.js")>
@@ -371,6 +451,26 @@ const paymentRemovePaymentSubscription =
       ),
     )) as typeof import("../funcs/paymentRemovePaymentSubscription.js").paymentRemovePaymentSubscription;
 
+let propertyRemovePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyRemovePropertyPayment.js")>
+  | undefined;
+const propertyRemovePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyRemovePropertyPayment.js").propertyRemovePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyRemovePropertyPayment$module ??= import(
+        "../funcs/propertyRemovePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyRemovePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyRemovePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyRemovePropertyPayment.js").propertyRemovePropertyPayment;
+
 let linkUpdatePaymentLink$module:
   | Promise<typeof import("../funcs/linkUpdatePaymentLink.js")>
   | undefined;
@@ -429,6 +529,26 @@ const paymentUpdatePaymentSubscription =
       ),
     )) as typeof import("../funcs/paymentUpdatePaymentSubscription.js").paymentUpdatePaymentSubscription;
 
+let propertyUpdatePropertyPayment$module:
+  | Promise<typeof import("../funcs/propertyUpdatePropertyPayment.js")>
+  | undefined;
+const propertyUpdatePropertyPayment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyUpdatePropertyPayment.js").propertyUpdatePropertyPayment
+    >
+  ) =>
+    new APIPromise(
+      (propertyUpdatePropertyPayment$module ??= import(
+        "../funcs/propertyUpdatePropertyPayment.js"
+      ).catch((error: unknown) => {
+        propertyUpdatePropertyPayment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyUpdatePropertyPayment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyUpdatePropertyPayment.js").propertyUpdatePropertyPayment;
+
 export class Payment extends ClientSDK {
   /**
    * Create a link
@@ -475,6 +595,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentCreatePaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a payment
+   *
+   * @remarks
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   */
+  async createPropertyPayment(
+    request: operations.CreatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyCreatePropertyPayment(
       this,
       request,
       options,
@@ -567,6 +704,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * Retrieve a payment
+   *
+   * @remarks
+   * Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyPayment(
+    request: operations.GetPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyGetPropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all links
    *
    * @remarks
@@ -652,6 +806,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * List all payments
+   *
+   * @remarks
+   * Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyPayments(
+    request: operations.ListPropertyPaymentsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyPayment>> {
+    return unwrapAsync(propertyListPropertyPayments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a link
    *
    * @remarks
@@ -696,6 +867,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentPatchPaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async patchPropertyPayment(
+    request: operations.PatchPropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyPatchPropertyPayment(
       this,
       request,
       options,
@@ -754,6 +942,23 @@ export class Payment extends ClientSDK {
   }
 
   /**
+   * Remove a payment
+   *
+   * @remarks
+   * Deletes the PropertyPayment identified by `id`.
+   */
+  async removePropertyPayment(
+    request: operations.RemovePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemovePropertyPaymentResponse | undefined> {
+    return unwrapAsync(propertyRemovePropertyPayment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a link
    *
    * @remarks
@@ -798,6 +1003,23 @@ export class Payment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PaymentSubscription> {
     return unwrapAsync(paymentUpdatePaymentSubscription(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a payment
+   *
+   * @remarks
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   */
+  async updatePropertyPayment(
+    request: operations.UpdatePropertyPaymentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyPayment> {
+    return unwrapAsync(propertyUpdatePropertyPayment(
       this,
       request,
       options,

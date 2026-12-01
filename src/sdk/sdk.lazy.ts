@@ -36,6 +36,7 @@ import { Bill } from "./bill.lazy.js";
 import { Bomline } from "./bomline.lazy.js";
 import { Bot } from "./bot.lazy.js";
 import { Branch } from "./branch.lazy.js";
+import { Building } from "./building.lazy.js";
 import { Busy } from "./busy.lazy.js";
 import { Calendar } from "./calendar.lazy.js";
 import { Call } from "./call.lazy.js";
@@ -48,6 +49,7 @@ import { Category } from "./category.lazy.js";
 import { Cdp } from "./cdp.lazy.js";
 import { Change } from "./change.lazy.js";
 import { Channel } from "./channel.lazy.js";
+import { Charge } from "./charge.lazy.js";
 import { Class } from "./class.lazy.js";
 import { Clubs } from "./clubs.lazy.js";
 import { Collection } from "./collection.lazy.js";
@@ -121,6 +123,7 @@ import { Key } from "./key.lazy.js";
 import { Kms } from "./kms.lazy.js";
 import { Label } from "./label.lazy.js";
 import { Lead } from "./lead.lazy.js";
+import { Lease } from "./lease.lazy.js";
 import { Legal } from "./legal.lazy.js";
 import { Link } from "./link.lazy.js";
 import { List } from "./list.lazy.js";
@@ -172,6 +175,7 @@ import { Project } from "./project.lazy.js";
 import { Promoted } from "./promoted.lazy.js";
 import { Prompt } from "./prompt.lazy.js";
 import { Property } from "./property.lazy.js";
+import { Prospect } from "./prospect.lazy.js";
 import { Pullrequest } from "./pullrequest.lazy.js";
 import { Purchaseorder } from "./purchaseorder.lazy.js";
 import { Purchasereceipt } from "./purchasereceipt.lazy.js";
@@ -189,6 +193,7 @@ import { Report } from "./report.lazy.js";
 import { Repository } from "./repository.lazy.js";
 import { RequestT } from "./request.lazy.js";
 import { Reservation } from "./reservation.lazy.js";
+import { Resident } from "./resident.lazy.js";
 import { Return } from "./return.lazy.js";
 import { Review } from "./review.lazy.js";
 import { Room } from "./room.lazy.js";
@@ -234,6 +239,7 @@ import { Transaction } from "./transaction.lazy.js";
 import { Trialbalance } from "./trialbalance.lazy.js";
 import { Uc } from "./uc.lazy.js";
 import { Unified } from "./unified.lazy.js";
+import { Unit } from "./unit.lazy.js";
 import { Unittype } from "./unittype.lazy.js";
 import { Usage } from "./usage.lazy.js";
 import { User } from "./user.lazy.js";
@@ -245,6 +251,7 @@ import { Visitor } from "./visitor.lazy.js";
 import { Volume } from "./volume.lazy.js";
 import { Webhook } from "./webhook.lazy.js";
 import { Webinar } from "./webinar.lazy.js";
+import { Workorder } from "./workorder.lazy.js";
 import { Workspaceintegration } from "./workspaceintegration.lazy.js";
 
 export class UnifiedTo extends ClientSDK {
@@ -1215,6 +1222,16 @@ export class UnifiedTo extends ClientSDK {
     return (this._product ??= new Product(this._options));
   }
 
+  private _building?: Building;
+  get building(): Building {
+    return (this._building ??= new Building(this._options));
+  }
+
+  private _charge?: Charge;
+  get charge(): Charge {
+    return (this._charge ??= new Charge(this._options));
+  }
+
   private _conversation?: Conversation;
   get conversation(): Conversation {
     return (this._conversation ??= new Conversation(this._options));
@@ -1225,14 +1242,39 @@ export class UnifiedTo extends ClientSDK {
     return (this._guest ??= new Guest(this._options));
   }
 
+  private _lease?: Lease;
+  get lease(): Lease {
+    return (this._lease ??= new Lease(this._options));
+  }
+
   private _listing?: Listing;
   get listing(): Listing {
     return (this._listing ??= new Listing(this._options));
   }
 
+  private _prospect?: Prospect;
+  get prospect(): Prospect {
+    return (this._prospect ??= new Prospect(this._options));
+  }
+
+  private _resident?: Resident;
+  get resident(): Resident {
+    return (this._resident ??= new Resident(this._options));
+  }
+
+  private _unit?: Unit;
+  get unit(): Unit {
+    return (this._unit ??= new Unit(this._options));
+  }
+
   private _unittype?: Unittype;
   get unittype(): Unittype {
     return (this._unittype ??= new Unittype(this._options));
+  }
+
+  private _workorder?: Workorder;
+  get workorder(): Workorder {
+    return (this._workorder ??= new Workorder(this._options));
   }
 
   private _qms?: Qms;
