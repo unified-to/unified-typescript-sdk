@@ -30,7 +30,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.createHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.478Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.877Z"),
       compensation: [
         {
           amount: 76761,
@@ -42,13 +42,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.299Z"),
+      endAt: new Date("2026-11-07T16:38:02.550Z"),
       hours: 6,
-      id: "7390fbee-6eb2-427f-9016-ee4b67c5a392",
+      id: "655b8438-1136-4fed-8c5a-93fa9458cce5",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.408Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.465Z"),
+      startAt: new Date("2023-08-05T04:47:09.719Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.421Z"),
     },
     connectionId: "<id>",
   });
@@ -78,7 +78,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisCreateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.478Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.877Z"),
       compensation: [
         {
           amount: 76761,
@@ -90,13 +90,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.299Z"),
+      endAt: new Date("2026-11-07T16:38:02.550Z"),
       hours: 6,
-      id: "7390fbee-6eb2-427f-9016-ee4b67c5a392",
+      id: "655b8438-1136-4fed-8c5a-93fa9458cce5",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.408Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.465Z"),
+      startAt: new Date("2023-08-05T04:47:09.719Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.421Z"),
     },
     connectionId: "<id>",
   });
@@ -305,7 +305,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.patchHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.486Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.883Z"),
       compensation: [
         {
           amount: 76761,
@@ -317,13 +317,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.317Z"),
+      endAt: new Date("2026-11-07T16:38:02.566Z"),
       hours: 6,
-      id: "fba54bfa-4550-45a7-95e5-c186ed8786fb",
+      id: "28f26365-0495-4dfb-b55f-46e56f1c8523",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.418Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.470Z"),
+      startAt: new Date("2023-08-05T04:47:09.727Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.426Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -354,7 +354,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisPatchHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.486Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.883Z"),
       compensation: [
         {
           amount: 76761,
@@ -366,13 +366,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.317Z"),
+      endAt: new Date("2026-11-07T16:38:02.566Z"),
       hours: 6,
-      id: "fba54bfa-4550-45a7-95e5-c186ed8786fb",
+      id: "28f26365-0495-4dfb-b55f-46e56f1c8523",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.418Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.470Z"),
+      startAt: new Date("2023-08-05T04:47:09.727Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.426Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -505,7 +505,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.updateHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.486Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.883Z"),
       compensation: [
         {
           amount: 76761,
@@ -517,13 +517,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.317Z"),
+      endAt: new Date("2026-11-07T16:38:02.566Z"),
       hours: 6,
-      id: "fba54bfa-4550-45a7-95e5-c186ed8786fb",
+      id: "28f26365-0495-4dfb-b55f-46e56f1c8523",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.418Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.470Z"),
+      startAt: new Date("2023-08-05T04:47:09.727Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.426Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -554,7 +554,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisUpdateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-04T03:50:59.486Z"),
+      approvedAt: new Date("2022-08-04T14:06:19.883Z"),
       compensation: [
         {
           amount: 76761,
@@ -566,13 +566,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-06T16:15:01.317Z"),
+      endAt: new Date("2026-11-07T16:38:02.566Z"),
       hours: 6,
-      id: "fba54bfa-4550-45a7-95e5-c186ed8786fb",
+      id: "28f26365-0495-4dfb-b55f-46e56f1c8523",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-04T15:12:39.418Z"),
-      updatedAt: new Date("2021-07-13T03:21:18.470Z"),
+      startAt: new Date("2023-08-05T04:47:09.727Z"),
+      updatedAt: new Date("2021-07-13T10:05:44.426Z"),
     },
     connectionId: "<id>",
     id: "<id>",

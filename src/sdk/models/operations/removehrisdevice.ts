@@ -17,6 +17,10 @@ export type RemoveHrisDeviceRequest = {
    * ID of the Device
    */
   id: string;
+  /**
+   * Whether to notify the people or systems attached to this resource (e.g. a calendar event's attendees) about its deletion. Only applies where the integration supports it; ignored otherwise. When omitted, the integration's default applies.
+   */
+  notify?: boolean | undefined;
 };
 
 export type RemoveHrisDeviceResponse = {
@@ -27,6 +31,7 @@ export type RemoveHrisDeviceResponse = {
 export type RemoveHrisDeviceRequest$Outbound = {
   connection_id: string;
   id: string;
+  notify?: boolean | undefined;
 };
 
 /** @internal */
@@ -38,6 +43,7 @@ export const RemoveHrisDeviceRequest$outboundSchema: z.ZodType<
   z.object({
     connectionId: z.string(),
     id: z.string(),
+    notify: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       connectionId: "connection_id",
