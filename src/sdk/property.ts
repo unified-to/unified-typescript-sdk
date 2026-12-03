@@ -28,6 +28,7 @@ import { propertyGetPropertyLease } from "../funcs/propertyGetPropertyLease.js";
 import { propertyGetPropertyListing } from "../funcs/propertyGetPropertyListing.js";
 import { propertyGetPropertyPayment } from "../funcs/propertyGetPropertyPayment.js";
 import { propertyGetPropertyProspect } from "../funcs/propertyGetPropertyProspect.js";
+import { propertyGetPropertyRateplan } from "../funcs/propertyGetPropertyRateplan.js";
 import { propertyGetPropertyReservation } from "../funcs/propertyGetPropertyReservation.js";
 import { propertyGetPropertyResident } from "../funcs/propertyGetPropertyResident.js";
 import { propertyGetPropertyReview } from "../funcs/propertyGetPropertyReview.js";
@@ -43,6 +44,7 @@ import { propertyListPropertyLeases } from "../funcs/propertyListPropertyLeases.
 import { propertyListPropertyListings } from "../funcs/propertyListPropertyListings.js";
 import { propertyListPropertyPayments } from "../funcs/propertyListPropertyPayments.js";
 import { propertyListPropertyProspects } from "../funcs/propertyListPropertyProspects.js";
+import { propertyListPropertyRateplans } from "../funcs/propertyListPropertyRateplans.js";
 import { propertyListPropertyReservations } from "../funcs/propertyListPropertyReservations.js";
 import { propertyListPropertyResidents } from "../funcs/propertyListPropertyResidents.js";
 import { propertyListPropertyReviews } from "../funcs/propertyListPropertyReviews.js";
@@ -483,6 +485,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a rateplan
+   *
+   * @remarks
+   * Retrieves a single PropertyRateplan by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyRateplan(
+    request: operations.GetPropertyRateplanRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyRateplan> {
+    return unwrapAsync(propertyGetPropertyRateplan(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a reservation
    *
    * @remarks
@@ -748,6 +767,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyProspect>> {
     return unwrapAsync(propertyListPropertyProspects(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all rateplans
+   *
+   * @remarks
+   * Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyRateplans(
+    request: operations.ListPropertyRateplansRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyRateplan>> {
+    return unwrapAsync(propertyListPropertyRateplans(
       this,
       request,
       options,

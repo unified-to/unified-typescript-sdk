@@ -140,6 +140,10 @@ export type PropertyReservation = {
    */
   pets?: number | undefined;
   /**
+   * Property Rateplans the booked rooms are priced with
+   */
+  rateplanIds?: Array<string> | undefined;
+  /**
    * raw data from the integration
    */
   raw?: { [k: string]: any } | undefined;
@@ -226,6 +230,7 @@ export const PropertyReservation$inboundSchema: z.ZodType<
     notes: z.string().optional(),
     paid_amount: z.number().optional(),
     pets: z.number().optional(),
+    rateplan_ids: z.array(z.string()).optional(),
     raw: z.record(z.any()).optional(),
     source: z.string().optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -253,6 +258,7 @@ export const PropertyReservation$inboundSchema: z.ZodType<
       "line_items": "lineItems",
       "listing_id": "listingId",
       "paid_amount": "paidAmount",
+      "rateplan_ids": "rateplanIds",
       "start_at": "startAt",
       "total_amount": "totalAmount",
       "unittype_ids": "unittypeIds",
@@ -287,6 +293,7 @@ export type PropertyReservation$Outbound = {
   notes?: string | undefined;
   paid_amount?: number | undefined;
   pets?: number | undefined;
+  rateplan_ids?: Array<string> | undefined;
   raw?: { [k: string]: any } | undefined;
   source?: string | undefined;
   start_at?: string | undefined;
@@ -328,6 +335,7 @@ export const PropertyReservation$outboundSchema: z.ZodType<
     notes: z.string().optional(),
     paidAmount: z.number().optional(),
     pets: z.number().optional(),
+    rateplanIds: z.array(z.string()).optional(),
     raw: z.record(z.any()).optional(),
     source: z.string().optional(),
     startAt: z.date().transform(v => v.toISOString()).optional(),
@@ -352,6 +360,7 @@ export const PropertyReservation$outboundSchema: z.ZodType<
       lineItems: "line_items",
       listingId: "listing_id",
       paidAmount: "paid_amount",
+      rateplanIds: "rateplan_ids",
       startAt: "start_at",
       totalAmount: "total_amount",
       unittypeIds: "unittype_ids",

@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "ca92fe04-1445-4822-9c15-25af089d37de",
+      id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+      updatedAt: new Date("2023-08-17T19:40:30.900Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "ca92fe04-1445-4822-9c15-25af089d37de",
+      id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+      updatedAt: new Date("2023-08-17T19:40:30.900Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "ca92fe04-1445-4822-9c15-25af089d37de",
+      id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+      updatedAt: new Date("2023-08-17T19:40:30.900Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "ca92fe04-1445-4822-9c15-25af089d37de",
+        id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+        updatedAt: new Date("2023-08-17T19:40:30.900Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "ca92fe04-1445-4822-9c15-25af089d37de",
+      id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+      updatedAt: new Date("2023-08-17T19:40:30.900Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "ca92fe04-1445-4822-9c15-25af089d37de",
+      id: "d260f6c8-66cb-4b12-9c4e-4adc667c0621",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-17T13:58:26.535Z"),
+      updatedAt: new Date("2023-08-17T19:40:30.900Z"),
     },
     connectionId: "<id>",
   });
@@ -2594,6 +2594,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`propertyGetPropertyPayment`](docs/sdks/property/README.md#getpropertypayment) - Retrieve a payment
 - [`propertyGetPropertyProspect`](docs/sdks/property/README.md#getpropertyprospect) - Retrieve a prospect
 - [`propertyGetPropertyProspect`](docs/sdks/prospect/README.md#getpropertyprospect) - Retrieve a prospect
+- [`propertyGetPropertyRateplan`](docs/sdks/property/README.md#getpropertyrateplan) - Retrieve a rateplan
+- [`propertyGetPropertyRateplan`](docs/sdks/rateplan/README.md#getpropertyrateplan) - Retrieve a rateplan
 - [`propertyGetPropertyReservation`](docs/sdks/property/README.md#getpropertyreservation) - Retrieve a reservation
 - [`propertyGetPropertyReservation`](docs/sdks/reservation/README.md#getpropertyreservation) - Retrieve a reservation
 - [`propertyGetPropertyResident`](docs/sdks/property/README.md#getpropertyresident) - Retrieve a resident
@@ -2624,6 +2626,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`propertyListPropertyPayments`](docs/sdks/property/README.md#listpropertypayments) - List all payments
 - [`propertyListPropertyProspects`](docs/sdks/property/README.md#listpropertyprospects) - List all prospects
 - [`propertyListPropertyProspects`](docs/sdks/prospect/README.md#listpropertyprospects) - List all prospects
+- [`propertyListPropertyRateplans`](docs/sdks/property/README.md#listpropertyrateplans) - List all rateplans
+- [`propertyListPropertyRateplans`](docs/sdks/rateplan/README.md#listpropertyrateplans) - List all rateplans
 - [`propertyListPropertyReservations`](docs/sdks/property/README.md#listpropertyreservations) - List all reservations
 - [`propertyListPropertyReservations`](docs/sdks/reservation/README.md#listpropertyreservations) - List all reservations
 - [`propertyListPropertyResidents`](docs/sdks/property/README.md#listpropertyresidents) - List all residents

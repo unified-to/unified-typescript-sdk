@@ -463,6 +463,7 @@ export const PropertyWorkspaceIntegrationPatchPermissions = {
   PropertyWorkorderWrite: "property_workorder_write",
   PropertyProspectRead: "property_prospect_read",
   PropertyProspectWrite: "property_prospect_write",
+  PropertyRateplanRead: "property_rateplan_read",
   PlmPartRead: "plm_part_read",
   PlmPartWrite: "plm_part_write",
   PlmBomlineRead: "plm_bomline_read",

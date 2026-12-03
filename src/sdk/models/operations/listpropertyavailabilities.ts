@@ -19,6 +19,7 @@ export const ListPropertyAvailabilitiesQueryParamFields = {
   MinNights: "min_nights",
   MaxNights: "max_nights",
   ReservationIds: "reservation_ids",
+  RateplanId: "rateplan_id",
   Raw: "raw",
 } as const;
 export type ListPropertyAvailabilitiesQueryParamFields = ClosedEnum<
@@ -49,6 +50,10 @@ export type ListPropertyAvailabilitiesRequest = {
    * Query string to search. eg. email address or name
    */
   query?: string | undefined;
+  /**
+   * The property rate plan ID to filter by
+   */
+  rateplanId?: string | undefined;
   /**
    * Raw parameters to include in the 3rd-party request. Encoded as a URL component. eg. raw parameters: foo=bar&zoo=bar -> raw=foo%3Dbar%26zoo%3Dbar
    */
@@ -85,6 +90,7 @@ export type ListPropertyAvailabilitiesRequest$Outbound = {
   offset?: number | undefined;
   order?: string | undefined;
   query?: string | undefined;
+  rateplan_id?: string | undefined;
   raw?: string | undefined;
   sort?: string | undefined;
   start_gte?: string | undefined;
@@ -108,6 +114,7 @@ export const ListPropertyAvailabilitiesRequest$outboundSchema: z.ZodType<
     offset: z.number().optional(),
     order: z.string().optional(),
     query: z.string().optional(),
+    rateplanId: z.string().optional(),
     raw: z.string().optional(),
     sort: z.string().optional(),
     startGte: z.string().optional(),
@@ -118,6 +125,7 @@ export const ListPropertyAvailabilitiesRequest$outboundSchema: z.ZodType<
       connectionId: "connection_id",
       endLt: "end_lt",
       listingId: "listing_id",
+      rateplanId: "rateplan_id",
       startGte: "start_gte",
       unittypeId: "unittype_id",
       updatedGte: "updated_gte",

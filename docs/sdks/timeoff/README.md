@@ -30,7 +30,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeoff.createHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.131Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.485Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -44,16 +44,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.938Z"),
-      id: "fd2f892e-f30f-467b-aa20-eaf755e28cb2",
+      endAt: new Date("2025-01-25T05:36:30.739Z"),
+      id: "75a3e008-f93e-4b91-bd04-f9e172b9d4c7",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.679Z"),
+      startAt: new Date("2023-09-21T02:21:58.260Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.685Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.016Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -84,7 +84,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisCreateHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.131Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.485Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -98,16 +98,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.938Z"),
-      id: "fd2f892e-f30f-467b-aa20-eaf755e28cb2",
+      endAt: new Date("2025-01-25T05:36:30.739Z"),
+      id: "75a3e008-f93e-4b91-bd04-f9e172b9d4c7",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.679Z"),
+      startAt: new Date("2023-09-21T02:21:58.260Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.685Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.016Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -317,7 +317,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeoff.patchHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.132Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.486Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -331,16 +331,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.945Z"),
-      id: "b5e267e9-19c0-495c-83ce-71098b508063",
+      endAt: new Date("2025-01-25T05:36:30.744Z"),
+      id: "3d10da86-cd5e-4ae9-9756-04dcd6274bb0",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.683Z"),
+      startAt: new Date("2023-09-21T02:21:58.263Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.687Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.017Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -372,7 +372,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisPatchHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.132Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.486Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -386,16 +386,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.945Z"),
-      id: "b5e267e9-19c0-495c-83ce-71098b508063",
+      endAt: new Date("2025-01-25T05:36:30.744Z"),
+      id: "3d10da86-cd5e-4ae9-9756-04dcd6274bb0",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.683Z"),
+      startAt: new Date("2023-09-21T02:21:58.263Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.687Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.017Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -529,7 +529,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeoff.updateHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.132Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.486Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -543,16 +543,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.945Z"),
-      id: "b5e267e9-19c0-495c-83ce-71098b508063",
+      endAt: new Date("2025-01-25T05:36:30.744Z"),
+      id: "3d10da86-cd5e-4ae9-9756-04dcd6274bb0",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.683Z"),
+      startAt: new Date("2023-09-21T02:21:58.263Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.687Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.017Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -584,7 +584,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisUpdateHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-26T13:38:42.132Z"),
+      approvedAt: new Date("2022-02-26T15:20:48.486Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -598,16 +598,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-01-24T15:14:22.945Z"),
-      id: "b5e267e9-19c0-495c-83ce-71098b508063",
+      endAt: new Date("2025-01-25T05:36:30.744Z"),
+      id: "3d10da86-cd5e-4ae9-9756-04dcd6274bb0",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-20T17:51:30.683Z"),
+      startAt: new Date("2023-09-21T02:21:58.263Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-19T04:35:50.687Z"),
+      updatedAt: new Date("2022-07-19T07:59:55.017Z"),
       userId: "<id>",
     },
     connectionId: "<id>",

@@ -415,6 +415,7 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes = {
   propertyProspectWrite?: string | undefined;
   propertyQuoteRead?: string | undefined;
   propertyQuoteWrite?: string | undefined;
+  propertyRateplanRead?: string | undefined;
   propertyReservationRead?: string | undefined;
   propertyReservationWrite?: string | undefined;
   propertyResidentRead?: string | undefined;
@@ -916,6 +917,7 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes$Outbound = {
   property_prospect_write?: string | undefined;
   property_quote_read?: string | undefined;
   property_quote_write?: string | undefined;
+  property_rateplan_read?: string | undefined;
   property_reservation_read?: string | undefined;
   property_reservation_write?: string | undefined;
   property_resident_read?: string | undefined;
@@ -1423,6 +1425,7 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
       propertyProspectWrite: z.string().optional(),
       propertyQuoteRead: z.string().optional(),
       propertyQuoteWrite: z.string().optional(),
+      propertyRateplanRead: z.string().optional(),
       propertyReservationRead: z.string().optional(),
       propertyReservationWrite: z.string().optional(),
       propertyResidentRead: z.string().optional(),
@@ -1924,6 +1927,7 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
         propertyProspectWrite: "property_prospect_write",
         propertyQuoteRead: "property_quote_read",
         propertyQuoteWrite: "property_quote_write",
+        propertyRateplanRead: "property_rateplan_read",
         propertyReservationRead: "property_reservation_read",
         propertyReservationWrite: "property_reservation_write",
         propertyResidentRead: "property_resident_read",

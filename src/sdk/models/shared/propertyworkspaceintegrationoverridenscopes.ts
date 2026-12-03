@@ -417,6 +417,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   propertyProspectWrite?: string | undefined;
   propertyQuoteRead?: string | undefined;
   propertyQuoteWrite?: string | undefined;
+  propertyRateplanRead?: string | undefined;
   propertyReservationRead?: string | undefined;
   propertyReservationWrite?: string | undefined;
   propertyResidentRead?: string | undefined;
@@ -924,6 +925,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       property_prospect_write: z.string().optional(),
       property_quote_read: z.string().optional(),
       property_quote_write: z.string().optional(),
+      property_rateplan_read: z.string().optional(),
       property_reservation_read: z.string().optional(),
       property_reservation_write: z.string().optional(),
       property_resident_read: z.string().optional(),
@@ -1425,6 +1427,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "property_prospect_write": "propertyProspectWrite",
         "property_quote_read": "propertyQuoteRead",
         "property_quote_write": "propertyQuoteWrite",
+        "property_rateplan_read": "propertyRateplanRead",
         "property_reservation_read": "propertyReservationRead",
         "property_reservation_write": "propertyReservationWrite",
         "property_resident_read": "propertyResidentRead",
@@ -1926,6 +1929,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   property_prospect_write?: string | undefined;
   property_quote_read?: string | undefined;
   property_quote_write?: string | undefined;
+  property_rateplan_read?: string | undefined;
   property_reservation_read?: string | undefined;
   property_reservation_write?: string | undefined;
   property_resident_read?: string | undefined;
@@ -2433,6 +2437,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       propertyProspectWrite: z.string().optional(),
       propertyQuoteRead: z.string().optional(),
       propertyQuoteWrite: z.string().optional(),
+      propertyRateplanRead: z.string().optional(),
       propertyReservationRead: z.string().optional(),
       propertyReservationWrite: z.string().optional(),
       propertyResidentRead: z.string().optional(),
@@ -2934,6 +2939,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         propertyProspectWrite: "property_prospect_write",
         propertyQuoteRead: "property_quote_read",
         propertyQuoteWrite: "property_quote_write",
+        propertyRateplanRead: "property_rateplan_read",
         propertyReservationRead: "property_reservation_read",
         propertyReservationWrite: "property_reservation_write",
         propertyResidentRead: "property_resident_read",

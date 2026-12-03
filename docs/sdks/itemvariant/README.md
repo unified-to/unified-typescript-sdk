@@ -34,7 +34,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "bb5d727b-afe1-4143-9e43-040894f85794",
+      id: "43c02663-3c44-4906-ada5-761aac75bbb5",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -43,10 +43,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "a1511eea-949e-4d8a-957f-8fb47d9a8961",
+          id: "71f3f763-b0cf-40b0-be7b-ea37a1995792",
           metadata: [
             {
-              id: "926e5b75-f8d7-4210-ac29-1b37d75cf0e2",
+              id: "ea2cc0c5-3bec-4695-bf8f-63b7bfe53969",
               slug: "illo",
               value: "quia",
             },
@@ -63,7 +63,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f1a53b43-8044-4689-86f3-8e8e0d680492",
+          id: "6168e63c-5e7a-4b9f-b2ac-042de89f086a",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -72,7 +72,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "26ace077-d7b7-4a68-841c-8dfb6dcf8d44",
+          id: "9efcf3b1-fdc4-49b1-af76-0eeca4baca7d",
           name: "Color",
           position: 1,
           values: [
@@ -80,7 +80,7 @@ async function run() {
           ],
         },
         {
-          id: "061c7f75-a9fe-48ee-9fc7-9a199f60bd24",
+          id: "75c76506-df9c-47cd-ae23-b1ad762b215f",
           name: "Size",
           position: 2,
           values: [
@@ -103,7 +103,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.806Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.491Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,
@@ -140,7 +140,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "bb5d727b-afe1-4143-9e43-040894f85794",
+      id: "43c02663-3c44-4906-ada5-761aac75bbb5",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -149,10 +149,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "a1511eea-949e-4d8a-957f-8fb47d9a8961",
+          id: "71f3f763-b0cf-40b0-be7b-ea37a1995792",
           metadata: [
             {
-              id: "926e5b75-f8d7-4210-ac29-1b37d75cf0e2",
+              id: "ea2cc0c5-3bec-4695-bf8f-63b7bfe53969",
               slug: "illo",
               value: "quia",
             },
@@ -169,7 +169,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f1a53b43-8044-4689-86f3-8e8e0d680492",
+          id: "6168e63c-5e7a-4b9f-b2ac-042de89f086a",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -178,7 +178,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "26ace077-d7b7-4a68-841c-8dfb6dcf8d44",
+          id: "9efcf3b1-fdc4-49b1-af76-0eeca4baca7d",
           name: "Color",
           position: 1,
           values: [
@@ -186,7 +186,7 @@ async function run() {
           ],
         },
         {
-          id: "061c7f75-a9fe-48ee-9fc7-9a199f60bd24",
+          id: "75c76506-df9c-47cd-ae23-b1ad762b215f",
           name: "Size",
           position: 2,
           values: [
@@ -209,7 +209,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.806Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.491Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,
@@ -425,7 +425,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "3cb3bd3a-9f6f-4039-b2b8-e02cbc4c249c",
+      id: "cc048238-7732-4fa8-820f-3e24359fcdf4",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -434,10 +434,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "940993f8-0d8e-46ec-bc45-290b30736c76",
+          id: "74b2af3e-1a97-481b-993a-494464a5f119",
           metadata: [
             {
-              id: "cb40aeed-993b-4778-aefd-cd405163cbf7",
+              id: "f0022709-a542-4e7f-a699-ace7b53071f9",
               slug: "illo",
               value: "quia",
             },
@@ -454,7 +454,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "e6f0c09b-83df-444c-bf58-97069d580247",
+          id: "0e782c7f-4529-42bf-9857-480bdbfc017c",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -463,7 +463,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "cb09fccd-feb4-46dc-aaaa-ce43a558c26f",
+          id: "725104a7-5efe-4b3c-9e92-4f3268b1f07d",
           name: "Color",
           position: 1,
           values: [
@@ -471,7 +471,7 @@ async function run() {
           ],
         },
         {
-          id: "d234be27-1640-400a-9beb-ad0efecfd974",
+          id: "d7066b50-69ba-43ee-8391-e4dbb8b80546",
           name: "Size",
           position: 2,
           values: [
@@ -494,7 +494,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.835Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.502Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,
@@ -532,7 +532,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "3cb3bd3a-9f6f-4039-b2b8-e02cbc4c249c",
+      id: "cc048238-7732-4fa8-820f-3e24359fcdf4",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -541,10 +541,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "940993f8-0d8e-46ec-bc45-290b30736c76",
+          id: "74b2af3e-1a97-481b-993a-494464a5f119",
           metadata: [
             {
-              id: "cb40aeed-993b-4778-aefd-cd405163cbf7",
+              id: "f0022709-a542-4e7f-a699-ace7b53071f9",
               slug: "illo",
               value: "quia",
             },
@@ -561,7 +561,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "e6f0c09b-83df-444c-bf58-97069d580247",
+          id: "0e782c7f-4529-42bf-9857-480bdbfc017c",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -570,7 +570,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "cb09fccd-feb4-46dc-aaaa-ce43a558c26f",
+          id: "725104a7-5efe-4b3c-9e92-4f3268b1f07d",
           name: "Color",
           position: 1,
           values: [
@@ -578,7 +578,7 @@ async function run() {
           ],
         },
         {
-          id: "d234be27-1640-400a-9beb-ad0efecfd974",
+          id: "d7066b50-69ba-43ee-8391-e4dbb8b80546",
           name: "Size",
           position: 2,
           values: [
@@ -601,7 +601,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.835Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.502Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,
@@ -741,7 +741,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "3cb3bd3a-9f6f-4039-b2b8-e02cbc4c249c",
+      id: "cc048238-7732-4fa8-820f-3e24359fcdf4",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -750,10 +750,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "940993f8-0d8e-46ec-bc45-290b30736c76",
+          id: "74b2af3e-1a97-481b-993a-494464a5f119",
           metadata: [
             {
-              id: "cb40aeed-993b-4778-aefd-cd405163cbf7",
+              id: "f0022709-a542-4e7f-a699-ace7b53071f9",
               slug: "illo",
               value: "quia",
             },
@@ -770,7 +770,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "e6f0c09b-83df-444c-bf58-97069d580247",
+          id: "0e782c7f-4529-42bf-9857-480bdbfc017c",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -779,7 +779,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "cb09fccd-feb4-46dc-aaaa-ce43a558c26f",
+          id: "725104a7-5efe-4b3c-9e92-4f3268b1f07d",
           name: "Color",
           position: 1,
           values: [
@@ -787,7 +787,7 @@ async function run() {
           ],
         },
         {
-          id: "d234be27-1640-400a-9beb-ad0efecfd974",
+          id: "d7066b50-69ba-43ee-8391-e4dbb8b80546",
           name: "Size",
           position: 2,
           values: [
@@ -810,7 +810,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.835Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.502Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,
@@ -848,7 +848,7 @@ async function run() {
       createdAt: new Date("2022-01-20T13:49:12.968Z"),
       description: "Our dog-friendly Bacon ensures pessimistic comfort for your pets",
       height: 54,
-      id: "3cb3bd3a-9f6f-4039-b2b8-e02cbc4c249c",
+      id: "cc048238-7732-4fa8-820f-3e24359fcdf4",
       isActive: true,
       isFeatured: false,
       isVisible: false,
@@ -857,10 +857,10 @@ async function run() {
         {
           alt: "Calcar delibero cursim summisse.",
           height: 961,
-          id: "940993f8-0d8e-46ec-bc45-290b30736c76",
+          id: "74b2af3e-1a97-481b-993a-494464a5f119",
           metadata: [
             {
-              id: "cb40aeed-993b-4778-aefd-cd405163cbf7",
+              id: "f0022709-a542-4e7f-a699-ace7b53071f9",
               slug: "illo",
               value: "quia",
             },
@@ -877,7 +877,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "e6f0c09b-83df-444c-bf58-97069d580247",
+          id: "0e782c7f-4529-42bf-9857-480bdbfc017c",
           namespace: "custom",
           slug: "custom_property",
           value: "colligo",
@@ -886,7 +886,7 @@ async function run() {
       name: "Table",
       options: [
         {
-          id: "cb09fccd-feb4-46dc-aaaa-ce43a558c26f",
+          id: "725104a7-5efe-4b3c-9e92-4f3268b1f07d",
           name: "Color",
           position: 1,
           values: [
@@ -894,7 +894,7 @@ async function run() {
           ],
         },
         {
-          id: "d234be27-1640-400a-9beb-ad0efecfd974",
+          id: "d7066b50-69ba-43ee-8391-e4dbb8b80546",
           name: "Size",
           position: 2,
           values: [
@@ -917,7 +917,7 @@ async function run() {
         "labore",
       ],
       totalStock: 436,
-      updatedAt: new Date("2026-04-15T05:36:08.835Z"),
+      updatedAt: new Date("2026-04-16T01:07:00.502Z"),
       weight: 46,
       weightUnit: "oz",
       width: 40,

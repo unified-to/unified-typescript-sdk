@@ -581,6 +581,13 @@ export const ListQuery = {
 } as const;
 export type ListQuery = OpenEnum<typeof ListQuery>;
 
+export const ListRateplanId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListRateplanId = OpenEnum<typeof ListRateplanId>;
+
 export const ListRawFields = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -1049,13 +1056,6 @@ export const VirtualWebhookAccountId = {
   NotSupported: "not-supported",
 } as const;
 export type VirtualWebhookAccountId = OpenEnum<typeof VirtualWebhookAccountId>;
-
-export const VirtualWebhookAdId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookAdId = OpenEnum<typeof VirtualWebhookAdId>;
 
 /** @internal */
 export const FromWebhook$inboundSchema: z.ZodType<
@@ -1654,6 +1654,13 @@ export const ListQuery$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListQuery));
 
 /** @internal */
+export const ListRateplanId$inboundSchema: z.ZodType<
+  ListRateplanId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListRateplanId));
+
+/** @internal */
 export const ListRawFields$inboundSchema: z.ZodType<
   ListRawFields,
   z.ZodTypeDef,
@@ -2184,13 +2191,4 @@ export const VirtualWebhookAccountId$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(VirtualWebhookAccountId)
-);
-
-/** @internal */
-export const VirtualWebhookAdId$inboundSchema: z.ZodType<
-  VirtualWebhookAdId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookAdId)
 );

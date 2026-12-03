@@ -60,6 +60,10 @@ export type PropertyQuote = {
    */
   promotionCode?: string | undefined;
   /**
+   * pointer to the Property Rateplan to price the stay with
+   */
+  rateplanId?: string | undefined;
+  /**
    * raw data from the integration
    */
   raw?: { [k: string]: any } | undefined;
@@ -98,6 +102,7 @@ export const PropertyQuote$inboundSchema: z.ZodType<
     line_items: z.array(PropertyLineitem$inboundSchema).optional(),
     listing_id: z.string().optional(),
     promotion_code: z.string().optional(),
+    rateplan_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
@@ -111,6 +116,7 @@ export const PropertyQuote$inboundSchema: z.ZodType<
       "line_items": "lineItems",
       "listing_id": "listingId",
       "promotion_code": "promotionCode",
+      "rateplan_id": "rateplanId",
       "start_at": "startAt",
       "total_amount": "totalAmount",
       "unittype_id": "unittypeId",
@@ -130,6 +136,7 @@ export type PropertyQuote$Outbound = {
   line_items?: Array<PropertyLineitem$Outbound> | undefined;
   listing_id?: string | undefined;
   promotion_code?: string | undefined;
+  rateplan_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   start_at?: string | undefined;
   total_amount?: number | undefined;
@@ -154,6 +161,7 @@ export const PropertyQuote$outboundSchema: z.ZodType<
     lineItems: z.array(PropertyLineitem$outboundSchema).optional(),
     listingId: z.string().optional(),
     promotionCode: z.string().optional(),
+    rateplanId: z.string().optional(),
     raw: z.record(z.any()).optional(),
     startAt: z.date().transform(v => v.toISOString()).optional(),
     totalAmount: z.number().optional(),
@@ -166,6 +174,7 @@ export const PropertyQuote$outboundSchema: z.ZodType<
       lineItems: "line_items",
       listingId: "listing_id",
       promotionCode: "promotion_code",
+      rateplanId: "rateplan_id",
       startAt: "start_at",
       totalAmount: "total_amount",
       unittypeId: "unittype_id",

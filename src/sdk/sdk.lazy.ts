@@ -183,6 +183,7 @@ import { Qms } from "./qms.lazy.js";
 import { Query } from "./query.lazy.js";
 import { Quote } from "./quote.lazy.js";
 import { Rate } from "./rate.lazy.js";
+import { Rateplan } from "./rateplan.lazy.js";
 import { RecordT } from "./record.lazy.js";
 import { Recording } from "./recording.lazy.js";
 import { Refund } from "./refund.lazy.js";
@@ -1255,6 +1256,11 @@ export class UnifiedTo extends ClientSDK {
   private _prospect?: Prospect;
   get prospect(): Prospect {
     return (this._prospect ??= new Prospect(this._options));
+  }
+
+  private _rateplan?: Rateplan;
+  get rateplan(): Rateplan {
+    return (this._rateplan ??= new Rateplan(this._options));
   }
 
   private _resident?: Resident;

@@ -23,6 +23,7 @@ export const CreatePropertyQuoteQueryParamFields = {
   TotalAmount: "total_amount",
   DepositAmount: "deposit_amount",
   LineItems: "line_items",
+  RateplanId: "rateplan_id",
   Raw: "raw",
 } as const;
 export type CreatePropertyQuoteQueryParamFields = ClosedEnum<

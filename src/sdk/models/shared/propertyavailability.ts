@@ -51,6 +51,10 @@ export type PropertyAvailability = {
    */
   priceAmount?: number | undefined;
   /**
+   * pointer to the Property Rateplan this price and stay restriction belong to
+   */
+  rateplanId?: string | undefined;
+  /**
    * raw data from the integration
    */
   raw?: { [k: string]: any } | undefined;
@@ -99,6 +103,7 @@ export const PropertyAvailability$inboundSchema: z.ZodType<
     max_nights: z.number().optional(),
     min_nights: z.number().optional(),
     price_amount: z.number().optional(),
+    rateplan_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
     reservation_ids: z.array(z.string()).optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -113,6 +118,7 @@ export const PropertyAvailability$inboundSchema: z.ZodType<
       "max_nights": "maxNights",
       "min_nights": "minNights",
       "price_amount": "priceAmount",
+      "rateplan_id": "rateplanId",
       "reservation_ids": "reservationIds",
       "start_at": "startAt",
       "units_available": "unitsAvailable",

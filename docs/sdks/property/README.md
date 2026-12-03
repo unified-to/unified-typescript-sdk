@@ -27,6 +27,7 @@
 * [getPropertyListing](#getpropertylisting) - Retrieve a listing
 * [getPropertyPayment](#getpropertypayment) - Retrieve a payment
 * [getPropertyProspect](#getpropertyprospect) - Retrieve a prospect
+* [getPropertyRateplan](#getpropertyrateplan) - Retrieve a rateplan
 * [getPropertyReservation](#getpropertyreservation) - Retrieve a reservation
 * [getPropertyResident](#getpropertyresident) - Retrieve a resident
 * [getPropertyReview](#getpropertyreview) - Retrieve a review
@@ -43,6 +44,7 @@
 * [listPropertyListings](#listpropertylistings) - List all listings
 * [listPropertyPayments](#listpropertypayments) - List all payments
 * [listPropertyProspects](#listpropertyprospects) - List all prospects
+* [listPropertyRateplans](#listpropertyrateplans) - List all rateplans
 * [listPropertyReservations](#listpropertyreservations) - List all reservations
 * [listPropertyResidents](#listpropertyresidents) - List all residents
 * [listPropertyReviews](#listpropertyreviews) - List all reviews
@@ -109,10 +111,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "1eeffd7f-7e27-49b3-8979-f6b09b44b41b",
+      id: "3a679441-4459-48f4-b9a8-516d143d03bc",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
   });
@@ -144,10 +146,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "1eeffd7f-7e27-49b3-8979-f6b09b44b41b",
+      id: "3a679441-4459-48f4-b9a8-516d143d03bc",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
   });
@@ -217,7 +219,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "8007c26b-c548-4ba8-92ad-3fe1599f790e",
+      id: "d60382e5-bc71-4c7e-8786-61734d9da73b",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -235,7 +237,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.861Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.833Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -283,7 +285,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "8007c26b-c548-4ba8-92ad-3fe1599f790e",
+      id: "d60382e5-bc71-4c7e-8786-61734d9da73b",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -301,7 +303,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.861Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.833Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -359,14 +361,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "23d6686b-2745-47b5-bb2d-99da4bbe0e32",
+      id: "80f9edd3-252d-447e-be0a-a0f0cb6804f2",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.269Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.251Z"),
     },
     connectionId: "<id>",
   });
@@ -400,14 +402,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "23d6686b-2745-47b5-bb2d-99da4bbe0e32",
+      id: "80f9edd3-252d-447e-be0a-a0f0cb6804f2",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.269Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.251Z"),
     },
     connectionId: "<id>",
   });
@@ -462,13 +464,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "5dc8d6e4-de0e-46e1-b920-25d7407be7e2",
+      id: "1acac496-1ee9-4def-84b8-571f9395c5e0",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-13T21:23:30.579Z"),
-          id: "0ec36f46-611b-4a2e-8f60-ffb14fa95fdd",
+          createdAt: new Date("2025-05-14T11:59:47.378Z"),
+          id: "baebdf07-39a1-4647-a940-fe2222178508",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -476,8 +478,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-03T23:50:33.225Z"),
-          id: "0684922d-d566-4d59-9bc0-f3d9435ae3c6",
+          createdAt: new Date("2026-06-04T19:46:21.066Z"),
+          id: "dc1bcf17-a67f-4b4f-914c-31869c6612bf",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -485,7 +487,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-03T23:50:33.225Z"),
+      updatedAt: new Date("2026-06-04T19:46:21.066Z"),
     },
     connectionId: "<id>",
   });
@@ -517,13 +519,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "5dc8d6e4-de0e-46e1-b920-25d7407be7e2",
+      id: "1acac496-1ee9-4def-84b8-571f9395c5e0",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-13T21:23:30.579Z"),
-          id: "0ec36f46-611b-4a2e-8f60-ffb14fa95fdd",
+          createdAt: new Date("2025-05-14T11:59:47.378Z"),
+          id: "baebdf07-39a1-4647-a940-fe2222178508",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -531,8 +533,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-03T23:50:33.225Z"),
-          id: "0684922d-d566-4d59-9bc0-f3d9435ae3c6",
+          createdAt: new Date("2026-06-04T19:46:21.066Z"),
+          id: "dc1bcf17-a67f-4b4f-914c-31869c6612bf",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -540,7 +542,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-03T23:50:33.225Z"),
+      updatedAt: new Date("2026-06-04T19:46:21.066Z"),
     },
     connectionId: "<id>",
   });
@@ -610,7 +612,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "a6eedaba-797c-491d-928f-bc098ec7d724",
+      id: "e5e5abe6-b3a4-487d-a8a4-1dcc00a97683",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -624,7 +626,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.357Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.721Z"),
     },
     connectionId: "<id>",
   });
@@ -671,7 +673,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "a6eedaba-797c-491d-928f-bc098ec7d724",
+      id: "e5e5abe6-b3a4-487d-a8a4-1dcc00a97683",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -685,7 +687,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.357Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.721Z"),
     },
     connectionId: "<id>",
   });
@@ -742,7 +744,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "d740d82f-c28c-4298-9891-62664eecfb09",
+      id: "2a6b2393-80d6-425b-a1f0-ae7bc53f4639",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -750,7 +752,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.590Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.592Z"),
     },
     connectionId: "<id>",
   });
@@ -784,7 +786,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "d740d82f-c28c-4298-9891-62664eecfb09",
+      id: "2a6b2393-80d6-425b-a1f0-ae7bc53f4639",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -792,7 +794,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.590Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.592Z"),
     },
     connectionId: "<id>",
   });
@@ -876,7 +878,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "eb2cb513-46a9-40f9-acef-cbbf9945b78e",
+      id: "ef9077e7-879d-4e51-b66a-8831bdda49cb",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -893,7 +895,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.756Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.557Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -955,7 +957,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "eb2cb513-46a9-40f9-acef-cbbf9945b78e",
+      id: "ef9077e7-879d-4e51-b66a-8831bdda49cb",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -972,7 +974,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.756Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.557Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -1028,14 +1030,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "ba01cbc6-a8b1-4c96-96fd-ed8175936b84",
+      id: "8391b78d-5473-4567-89bd-1256d1db1479",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.035Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.081Z"),
     },
     connectionId: "<id>",
   });
@@ -1067,14 +1069,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "ba01cbc6-a8b1-4c96-96fd-ed8175936b84",
+      id: "8391b78d-5473-4567-89bd-1256d1db1479",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.035Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.081Z"),
     },
     connectionId: "<id>",
   });
@@ -1137,7 +1139,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "093ac91e-5a65-4e19-ada5-207e0c05b063",
+      id: "64c4893e-8dbc-4bf7-a1f1-8878fe4e9d9d",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -1150,7 +1152,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.343Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.099Z"),
     },
     connectionId: "<id>",
   });
@@ -1190,7 +1192,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "093ac91e-5a65-4e19-ada5-207e0c05b063",
+      id: "64c4893e-8dbc-4bf7-a1f1-8878fe4e9d9d",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -1203,7 +1205,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.343Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.099Z"),
     },
     connectionId: "<id>",
   });
@@ -1261,9 +1263,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2026-12-16"),
+      endAt: new Date("2026-12-17"),
       guests: 2,
-      id: "a8831fdd-0d93-4d62-a3cd-80fcce6d94df",
+      id: "4528d140-23ef-4800-8922-4f83260d2575",
       lineItems: [
         {
           amount: 1665,
@@ -1285,7 +1287,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-07"),
+      startAt: new Date("2026-12-08"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",
@@ -1321,9 +1323,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2026-12-16"),
+      endAt: new Date("2026-12-17"),
       guests: 2,
-      id: "a8831fdd-0d93-4d62-a3cd-80fcce6d94df",
+      id: "4528d140-23ef-4800-8922-4f83260d2575",
       lineItems: [
         {
           amount: 1665,
@@ -1345,7 +1347,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-07"),
+      startAt: new Date("2026-12-08"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",
@@ -1410,7 +1412,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "e815d716-0b28-4a98-9e03-c6531306a904",
+      id: "f296e950-98ad-432d-a1a1-063b1a44ad45",
       lineItems: [
         {
           amount: 1980,
@@ -1447,7 +1449,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.860Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.471Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -1489,7 +1491,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "e815d716-0b28-4a98-9e03-c6531306a904",
+      id: "f296e950-98ad-432d-a1a1-063b1a44ad45",
       lineItems: [
         {
           amount: 1980,
@@ -1526,7 +1528,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.860Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.471Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -1590,7 +1592,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7034cc5f-39b1-40cd-b0f4-ed11131b2118",
+      id: "a4d1eeea-6dcb-4639-b9c7-a91eaa425f1f",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -1604,7 +1606,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.814Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.094Z"),
     },
     connectionId: "<id>",
   });
@@ -1644,7 +1646,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7034cc5f-39b1-40cd-b0f4-ed11131b2118",
+      id: "a4d1eeea-6dcb-4639-b9c7-a91eaa425f1f",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -1658,7 +1660,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.814Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.094Z"),
     },
     connectionId: "<id>",
   });
@@ -1722,7 +1724,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "9b7d952c-a2ed-4965-a2b4-eadda89102d4",
+      id: "ccff92c4-b81a-44fe-9d79-64695e882d2d",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -1730,7 +1732,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.274Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.644Z"),
     },
     connectionId: "<id>",
   });
@@ -1771,7 +1773,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "9b7d952c-a2ed-4965-a2b4-eadda89102d4",
+      id: "ccff92c4-b81a-44fe-9d79-64695e882d2d",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -1779,7 +1781,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.274Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.644Z"),
     },
     connectionId: "<id>",
   });
@@ -1833,20 +1835,20 @@ async function run() {
   const result = await unifiedTo.property.createPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.490Z"),
+      completedAt: new Date("2021-12-11T00:57:39.689Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c67509bf-7e7a-4bbb-91a1-f362acf97a78",
+      id: "396e7819-a052-4823-bfe6-577117300074",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.366Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.243Z"),
     },
     connectionId: "<id>",
   });
@@ -1877,20 +1879,20 @@ async function run() {
   const res = await propertyCreatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.490Z"),
+      completedAt: new Date("2021-12-11T00:57:39.689Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c67509bf-7e7a-4bbb-91a1-f362acf97a78",
+      id: "396e7819-a052-4823-bfe6-577117300074",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.366Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.243Z"),
     },
     connectionId: "<id>",
   });
@@ -2628,6 +2630,85 @@ run();
 ### Response
 
 **Promise\<[shared.PropertyProspect](../../sdk/models/shared/propertyprospect.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getPropertyRateplan
+
+Retrieves a single PropertyRateplan by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getPropertyRateplan" method="get" path="/property/{connection_id}/rateplan/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.property.getPropertyRateplan({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyGetPropertyRateplan } from "@unified-api/typescript-sdk/funcs/propertyGetPropertyRateplan.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyGetPropertyRateplan(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyGetPropertyRateplan failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetPropertyRateplanRequest](../../sdk/models/operations/getpropertyrateplanrequest.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyRateplan](../../sdk/models/shared/propertyrateplan.md)\>**
 
 ### Errors
 
@@ -3879,6 +3960,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listPropertyRateplans
+
+Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listPropertyRateplans" method="get" path="/property/{connection_id}/rateplan" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.property.listPropertyRateplans({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { propertyListPropertyRateplans } from "@unified-api/typescript-sdk/funcs/propertyListPropertyRateplans.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await propertyListPropertyRateplans(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("propertyListPropertyRateplans failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListPropertyRateplansRequest](../../sdk/models/operations/listpropertyrateplansrequest.md)                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.PropertyRateplan[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listPropertyReservations
 
 Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -4362,10 +4520,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "f39cd858-2854-4cce-bf95-9b3fe4953c51",
+      id: "d27851ab-5967-4969-8e18-c83983e615b2",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4398,10 +4556,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "f39cd858-2854-4cce-bf95-9b3fe4953c51",
+      id: "d27851ab-5967-4969-8e18-c83983e615b2",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4472,7 +4630,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "40eaa4c5-30ff-48fe-a3ad-b969d35f1db7",
+      id: "4a63be2f-1b20-4b00-892c-dde9d06ab818",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -4490,7 +4648,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.891Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.843Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -4539,7 +4697,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "40eaa4c5-30ff-48fe-a3ad-b969d35f1db7",
+      id: "4a63be2f-1b20-4b00-892c-dde9d06ab818",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -4557,7 +4715,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.891Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.843Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -4616,14 +4774,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "0edf56ef-f714-44ff-976b-e25c91110f39",
+      id: "17fc9167-774f-414c-aafa-c45e112f01aa",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.271Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.253Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4658,14 +4816,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "0edf56ef-f714-44ff-976b-e25c91110f39",
+      id: "17fc9167-774f-414c-aafa-c45e112f01aa",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.271Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.253Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4736,7 +4894,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "b8bf772b-c570-4b69-8543-620463e69489",
+      id: "839eb277-6172-44b5-8c9a-af1de0a5f672",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -4750,7 +4908,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.370Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.730Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4798,7 +4956,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "b8bf772b-c570-4b69-8543-620463e69489",
+      id: "839eb277-6172-44b5-8c9a-af1de0a5f672",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -4812,7 +4970,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.370Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.730Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4870,7 +5028,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "674c5eb8-9796-46ef-8095-81b668215e17",
+      id: "c708adba-82e0-4030-8827-13d3bbceeabc",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -4878,7 +5036,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.592Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.593Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4913,7 +5071,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "674c5eb8-9796-46ef-8095-81b668215e17",
+      id: "c708adba-82e0-4030-8827-13d3bbceeabc",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -4921,7 +5079,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.592Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.593Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5006,7 +5164,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "95c11633-96de-4559-bbda-c97b4254a7c7",
+      id: "46a7ac1e-58ae-4e9b-8402-ef212548c34c",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5023,7 +5181,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.779Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.569Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -5086,7 +5244,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "95c11633-96de-4559-bbda-c97b4254a7c7",
+      id: "46a7ac1e-58ae-4e9b-8402-ef212548c34c",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5103,7 +5261,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.779Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.569Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -5160,14 +5318,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "def00aad-dabc-4a7c-af68-f85c2e001a33",
+      id: "e822899e-cc9d-47fb-aa9b-da85e4a355b4",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.037Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.082Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5200,14 +5358,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "def00aad-dabc-4a7c-af68-f85c2e001a33",
+      id: "e822899e-cc9d-47fb-aa9b-da85e4a355b4",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.037Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.082Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5271,7 +5429,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "87c15be9-388a-48fe-96c7-8a92ec0ecdff",
+      id: "dd76e904-9938-4328-893a-2048e0fb6341",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -5284,7 +5442,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.356Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.106Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5325,7 +5483,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "87c15be9-388a-48fe-96c7-8a92ec0ecdff",
+      id: "dd76e904-9938-4328-893a-2048e0fb6341",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -5338,7 +5496,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.356Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.106Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5403,7 +5561,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "1f1cbc5e-db4a-4c9d-8fb2-4377d77ad3f5",
+      id: "d8d4c214-4e2b-4e8f-b0dc-198fdb486cba",
       lineItems: [
         {
           amount: 1980,
@@ -5440,7 +5598,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.863Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.472Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -5483,7 +5641,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "1f1cbc5e-db4a-4c9d-8fb2-4377d77ad3f5",
+      id: "d8d4c214-4e2b-4e8f-b0dc-198fdb486cba",
       lineItems: [
         {
           amount: 1980,
@@ -5520,7 +5678,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.863Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.472Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -5585,7 +5743,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "bee7dbed-1265-4b95-acb2-dfd47236ded5",
+      id: "23c0f57a-0368-4f67-af54-90d886db8a58",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -5599,7 +5757,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.818Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.097Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5640,7 +5798,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "bee7dbed-1265-4b95-acb2-dfd47236ded5",
+      id: "23c0f57a-0368-4f67-af54-90d886db8a58",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -5654,7 +5812,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.818Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.097Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5740,13 +5898,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "b4039c9a-93e6-40f8-8e38-26efb2412090",
+      id: "09175424-5ff8-41a4-ab58-290e28cb4339",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-17T16:56:47.868Z"),
+      updatedAt: new Date("2026-03-18T11:30:47.580Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5809,13 +5967,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "b4039c9a-93e6-40f8-8e38-26efb2412090",
+      id: "09175424-5ff8-41a4-ab58-290e28cb4339",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-17T16:56:47.868Z"),
+      updatedAt: new Date("2026-03-18T11:30:47.580Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5880,7 +6038,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8113a293-0413-425c-81d6-3c57fcd9f3d4",
+      id: "05daa756-3b7f-4a55-837e-a2c9ad71c720",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -5888,7 +6046,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.286Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.652Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5930,7 +6088,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8113a293-0413-425c-81d6-3c57fcd9f3d4",
+      id: "05daa756-3b7f-4a55-837e-a2c9ad71c720",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -5938,7 +6096,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.286Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.652Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5993,20 +6151,20 @@ async function run() {
   const result = await unifiedTo.property.patchPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.496Z"),
+      completedAt: new Date("2021-12-11T00:57:39.691Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "2be85350-dc29-4201-b207-8922e861b001",
+      id: "88473fb4-d874-4b26-82e8-b57222723bb3",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.369Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.244Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6038,20 +6196,20 @@ async function run() {
   const res = await propertyPatchPropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.496Z"),
+      completedAt: new Date("2021-12-11T00:57:39.691Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "2be85350-dc29-4201-b207-8922e861b001",
+      id: "88473fb4-d874-4b26-82e8-b57222723bb3",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.369Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.244Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7055,10 +7213,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "f39cd858-2854-4cce-bf95-9b3fe4953c51",
+      id: "d27851ab-5967-4969-8e18-c83983e615b2",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7091,10 +7249,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "f39cd858-2854-4cce-bf95-9b3fe4953c51",
+      id: "d27851ab-5967-4969-8e18-c83983e615b2",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T01:19:05.532Z"),
+      updatedAt: new Date("2021-09-15T01:25:36.291Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7165,7 +7323,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "40eaa4c5-30ff-48fe-a3ad-b969d35f1db7",
+      id: "4a63be2f-1b20-4b00-892c-dde9d06ab818",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -7183,7 +7341,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.891Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.843Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -7232,7 +7390,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "40eaa4c5-30ff-48fe-a3ad-b969d35f1db7",
+      id: "4a63be2f-1b20-4b00-892c-dde9d06ab818",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -7250,7 +7408,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-09-17T21:26:05.891Z"),
+      updatedAt: new Date("2026-09-18T18:34:11.843Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -7309,14 +7467,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "0edf56ef-f714-44ff-976b-e25c91110f39",
+      id: "17fc9167-774f-414c-aafa-c45e112f01aa",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.271Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.253Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7351,14 +7509,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "0edf56ef-f714-44ff-976b-e25c91110f39",
+      id: "17fc9167-774f-414c-aafa-c45e112f01aa",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-04T09:31:24.271Z"),
+      updatedAt: new Date("2021-08-04T14:22:47.253Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7429,7 +7587,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "b8bf772b-c570-4b69-8543-620463e69489",
+      id: "839eb277-6172-44b5-8c9a-af1de0a5f672",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -7443,7 +7601,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.370Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.730Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7491,7 +7649,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "b8bf772b-c570-4b69-8543-620463e69489",
+      id: "839eb277-6172-44b5-8c9a-af1de0a5f672",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -7505,7 +7663,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-07-27T21:03:45.370Z"),
+      updatedAt: new Date("2025-07-28T13:35:33.730Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7563,7 +7721,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "674c5eb8-9796-46ef-8095-81b668215e17",
+      id: "c708adba-82e0-4030-8827-13d3bbceeabc",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -7571,7 +7729,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.592Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.593Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7606,7 +7764,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "674c5eb8-9796-46ef-8095-81b668215e17",
+      id: "c708adba-82e0-4030-8827-13d3bbceeabc",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -7614,7 +7772,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-23T16:57:40.592Z"),
+      updatedAt: new Date("2024-01-23T20:51:06.593Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7699,7 +7857,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "95c11633-96de-4559-bbda-c97b4254a7c7",
+      id: "46a7ac1e-58ae-4e9b-8402-ef212548c34c",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -7716,7 +7874,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.779Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.569Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -7779,7 +7937,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "95c11633-96de-4559-bbda-c97b4254a7c7",
+      id: "46a7ac1e-58ae-4e9b-8402-ef212548c34c",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -7796,7 +7954,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-09T01:08:17.779Z"),
+      updatedAt: new Date("2026-10-09T23:00:10.569Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -7853,14 +8011,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "def00aad-dabc-4a7c-af68-f85c2e001a33",
+      id: "e822899e-cc9d-47fb-aa9b-da85e4a355b4",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.037Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.082Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7893,14 +8051,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "def00aad-dabc-4a7c-af68-f85c2e001a33",
+      id: "e822899e-cc9d-47fb-aa9b-da85e4a355b4",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-21T12:28:15.037Z"),
+      updatedAt: new Date("2021-12-21T15:13:26.082Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7964,7 +8122,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "87c15be9-388a-48fe-96c7-8a92ec0ecdff",
+      id: "dd76e904-9938-4328-893a-2048e0fb6341",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -7977,7 +8135,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.356Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.106Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8018,7 +8176,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "87c15be9-388a-48fe-96c7-8a92ec0ecdff",
+      id: "dd76e904-9938-4328-893a-2048e0fb6341",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -8031,7 +8189,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-10-28T02:11:22.356Z"),
+      updatedAt: new Date("2026-10-29T00:15:49.106Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8096,7 +8254,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "1f1cbc5e-db4a-4c9d-8fb2-4377d77ad3f5",
+      id: "d8d4c214-4e2b-4e8f-b0dc-198fdb486cba",
       lineItems: [
         {
           amount: 1980,
@@ -8133,7 +8291,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.863Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.472Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -8176,7 +8334,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "1f1cbc5e-db4a-4c9d-8fb2-4377d77ad3f5",
+      id: "d8d4c214-4e2b-4e8f-b0dc-198fdb486cba",
       lineItems: [
         {
           amount: 1980,
@@ -8213,7 +8371,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-19T20:36:06.863Z"),
+      updatedAt: new Date("2022-11-19T22:55:10.472Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -8278,7 +8436,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "bee7dbed-1265-4b95-acb2-dfd47236ded5",
+      id: "23c0f57a-0368-4f67-af54-90d886db8a58",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -8292,7 +8450,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.818Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.097Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8333,7 +8491,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "bee7dbed-1265-4b95-acb2-dfd47236ded5",
+      id: "23c0f57a-0368-4f67-af54-90d886db8a58",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -8347,7 +8505,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-27T20:33:24.818Z"),
+      updatedAt: new Date("2021-12-28T01:42:27.097Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8433,13 +8591,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "b4039c9a-93e6-40f8-8e38-26efb2412090",
+      id: "09175424-5ff8-41a4-ab58-290e28cb4339",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-17T16:56:47.868Z"),
+      updatedAt: new Date("2026-03-18T11:30:47.580Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8502,13 +8660,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "b4039c9a-93e6-40f8-8e38-26efb2412090",
+      id: "09175424-5ff8-41a4-ab58-290e28cb4339",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-17T16:56:47.868Z"),
+      updatedAt: new Date("2026-03-18T11:30:47.580Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8573,7 +8731,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8113a293-0413-425c-81d6-3c57fcd9f3d4",
+      id: "05daa756-3b7f-4a55-837e-a2c9ad71c720",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -8581,7 +8739,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.286Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.652Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8623,7 +8781,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8113a293-0413-425c-81d6-3c57fcd9f3d4",
+      id: "05daa756-3b7f-4a55-837e-a2c9ad71c720",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -8631,7 +8789,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-09T01:13:57.286Z"),
+      updatedAt: new Date("2026-04-09T20:25:50.652Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8686,20 +8844,20 @@ async function run() {
   const result = await unifiedTo.property.updatePropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.496Z"),
+      completedAt: new Date("2021-12-11T00:57:39.691Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "2be85350-dc29-4201-b207-8922e861b001",
+      id: "88473fb4-d874-4b26-82e8-b57222723bb3",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.369Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.244Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8731,20 +8889,20 @@ async function run() {
   const res = await propertyUpdatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-10T19:03:03.496Z"),
+      completedAt: new Date("2021-12-11T00:57:39.691Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "2be85350-dc29-4201-b207-8922e861b001",
+      id: "88473fb4-d874-4b26-82e8-b57222723bb3",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-27T00:35:07.369Z"),
+      updatedAt: new Date("2020-11-27T03:03:10.244Z"),
     },
     connectionId: "<id>",
     id: "<id>",

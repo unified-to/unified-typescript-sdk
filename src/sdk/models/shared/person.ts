@@ -7,40 +7,64 @@ import { remap as remap$ } from "../../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { PersonSource, PersonSource$inboundSchema } from "./personsource.js";
 
 export type Person = {
-  /**
-   * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-   */
-  createdAt?: Date | undefined;
+  hashes?: Array<string> | undefined;
   id?: string | undefined;
+  /**
+   * internal: version of the key this person was last written with; each hash also carries its own `v<version>:` prefix, for an emergency key rotation
+   */
+  keyVersion?: number | undefined;
+  /**
+   * internal: last time a record with these emails was seen in the workspace's data; drives the retention TTL (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  lastSeenAt?: Date | undefined;
+  /**
+   * internal: a merged-away person's hashes, parked here until the surviving person holds them (crash-safe merge)
+   */
+  mergingHashes?: Array<string> | undefined;
+  /**
+   * set when this person was merged into another; clients should follow new_id to the surviving record
+   */
   newId?: string | undefined;
+  /**
+   * ids of persons that were merged into this one; a stored id matching any of these refers to this person
+   */
   previousIds?: Array<string> | undefined;
   /**
-   * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   * internal: each hash with the connection whose record carried it, so deleting the connection deletes its data
    */
-  updatedAt?: Date | undefined;
+  sources?: Array<PersonSource> | undefined;
+  /**
+   * internal: the person's scope. The workspace whose records built it (unified_person), or the reserved GLOBAL_PERSON_SCOPE for the shared cross-workspace graph (unified_person_global). never returned by the API (reference to KmsSpace)
+   */
+  workspaceId?: string | undefined;
 };
 
 /** @internal */
 export const Person$inboundSchema: z.ZodType<Person, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      created_at: z.string().datetime({ offset: true }).transform(v =>
+      hashes: z.array(z.string()).optional(),
+      id: z.string().optional(),
+      key_version: z.number().optional(),
+      last_seen_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
       ).optional(),
-      id: z.string().optional(),
+      merging_hashes: z.array(z.string()).optional(),
       new_id: z.string().optional(),
       previous_ids: z.array(z.string()).optional(),
-      updated_at: z.string().datetime({ offset: true }).transform(v =>
-        new Date(v)
-      ).optional(),
+      sources: z.array(PersonSource$inboundSchema).optional(),
+      workspace_id: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
-        "created_at": "createdAt",
+        "key_version": "keyVersion",
+        "last_seen_at": "lastSeenAt",
+        "merging_hashes": "mergingHashes",
         "new_id": "newId",
         "previous_ids": "previousIds",
-        "updated_at": "updatedAt",
+        "workspace_id": "workspaceId",
       });
     })
   );

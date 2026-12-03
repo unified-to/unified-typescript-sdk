@@ -183,6 +183,7 @@ import { Qms } from "./qms.js";
 import { Query } from "./query.js";
 import { Quote } from "./quote.js";
 import { Rate } from "./rate.js";
+import { Rateplan } from "./rateplan.js";
 import { RecordT } from "./record.js";
 import { Recording } from "./recording.js";
 import { Refund } from "./refund.js";
@@ -1255,6 +1256,11 @@ export class UnifiedTo extends ClientSDK {
   private _prospect?: Prospect;
   get prospect(): Prospect {
     return (this._prospect ??= new Prospect(this._options));
+  }
+
+  private _rateplan?: Rateplan;
+  get rateplan(): Rateplan {
+    return (this._rateplan ??= new Rateplan(this._options));
   }
 
   private _resident?: Resident;

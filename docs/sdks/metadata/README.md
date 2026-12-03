@@ -33,17 +33,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "a6f40cbf-ea32-48a5-920a-bba278533bc9",
+      id: "752b2bd3-5786-42ef-8e05-a37477f9e747",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
 
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.634Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.991Z"),
     },
     connectionId: "<id>",
   });
@@ -75,17 +75,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "a6f40cbf-ea32-48a5-920a-bba278533bc9",
+      id: "752b2bd3-5786-42ef-8e05-a37477f9e747",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
   
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.634Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.991Z"),
     },
     connectionId: "<id>",
   });
@@ -373,17 +373,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "34ea28a2-c76f-4c5d-b2ec-ed574f22d5a0",
+      id: "0b4f2f70-249b-4d51-a7fe-35e0be716862",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
 
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.641Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.993Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -416,17 +416,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "34ea28a2-c76f-4c5d-b2ec-ed574f22d5a0",
+      id: "0b4f2f70-249b-4d51-a7fe-35e0be716862",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
   
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.641Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.993Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -561,17 +561,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "34ea28a2-c76f-4c5d-b2ec-ed574f22d5a0",
+      id: "0b4f2f70-249b-4d51-a7fe-35e0be716862",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
 
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.641Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.993Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -604,17 +604,17 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "34ea28a2-c76f-4c5d-b2ec-ed574f22d5a0",
+      id: "0b4f2f70-249b-4d51-a7fe-35e0be716862",
       isRequired: false,
       name: "tollo",
-      objectType: "property_unittype",
+      objectType: "property_guest",
       objects: {
   
       },
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-21T01:10:01.641Z"),
+      updatedAt: new Date("2025-04-21T17:13:36.993Z"),
     },
     connectionId: "<id>",
     id: "<id>",

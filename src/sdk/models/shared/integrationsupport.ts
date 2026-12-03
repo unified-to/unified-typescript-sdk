@@ -178,6 +178,8 @@ import {
   ListPropertyId$inboundSchema,
   ListQuery,
   ListQuery$inboundSchema,
+  ListRateplanId,
+  ListRateplanId$inboundSchema,
   ListRawFields,
   ListRawFields$inboundSchema,
   ListReference,
@@ -312,9 +314,14 @@ import {
   SearchTwitter$inboundSchema,
   VirtualWebhookAccountId,
   VirtualWebhookAccountId$inboundSchema,
-  VirtualWebhookAdId,
-  VirtualWebhookAdId$inboundSchema,
-} from "./virtualwebhookadid.js";
+} from "./virtualwebhookaccountid.js";
+
+export const VirtualWebhookAdId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookAdId = OpenEnum<typeof VirtualWebhookAdId>;
 
 export const VirtualWebhookApplicationId = {
   SupportedRequired: "supported-required",
@@ -1024,6 +1031,7 @@ export type IntegrationSupport = {
   listProjectId?: ListProjectId | undefined;
   listPropertyId?: ListPropertyId | undefined;
   listQuery?: ListQuery | undefined;
+  listRateplanId?: ListRateplanId | undefined;
   listRawFields?: ListRawFields | undefined;
   listReference?: ListReference | undefined;
   listRegionId?: ListRegionId | undefined;
@@ -1183,6 +1191,15 @@ export type IntegrationSupport = {
   virtualWebhookVisitorId?: VirtualWebhookVisitorId | undefined;
   webhookEvents?: PropertyIntegrationSupportWebhookEvents | undefined;
 };
+
+/** @internal */
+export const VirtualWebhookAdId$inboundSchema: z.ZodType<
+  VirtualWebhookAdId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookAdId)
+);
 
 /** @internal */
 export const VirtualWebhookApplicationId$inboundSchema: z.ZodType<
@@ -2012,6 +2029,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_project_id: ListProjectId$inboundSchema.optional(),
     list_property_id: ListPropertyId$inboundSchema.optional(),
     list_query: ListQuery$inboundSchema.optional(),
+    list_rateplan_id: ListRateplanId$inboundSchema.optional(),
     list_raw_fields: ListRawFields$inboundSchema.optional(),
     list_reference: ListReference$inboundSchema.optional(),
     list_region_id: ListRegionId$inboundSchema.optional(),
@@ -2300,6 +2318,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_project_id": "listProjectId",
       "list_property_id": "listPropertyId",
       "list_query": "listQuery",
+      "list_rateplan_id": "listRateplanId",
       "list_raw_fields": "listRawFields",
       "list_reference": "listReference",
       "list_region_id": "listRegionId",

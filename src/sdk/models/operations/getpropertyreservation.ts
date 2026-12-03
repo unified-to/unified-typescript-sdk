@@ -38,6 +38,7 @@ export const GetPropertyReservationQueryParamFields = {
   Notes: "notes",
   CancelledAt: "cancelled_at",
   WebUrl: "web_url",
+  RateplanIds: "rateplan_ids",
   Metadata: "metadata",
   Raw: "raw",
 } as const;

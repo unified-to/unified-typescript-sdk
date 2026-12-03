@@ -111,6 +111,7 @@ async function $do(
     "offset": payload.offset,
     "order": payload.order,
     "query": payload.query,
+    "rateplan_id": payload.rateplan_id,
     "raw": payload.raw,
     "sort": payload.sort,
     "start_gte": payload.start_gte,

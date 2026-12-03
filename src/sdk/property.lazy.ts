@@ -462,6 +462,26 @@ const propertyGetPropertyProspect =
       ),
     )) as typeof import("../funcs/propertyGetPropertyProspect.js").propertyGetPropertyProspect;
 
+let propertyGetPropertyRateplan$module:
+  | Promise<typeof import("../funcs/propertyGetPropertyRateplan.js")>
+  | undefined;
+const propertyGetPropertyRateplan =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyGetPropertyRateplan.js").propertyGetPropertyRateplan
+    >
+  ) =>
+    new APIPromise(
+      (propertyGetPropertyRateplan$module ??= import(
+        "../funcs/propertyGetPropertyRateplan.js"
+      ).catch((error: unknown) => {
+        propertyGetPropertyRateplan$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyGetPropertyRateplan(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyGetPropertyRateplan.js").propertyGetPropertyRateplan;
+
 let propertyGetPropertyReservation$module:
   | Promise<typeof import("../funcs/propertyGetPropertyReservation.js")>
   | undefined;
@@ -779,6 +799,26 @@ const propertyListPropertyProspects =
         module.propertyListPropertyProspects(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyListPropertyProspects.js").propertyListPropertyProspects;
+
+let propertyListPropertyRateplans$module:
+  | Promise<typeof import("../funcs/propertyListPropertyRateplans.js")>
+  | undefined;
+const propertyListPropertyRateplans =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/propertyListPropertyRateplans.js").propertyListPropertyRateplans
+    >
+  ) =>
+    new APIPromise(
+      (propertyListPropertyRateplans$module ??= import(
+        "../funcs/propertyListPropertyRateplans.js"
+      ).catch((error: unknown) => {
+        propertyListPropertyRateplans$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.propertyListPropertyRateplans(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/propertyListPropertyRateplans.js").propertyListPropertyRateplans;
 
 let propertyListPropertyReservations$module:
   | Promise<typeof import("../funcs/propertyListPropertyReservations.js")>
@@ -2053,6 +2093,23 @@ export class Property extends ClientSDK {
   }
 
   /**
+   * Retrieve a rateplan
+   *
+   * @remarks
+   * Retrieves a single PropertyRateplan by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getPropertyRateplan(
+    request: operations.GetPropertyRateplanRequest,
+    options?: RequestOptions,
+  ): Promise<shared.PropertyRateplan> {
+    return unwrapAsync(propertyGetPropertyRateplan(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a reservation
    *
    * @remarks
@@ -2318,6 +2375,23 @@ export class Property extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.PropertyProspect>> {
     return unwrapAsync(propertyListPropertyProspects(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all rateplans
+   *
+   * @remarks
+   * Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listPropertyRateplans(
+    request: operations.ListPropertyRateplansRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.PropertyRateplan>> {
+    return unwrapAsync(propertyListPropertyRateplans(
       this,
       request,
       options,
