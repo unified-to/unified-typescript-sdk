@@ -34,6 +34,11 @@ import {
   PropertyWorkspaceIntegrationPermissions$inboundSchema,
   PropertyWorkspaceIntegrationPermissions$outboundSchema,
 } from "./propertyworkspaceintegrationpermissions.js";
+import {
+  PropertyWorkspaceIntegrationReviewedPermissions,
+  PropertyWorkspaceIntegrationReviewedPermissions$inboundSchema,
+  PropertyWorkspaceIntegrationReviewedPermissions$outboundSchema,
+} from "./propertyworkspaceintegrationreviewedpermissions.js";
 
 /**
  * the authentication method to use for this workspace integration; when set, it overrides the default auth-method selection (e.g. force 'token' even when Unified OAUTH credentials exist)
@@ -83,6 +88,12 @@ export type WorkspaceIntegrationOutput = {
   permissions?: Array<PropertyWorkspaceIntegrationPermissions> | undefined;
   promptRegion?: boolean | undefined;
   refreshUrl?: string | undefined;
+  /**
+   * every permission the integration offered when `permissions` was last saved; permissions added since are new to this workspace
+   */
+  reviewedPermissions?:
+    | Array<PropertyWorkspaceIntegrationReviewedPermissions>
+    | undefined;
   /**
    * the ID of the SecretsManager object
    */
@@ -142,6 +153,12 @@ export type WorkspaceIntegration = {
   permissions?: Array<PropertyWorkspaceIntegrationPermissions> | undefined;
   promptRegion?: boolean | undefined;
   refreshUrl?: string | undefined;
+  /**
+   * every permission the integration offered when `permissions` was last saved; permissions added since are new to this workspace
+   */
+  reviewedPermissions?:
+    | Array<PropertyWorkspaceIntegrationReviewedPermissions>
+    | undefined;
   /**
    * the ID of the SecretsManager object
    */
@@ -207,6 +224,9 @@ export const WorkspaceIntegrationOutput$inboundSchema: z.ZodType<
       .optional(),
     prompt_region: z.boolean().optional(),
     refresh_url: z.string().optional(),
+    reviewed_permissions: z.array(
+      PropertyWorkspaceIntegrationReviewedPermissions$inboundSchema,
+    ).optional(),
     secretsmanager_id: z.string().optional(),
     secretsmanager_key: z.string().optional(),
     success_redirect: z.string().optional(),
@@ -229,6 +249,7 @@ export const WorkspaceIntegrationOutput$inboundSchema: z.ZodType<
       "overriden_scopes": "overridenScopes",
       "prompt_region": "promptRegion",
       "refresh_url": "refreshUrl",
+      "reviewed_permissions": "reviewedPermissions",
       "secretsmanager_id": "secretsmanagerId",
       "secretsmanager_key": "secretsmanagerKey",
       "success_redirect": "successRedirect",
@@ -270,6 +291,7 @@ export type WorkspaceIntegration$Outbound = {
   permissions?: Array<string> | undefined;
   prompt_region?: boolean | undefined;
   refresh_url?: string | undefined;
+  reviewed_permissions?: Array<string> | undefined;
   secretsmanager_id?: string | undefined;
   secretsmanager_key?: string | undefined;
   success_redirect?: string | undefined;
@@ -305,6 +327,9 @@ export const WorkspaceIntegration$outboundSchema: z.ZodType<
       .optional(),
     promptRegion: z.boolean().optional(),
     refreshUrl: z.string().optional(),
+    reviewedPermissions: z.array(
+      PropertyWorkspaceIntegrationReviewedPermissions$outboundSchema,
+    ).optional(),
     secretsmanagerId: z.string().optional(),
     secretsmanagerKey: z.string().optional(),
     successRedirect: z.string().optional(),
@@ -325,6 +350,7 @@ export const WorkspaceIntegration$outboundSchema: z.ZodType<
       overridenScopes: "overriden_scopes",
       promptRegion: "prompt_region",
       refreshUrl: "refresh_url",
+      reviewedPermissions: "reviewed_permissions",
       secretsmanagerId: "secretsmanager_id",
       secretsmanagerKey: "secretsmanager_key",
       successRedirect: "success_redirect",

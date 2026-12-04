@@ -25,6 +25,10 @@ import {
   PropertyWorkspaceIntegrationPatchPermissions,
   PropertyWorkspaceIntegrationPatchPermissions$outboundSchema,
 } from "./propertyworkspaceintegrationpatchpermissions.js";
+import {
+  PropertyWorkspaceIntegrationPatchReviewedPermissions,
+  PropertyWorkspaceIntegrationPatchReviewedPermissions$outboundSchema,
+} from "./propertyworkspaceintegrationpatchreviewedpermissions.js";
 
 /**
  * the authentication method to use for this workspace integration; when set, it overrides the default auth-method selection (e.g. force 'token' even when Unified OAUTH credentials exist)
@@ -79,6 +83,12 @@ export type WorkspaceIntegrationPatch = {
   promptRegion?: boolean | undefined;
   refreshUrl?: string | undefined;
   /**
+   * every permission the integration offered when `permissions` was last saved; permissions added since are new to this workspace
+   */
+  reviewedPermissions?:
+    | Array<PropertyWorkspaceIntegrationPatchReviewedPermissions>
+    | undefined;
+  /**
    * the ID of the SecretsManager object
    */
   secretsmanagerId?: string | undefined;
@@ -131,6 +141,7 @@ export type WorkspaceIntegrationPatch$Outbound = {
   permissions?: Array<string> | undefined;
   prompt_region?: boolean | undefined;
   refresh_url?: string | undefined;
+  reviewed_permissions?: Array<string> | undefined;
   secretsmanager_id?: string | undefined;
   secretsmanager_key?: string | undefined;
   success_redirect?: string | undefined;
@@ -169,6 +180,9 @@ export const WorkspaceIntegrationPatch$outboundSchema: z.ZodType<
     ).optional(),
     promptRegion: z.boolean().optional(),
     refreshUrl: z.string().optional(),
+    reviewedPermissions: z.array(
+      PropertyWorkspaceIntegrationPatchReviewedPermissions$outboundSchema,
+    ).optional(),
     secretsmanagerId: z.string().optional(),
     secretsmanagerKey: z.string().optional(),
     successRedirect: z.string().optional(),
@@ -189,6 +203,7 @@ export const WorkspaceIntegrationPatch$outboundSchema: z.ZodType<
       overridenScopes: "overriden_scopes",
       promptRegion: "prompt_region",
       refreshUrl: "refresh_url",
+      reviewedPermissions: "reviewed_permissions",
       secretsmanagerId: "secretsmanager_id",
       secretsmanagerKey: "secretsmanager_key",
       successRedirect: "success_redirect",
