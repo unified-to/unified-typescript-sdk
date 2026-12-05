@@ -57,11 +57,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "d963f335-1caa-4bca-ab2e-da4b849d774a",
+      id: "c15957d3-dbf1-475d-97f5-042d84f40ad6",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.421Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.047Z"),
     },
     connectionId: "<id>",
   });
@@ -93,11 +93,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "d963f335-1caa-4bca-ab2e-da4b849d774a",
+      id: "c15957d3-dbf1-475d-97f5-042d84f40ad6",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.421Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.047Z"),
     },
     connectionId: "<id>",
   });
@@ -158,7 +158,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "435d4da8-ac35-4199-b268-1930fa70e271",
+      id: "ac939fab-0bcf-4710-90ab-bb7e207c3a19",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -199,7 +199,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "435d4da8-ac35-4199-b268-1930fa70e271",
+      id: "ac939fab-0bcf-4710-90ab-bb7e207c3a19",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -257,7 +257,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "e0fdd1a2-0d67-4c5c-bbfc-05f10aa6b7ff",
+      id: "f1a17dd1-e484-4a95-9cba-9459a0bd42fe",
       metadata: [
         {
           extraData: {
@@ -272,7 +272,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.274Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.647Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -305,7 +305,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "e0fdd1a2-0d67-4c5c-bbfc-05f10aa6b7ff",
+      id: "f1a17dd1-e484-4a95-9cba-9459a0bd42fe",
       metadata: [
         {
           extraData: {
@@ -320,7 +320,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.274Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.647Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -376,10 +376,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62d0352e-7fba-496c-b7ba-34acfc873db1",
+      id: "d9bc390c-1799-4b60-8d8d-da8a56b702ee",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.221Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.203Z"),
     },
     connectionId: "<id>",
   });
@@ -411,10 +411,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62d0352e-7fba-496c-b7ba-34acfc873db1",
+      id: "d9bc390c-1799-4b60-8d8d-da8a56b702ee",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.221Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.203Z"),
     },
     connectionId: "<id>",
   });
@@ -696,10 +696,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.createGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.184Z"),
+      completedAt: new Date("2025-11-07T07:41:28.776Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "86769e16-6d61-4283-aeef-0d6267d2086b",
+      id: "eb847c12-65b5-4211-8902-0de9baf6e460",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -714,12 +714,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.400Z"),
+      startedAt: new Date("2024-06-17T05:49:46.570Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.745Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.473Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -750,10 +750,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiCreateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.184Z"),
+      completedAt: new Date("2025-11-07T07:41:28.776Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "86769e16-6d61-4283-aeef-0d6267d2086b",
+      id: "eb847c12-65b5-4211-8902-0de9baf6e460",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -768,12 +768,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.400Z"),
+      startedAt: new Date("2024-06-17T05:49:46.570Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.745Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.473Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -1765,11 +1765,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "11012daa-b00b-456d-a894-7a1f8ffe50a1",
+      id: "61b858f1-d34a-4271-8e12-19727d638759",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.423Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1802,11 +1802,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "11012daa-b00b-456d-a894-7a1f8ffe50a1",
+      id: "61b858f1-d34a-4271-8e12-19727d638759",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.423Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1862,7 +1862,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "648b1d2b-c0a7-4319-9cdd-3cb30a2bc182",
+      id: "a08a1a32-1260-43f4-bb3f-1a4af33ac343",
       metadata: [
         {
           extraData: {
@@ -1877,7 +1877,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.276Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.648Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -1911,7 +1911,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "648b1d2b-c0a7-4319-9cdd-3cb30a2bc182",
+      id: "a08a1a32-1260-43f4-bb3f-1a4af33ac343",
       metadata: [
         {
           extraData: {
@@ -1926,7 +1926,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.276Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.648Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -1983,10 +1983,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62b1b367-a127-4394-b42b-ee0aad67808b",
+      id: "fbc28b27-0d13-448c-b11d-b018916d2257",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.222Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.204Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2019,10 +2019,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62b1b367-a127-4394-b42b-ee0aad67808b",
+      id: "fbc28b27-0d13-448c-b11d-b018916d2257",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.222Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.204Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2076,10 +2076,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.patchGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.189Z"),
+      completedAt: new Date("2025-11-07T07:41:28.783Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "3834e300-938e-42ad-817e-d5bbcc71903b",
+      id: "05534677-576c-44ed-a85d-0584ca5944f2",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2094,12 +2094,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.404Z"),
+      startedAt: new Date("2024-06-17T05:49:46.575Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.747Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.476Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2131,10 +2131,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiPatchGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.189Z"),
+      completedAt: new Date("2025-11-07T07:41:28.783Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "3834e300-938e-42ad-817e-d5bbcc71903b",
+      id: "05534677-576c-44ed-a85d-0584ca5944f2",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2149,12 +2149,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.404Z"),
+      startedAt: new Date("2024-06-17T05:49:46.575Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.747Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.476Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2606,11 +2606,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "11012daa-b00b-456d-a894-7a1f8ffe50a1",
+      id: "61b858f1-d34a-4271-8e12-19727d638759",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.423Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2643,11 +2643,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "11012daa-b00b-456d-a894-7a1f8ffe50a1",
+      id: "61b858f1-d34a-4271-8e12-19727d638759",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-20T18:02:58.423Z"),
+      updatedAt: new Date("2025-11-21T14:14:38.050Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2703,7 +2703,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "648b1d2b-c0a7-4319-9cdd-3cb30a2bc182",
+      id: "a08a1a32-1260-43f4-bb3f-1a4af33ac343",
       metadata: [
         {
           extraData: {
@@ -2718,7 +2718,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.276Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.648Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2752,7 +2752,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "648b1d2b-c0a7-4319-9cdd-3cb30a2bc182",
+      id: "a08a1a32-1260-43f4-bb3f-1a4af33ac343",
       metadata: [
         {
           extraData: {
@@ -2767,7 +2767,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-09T03:42:20.276Z"),
+      updatedAt: new Date("2023-05-09T11:04:53.648Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2824,10 +2824,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62b1b367-a127-4394-b42b-ee0aad67808b",
+      id: "fbc28b27-0d13-448c-b11d-b018916d2257",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.222Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.204Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2860,10 +2860,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "62b1b367-a127-4394-b42b-ee0aad67808b",
+      id: "fbc28b27-0d13-448c-b11d-b018916d2257",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-11T22:51:18.222Z"),
+      updatedAt: new Date("2023-02-12T08:02:19.204Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2917,10 +2917,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.updateGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.189Z"),
+      completedAt: new Date("2025-11-07T07:41:28.783Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "3834e300-938e-42ad-817e-d5bbcc71903b",
+      id: "05534677-576c-44ed-a85d-0584ca5944f2",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2935,12 +2935,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.404Z"),
+      startedAt: new Date("2024-06-17T05:49:46.575Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.747Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.476Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2972,10 +2972,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiUpdateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-06T11:33:07.189Z"),
+      completedAt: new Date("2025-11-07T07:41:28.783Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "3834e300-938e-42ad-817e-d5bbcc71903b",
+      id: "05534677-576c-44ed-a85d-0584ca5944f2",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2990,12 +2990,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-16T15:15:21.404Z"),
+      startedAt: new Date("2024-06-17T05:49:46.575Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-15T10:53:52.747Z"),
+      updatedAt: new Date("2023-03-15T20:26:21.476Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",

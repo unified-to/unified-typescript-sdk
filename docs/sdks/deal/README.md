@@ -31,19 +31,19 @@ async function run() {
   const result = await unifiedTo.deal.createCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.292Z"),
-      closingAt: new Date("2025-09-29T07:21:13.413Z"),
+      closedAt: new Date("2024-03-19T17:56:38.471Z"),
+      closingAt: new Date("2025-09-29T23:21:49.019Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "c6c58618-d8d0-4d46-ad58-986099bc236e",
+      id: "de8c1124-1cd9-45a0-959c-750a2f9d9a6a",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9e6533d6-ae47-44c5-aa88-801db4f2977c",
+          id: "2a34df1a-764f-4f8b-ac5b-f668104dcf8b",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -56,7 +56,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.470Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.124Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -88,19 +88,19 @@ async function run() {
   const res = await crmCreateCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.292Z"),
-      closingAt: new Date("2025-09-29T07:21:13.413Z"),
+      closedAt: new Date("2024-03-19T17:56:38.471Z"),
+      closingAt: new Date("2025-09-29T23:21:49.019Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "c6c58618-d8d0-4d46-ad58-986099bc236e",
+      id: "de8c1124-1cd9-45a0-959c-750a2f9d9a6a",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9e6533d6-ae47-44c5-aa88-801db4f2977c",
+          id: "2a34df1a-764f-4f8b-ac5b-f668104dcf8b",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -113,7 +113,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.470Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.124Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -324,19 +324,19 @@ async function run() {
   const result = await unifiedTo.deal.patchCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.294Z"),
-      closingAt: new Date("2025-09-29T07:21:13.420Z"),
+      closedAt: new Date("2024-03-19T17:56:38.473Z"),
+      closingAt: new Date("2025-09-29T23:21:49.025Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "5c3a48ed-9c1b-4868-ac9d-228968e4f1e0",
+      id: "cc772b1b-5bcd-4b39-b630-0b065fab3c30",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d6334f6b-6d19-4136-8a5d-2322fe40a79b",
+          id: "f60d0125-dbc0-4e18-b6d9-1c3bb3471d4f",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -349,7 +349,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.474Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.128Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -382,19 +382,19 @@ async function run() {
   const res = await crmPatchCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.294Z"),
-      closingAt: new Date("2025-09-29T07:21:13.420Z"),
+      closedAt: new Date("2024-03-19T17:56:38.473Z"),
+      closingAt: new Date("2025-09-29T23:21:49.025Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "5c3a48ed-9c1b-4868-ac9d-228968e4f1e0",
+      id: "cc772b1b-5bcd-4b39-b630-0b065fab3c30",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d6334f6b-6d19-4136-8a5d-2322fe40a79b",
+          id: "f60d0125-dbc0-4e18-b6d9-1c3bb3471d4f",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -407,7 +407,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.474Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.128Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -542,19 +542,19 @@ async function run() {
   const result = await unifiedTo.deal.updateCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.294Z"),
-      closingAt: new Date("2025-09-29T07:21:13.420Z"),
+      closedAt: new Date("2024-03-19T17:56:38.473Z"),
+      closingAt: new Date("2025-09-29T23:21:49.025Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "5c3a48ed-9c1b-4868-ac9d-228968e4f1e0",
+      id: "cc772b1b-5bcd-4b39-b630-0b065fab3c30",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d6334f6b-6d19-4136-8a5d-2322fe40a79b",
+          id: "f60d0125-dbc0-4e18-b6d9-1c3bb3471d4f",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -567,7 +567,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.474Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.128Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -600,19 +600,19 @@ async function run() {
   const res = await crmUpdateCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-19T12:52:24.294Z"),
-      closingAt: new Date("2025-09-29T07:21:13.420Z"),
+      closedAt: new Date("2024-03-19T17:56:38.473Z"),
+      closingAt: new Date("2025-09-29T23:21:49.025Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "5c3a48ed-9c1b-4868-ac9d-228968e4f1e0",
+      id: "cc772b1b-5bcd-4b39-b630-0b065fab3c30",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d6334f6b-6d19-4136-8a5d-2322fe40a79b",
+          id: "f60d0125-dbc0-4e18-b6d9-1c3bb3471d4f",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -625,7 +625,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-10-28T20:36:22.474Z"),
+      updatedAt: new Date("2024-10-29T06:02:56.128Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
