@@ -38,7 +38,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "2d785f40-8c34-474b-9b3b-00d821715bab",
+      id: "7f5e400a-a489-4821-b4bf-371772ee82da",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -51,7 +51,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T07:55:56.471Z"),
+      updatedAt: new Date("2023-08-18T07:59:48.014Z"),
     },
     connectionId: "<id>",
   });

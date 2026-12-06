@@ -29,13 +29,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "fa9b8093-4c37-4a17-af32-f4a7448e0d67",
+      id: "99fcb0b0-4522-40fe-9af8-605534e6ebeb",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-15T19:23:50.776Z"),
-          id: "6f914007-d39e-4420-9cef-cbb9f24fc736",
+          createdAt: new Date("2025-05-15T19:33:43.459Z"),
+          id: "d8aa4e08-74ca-4b34-8547-58cf7f1fa4e0",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -43,8 +43,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-06T14:37:23.400Z"),
-          id: "80350417-efa4-4d55-bf22-fbc391bb5114",
+          createdAt: new Date("2026-06-06T14:50:52.193Z"),
+          id: "7dbe5ff7-d3dd-4132-a0bf-ff27743e2eaf",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -52,7 +52,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-06T14:37:23.400Z"),
+      updatedAt: new Date("2026-06-06T14:50:52.193Z"),
     },
     connectionId: "<id>",
   });
@@ -84,13 +84,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "fa9b8093-4c37-4a17-af32-f4a7448e0d67",
+      id: "99fcb0b0-4522-40fe-9af8-605534e6ebeb",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-15T19:23:50.776Z"),
-          id: "6f914007-d39e-4420-9cef-cbb9f24fc736",
+          createdAt: new Date("2025-05-15T19:33:43.459Z"),
+          id: "d8aa4e08-74ca-4b34-8547-58cf7f1fa4e0",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -98,8 +98,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-06T14:37:23.400Z"),
-          id: "80350417-efa4-4d55-bf22-fbc391bb5114",
+          createdAt: new Date("2026-06-06T14:50:52.193Z"),
+          id: "7dbe5ff7-d3dd-4132-a0bf-ff27743e2eaf",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -107,7 +107,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-06T14:37:23.400Z"),
+      updatedAt: new Date("2026-06-06T14:50:52.193Z"),
     },
     connectionId: "<id>",
   });

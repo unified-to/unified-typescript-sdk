@@ -29,15 +29,15 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.createUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.433Z"),
+      answerAt: new Date("2025-06-09T02:35:42.763Z"),
       contacts: [],
-      conversationIdentifier: "be4650a9-99a2-4ee7-bb0c-db62649ad7af",
+      conversationIdentifier: "927f9edf-26ec-4a62-8bb1-1ec9093f01e0",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.171Z"),
-      id: "be4650a9-99a2-4ee7-bb0c-db62649ad7af",
+      endAt: new Date("2024-06-13T06:18:52.845Z"),
+      id: "927f9edf-26ec-4a62-8bb1-1ec9093f01e0",
       isPrivate: false,
       metadata: [
         {
@@ -45,20 +45,20 @@ async function run() {
 
           },
           format: "PRICE",
-          id: "da6ba761-794a-453e-8287-6b6a886f3d0f",
+          id: "a2b96d56-e69b-4426-b24e-40ec5b5c5115",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.966Z"),
+      startAt: new Date("2023-12-25T19:38:34.187Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.300Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -89,15 +89,15 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucCreateUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.433Z"),
+      answerAt: new Date("2025-06-09T02:35:42.763Z"),
       contacts: [],
-      conversationIdentifier: "be4650a9-99a2-4ee7-bb0c-db62649ad7af",
+      conversationIdentifier: "927f9edf-26ec-4a62-8bb1-1ec9093f01e0",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.171Z"),
-      id: "be4650a9-99a2-4ee7-bb0c-db62649ad7af",
+      endAt: new Date("2024-06-13T06:18:52.845Z"),
+      id: "927f9edf-26ec-4a62-8bb1-1ec9093f01e0",
       isPrivate: false,
       metadata: [
         {
@@ -105,20 +105,20 @@ async function run() {
   
           },
           format: "PRICE",
-          id: "da6ba761-794a-453e-8287-6b6a886f3d0f",
+          id: "a2b96d56-e69b-4426-b24e-40ec5b5c5115",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.966Z"),
+      startAt: new Date("2023-12-25T19:38:34.187Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.300Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -328,15 +328,15 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.patchUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.441Z"),
+      answerAt: new Date("2025-06-09T02:35:42.769Z"),
       contacts: [],
-      conversationIdentifier: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      conversationIdentifier: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.175Z"),
-      id: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      endAt: new Date("2024-06-13T06:18:52.848Z"),
+      id: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       isPrivate: false,
       metadata: [
         {
@@ -344,20 +344,20 @@ async function run() {
 
           },
           format: "PRICE",
-          id: "a3cb1470-aa31-4e20-8b38-8070dbddb7da",
+          id: "f62a1679-aebf-4650-ae4c-e587471236f6",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.968Z"),
+      startAt: new Date("2023-12-25T19:38:34.189Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.301Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -389,15 +389,15 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucPatchUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.441Z"),
+      answerAt: new Date("2025-06-09T02:35:42.769Z"),
       contacts: [],
-      conversationIdentifier: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      conversationIdentifier: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.175Z"),
-      id: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      endAt: new Date("2024-06-13T06:18:52.848Z"),
+      id: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       isPrivate: false,
       metadata: [
         {
@@ -405,20 +405,20 @@ async function run() {
   
           },
           format: "PRICE",
-          id: "a3cb1470-aa31-4e20-8b38-8070dbddb7da",
+          id: "f62a1679-aebf-4650-ae4c-e587471236f6",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.968Z"),
+      startAt: new Date("2023-12-25T19:38:34.189Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.301Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -473,15 +473,15 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.updateUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.441Z"),
+      answerAt: new Date("2025-06-09T02:35:42.769Z"),
       contacts: [],
-      conversationIdentifier: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      conversationIdentifier: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.175Z"),
-      id: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      endAt: new Date("2024-06-13T06:18:52.848Z"),
+      id: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       isPrivate: false,
       metadata: [
         {
@@ -489,20 +489,20 @@ async function run() {
 
           },
           format: "PRICE",
-          id: "a3cb1470-aa31-4e20-8b38-8070dbddb7da",
+          id: "f62a1679-aebf-4650-ae4c-e587471236f6",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.968Z"),
+      startAt: new Date("2023-12-25T19:38:34.189Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.301Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -534,15 +534,15 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucUpdateUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-09T02:26:46.441Z"),
+      answerAt: new Date("2025-06-09T02:35:42.769Z"),
       contacts: [],
-      conversationIdentifier: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      conversationIdentifier: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-13T06:14:05.175Z"),
-      id: "442f2369-90f7-45fa-8af0-3485cde4ec75",
+      endAt: new Date("2024-06-13T06:18:52.848Z"),
+      id: "8ab08258-0642-4cd1-9aa0-275f276873dd",
       isPrivate: false,
       metadata: [
         {
@@ -550,20 +550,20 @@ async function run() {
   
           },
           format: "PRICE",
-          id: "a3cb1470-aa31-4e20-8b38-8070dbddb7da",
+          id: "f62a1679-aebf-4650-ae4c-e587471236f6",
           namespace: "custom",
           slug: "custom_field",
           value: "voluptatem",
         },
       ],
-      startAt: new Date("2023-12-25T19:35:43.968Z"),
+      startAt: new Date("2023-12-25T19:38:34.189Z"),
       status: "IN_PROGRESS",
       telephone: {
         telephone: "(507) 787-3877",
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-06T23:12:50.301Z"),
+      updatedAt: new Date("2023-08-06T23:14:03.463Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
