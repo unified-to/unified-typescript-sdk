@@ -348,6 +348,26 @@ const patientGetHealthcarePatient =
       ),
     )) as typeof import("../funcs/patientGetHealthcarePatient.js").patientGetHealthcarePatient;
 
+let patientGetHealthcarePatientRecord$module:
+  | Promise<typeof import("../funcs/patientGetHealthcarePatientRecord.js")>
+  | undefined;
+const patientGetHealthcarePatientRecord =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/patientGetHealthcarePatientRecord.js").patientGetHealthcarePatientRecord
+    >
+  ) =>
+    new APIPromise(
+      (patientGetHealthcarePatientRecord$module ??= import(
+        "../funcs/patientGetHealthcarePatientRecord.js"
+      ).catch((error: unknown) => {
+        patientGetHealthcarePatientRecord$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.patientGetHealthcarePatientRecord(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/patientGetHealthcarePatientRecord.js").patientGetHealthcarePatientRecord;
+
 let practitionerGetHealthcarePractitioner$module:
   | Promise<typeof import("../funcs/practitionerGetHealthcarePractitioner.js")>
   | undefined;
@@ -1156,6 +1176,23 @@ export class Healthcare extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.HealthcarePatient> {
     return unwrapAsync(patientGetHealthcarePatient(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a patient's record
+   *
+   * @remarks
+   * Returns the patient and their encounters, conditions, allergies, medications, observations, immunizations, documents, procedures, reports, care plans, goals, coverages and appointments in one response. Each object type is read with its own list endpoint (`patient_id` filter), which is billed and logged as a separate API call; this endpoint adds no call of its own. Each object type is read up to 500 items, in at most 10 pages. An object type that the integration doesn't support, that the connection may not read, that was cut off or that failed is listed in `issues` instead of failing the request. `updated_gte`, `start_gte` and `end_lt` only filter the object types whose integration supports that filter on its list endpoint; the other object types are returned unfiltered.
+   */
+  async getHealthcarePatientRecord(
+    request: operations.GetHealthcarePatientRecordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.HealthcarePatientRecord> {
+    return unwrapAsync(patientGetHealthcarePatientRecord(
       this,
       request,
       options,

@@ -11,5 +11,5 @@ let value: ListSocialPostsQueryParamFields = "metadata";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "profile_id" | "parent_id" | "title" | "body" | "status" | "type" | "media" | "url" | "language" | "scheduled_at" | "call_to_action" | "metrics" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "profile_id" | "parent_id" | "title" | "body" | "status" | "type" | "media" | "url" | "language" | "scheduled_at" | "call_to_action" | "metrics" | "platform" | "published_at" | "error_message" | "first_comment" | "visibility" | "is_ai_generated" | "metadata" | "raw"
 ```

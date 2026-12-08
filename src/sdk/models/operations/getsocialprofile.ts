@@ -25,6 +25,7 @@ export const GetSocialProfileQueryParamFields = {
   IsVerified: "is_verified",
   IsPrivate: "is_private",
   Metrics: "metrics",
+  Platform: "platform",
   Metadata: "metadata",
   Raw: "raw",
 } as const;

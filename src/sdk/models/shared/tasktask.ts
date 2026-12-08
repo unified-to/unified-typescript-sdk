@@ -59,6 +59,10 @@ export type TaskTask = {
    */
   name?: string | undefined;
   notes?: string | undefined;
+  /**
+   * The integration's original status, e.g. a custom workflow status
+   */
+  originalStatus?: string | undefined;
   parentId?: string | undefined;
   priority?: string | undefined;
   /**
@@ -130,6 +134,7 @@ export const TaskTask$inboundSchema: z.ZodType<
     metadata: z.array(TaskMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),
+    original_status: z.string().optional(),
     parent_id: z.string().optional(),
     priority: z.string().optional(),
     progress: z.number().optional(),
@@ -159,6 +164,7 @@ export const TaskTask$inboundSchema: z.ZodType<
       "follower_user_ids": "followerUserIds",
       "group_ids": "groupIds",
       "has_children": "hasChildren",
+      "original_status": "originalStatus",
       "parent_id": "parentId",
       "project_id": "projectId",
       "start_at": "startAt",
@@ -185,6 +191,7 @@ export type TaskTask$Outbound = {
   metadata?: Array<TaskMetadata$Outbound> | undefined;
   name?: string | undefined;
   notes?: string | undefined;
+  original_status?: string | undefined;
   parent_id?: string | undefined;
   priority?: string | undefined;
   progress?: number | undefined;
@@ -222,6 +229,7 @@ export const TaskTask$outboundSchema: z.ZodType<
     metadata: z.array(TaskMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),
+    originalStatus: z.string().optional(),
     parentId: z.string().optional(),
     priority: z.string().optional(),
     progress: z.number().optional(),
@@ -248,6 +256,7 @@ export const TaskTask$outboundSchema: z.ZodType<
       followerUserIds: "follower_user_ids",
       groupIds: "group_ids",
       hasChildren: "has_children",
+      originalStatus: "original_status",
       parentId: "parent_id",
       projectId: "project_id",
       startAt: "start_at",

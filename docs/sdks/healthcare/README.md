@@ -21,6 +21,7 @@
 * [getHealthcareMedication](#gethealthcaremedication) - Retrieve a medication
 * [getHealthcareObservation](#gethealthcareobservation) - Retrieve an observation
 * [getHealthcarePatient](#gethealthcarepatient) - Retrieve a patient
+* [getHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient's record
 * [getHealthcarePractitioner](#gethealthcarepractitioner) - Retrieve a practitioner
 * [getHealthcareProcedure](#gethealthcareprocedure) - Retrieve a procedure
 * [getHealthcareReport](#gethealthcarereport) - Retrieve a report
@@ -70,7 +71,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "8fc57b35-2f08-405a-8c63-9d3ab0dde442",
+      id: "ba3e8175-ab0d-4b1a-b934-d7b4f2475f0f",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -86,7 +87,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.075Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.139Z"),
     },
     connectionId: "<id>",
   });
@@ -119,7 +120,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "8fc57b35-2f08-405a-8c63-9d3ab0dde442",
+      id: "ba3e8175-ab0d-4b1a-b934-d7b4f2475f0f",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -135,7 +136,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.075Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.139Z"),
     },
     connectionId: "<id>",
   });
@@ -199,13 +200,15 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "99c0692e-766c-4a91-8bcd-a7d010067482",
+      id: "04bd3400-1152-40eb-8d1e-f0134db03be8",
+      isAiGenerated: false,
+      isDraft: false,
       metadata: [],
       mimeType: "application/pdf",
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-15T17:54:19.112Z"),
+      updatedAt: new Date("2025-01-17T01:51:29.259Z"),
     },
     connectionId: "<id>",
   });
@@ -246,13 +249,15 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "99c0692e-766c-4a91-8bcd-a7d010067482",
+      id: "04bd3400-1152-40eb-8d1e-f0134db03be8",
+      isAiGenerated: false,
+      isDraft: false,
       metadata: [],
       mimeType: "application/pdf",
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-15T17:54:19.112Z"),
+      updatedAt: new Date("2025-01-17T01:51:29.259Z"),
     },
     connectionId: "<id>",
   });
@@ -337,15 +342,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "298dd8b0-f82c-4fd1-a217-b03714efb01b",
+      id: "bdc05e63-7efa-4af4-afbd-d38dd56712dc",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-08T15:24:19.558Z"),
+      issuedAt: new Date("2025-06-10T12:31:25.703Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-13T19:57:31.205Z"),
+      observedAt: new Date("2025-02-15T11:24:51.092Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-01T13:14:21.970Z"),
+      updatedAt: new Date("2026-05-04T02:28:55.759Z"),
     },
     connectionId: "<id>",
   });
@@ -407,15 +412,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "298dd8b0-f82c-4fd1-a217-b03714efb01b",
+      id: "bdc05e63-7efa-4af4-afbd-d38dd56712dc",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-08T15:24:19.558Z"),
+      issuedAt: new Date("2025-06-10T12:31:25.703Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-13T19:57:31.205Z"),
+      observedAt: new Date("2025-02-15T11:24:51.092Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-01T13:14:21.970Z"),
+      updatedAt: new Date("2026-05-04T02:28:55.759Z"),
     },
     connectionId: "<id>",
   });
@@ -475,7 +480,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -498,7 +503,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "31dc40ca-13dd-4e48-be10-5d7978771e6f",
+      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
       identifiers: [
         {
           type: "MRN",
@@ -518,7 +523,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.332Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
     },
     connectionId: "<id>",
   });
@@ -555,7 +560,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -578,7 +583,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "31dc40ca-13dd-4e48-be10-5d7978771e6f",
+      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
       identifiers: [
         {
           type: "MRN",
@@ -598,7 +603,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.332Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
     },
     connectionId: "<id>",
   });
@@ -1652,6 +1657,85 @@ run();
 ### Response
 
 **Promise\<[shared.HealthcarePatient](../../sdk/models/shared/healthcarepatient.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getHealthcarePatientRecord
+
+Returns the patient and their encounters, conditions, allergies, medications, observations, immunizations, documents, procedures, reports, care plans, goals, coverages and appointments in one response. Each object type is read with its own list endpoint (`patient_id` filter), which is billed and logged as a separate API call; this endpoint adds no call of its own. Each object type is read up to 500 items, in at most 10 pages. An object type that the integration doesn't support, that the connection may not read, that was cut off or that failed is listed in `issues` instead of failing the request. `updated_gte`, `start_gte` and `end_lt` only filter the object types whose integration supports that filter on its list endpoint; the other object types are returned unfiltered.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getHealthcarePatientRecord" method="get" path="/healthcare/{connection_id}/patient/{id}/record" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.healthcare.getHealthcarePatientRecord({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { patientGetHealthcarePatientRecord } from "@unified-api/typescript-sdk/funcs/patientGetHealthcarePatientRecord.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await patientGetHealthcarePatientRecord(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("patientGetHealthcarePatientRecord failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetHealthcarePatientRecordRequest](../../sdk/models/operations/gethealthcarepatientrecordrequest.md)                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.HealthcarePatientRecord](../../sdk/models/shared/healthcarepatientrecord.md)\>**
 
 ### Errors
 
@@ -3306,7 +3390,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "07547c76-0ad9-4cfb-9c38-e6dca63e08eb",
+      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3322,7 +3406,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.085Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3356,7 +3440,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "07547c76-0ad9-4cfb-9c38-e6dca63e08eb",
+      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3372,7 +3456,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.085Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3433,7 +3517,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -3456,7 +3540,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "2ea8298e-f504-4612-b9e1-5f0b0c75718b",
+      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
       identifiers: [
         {
           type: "MRN",
@@ -3476,7 +3560,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.345Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3514,7 +3598,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -3537,7 +3621,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "2ea8298e-f504-4612-b9e1-5f0b0c75718b",
+      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
       identifiers: [
         {
           type: "MRN",
@@ -3557,7 +3641,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.345Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3693,7 +3777,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "07547c76-0ad9-4cfb-9c38-e6dca63e08eb",
+      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3709,7 +3793,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.085Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3743,7 +3827,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "07547c76-0ad9-4cfb-9c38-e6dca63e08eb",
+      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3759,7 +3843,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-05T05:09:08.085Z"),
+      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3820,7 +3904,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -3843,7 +3927,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "2ea8298e-f504-4612-b9e1-5f0b0c75718b",
+      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
       identifiers: [
         {
           type: "MRN",
@@ -3863,7 +3947,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.345Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3901,7 +3985,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-03",
+      birthdate: "1942-01-06",
       contacts: [
         {
           emails: [],
@@ -3924,7 +4008,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "2ea8298e-f504-4612-b9e1-5f0b0c75718b",
+      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
       identifiers: [
         {
           type: "MRN",
@@ -3944,7 +4028,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-04T01:57:10.345Z"),
+      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
     },
     connectionId: "<id>",
     id: "<id>",

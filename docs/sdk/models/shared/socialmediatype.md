@@ -15,5 +15,5 @@ let value: SocialMediaType = "OTHER";
 ## Values
 
 ```typescript
-"PHOTO" | "VIDEO" | "GIF" | "OTHER" | Unrecognized<string>
+"PHOTO" | "VIDEO" | "GIF" | "DOCUMENT" | "OTHER" | Unrecognized<string>
 ```

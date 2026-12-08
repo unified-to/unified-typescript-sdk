@@ -23,6 +23,12 @@ export const ListSocialPostsQueryParamFields = {
   ScheduledAt: "scheduled_at",
   CallToAction: "call_to_action",
   Metrics: "metrics",
+  Platform: "platform",
+  PublishedAt: "published_at",
+  ErrorMessage: "error_message",
+  FirstComment: "first_comment",
+  Visibility: "visibility",
+  IsAiGenerated: "is_ai_generated",
   Metadata: "metadata",
   Raw: "raw",
 } as const;
@@ -35,6 +41,10 @@ export type ListSocialPostsRequest = {
    * ID of the connection
    */
   connectionId: string;
+  /**
+   * Posts published (or scheduled to publish) before this time (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  endLt?: string | undefined;
   /**
    * Fields to return
    */
@@ -56,6 +66,12 @@ export type ListSocialPostsRequest = {
   raw?: string | undefined;
   sort?: string | undefined;
   /**
+   * Posts published (or scheduled to publish) at or after this time (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  startGte?: string | undefined;
+  status?: string | undefined;
+  type?: string | undefined;
+  /**
    * Return only results whose updated date is equal or greater to this value (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedGte?: string | undefined;
@@ -71,6 +87,7 @@ export const ListSocialPostsQueryParamFields$outboundSchema: z.ZodNativeEnum<
 /** @internal */
 export type ListSocialPostsRequest$Outbound = {
   connection_id: string;
+  end_lt?: string | undefined;
   fields?: Array<string> | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
@@ -79,6 +96,9 @@ export type ListSocialPostsRequest$Outbound = {
   query?: string | undefined;
   raw?: string | undefined;
   sort?: string | undefined;
+  start_gte?: string | undefined;
+  status?: string | undefined;
+  type?: string | undefined;
   updated_gte?: string | undefined;
 };
 
@@ -90,6 +110,7 @@ export const ListSocialPostsRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     connectionId: z.string(),
+    endLt: z.string().optional(),
     fields: z.array(ListSocialPostsQueryParamFields$outboundSchema).optional(),
     limit: z.number().optional(),
     offset: z.number().optional(),
@@ -98,11 +119,16 @@ export const ListSocialPostsRequest$outboundSchema: z.ZodType<
     query: z.string().optional(),
     raw: z.string().optional(),
     sort: z.string().optional(),
+    startGte: z.string().optional(),
+    status: z.string().optional(),
+    type: z.string().optional(),
     updatedGte: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       connectionId: "connection_id",
+      endLt: "end_lt",
       profileId: "profile_id",
+      startGte: "start_gte",
       updatedGte: "updated_gte",
     });
   })

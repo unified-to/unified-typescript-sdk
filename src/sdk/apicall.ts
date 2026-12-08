@@ -4,6 +4,7 @@
 
 import { unifiedGetUnifiedApicall } from "../funcs/unifiedGetUnifiedApicall.js";
 import { unifiedListUnifiedApicalls } from "../funcs/unifiedListUnifiedApicalls.js";
+import { unifiedListUnifiedApicallusages } from "../funcs/unifiedListUnifiedApicallusages.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
 import * as shared from "./models/shared/index.js";
@@ -32,6 +33,23 @@ export class Apicall extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.ApiCall>> {
     return unwrapAsync(unifiedListUnifiedApicalls(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+   *
+   * @remarks
+   * Counts the API calls of your workspace between two dates, for one environment or for every environment the API key can access. Use it to see, or bill for, the usage of each environment. Dates are counted as whole UTC days, and the response shows the days used (gte and lte). The range is limited to 92 days.
+   */
+  async listUnifiedApicallusages(
+    request: operations.ListUnifiedApicallusagesRequest,
+    options?: RequestOptions,
+  ): Promise<shared.ApiCallUsage> {
+    return unwrapAsync(unifiedListUnifiedApicallusages(
       this,
       request,
       options,

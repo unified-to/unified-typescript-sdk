@@ -21,6 +21,8 @@ export const CreateSocialCommentQueryParamFields = {
   Content: "content",
   Url: "url",
   IsHidden: "is_hidden",
+  IsDeleted: "is_deleted",
+  IsFromProfile: "is_from_profile",
   Metrics: "metrics",
   Raw: "raw",
 } as const;

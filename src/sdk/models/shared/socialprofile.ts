@@ -5,6 +5,8 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -19,6 +21,32 @@ import {
   SocialMetadata,
   SocialMetadata$inboundSchema,
 } from "./socialmetadata.js";
+
+/**
+ * The social network the profile belongs to
+ */
+export const SocialProfilePlatform = {
+  Bluesky: "BLUESKY",
+  Facebook: "FACEBOOK",
+  GoogleBusiness: "GOOGLE_BUSINESS",
+  Instagram: "INSTAGRAM",
+  Linkedin: "LINKEDIN",
+  Mastodon: "MASTODON",
+  Pinterest: "PINTEREST",
+  Reddit: "REDDIT",
+  Snapchat: "SNAPCHAT",
+  Telegram: "TELEGRAM",
+  Threads: "THREADS",
+  Tiktok: "TIKTOK",
+  Tumblr: "TUMBLR",
+  Twitter: "TWITTER",
+  Youtube: "YOUTUBE",
+  Other: "OTHER",
+} as const;
+/**
+ * The social network the profile belongs to
+ */
+export type SocialProfilePlatform = OpenEnum<typeof SocialProfilePlatform>;
 
 export type SocialProfile = {
   /**
@@ -75,6 +103,10 @@ export type SocialProfile = {
    */
   phone?: string | undefined;
   /**
+   * The social network the profile belongs to
+   */
+  platform?: SocialProfilePlatform | undefined;
+  /**
    * Raw data from integration
    */
   raw?: { [k: string]: any } | undefined;
@@ -95,6 +127,15 @@ export type SocialProfile = {
    */
   websiteUrl?: string | undefined;
 };
+
+/** @internal */
+export const SocialProfilePlatform$inboundSchema: z.ZodType<
+  SocialProfilePlatform,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SocialProfilePlatform)
+);
 
 /** @internal */
 export const SocialProfile$inboundSchema: z.ZodType<
@@ -119,6 +160,7 @@ export const SocialProfile$inboundSchema: z.ZodType<
     name: z.string().optional(),
     parent_id: z.string().optional(),
     phone: z.string().optional(),
+    platform: SocialProfilePlatform$inboundSchema.optional(),
     raw: z.record(z.any()).optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)

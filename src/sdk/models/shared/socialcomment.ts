@@ -44,6 +44,14 @@ export type SocialComment = {
    */
   id?: string | undefined;
   /**
+   * True if the comment was deleted but is still reported by the network
+   */
+  isDeleted?: boolean | undefined;
+  /**
+   * True if the connected social profile wrote the comment
+   */
+  isFromProfile?: boolean | undefined;
+  /**
    * True if the comment is hidden or held for moderation
    */
   isHidden?: boolean | undefined;
@@ -86,6 +94,8 @@ export const SocialComment$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    is_deleted: z.boolean().optional(),
+    is_from_profile: z.boolean().optional(),
     is_hidden: z.boolean().optional(),
     metrics: PropertySocialCommentMetrics$inboundSchema.optional(),
     parent_id: z.string().optional(),
@@ -102,6 +112,8 @@ export const SocialComment$inboundSchema: z.ZodType<
       "author_name": "authorName",
       "author_username": "authorUsername",
       "created_at": "createdAt",
+      "is_deleted": "isDeleted",
+      "is_from_profile": "isFromProfile",
       "is_hidden": "isHidden",
       "parent_id": "parentId",
       "post_id": "postId",
@@ -118,6 +130,8 @@ export type SocialComment$Outbound = {
   content?: string | undefined;
   created_at?: string | undefined;
   id?: string | undefined;
+  is_deleted?: boolean | undefined;
+  is_from_profile?: boolean | undefined;
   is_hidden?: boolean | undefined;
   metrics?: PropertySocialCommentMetrics$Outbound | undefined;
   parent_id?: string | undefined;
@@ -141,6 +155,8 @@ export const SocialComment$outboundSchema: z.ZodType<
     content: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    isDeleted: z.boolean().optional(),
+    isFromProfile: z.boolean().optional(),
     isHidden: z.boolean().optional(),
     metrics: PropertySocialCommentMetrics$outboundSchema.optional(),
     parentId: z.string().optional(),
@@ -155,6 +171,8 @@ export const SocialComment$outboundSchema: z.ZodType<
       authorName: "author_name",
       authorUsername: "author_username",
       createdAt: "created_at",
+      isDeleted: "is_deleted",
+      isFromProfile: "is_from_profile",
       isHidden: "is_hidden",
       parentId: "parent_id",
       postId: "post_id",

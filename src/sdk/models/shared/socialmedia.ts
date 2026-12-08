@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
@@ -16,6 +17,7 @@ export const SocialMediaType = {
   Photo: "PHOTO",
   Video: "VIDEO",
   Gif: "GIF",
+  Document: "DOCUMENT",
   Other: "OTHER",
 } as const;
 /**
@@ -40,6 +42,10 @@ export type SocialMedia = {
    * Ordering of the media within the post; 1 is the first
    */
   position?: number | undefined;
+  /**
+   * Thumbnail or cover image URL for video media
+   */
+  thumbnailUrl?: string | undefined;
   /**
    * Type of media
    */
@@ -80,9 +86,14 @@ export const SocialMedia$inboundSchema: z.ZodType<
     height: z.number().optional(),
     id: z.string().optional(),
     position: z.number().optional(),
+    thumbnail_url: z.string().optional(),
     type: SocialMediaType$inboundSchema.optional(),
     url: z.string(),
     width: z.number().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "thumbnail_url": "thumbnailUrl",
+    });
   })
 );
 /** @internal */
@@ -91,6 +102,7 @@ export type SocialMedia$Outbound = {
   height?: number | undefined;
   id?: string | undefined;
   position?: number | undefined;
+  thumbnail_url?: string | undefined;
   type?: string | undefined;
   url: string;
   width?: number | undefined;
@@ -107,9 +119,14 @@ export const SocialMedia$outboundSchema: z.ZodType<
     height: z.number().optional(),
     id: z.string().optional(),
     position: z.number().optional(),
+    thumbnailUrl: z.string().optional(),
     type: SocialMediaType$outboundSchema.optional(),
     url: z.string(),
     width: z.number().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      thumbnailUrl: "thumbnail_url",
+    });
   })
 );
 

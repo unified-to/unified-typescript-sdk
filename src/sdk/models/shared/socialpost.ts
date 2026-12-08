@@ -35,6 +35,32 @@ import {
 } from "./socialmetadata.js";
 
 /**
+ * The social network the post is published on
+ */
+export const Platform = {
+  Bluesky: "BLUESKY",
+  Facebook: "FACEBOOK",
+  GoogleBusiness: "GOOGLE_BUSINESS",
+  Instagram: "INSTAGRAM",
+  Linkedin: "LINKEDIN",
+  Mastodon: "MASTODON",
+  Pinterest: "PINTEREST",
+  Reddit: "REDDIT",
+  Snapchat: "SNAPCHAT",
+  Telegram: "TELEGRAM",
+  Threads: "THREADS",
+  Tiktok: "TIKTOK",
+  Tumblr: "TUMBLR",
+  Twitter: "TWITTER",
+  Youtube: "YOUTUBE",
+  Other: "OTHER",
+} as const;
+/**
+ * The social network the post is published on
+ */
+export type Platform = OpenEnum<typeof Platform>;
+
+/**
  * Publication status of the post
  */
 export const SocialPostStatus = {
@@ -44,6 +70,7 @@ export const SocialPostStatus = {
   Rejected: "REJECTED",
   Processing: "PROCESSING",
   Deleted: "DELETED",
+  Failed: "FAILED",
   Other: "OTHER",
 } as const;
 /**
@@ -63,12 +90,30 @@ export const SocialPostType = {
   Offer: "OFFER",
   Alert: "ALERT",
   Story: "STORY",
+  Reel: "REEL",
+  Short: "SHORT",
+  Carousel: "CAROUSEL",
   Other: "OTHER",
 } as const;
 /**
  * The kind of post
  */
 export type SocialPostType = OpenEnum<typeof SocialPostType>;
+
+/**
+ * Who can see the post
+ */
+export const SocialPostVisibility = {
+  Public: "PUBLIC",
+  Unlisted: "UNLISTED",
+  Private: "PRIVATE",
+  Followers: "FOLLOWERS",
+  Other: "OTHER",
+} as const;
+/**
+ * Who can see the post
+ */
+export type SocialPostVisibility = OpenEnum<typeof SocialPostVisibility>;
 
 export type SocialPost = {
   /**
@@ -84,9 +129,21 @@ export type SocialPost = {
    */
   createdAt?: Date | undefined;
   /**
+   * Why publishing failed, when status is FAILED
+   */
+  errorMessage?: string | undefined;
+  /**
+   * Comment the network posts on the post right after publishing
+   */
+  firstComment?: string | undefined;
+  /**
    * Unique identifier for the post
    */
   id?: string | undefined;
+  /**
+   * Whether the post is labelled as AI-generated content
+   */
+  isAiGenerated?: boolean | undefined;
   /**
    * Language code of the post content
    */
@@ -105,9 +162,17 @@ export type SocialPost = {
    */
   parentId?: string | undefined;
   /**
+   * The social network the post is published on
+   */
+  platform?: Platform | undefined;
+  /**
    * The social profile (page/handle/listing) that owns this post
    */
   profileId?: string | undefined;
+  /**
+   * When the post was published on the network (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  publishedAt?: Date | undefined;
   /**
    * Raw data from integration
    */
@@ -136,7 +201,24 @@ export type SocialPost = {
    * Public permalink to the post
    */
   url?: string | undefined;
+  /**
+   * Who can see the post
+   */
+  visibility?: SocialPostVisibility | undefined;
 };
+
+/** @internal */
+export const Platform$inboundSchema: z.ZodType<
+  Platform,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Platform));
+/** @internal */
+export const Platform$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  Platform
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Platform));
 
 /** @internal */
 export const SocialPostStatus$inboundSchema: z.ZodType<
@@ -169,6 +251,23 @@ export const SocialPostType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(SocialPostType));
 
 /** @internal */
+export const SocialPostVisibility$inboundSchema: z.ZodType<
+  SocialPostVisibility,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SocialPostVisibility)
+);
+/** @internal */
+export const SocialPostVisibility$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  SocialPostVisibility
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(SocialPostVisibility)
+);
+
+/** @internal */
 export const SocialPost$inboundSchema: z.ZodType<
   SocialPost,
   z.ZodTypeDef,
@@ -180,13 +279,20 @@ export const SocialPost$inboundSchema: z.ZodType<
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    error_message: z.string().optional(),
+    first_comment: z.string().optional(),
     id: z.string().optional(),
+    is_ai_generated: z.boolean().optional(),
     language: z.string().optional(),
     media: z.array(SocialMedia$inboundSchema).optional(),
     metadata: z.array(SocialMetadata$inboundSchema).optional(),
     metrics: PropertySocialPostMetrics$inboundSchema.optional(),
     parent_id: z.string().optional(),
+    platform: Platform$inboundSchema.optional(),
     profile_id: z.string().optional(),
+    published_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     raw: z.record(z.any()).optional(),
     scheduled_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -198,12 +304,17 @@ export const SocialPost$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     url: z.string().optional(),
+    visibility: SocialPostVisibility$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "call_to_action": "callToAction",
       "created_at": "createdAt",
+      "error_message": "errorMessage",
+      "first_comment": "firstComment",
+      "is_ai_generated": "isAiGenerated",
       "parent_id": "parentId",
       "profile_id": "profileId",
+      "published_at": "publishedAt",
       "scheduled_at": "scheduledAt",
       "updated_at": "updatedAt",
     });
@@ -214,13 +325,18 @@ export type SocialPost$Outbound = {
   body?: string | undefined;
   call_to_action?: PropertySocialPostCallToAction$Outbound | undefined;
   created_at?: string | undefined;
+  error_message?: string | undefined;
+  first_comment?: string | undefined;
   id?: string | undefined;
+  is_ai_generated?: boolean | undefined;
   language?: string | undefined;
   media?: Array<SocialMedia$Outbound> | undefined;
   metadata?: Array<SocialMetadata$Outbound> | undefined;
   metrics?: PropertySocialPostMetrics$Outbound | undefined;
   parent_id?: string | undefined;
+  platform?: string | undefined;
   profile_id?: string | undefined;
+  published_at?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   scheduled_at?: string | undefined;
   status?: string | undefined;
@@ -228,6 +344,7 @@ export type SocialPost$Outbound = {
   type?: string | undefined;
   updated_at?: string | undefined;
   url?: string | undefined;
+  visibility?: string | undefined;
 };
 
 /** @internal */
@@ -240,13 +357,18 @@ export const SocialPost$outboundSchema: z.ZodType<
     body: z.string().optional(),
     callToAction: PropertySocialPostCallToAction$outboundSchema.optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
+    errorMessage: z.string().optional(),
+    firstComment: z.string().optional(),
     id: z.string().optional(),
+    isAiGenerated: z.boolean().optional(),
     language: z.string().optional(),
     media: z.array(SocialMedia$outboundSchema).optional(),
     metadata: z.array(SocialMetadata$outboundSchema).optional(),
     metrics: PropertySocialPostMetrics$outboundSchema.optional(),
     parentId: z.string().optional(),
+    platform: Platform$outboundSchema.optional(),
     profileId: z.string().optional(),
+    publishedAt: z.date().transform(v => v.toISOString()).optional(),
     raw: z.record(z.any()).optional(),
     scheduledAt: z.date().transform(v => v.toISOString()).optional(),
     status: SocialPostStatus$outboundSchema.optional(),
@@ -254,12 +376,17 @@ export const SocialPost$outboundSchema: z.ZodType<
     type: SocialPostType$outboundSchema.optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
     url: z.string().optional(),
+    visibility: SocialPostVisibility$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       callToAction: "call_to_action",
       createdAt: "created_at",
+      errorMessage: "error_message",
+      firstComment: "first_comment",
+      isAiGenerated: "is_ai_generated",
       parentId: "parent_id",
       profileId: "profile_id",
+      publishedAt: "published_at",
       scheduledAt: "scheduled_at",
       updatedAt: "updated_at",
     });

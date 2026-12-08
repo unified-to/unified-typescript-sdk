@@ -59,6 +59,10 @@ export type UcCallInstruction = {
    * DIAL: caller ID on the dialed leg (defaults to the call's user_phone)
    */
   userPhone?: string | undefined;
+  /**
+   * SAY: integration voice name (e.g. Polly.Joanna, Mariana), passed to the integration as-is
+   */
+  voice?: string | undefined;
 };
 
 /** @internal */
@@ -94,6 +98,7 @@ export const UcCallInstruction$inboundSchema: z.ZodType<
     timeout_seconds: z.number().optional(),
     type: UcCallInstructionType$inboundSchema,
     user_phone: z.string().optional(),
+    voice: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "audio_url": "audioUrl",
@@ -114,6 +119,7 @@ export type UcCallInstruction$Outbound = {
   timeout_seconds?: number | undefined;
   type: string;
   user_phone?: string | undefined;
+  voice?: string | undefined;
 };
 
 /** @internal */
@@ -132,6 +138,7 @@ export const UcCallInstruction$outboundSchema: z.ZodType<
     timeoutSeconds: z.number().optional(),
     type: UcCallInstructionType$outboundSchema,
     userPhone: z.string().optional(),
+    voice: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       audioUrl: "audio_url",

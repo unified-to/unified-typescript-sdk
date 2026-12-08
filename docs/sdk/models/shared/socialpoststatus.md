@@ -7,7 +7,7 @@ Publication status of the post
 ```typescript
 import { SocialPostStatus } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: SocialPostStatus = "DELETED";
+let value: SocialPostStatus = "FAILED";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: SocialPostStatus = "DELETED";
 ## Values
 
 ```typescript
-"DRAFT" | "SCHEDULED" | "PUBLISHED" | "REJECTED" | "PROCESSING" | "DELETED" | "OTHER" | Unrecognized<string>
+"DRAFT" | "SCHEDULED" | "PUBLISHED" | "REJECTED" | "PROCESSING" | "DELETED" | "FAILED" | "OTHER" | Unrecognized<string>
 ```

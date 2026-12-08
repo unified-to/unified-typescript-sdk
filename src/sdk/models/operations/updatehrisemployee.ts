@@ -59,6 +59,8 @@ export const UpdateHrisEmployeeQueryParamFields = {
   LeaveStartAt: "leave_start_at",
   LeaveEndAt: "leave_end_at",
   EmploymentStatusReason: "employment_status_reason",
+  IsI9Verified: "is_i9_verified",
+  I9VerifiedAt: "i9_verified_at",
   Raw: "raw",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;

@@ -26,6 +26,7 @@ export const ListTicketingTicketsQueryParamFields = {
   AttachmentIds: "attachment_ids",
   DueAt: "due_at",
   Metadata: "metadata",
+  OriginalStatus: "original_status",
   Raw: "raw",
 } as const;
 export type ListTicketingTicketsQueryParamFields = ClosedEnum<

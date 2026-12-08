@@ -25,6 +25,9 @@ export const ListHealthcareDocumentsQueryParamFields = {
   AuthoredAt: "authored_at",
   Metadata: "metadata",
   Raw: "raw",
+  IsDraft: "is_draft",
+  IsAiGenerated: "is_ai_generated",
+  Text: "text",
 } as const;
 export type ListHealthcareDocumentsQueryParamFields = ClosedEnum<
   typeof ListHealthcareDocumentsQueryParamFields

@@ -46,6 +46,26 @@ const unifiedListUnifiedApicalls =
       ),
     )) as typeof import("../funcs/unifiedListUnifiedApicalls.js").unifiedListUnifiedApicalls;
 
+let unifiedListUnifiedApicallusages$module:
+  | Promise<typeof import("../funcs/unifiedListUnifiedApicallusages.js")>
+  | undefined;
+const unifiedListUnifiedApicallusages =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedListUnifiedApicallusages.js").unifiedListUnifiedApicallusages
+    >
+  ) =>
+    new APIPromise(
+      (unifiedListUnifiedApicallusages$module ??= import(
+        "../funcs/unifiedListUnifiedApicallusages.js"
+      ).catch((error: unknown) => {
+        unifiedListUnifiedApicallusages$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedListUnifiedApicallusages(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedListUnifiedApicallusages.js").unifiedListUnifiedApicallusages;
+
 export class Apicall extends ClientSDK {
   /**
    * Retrieve specific API Call by its ID
@@ -69,6 +89,23 @@ export class Apicall extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.ApiCall>> {
     return unwrapAsync(unifiedListUnifiedApicalls(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+   *
+   * @remarks
+   * Counts the API calls of your workspace between two dates, for one environment or for every environment the API key can access. Use it to see, or bill for, the usage of each environment. Dates are counted as whole UTC days, and the response shows the days used (gte and lte). The range is limited to 92 days.
+   */
+  async listUnifiedApicallusages(
+    request: operations.ListUnifiedApicallusagesRequest,
+    options?: RequestOptions,
+  ): Promise<shared.ApiCallUsage> {
+    return unwrapAsync(unifiedListUnifiedApicallusages(
       this,
       request,
       options,

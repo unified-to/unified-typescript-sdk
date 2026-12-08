@@ -208,11 +208,19 @@ export type HrisEmployee = {
    * The employee's start date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   hiredAt?: Date | undefined;
+  /**
+   * when the employee's US Form I-9 was verified (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  i9VerifiedAt?: Date | undefined;
   id?: string | undefined;
   /**
    * This link expires after 1 hour.
    */
   imageUrl?: string | undefined;
+  /**
+   * whether the employee's US Form I-9 (employment eligibility) has been verified
+   */
+  isI9Verified?: boolean | undefined;
   /**
    * the hris_job (position) this employee holds; their primary job when they hold more than one
    */
@@ -434,8 +442,12 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     has_mfa: z.boolean().optional(),
     hired_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    i9_verified_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     id: z.string().optional(),
     image_url: z.string().optional(),
+    is_i9_verified: z.boolean().optional(),
     job_id: z.string().optional(),
     language_locale: z.string().optional(),
     last_name: z.string().optional(),
@@ -495,7 +507,9 @@ export const HrisEmployee$inboundSchema: z.ZodType<
       "flsa_status": "flsaStatus",
       "has_mfa": "hasMfa",
       "hired_at": "hiredAt",
+      "i9_verified_at": "i9VerifiedAt",
       "image_url": "imageUrl",
+      "is_i9_verified": "isI9Verified",
       "job_id": "jobId",
       "language_locale": "languageLocale",
       "last_name": "lastName",
@@ -541,8 +555,10 @@ export type HrisEmployee$Outbound = {
   groups?: Array<HrisGroup$Outbound> | undefined;
   has_mfa?: boolean | undefined;
   hired_at?: string | undefined;
+  i9_verified_at?: string | undefined;
   id?: string | undefined;
   image_url?: string | undefined;
+  is_i9_verified?: boolean | undefined;
   job_id?: string | undefined;
   language_locale?: string | undefined;
   last_name?: string | undefined;
@@ -603,8 +619,10 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     groups: z.array(HrisGroup$outboundSchema).optional(),
     hasMfa: z.boolean().optional(),
     hiredAt: z.date().transform(v => v.toISOString()).optional(),
+    i9VerifiedAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     imageUrl: z.string().optional(),
+    isI9Verified: z.boolean().optional(),
     jobId: z.string().optional(),
     languageLocale: z.string().optional(),
     lastName: z.string().optional(),
@@ -650,7 +668,9 @@ export const HrisEmployee$outboundSchema: z.ZodType<
       flsaStatus: "flsa_status",
       hasMfa: "has_mfa",
       hiredAt: "hired_at",
+      i9VerifiedAt: "i9_verified_at",
       imageUrl: "image_url",
+      isI9Verified: "is_i9_verified",
       jobId: "job_id",
       languageLocale: "language_locale",
       lastName: "last_name",

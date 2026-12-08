@@ -7,7 +7,7 @@ The kind of post
 ```typescript
 import { SocialPostType } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: SocialPostType = "OFFER";
+let value: SocialPostType = "STORY";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: SocialPostType = "OFFER";
 ## Values
 
 ```typescript
-"POST" | "REPLY" | "REPOST" | "QUOTE" | "EVENT" | "OFFER" | "ALERT" | "STORY" | "OTHER" | Unrecognized<string>
+"POST" | "REPLY" | "REPOST" | "QUOTE" | "EVENT" | "OFFER" | "ALERT" | "STORY" | "REEL" | "SHORT" | "CAROUSEL" | "OTHER" | Unrecognized<string>
 ```

@@ -93,6 +93,14 @@ export type HealthcareDocument = {
    */
   id?: string | undefined;
   /**
+   * Whether the document was written by an AI or automated system rather than a person
+   */
+  isAiGenerated?: boolean | undefined;
+  /**
+   * Whether the document is an unsigned draft awaiting clinician review and sign-off (e.g. FHIR docStatus preliminary)
+   */
+  isDraft?: boolean | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -120,6 +128,10 @@ export type HealthcareDocument = {
    * Status of the document
    */
   status?: HealthcareDocumentStatus | undefined;
+  /**
+   * Plain-text content of the document; on create, may be sent instead of document_data where text notes are accepted
+   */
+  text?: string | undefined;
   /**
    * Unified, normalized kind of clinical document (OTHER when unmappable)
    */
@@ -183,6 +195,8 @@ export const HealthcareDocument$inboundSchema: z.ZodType<
     encounter_id: z.string().optional(),
     filename: z.string().optional(),
     id: z.string().optional(),
+    is_ai_generated: z.boolean().optional(),
+    is_draft: z.boolean().optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
@@ -190,6 +204,7 @@ export const HealthcareDocument$inboundSchema: z.ZodType<
     practitioner_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
     status: HealthcareDocumentStatus$inboundSchema.optional(),
+    text: z.string().optional(),
     type: HealthcareDocumentType$inboundSchema.optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -201,6 +216,8 @@ export const HealthcareDocument$inboundSchema: z.ZodType<
       "document_data": "documentData",
       "document_url": "documentUrl",
       "encounter_id": "encounterId",
+      "is_ai_generated": "isAiGenerated",
+      "is_draft": "isDraft",
       "mime_type": "mimeType",
       "patient_id": "patientId",
       "practitioner_id": "practitionerId",
@@ -218,6 +235,8 @@ export type HealthcareDocument$Outbound = {
   encounter_id?: string | undefined;
   filename?: string | undefined;
   id?: string | undefined;
+  is_ai_generated?: boolean | undefined;
+  is_draft?: boolean | undefined;
   metadata?: Array<HealthcareMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
@@ -225,6 +244,7 @@ export type HealthcareDocument$Outbound = {
   practitioner_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   status?: string | undefined;
+  text?: string | undefined;
   type?: string | undefined;
   updated_at?: string | undefined;
 };
@@ -244,6 +264,8 @@ export const HealthcareDocument$outboundSchema: z.ZodType<
     encounterId: z.string().optional(),
     filename: z.string().optional(),
     id: z.string().optional(),
+    isAiGenerated: z.boolean().optional(),
+    isDraft: z.boolean().optional(),
     metadata: z.array(HealthcareMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),
@@ -251,6 +273,7 @@ export const HealthcareDocument$outboundSchema: z.ZodType<
     practitionerId: z.string().optional(),
     raw: z.record(z.any()).optional(),
     status: HealthcareDocumentStatus$outboundSchema.optional(),
+    text: z.string().optional(),
     type: HealthcareDocumentType$outboundSchema.optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
   }).transform((v) => {
@@ -260,6 +283,8 @@ export const HealthcareDocument$outboundSchema: z.ZodType<
       documentData: "document_data",
       documentUrl: "document_url",
       encounterId: "encounter_id",
+      isAiGenerated: "is_ai_generated",
+      isDraft: "is_draft",
       mimeType: "mime_type",
       patientId: "patient_id",
       practitionerId: "practitioner_id",

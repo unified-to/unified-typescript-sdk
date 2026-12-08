@@ -31,6 +31,10 @@ export const ListUcCallsQueryParamFields = {
   Currency: "currency",
   ParentId: "parent_id",
   Instructions: "instructions",
+  QueueIdentifier: "queue_identifier",
+  Disposition: "disposition",
+  Notes: "notes",
+  Tags: "tags",
 } as const;
 export type ListUcCallsQueryParamFields = ClosedEnum<
   typeof ListUcCallsQueryParamFields
@@ -69,6 +73,7 @@ export type ListUcCallsRequest = {
    * The start date to filter by (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   startGte?: string | undefined;
+  status?: string | undefined;
   /**
    * Return only results whose updated date is equal or greater to this value (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
@@ -99,6 +104,7 @@ export type ListUcCallsRequest$Outbound = {
   raw?: string | undefined;
   sort?: string | undefined;
   start_gte?: string | undefined;
+  status?: string | undefined;
   updated_gte?: string | undefined;
   user_id?: string | undefined;
 };
@@ -121,6 +127,7 @@ export const ListUcCallsRequest$outboundSchema: z.ZodType<
     raw: z.string().optional(),
     sort: z.string().optional(),
     startGte: z.string().optional(),
+    status: z.string().optional(),
     updatedGte: z.string().optional(),
     userId: z.string().optional(),
   }).transform((v) => {

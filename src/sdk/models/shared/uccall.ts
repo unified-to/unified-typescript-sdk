@@ -86,6 +86,10 @@ export type UcCall = {
    */
   currency?: string | undefined;
   /**
+   * The vendor disposition / wrap-up code set on the call
+   */
+  disposition?: string | undefined;
+  /**
    * Call length in seconds
    */
   durationSeconds?: number | undefined;
@@ -104,9 +108,17 @@ export type UcCall = {
   isPrivate?: boolean | undefined;
   metadata?: Array<UcMetadata> | undefined;
   /**
+   * Agent notes on the call (wrap-up or disposition notes)
+   */
+  notes?: string | undefined;
+  /**
    * The parent call (leg) that this call belongs to
    */
   parentId?: string | undefined;
+  /**
+   * The vendor queue, skill, campaign or dialing list the call was routed through or placed into
+   */
+  queueIdentifier?: string | undefined;
   /**
    * The raw data returned by the integration for this call
    */
@@ -119,6 +131,10 @@ export type UcCall = {
    * The current or final status of the call
    */
   status?: UcCallStatus | undefined;
+  /**
+   * Tags set on the call
+   */
+  tags?: Array<string> | undefined;
   /**
    * The telephone number called
    */
@@ -177,6 +193,7 @@ export const UcCall$inboundSchema: z.ZodType<UcCall, z.ZodTypeDef, unknown> =
         new Date(v)
       ).optional(),
       currency: z.string().optional(),
+      disposition: z.string().optional(),
       duration_seconds: z.number().optional(),
       end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
         .optional(),
@@ -184,12 +201,15 @@ export const UcCall$inboundSchema: z.ZodType<UcCall, z.ZodTypeDef, unknown> =
       instructions: z.array(UcCallInstruction$inboundSchema).optional(),
       is_private: z.boolean().optional(),
       metadata: z.array(UcMetadata$inboundSchema).optional(),
+      notes: z.string().optional(),
       parent_id: z.string().optional(),
+      queue_identifier: z.string().optional(),
       raw: z.record(z.any()).optional(),
       start_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
       ).optional(),
       status: UcCallStatus$inboundSchema.optional(),
+      tags: z.array(z.string()).optional(),
       telephone: PropertyUcCallTelephone$inboundSchema.optional(),
       type: UcCallType$inboundSchema.optional(),
       updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -209,6 +229,7 @@ export const UcCall$inboundSchema: z.ZodType<UcCall, z.ZodTypeDef, unknown> =
         "end_at": "endAt",
         "is_private": "isPrivate",
         "parent_id": "parentId",
+        "queue_identifier": "queueIdentifier",
         "start_at": "startAt",
         "updated_at": "updatedAt",
         "user_id": "userId",
@@ -226,16 +247,20 @@ export type UcCall$Outbound = {
   cost_amount?: number | undefined;
   created_at?: string | undefined;
   currency?: string | undefined;
+  disposition?: string | undefined;
   duration_seconds?: number | undefined;
   end_at?: string | undefined;
   id?: string | undefined;
   instructions?: Array<UcCallInstruction$Outbound> | undefined;
   is_private?: boolean | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
+  notes?: string | undefined;
   parent_id?: string | undefined;
+  queue_identifier?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   start_at?: string | undefined;
   status?: string | undefined;
+  tags?: Array<string> | undefined;
   telephone?: PropertyUcCallTelephone$Outbound | undefined;
   type?: string | undefined;
   updated_at?: string | undefined;
@@ -258,16 +283,20 @@ export const UcCall$outboundSchema: z.ZodType<
     costAmount: z.number().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     currency: z.string().optional(),
+    disposition: z.string().optional(),
     durationSeconds: z.number().optional(),
     endAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     instructions: z.array(UcCallInstruction$outboundSchema).optional(),
     isPrivate: z.boolean().optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
+    notes: z.string().optional(),
     parentId: z.string().optional(),
+    queueIdentifier: z.string().optional(),
     raw: z.record(z.any()).optional(),
     startAt: z.date().transform(v => v.toISOString()).optional(),
     status: UcCallStatus$outboundSchema.optional(),
+    tags: z.array(z.string()).optional(),
     telephone: PropertyUcCallTelephone$outboundSchema.optional(),
     type: UcCallType$outboundSchema.optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
@@ -285,6 +314,7 @@ export const UcCall$outboundSchema: z.ZodType<
       endAt: "end_at",
       isPrivate: "is_private",
       parentId: "parent_id",
+      queueIdentifier: "queue_identifier",
       startAt: "start_at",
       updatedAt: "updated_at",
       userId: "user_id",

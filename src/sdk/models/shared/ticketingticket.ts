@@ -50,6 +50,10 @@ export type TicketingTicket = {
   dueAt?: Date | undefined;
   id?: string | undefined;
   metadata?: Array<TicketingMetadata> | undefined;
+  /**
+   * The integration's original status, e.g. a custom workflow status
+   */
+  originalStatus?: string | undefined;
   priority?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -114,6 +118,7 @@ export const TicketingTicket$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     metadata: z.array(TicketingMetadata$inboundSchema).optional(),
+    original_status: z.string().optional(),
     priority: z.string().optional(),
     raw: z.record(z.any()).optional(),
     source: z.string().optional(),
@@ -134,6 +139,7 @@ export const TicketingTicket$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "customer_id": "customerId",
       "due_at": "dueAt",
+      "original_status": "originalStatus",
       "source_ref": "sourceRef",
       "updated_at": "updatedAt",
       "user_id": "userId",
@@ -151,6 +157,7 @@ export type TicketingTicket$Outbound = {
   due_at?: string | undefined;
   id?: string | undefined;
   metadata?: Array<TicketingMetadata$Outbound> | undefined;
+  original_status?: string | undefined;
   priority?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   source?: string | undefined;
@@ -179,6 +186,7 @@ export const TicketingTicket$outboundSchema: z.ZodType<
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     metadata: z.array(TicketingMetadata$outboundSchema).optional(),
+    originalStatus: z.string().optional(),
     priority: z.string().optional(),
     raw: z.record(z.any()).optional(),
     source: z.string().optional(),
@@ -197,6 +205,7 @@ export const TicketingTicket$outboundSchema: z.ZodType<
       createdAt: "created_at",
       customerId: "customer_id",
       dueAt: "due_at",
+      originalStatus: "original_status",
       sourceRef: "source_ref",
       updatedAt: "updated_at",
       userId: "user_id",

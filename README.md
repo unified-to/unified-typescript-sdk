@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+        id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+        updatedAt: new Date("2023-08-19T02:26:30.073Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d2aebd3-05f5-435a-8668-ca87fc4e9ac7",
+      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-18T08:08:51.690Z"),
+      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
     },
     connectionId: "<id>",
   });
@@ -2454,6 +2454,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`patientCreateHealthcarePatient`](docs/sdks/patient/README.md#createhealthcarepatient) - Create a patient
 - [`patientGetHealthcarePatient`](docs/sdks/healthcare/README.md#gethealthcarepatient) - Retrieve a patient
 - [`patientGetHealthcarePatient`](docs/sdks/patient/README.md#gethealthcarepatient) - Retrieve a patient
+- [`patientGetHealthcarePatientRecord`](docs/sdks/healthcare/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
+- [`patientGetHealthcarePatientRecord`](docs/sdks/patient/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
 - [`patientListHealthcarePatients`](docs/sdks/healthcare/README.md#listhealthcarepatients) - List all patients
 - [`patientListHealthcarePatients`](docs/sdks/patient/README.md#listhealthcarepatients) - List all patients
 - [`patientPatchHealthcarePatient`](docs/sdks/healthcare/README.md#patchhealthcarepatient) - Update a patient
@@ -3051,6 +3053,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedGetUnifiedWorkspaceintegration`](docs/sdks/workspaceintegration/README.md#getunifiedworkspaceintegration) - Retrieve workspace integration
 - [`unifiedListUnifiedApicalls`](docs/sdks/apicall/README.md#listunifiedapicalls) - Returns API Calls
 - [`unifiedListUnifiedApicalls`](docs/sdks/unified/README.md#listunifiedapicalls) - Returns API Calls
+- [`unifiedListUnifiedApicallusages`](docs/sdks/apicall/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+- [`unifiedListUnifiedApicallusages`](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
 - [`unifiedListUnifiedConnections`](docs/sdks/connection/README.md#listunifiedconnections) - List all connections
 - [`unifiedListUnifiedConnections`](docs/sdks/unified/README.md#listunifiedconnections) - List all connections
 - [`unifiedListUnifiedEnvironments`](docs/sdks/environment/README.md#listunifiedenvironments) - Returns all environments

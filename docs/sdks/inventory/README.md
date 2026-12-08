@@ -33,9 +33,9 @@ async function run() {
   const result = await unifiedTo.inventory.createCommerceInventory({
     commerceInventory: {
       available: 337,
-      id: "cc4975c6-8cec-4051-b914-a71b1d8966ba",
+      id: "b8fe0953-d28c-423b-b2df-fd9e23999830",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.958Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.267Z"),
     },
     connectionId: "<id>",
   });
@@ -66,9 +66,9 @@ async function run() {
   const res = await inventoryCreateCommerceInventory(unifiedTo, {
     commerceInventory: {
       available: 337,
-      id: "cc4975c6-8cec-4051-b914-a71b1d8966ba",
+      id: "b8fe0953-d28c-423b-b2df-fd9e23999830",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.958Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.267Z"),
     },
     connectionId: "<id>",
   });
@@ -434,9 +434,9 @@ async function run() {
   const result = await unifiedTo.inventory.patchCommerceInventory({
     commerceInventory: {
       available: 337,
-      id: "d73ee136-446b-4eca-a8e4-f074f52de9b3",
+      id: "9593ee08-0b84-4ffd-acd2-e92764382fe1",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.960Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.271Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -468,9 +468,9 @@ async function run() {
   const res = await inventoryPatchCommerceInventory(unifiedTo, {
     commerceInventory: {
       available: 337,
-      id: "d73ee136-446b-4eca-a8e4-f074f52de9b3",
+      id: "9593ee08-0b84-4ffd-acd2-e92764382fe1",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.960Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.271Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -604,9 +604,9 @@ async function run() {
   const result = await unifiedTo.inventory.updateCommerceInventory({
     commerceInventory: {
       available: 337,
-      id: "d73ee136-446b-4eca-a8e4-f074f52de9b3",
+      id: "9593ee08-0b84-4ffd-acd2-e92764382fe1",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.960Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.271Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -638,9 +638,9 @@ async function run() {
   const res = await inventoryUpdateCommerceInventory(unifiedTo, {
     commerceInventory: {
       available: 337,
-      id: "d73ee136-446b-4eca-a8e4-f074f52de9b3",
+      id: "9593ee08-0b84-4ffd-acd2-e92764382fe1",
       metadata: [],
-      updatedAt: new Date("2025-12-26T15:47:07.960Z"),
+      updatedAt: new Date("2025-12-29T01:46:19.271Z"),
     },
     connectionId: "<id>",
     id: "<id>",
