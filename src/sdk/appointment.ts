@@ -3,7 +3,9 @@
  */
 
 import { appointmentCreateHealthcareAppointment } from "../funcs/appointmentCreateHealthcareAppointment.js";
+import { appointmentGetFhirAppointment } from "../funcs/appointmentGetFhirAppointment.js";
 import { appointmentGetHealthcareAppointment } from "../funcs/appointmentGetHealthcareAppointment.js";
+import { appointmentListFhirAppointments } from "../funcs/appointmentListFhirAppointments.js";
 import { appointmentListHealthcareAppointments } from "../funcs/appointmentListHealthcareAppointments.js";
 import { appointmentPatchHealthcareAppointment } from "../funcs/appointmentPatchHealthcareAppointment.js";
 import { appointmentRemoveHealthcareAppointment } from "../funcs/appointmentRemoveHealthcareAppointment.js";
@@ -72,6 +74,23 @@ export class Appointment extends ClientSDK {
   }
 
   /**
+   * Read a Appointment
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirAppointment(
+    request: operations.GetFhirAppointmentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirAppointment> {
+    return unwrapAsync(appointmentGetFhirAppointment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve an appointment
    *
    * @remarks
@@ -99,6 +118,23 @@ export class Appointment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.DmsAppointment>> {
     return unwrapAsync(dmsListDmsAppointments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Appointment resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirAppointments(
+    request: operations.ListFhirAppointmentsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(appointmentListFhirAppointments(
       this,
       request,
       options,

@@ -80,6 +80,7 @@ import { Device } from "./device.js";
 import { Diagnosticreport } from "./diagnosticreport.js";
 import { Dms } from "./dms.js";
 import { Document } from "./document.js";
+import { Documentreference } from "./documentreference.js";
 import { Domain } from "./domain.js";
 import { Earning } from "./earning.js";
 import { Embedding } from "./embedding.js";
@@ -848,9 +849,19 @@ export class UnifiedTo extends ClientSDK {
     return (this._allergyintolerance ??= new Allergyintolerance(this._options));
   }
 
+  private _careplan?: Careplan;
+  get careplan(): Careplan {
+    return (this._careplan ??= new Careplan(this._options));
+  }
+
   private _condition?: Condition;
   get condition(): Condition {
     return (this._condition ??= new Condition(this._options));
+  }
+
+  private _coverage?: Coverage;
+  get coverage(): Coverage {
+    return (this._coverage ??= new Coverage(this._options));
   }
 
   private _diagnosticreport?: Diagnosticreport;
@@ -858,9 +869,19 @@ export class UnifiedTo extends ClientSDK {
     return (this._diagnosticreport ??= new Diagnosticreport(this._options));
   }
 
+  private _documentreference?: Documentreference;
+  get documentreference(): Documentreference {
+    return (this._documentreference ??= new Documentreference(this._options));
+  }
+
   private _encounter?: Encounter;
   get encounter(): Encounter {
     return (this._encounter ??= new Encounter(this._options));
+  }
+
+  private _goal?: Goal;
+  get goal(): Goal {
+    return (this._goal ??= new Goal(this._options));
   }
 
   private _immunization?: Immunization;
@@ -886,6 +907,11 @@ export class UnifiedTo extends ClientSDK {
   private _practitioner?: Practitioner;
   get practitioner(): Practitioner {
     return (this._practitioner ??= new Practitioner(this._options));
+  }
+
+  private _procedure?: Procedure;
+  get procedure(): Procedure {
+    return (this._procedure ??= new Procedure(this._options));
   }
 
   private _metadata?: Metadata;
@@ -958,29 +984,9 @@ export class UnifiedTo extends ClientSDK {
     return (this._allergy ??= new Allergy(this._options));
   }
 
-  private _careplan?: Careplan;
-  get careplan(): Careplan {
-    return (this._careplan ??= new Careplan(this._options));
-  }
-
-  private _coverage?: Coverage;
-  get coverage(): Coverage {
-    return (this._coverage ??= new Coverage(this._options));
-  }
-
-  private _goal?: Goal;
-  get goal(): Goal {
-    return (this._goal ??= new Goal(this._options));
-  }
-
   private _medication?: Medication;
   get medication(): Medication {
     return (this._medication ??= new Medication(this._options));
-  }
-
-  private _procedure?: Procedure;
-  get procedure(): Procedure {
-    return (this._procedure ??= new Procedure(this._options));
   }
 
   private _slot?: Slot;

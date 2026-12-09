@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+      id: "3e9289af-87b4-4b35-856d-85ddeb410810",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+      updatedAt: new Date("2023-08-19T08:02:57.404Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+      id: "3e9289af-87b4-4b35-856d-85ddeb410810",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+      updatedAt: new Date("2023-08-19T08:02:57.404Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+      id: "3e9289af-87b4-4b35-856d-85ddeb410810",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+      updatedAt: new Date("2023-08-19T08:02:57.404Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+        id: "3e9289af-87b4-4b35-856d-85ddeb410810",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+        updatedAt: new Date("2023-08-19T08:02:57.404Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+      id: "3e9289af-87b4-4b35-856d-85ddeb410810",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+      updatedAt: new Date("2023-08-19T08:02:57.404Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "6988f45f-8046-4d12-98e5-5f1228d0237b",
+      id: "3e9289af-87b4-4b35-856d-85ddeb410810",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T02:26:30.073Z"),
+      updatedAt: new Date("2023-08-19T08:02:57.404Z"),
     },
     connectionId: "<id>",
   });
@@ -984,8 +984,12 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`analyticsUpdateAnalyticsVisitor`](docs/sdks/visitor/README.md#updateanalyticsvisitor) - Update a visitor
 - [`appointmentCreateHealthcareAppointment`](docs/sdks/appointment/README.md#createhealthcareappointment) - Create an appointment
 - [`appointmentCreateHealthcareAppointment`](docs/sdks/healthcare/README.md#createhealthcareappointment) - Create an appointment
+- [`appointmentGetFhirAppointment`](docs/sdks/appointment/README.md#getfhirappointment) - Read a Appointment
+- [`appointmentGetFhirAppointment`](docs/sdks/fhir/README.md#getfhirappointment) - Read a Appointment
 - [`appointmentGetHealthcareAppointment`](docs/sdks/appointment/README.md#gethealthcareappointment) - Retrieve an appointment
 - [`appointmentGetHealthcareAppointment`](docs/sdks/healthcare/README.md#gethealthcareappointment) - Retrieve an appointment
+- [`appointmentListFhirAppointments`](docs/sdks/appointment/README.md#listfhirappointments) - Search Appointment resources
+- [`appointmentListFhirAppointments`](docs/sdks/fhir/README.md#listfhirappointments) - Search Appointment resources
 - [`appointmentListHealthcareAppointments`](docs/sdks/appointment/README.md#listhealthcareappointments) - List all appointments
 - [`appointmentListHealthcareAppointments`](docs/sdks/healthcare/README.md#listhealthcareappointments) - List all appointments
 - [`appointmentPatchHealthcareAppointment`](docs/sdks/appointment/README.md#patchhealthcareappointment) - Update an appointment
@@ -1178,6 +1182,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`campaignRemoveMartechCampaign`](docs/sdks/martech/README.md#removemartechcampaign) - Remove a campaign
 - [`campaignUpdateMartechCampaign`](docs/sdks/campaign/README.md#updatemartechcampaign) - Update a campaign
 - [`campaignUpdateMartechCampaign`](docs/sdks/martech/README.md#updatemartechcampaign) - Update a campaign
+- [`careplanGetHealthcareCareplan`](docs/sdks/careplan/README.md#gethealthcarecareplan) - Retrieve a careplan
+- [`careplanGetHealthcareCareplan`](docs/sdks/healthcare/README.md#gethealthcarecareplan) - Retrieve a careplan
+- [`careplanListHealthcareCareplans`](docs/sdks/careplan/README.md#listhealthcarecareplans) - List all careplans
+- [`careplanListHealthcareCareplans`](docs/sdks/healthcare/README.md#listhealthcarecareplans) - List all careplans
 - [`categoryCreateTicketingCategory`](docs/sdks/category/README.md#createticketingcategory) - Create a category
 - [`categoryCreateTicketingCategory`](docs/sdks/ticketing/README.md#createticketingcategory) - Create a category
 - [`categoryGetPlmCategory`](docs/sdks/category/README.md#getplmcategory) - Retrieve a category
@@ -1548,6 +1556,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`contactUpdateCrmContact`](docs/sdks/crm/README.md#updatecrmcontact) - Update a contact
 - [`contactUpdateUcContact`](docs/sdks/contact/README.md#updateuccontact) - Update a contact
 - [`contactUpdateUcContact`](docs/sdks/uc/README.md#updateuccontact) - Update a contact
+- [`coverageGetHealthcareCoverage`](docs/sdks/coverage/README.md#gethealthcarecoverage) - Retrieve a coverage
+- [`coverageGetHealthcareCoverage`](docs/sdks/healthcare/README.md#gethealthcarecoverage) - Retrieve a coverage
+- [`coverageListHealthcareCoverages`](docs/sdks/coverage/README.md#listhealthcarecoverages) - List all coverages
+- [`coverageListHealthcareCoverages`](docs/sdks/healthcare/README.md#listhealthcarecoverages) - List all coverages
 - [`crmCreateCrmDeal`](docs/sdks/crm/README.md#createcrmdeal) - Create a deal
 - [`crmCreateCrmDeal`](docs/sdks/deal/README.md#createcrmdeal) - Create a deal
 - [`crmCreateCrmLead`](docs/sdks/crm/README.md#createcrmlead) - Create a lead
@@ -1788,12 +1800,20 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`expenseUpdateLegalExpense`](docs/sdks/legal/README.md#updatelegalexpense) - Update an expense
 - [`fhirGetFhirAllergyintolerance`](docs/sdks/allergyintolerance/README.md#getfhirallergyintolerance) - Read a AllergyIntolerance
 - [`fhirGetFhirAllergyintolerance`](docs/sdks/fhir/README.md#getfhirallergyintolerance) - Read a AllergyIntolerance
+- [`fhirGetFhirCareplan`](docs/sdks/careplan/README.md#getfhircareplan) - Read a CarePlan
+- [`fhirGetFhirCareplan`](docs/sdks/fhir/README.md#getfhircareplan) - Read a CarePlan
 - [`fhirGetFhirCondition`](docs/sdks/condition/README.md#getfhircondition) - Read a Condition
 - [`fhirGetFhirCondition`](docs/sdks/fhir/README.md#getfhircondition) - Read a Condition
+- [`fhirGetFhirCoverage`](docs/sdks/coverage/README.md#getfhircoverage) - Read a Coverage
+- [`fhirGetFhirCoverage`](docs/sdks/fhir/README.md#getfhircoverage) - Read a Coverage
 - [`fhirGetFhirDiagnosticreport`](docs/sdks/diagnosticreport/README.md#getfhirdiagnosticreport) - Read a DiagnosticReport
 - [`fhirGetFhirDiagnosticreport`](docs/sdks/fhir/README.md#getfhirdiagnosticreport) - Read a DiagnosticReport
+- [`fhirGetFhirDocumentreference`](docs/sdks/documentreference/README.md#getfhirdocumentreference) - Read a DocumentReference
+- [`fhirGetFhirDocumentreference`](docs/sdks/fhir/README.md#getfhirdocumentreference) - Read a DocumentReference
 - [`fhirGetFhirEncounter`](docs/sdks/encounter/README.md#getfhirencounter) - Read a Encounter
 - [`fhirGetFhirEncounter`](docs/sdks/fhir/README.md#getfhirencounter) - Read a Encounter
+- [`fhirGetFhirGoal`](docs/sdks/fhir/README.md#getfhirgoal) - Read a Goal
+- [`fhirGetFhirGoal`](docs/sdks/goal/README.md#getfhirgoal) - Read a Goal
 - [`fhirGetFhirImmunization`](docs/sdks/fhir/README.md#getfhirimmunization) - Read a Immunization
 - [`fhirGetFhirImmunization`](docs/sdks/immunization/README.md#getfhirimmunization) - Read a Immunization
 - [`fhirGetFhirMedicationrequest`](docs/sdks/fhir/README.md#getfhirmedicationrequest) - Read a MedicationRequest
@@ -1802,16 +1822,28 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`fhirGetFhirObservation`](docs/sdks/observation/README.md#getfhirobservation) - Read a Observation
 - [`fhirGetFhirPatient`](docs/sdks/fhir/README.md#getfhirpatient) - Read a Patient
 - [`fhirGetFhirPatient`](docs/sdks/patient/README.md#getfhirpatient) - Read a Patient
+- [`fhirGetFhirPatientDollarEverything`](docs/sdks/fhir/README.md#getfhirpatientdollareverything) - Get patient everything
+- [`fhirGetFhirPatientDollarEverything`](docs/sdks/patient/README.md#getfhirpatientdollareverything) - Get patient everything
 - [`fhirGetFhirPractitioner`](docs/sdks/fhir/README.md#getfhirpractitioner) - Read a Practitioner
 - [`fhirGetFhirPractitioner`](docs/sdks/practitioner/README.md#getfhirpractitioner) - Read a Practitioner
+- [`fhirGetFhirProcedure`](docs/sdks/fhir/README.md#getfhirprocedure) - Read a Procedure
+- [`fhirGetFhirProcedure`](docs/sdks/procedure/README.md#getfhirprocedure) - Read a Procedure
 - [`fhirListFhirAllergyintolerances`](docs/sdks/allergyintolerance/README.md#listfhirallergyintolerances) - Search AllergyIntolerance resources
 - [`fhirListFhirAllergyintolerances`](docs/sdks/fhir/README.md#listfhirallergyintolerances) - Search AllergyIntolerance resources
+- [`fhirListFhirCareplans`](docs/sdks/careplan/README.md#listfhircareplans) - Search CarePlan resources
+- [`fhirListFhirCareplans`](docs/sdks/fhir/README.md#listfhircareplans) - Search CarePlan resources
 - [`fhirListFhirConditions`](docs/sdks/condition/README.md#listfhirconditions) - Search Condition resources
 - [`fhirListFhirConditions`](docs/sdks/fhir/README.md#listfhirconditions) - Search Condition resources
+- [`fhirListFhirCoverages`](docs/sdks/coverage/README.md#listfhircoverages) - Search Coverage resources
+- [`fhirListFhirCoverages`](docs/sdks/fhir/README.md#listfhircoverages) - Search Coverage resources
 - [`fhirListFhirDiagnosticreports`](docs/sdks/diagnosticreport/README.md#listfhirdiagnosticreports) - Search DiagnosticReport resources
 - [`fhirListFhirDiagnosticreports`](docs/sdks/fhir/README.md#listfhirdiagnosticreports) - Search DiagnosticReport resources
+- [`fhirListFhirDocumentreferences`](docs/sdks/documentreference/README.md#listfhirdocumentreferences) - Search DocumentReference resources
+- [`fhirListFhirDocumentreferences`](docs/sdks/fhir/README.md#listfhirdocumentreferences) - Search DocumentReference resources
 - [`fhirListFhirEncounters`](docs/sdks/encounter/README.md#listfhirencounters) - Search Encounter resources
 - [`fhirListFhirEncounters`](docs/sdks/fhir/README.md#listfhirencounters) - Search Encounter resources
+- [`fhirListFhirGoals`](docs/sdks/fhir/README.md#listfhirgoals) - Search Goal resources
+- [`fhirListFhirGoals`](docs/sdks/goal/README.md#listfhirgoals) - Search Goal resources
 - [`fhirListFhirImmunizations`](docs/sdks/fhir/README.md#listfhirimmunizations) - Search Immunization resources
 - [`fhirListFhirImmunizations`](docs/sdks/immunization/README.md#listfhirimmunizations) - Search Immunization resources
 - [`fhirListFhirMedicationrequests`](docs/sdks/fhir/README.md#listfhirmedicationrequests) - Search MedicationRequest resources
@@ -1824,6 +1856,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`fhirListFhirPatients`](docs/sdks/patient/README.md#listfhirpatients) - Search Patient resources
 - [`fhirListFhirPractitioners`](docs/sdks/fhir/README.md#listfhirpractitioners) - Search Practitioner resources
 - [`fhirListFhirPractitioners`](docs/sdks/practitioner/README.md#listfhirpractitioners) - Search Practitioner resources
+- [`fhirListFhirProcedures`](docs/sdks/fhir/README.md#listfhirprocedures) - Search Procedure resources
+- [`fhirListFhirProcedures`](docs/sdks/procedure/README.md#listfhirprocedures) - Search Procedure resources
 - [`fileCreateStorageFile`](docs/sdks/file/README.md#createstoragefile) - Create a file
 - [`fileCreateStorageFile`](docs/sdks/storage/README.md#createstoragefile) - Create a file
 - [`fileGetStorageFile`](docs/sdks/file/README.md#getstoragefile) - Retrieve a file
@@ -1904,8 +1938,12 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`genaiUpdateGenaiTask`](docs/sdks/task/README.md#updategenaitask) - Update a task
 - [`goalCreatePerformanceGoal`](docs/sdks/goal/README.md#createperformancegoal) - Create a goal
 - [`goalCreatePerformanceGoal`](docs/sdks/performance/README.md#createperformancegoal) - Create a goal
+- [`goalGetHealthcareGoal`](docs/sdks/goal/README.md#gethealthcaregoal) - Retrieve a goal
+- [`goalGetHealthcareGoal`](docs/sdks/healthcare/README.md#gethealthcaregoal) - Retrieve a goal
 - [`goalGetPerformanceGoal`](docs/sdks/goal/README.md#getperformancegoal) - Retrieve a goal
 - [`goalGetPerformanceGoal`](docs/sdks/performance/README.md#getperformancegoal) - Retrieve a goal
+- [`goalListHealthcareGoals`](docs/sdks/goal/README.md#listhealthcaregoals) - List all goals
+- [`goalListHealthcareGoals`](docs/sdks/healthcare/README.md#listhealthcaregoals) - List all goals
 - [`goalListPerformanceGoals`](docs/sdks/goal/README.md#listperformancegoals) - List all goals
 - [`goalListPerformanceGoals`](docs/sdks/performance/README.md#listperformancegoals) - List all goals
 - [`goalPatchPerformanceGoal`](docs/sdks/goal/README.md#patchperformancegoal) - Update a goal
@@ -1944,30 +1982,14 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`groupUpdateScimGroups`](docs/sdks/scim/README.md#updatescimgroups) - Update group
 - [`healthcareGetHealthcareAllergy`](docs/sdks/allergy/README.md#gethealthcareallergy) - Retrieve an allergy
 - [`healthcareGetHealthcareAllergy`](docs/sdks/healthcare/README.md#gethealthcareallergy) - Retrieve an allergy
-- [`healthcareGetHealthcareCareplan`](docs/sdks/careplan/README.md#gethealthcarecareplan) - Retrieve a careplan
-- [`healthcareGetHealthcareCareplan`](docs/sdks/healthcare/README.md#gethealthcarecareplan) - Retrieve a careplan
-- [`healthcareGetHealthcareCoverage`](docs/sdks/coverage/README.md#gethealthcarecoverage) - Retrieve a coverage
-- [`healthcareGetHealthcareCoverage`](docs/sdks/healthcare/README.md#gethealthcarecoverage) - Retrieve a coverage
-- [`healthcareGetHealthcareGoal`](docs/sdks/goal/README.md#gethealthcaregoal) - Retrieve a goal
-- [`healthcareGetHealthcareGoal`](docs/sdks/healthcare/README.md#gethealthcaregoal) - Retrieve a goal
 - [`healthcareGetHealthcareMedication`](docs/sdks/healthcare/README.md#gethealthcaremedication) - Retrieve a medication
 - [`healthcareGetHealthcareMedication`](docs/sdks/medication/README.md#gethealthcaremedication) - Retrieve a medication
-- [`healthcareGetHealthcareProcedure`](docs/sdks/healthcare/README.md#gethealthcareprocedure) - Retrieve a procedure
-- [`healthcareGetHealthcareProcedure`](docs/sdks/procedure/README.md#gethealthcareprocedure) - Retrieve a procedure
 - [`healthcareGetHealthcareSlot`](docs/sdks/healthcare/README.md#gethealthcareslot) - Retrieve a slot
 - [`healthcareGetHealthcareSlot`](docs/sdks/slot/README.md#gethealthcareslot) - Retrieve a slot
 - [`healthcareListHealthcareAllergies`](docs/sdks/allergy/README.md#listhealthcareallergies) - List all allergies
 - [`healthcareListHealthcareAllergies`](docs/sdks/healthcare/README.md#listhealthcareallergies) - List all allergies
-- [`healthcareListHealthcareCareplans`](docs/sdks/careplan/README.md#listhealthcarecareplans) - List all careplans
-- [`healthcareListHealthcareCareplans`](docs/sdks/healthcare/README.md#listhealthcarecareplans) - List all careplans
-- [`healthcareListHealthcareCoverages`](docs/sdks/coverage/README.md#listhealthcarecoverages) - List all coverages
-- [`healthcareListHealthcareCoverages`](docs/sdks/healthcare/README.md#listhealthcarecoverages) - List all coverages
-- [`healthcareListHealthcareGoals`](docs/sdks/goal/README.md#listhealthcaregoals) - List all goals
-- [`healthcareListHealthcareGoals`](docs/sdks/healthcare/README.md#listhealthcaregoals) - List all goals
 - [`healthcareListHealthcareMedications`](docs/sdks/healthcare/README.md#listhealthcaremedications) - List all medications
 - [`healthcareListHealthcareMedications`](docs/sdks/medication/README.md#listhealthcaremedications) - List all medications
-- [`healthcareListHealthcareProcedures`](docs/sdks/healthcare/README.md#listhealthcareprocedures) - List all procedures
-- [`healthcareListHealthcareProcedures`](docs/sdks/procedure/README.md#listhealthcareprocedures) - List all procedures
 - [`healthcareListHealthcareSlots`](docs/sdks/healthcare/README.md#listhealthcareslots) - List all slots
 - [`healthcareListHealthcareSlots`](docs/sdks/slot/README.md#listhealthcareslots) - List all slots
 - [`hrisCreateHrisAttendance`](docs/sdks/attendance/README.md#createhrisattendance) - Create an attendance
@@ -2286,6 +2308,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`locationGetClubsLocation`](docs/sdks/location/README.md#getclubslocation) - Retrieve a location
 - [`locationGetCommerceLocation`](docs/sdks/commerce/README.md#getcommercelocation) - Retrieve a location
 - [`locationGetCommerceLocation`](docs/sdks/location/README.md#getcommercelocation) - Retrieve a location
+- [`locationGetFhirLocation`](docs/sdks/fhir/README.md#getfhirlocation) - Read a Location
+- [`locationGetFhirLocation`](docs/sdks/location/README.md#getfhirlocation) - Read a Location
 - [`locationGetHealthcareLocation`](docs/sdks/healthcare/README.md#gethealthcarelocation) - Retrieve a location
 - [`locationGetHealthcareLocation`](docs/sdks/location/README.md#gethealthcarelocation) - Retrieve a location
 - [`locationGetHrisLocation`](docs/sdks/hris/README.md#gethrislocation) - Retrieve a location
@@ -2294,6 +2318,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`locationListClubsLocations`](docs/sdks/location/README.md#listclubslocations) - List all locations
 - [`locationListCommerceLocations`](docs/sdks/commerce/README.md#listcommercelocations) - List all locations
 - [`locationListCommerceLocations`](docs/sdks/location/README.md#listcommercelocations) - List all locations
+- [`locationListFhirLocations`](docs/sdks/fhir/README.md#listfhirlocations) - Search Location resources
+- [`locationListFhirLocations`](docs/sdks/location/README.md#listfhirlocations) - Search Location resources
 - [`locationListHealthcareLocations`](docs/sdks/healthcare/README.md#listhealthcarelocations) - List all locations
 - [`locationListHealthcareLocations`](docs/sdks/location/README.md#listhealthcarelocations) - List all locations
 - [`locationListHrisLocations`](docs/sdks/hris/README.md#listhrislocations) - List all locations
@@ -2454,8 +2480,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`patientCreateHealthcarePatient`](docs/sdks/patient/README.md#createhealthcarepatient) - Create a patient
 - [`patientGetHealthcarePatient`](docs/sdks/healthcare/README.md#gethealthcarepatient) - Retrieve a patient
 - [`patientGetHealthcarePatient`](docs/sdks/patient/README.md#gethealthcarepatient) - Retrieve a patient
-- [`patientGetHealthcarePatientRecord`](docs/sdks/healthcare/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
-- [`patientGetHealthcarePatientRecord`](docs/sdks/patient/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
+- [`patientGetHealthcarePatientRecord`](docs/sdks/healthcare/README.md#gethealthcarepatientrecord) - Retrieve a patient record
+- [`patientGetHealthcarePatientRecord`](docs/sdks/patient/README.md#gethealthcarepatientrecord) - Retrieve a patient record
 - [`patientListHealthcarePatients`](docs/sdks/healthcare/README.md#listhealthcarepatients) - List all patients
 - [`patientListHealthcarePatients`](docs/sdks/patient/README.md#listhealthcarepatients) - List all patients
 - [`patientPatchHealthcarePatient`](docs/sdks/healthcare/README.md#patchhealthcarepatient) - Update a patient
@@ -2540,6 +2566,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`printingListPrintingFiles`](docs/sdks/printing/README.md#listprintingfiles) - List all files
 - [`printingListPrintingProducts`](docs/sdks/printing/README.md#listprintingproducts) - List all products
 - [`printingListPrintingProducts`](docs/sdks/product/README.md#listprintingproducts) - List all products
+- [`procedureGetHealthcareProcedure`](docs/sdks/healthcare/README.md#gethealthcareprocedure) - Retrieve a procedure
+- [`procedureGetHealthcareProcedure`](docs/sdks/procedure/README.md#gethealthcareprocedure) - Retrieve a procedure
+- [`procedureListHealthcareProcedures`](docs/sdks/healthcare/README.md#listhealthcareprocedures) - List all procedures
+- [`procedureListHealthcareProcedures`](docs/sdks/procedure/README.md#listhealthcareprocedures) - List all procedures
 - [`profileGetSocialProfile`](docs/sdks/profile/README.md#getsocialprofile) - Retrieve a profile
 - [`profileGetSocialProfile`](docs/sdks/social/README.md#getsocialprofile) - Retrieve a profile
 - [`profileListSocialProfiles`](docs/sdks/profile/README.md#listsocialprofiles) - List all profiles
@@ -3053,8 +3083,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedGetUnifiedWorkspaceintegration`](docs/sdks/workspaceintegration/README.md#getunifiedworkspaceintegration) - Retrieve workspace integration
 - [`unifiedListUnifiedApicalls`](docs/sdks/apicall/README.md#listunifiedapicalls) - Returns API Calls
 - [`unifiedListUnifiedApicalls`](docs/sdks/unified/README.md#listunifiedapicalls) - Returns API Calls
-- [`unifiedListUnifiedApicallusages`](docs/sdks/apicall/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
-- [`unifiedListUnifiedApicallusages`](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+- [`unifiedListUnifiedApicallusages`](docs/sdks/apicall/README.md#listunifiedapicallusages) - Returns API call usage
+- [`unifiedListUnifiedApicallusages`](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage
 - [`unifiedListUnifiedConnections`](docs/sdks/connection/README.md#listunifiedconnections) - List all connections
 - [`unifiedListUnifiedConnections`](docs/sdks/unified/README.md#listunifiedconnections) - List all connections
 - [`unifiedListUnifiedEnvironments`](docs/sdks/environment/README.md#listunifiedenvironments) - Returns all environments

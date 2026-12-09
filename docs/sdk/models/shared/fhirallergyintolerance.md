@@ -7,7 +7,7 @@ import { FhirAllergyIntolerance } from "@unified-api/typescript-sdk/sdk/models/s
 
 let value: FhirAllergyIntolerance = {
   patient: {},
-  resourceType: "AllergyIntolerance",
+  resourceType: "OperationOutcome",
 };
 ```
 

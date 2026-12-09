@@ -7,7 +7,7 @@ import { FhirObservation } from "@unified-api/typescript-sdk/sdk/models/shared";
 
 let value: FhirObservation = {
   code: {},
-  resourceType: "AllergyIntolerance",
+  resourceType: "Bundle",
   status: "corrected",
 };
 ```

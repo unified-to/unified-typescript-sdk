@@ -7,7 +7,7 @@ import { FhirMedicationRequest } from "@unified-api/typescript-sdk/sdk/models/sh
 
 let value: FhirMedicationRequest = {
   medicationCodeableConcept: {},
-  resourceType: "DiagnosticReport",
+  resourceType: "Appointment",
   status: "unknown",
   subject: {},
 };

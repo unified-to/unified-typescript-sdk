@@ -1,0 +1,24 @@
+# GetFhirPatientDollarEverythingRequest
+
+## Example Usage
+
+```typescript
+import { GetFhirPatientDollarEverythingRequest } from "@unified-api/typescript-sdk/sdk/models/operations";
+
+let value: GetFhirPatientDollarEverythingRequest = {
+  connectionId: "<id>",
+  id: "<id>",
+};
+```
+
+## Fields
+
+| Field                                                                                                                    | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `count`                                                                                                                  | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | Page size of each resource type's underlying search. At most 500 resources (and 10 pages) are returned per type          |
+| `since`                                                                                                                  | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | Only resources updated at or after this instant. Applied to the resource types whose integration supports it             |
+| `type`                                                                                                                   | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | Comma-separated resource types to include (eg. Condition,MedicationRequest). The Patient is always included              |
+| `connectionId`                                                                                                           | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | ID of the connection                                                                                                     |
+| `end`                                                                                                                    | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | Care date to (inclusive), a date or dateTime. Applied to the resource types whose integration can filter by end date     |
+| `id`                                                                                                                     | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | ID of the Patient                                                                                                        |
+| `start`                                                                                                                  | *string*                                                                                                                 | :heavy_minus_sign:                                                                                                       | Care date from (inclusive), a date or dateTime. Applied to the resource types whose integration can filter by start date |

@@ -6,8 +6,29 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { FhirExtension, FhirExtension$inboundSchema } from "./fhirextension.js";
 
 export type FhirAttachment = {
+  /**
+   * Mime type of the content, with charset etc.
+   */
+  contentType?: string | undefined;
+  /**
+   * Date attachment was first created
+   */
+  creation?: string | undefined;
+  /**
+   * Data inline, base64ed
+   */
+  data?: string | undefined;
+  /**
+   * data-absent-reason when nothing is known about the content
+   */
+  extension?: Array<FhirExtension> | undefined;
+  /**
+   * Label to display in place of the data
+   */
+  title?: string | undefined;
   /**
    * Uri where the data can be found
    */
@@ -21,6 +42,11 @@ export const FhirAttachment$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    contentType: z.string().optional(),
+    creation: z.string().optional(),
+    data: z.string().optional(),
+    extension: z.array(FhirExtension$inboundSchema).optional(),
+    title: z.string().optional(),
     url: z.string().optional(),
   })
 );

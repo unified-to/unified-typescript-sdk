@@ -1,0 +1,27 @@
+# ListFhirAppointmentsRequest
+
+## Example Usage
+
+```typescript
+import { ListFhirAppointmentsRequest } from "@unified-api/typescript-sdk/sdk/models/operations";
+
+let value: ListFhirAppointmentsRequest = {
+  connectionId: "<id>",
+};
+```
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `count`                                                                                         | *string*                                                                                        | :heavy_minus_sign:                                                                              | Page size (an integer >= 1). Defaults to, and is capped at, the integration's maximum page size |
+| `format`                                                                                        | *string*                                                                                        | :heavy_minus_sign:                                                                              | Response format. Only json is supported                                                         |
+| `id`                                                                                            | *string*                                                                                        | :heavy_minus_sign:                                                                              | Logical id: returns a Bundle with that one resource, or an empty Bundle                         |
+| `lastUpdated`                                                                                   | *string*                                                                                        | :heavy_minus_sign:                                                                              | Only resources updated at or after this time, with the ge prefix (eg. ge2024-01-01T00:00:00Z)   |
+| `offset`                                                                                        | *string*                                                                                        | :heavy_minus_sign:                                                                              | Paging offset, as returned in the Bundle's next link                                            |
+| `connectionId`                                                                                  | *string*                                                                                        | :heavy_check_mark:                                                                              | ID of the connection                                                                            |
+| `date`                                                                                          | *string*                                                                                        | :heavy_minus_sign:                                                                              | Appointments starting at or after this time, with the ge prefix (eg. ge2024-01-01T00:00:00Z)    |
+| `location`                                                                                      | *string*                                                                                        | :heavy_minus_sign:                                                                              | The location of the appointment: Location/{id} or {id}                                          |
+| `patient`                                                                                       | *string*                                                                                        | :heavy_minus_sign:                                                                              | The patient: Patient/{id} or {id}. Some integrations require it (see the CapabilityStatement)   |
+| `practitioner`                                                                                  | *string*                                                                                        | :heavy_minus_sign:                                                                              | A practitioner participating: Practitioner/{id} or {id}                                         |
+| `status`                                                                                        | *string*                                                                                        | :heavy_minus_sign:                                                                              | Appointment status, a http://hl7.org/fhir/appointmentstatus code (eg. booked)                   |

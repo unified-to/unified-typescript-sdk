@@ -3,6 +3,7 @@
  */
 
 import { fhirGetFhirPatient } from "../funcs/fhirGetFhirPatient.js";
+import { fhirGetFhirPatientDollarEverything } from "../funcs/fhirGetFhirPatientDollarEverything.js";
 import { fhirListFhirPatients } from "../funcs/fhirListFhirPatients.js";
 import { patientCreateHealthcarePatient } from "../funcs/patientCreateHealthcarePatient.js";
 import { patientGetHealthcarePatient } from "../funcs/patientGetHealthcarePatient.js";
@@ -51,6 +52,23 @@ export class Patient extends ClientSDK {
   }
 
   /**
+   * Get patient everything
+   *
+   * @remarks
+   * The Patient and every resource in its compartment this connection's integration can search by patient, plus the Practitioners they reference, in one searchset Bundle (Patient: search.mode match, the rest: include). Each resource type is searched like the search route (and billed and logged as such), at most 500 resources per type. A resource type that was capped, failed or could not be filtered as asked is reported in an OperationOutcome entry (search.mode outcome) instead of failing the call. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirPatientDollarEverything(
+    request: operations.GetFhirPatientDollarEverythingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirGetFhirPatientDollarEverything(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a patient
    *
    * @remarks
@@ -68,7 +86,7 @@ export class Patient extends ClientSDK {
   }
 
   /**
-   * Retrieve a patient's record
+   * Retrieve a patient record
    *
    * @remarks
    * Returns the patient and their encounters, conditions, allergies, medications, observations, immunizations, documents, procedures, reports, care plans, goals, coverages and appointments in one response. Each object type is read with its own list endpoint (`patient_id` filter), which is billed and logged as a separate API call; this endpoint adds no call of its own. Each object type is read up to 500 items, in at most 10 pages. An object type that the integration doesn't support, that the connection may not read, that was cut off or that failed is listed in `issues` instead of failing the request. `updated_gte`, `start_gte` and `end_lt` only filter the object types whose integration supports that filter on its list endpoint; the other object types are returned unfiltered.

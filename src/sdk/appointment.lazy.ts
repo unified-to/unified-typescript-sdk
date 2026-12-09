@@ -64,6 +64,26 @@ const dmsGetDmsAppointment =
       })).then((module) => module.dmsGetDmsAppointment(...args).$inspect()),
     )) as typeof import("../funcs/dmsGetDmsAppointment.js").dmsGetDmsAppointment;
 
+let appointmentGetFhirAppointment$module:
+  | Promise<typeof import("../funcs/appointmentGetFhirAppointment.js")>
+  | undefined;
+const appointmentGetFhirAppointment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/appointmentGetFhirAppointment.js").appointmentGetFhirAppointment
+    >
+  ) =>
+    new APIPromise(
+      (appointmentGetFhirAppointment$module ??= import(
+        "../funcs/appointmentGetFhirAppointment.js"
+      ).catch((error: unknown) => {
+        appointmentGetFhirAppointment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.appointmentGetFhirAppointment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/appointmentGetFhirAppointment.js").appointmentGetFhirAppointment;
+
 let appointmentGetHealthcareAppointment$module:
   | Promise<typeof import("../funcs/appointmentGetHealthcareAppointment.js")>
   | undefined;
@@ -101,6 +121,26 @@ const dmsListDmsAppointments =
         throw error;
       })).then((module) => module.dmsListDmsAppointments(...args).$inspect()),
     )) as typeof import("../funcs/dmsListDmsAppointments.js").dmsListDmsAppointments;
+
+let appointmentListFhirAppointments$module:
+  | Promise<typeof import("../funcs/appointmentListFhirAppointments.js")>
+  | undefined;
+const appointmentListFhirAppointments =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/appointmentListFhirAppointments.js").appointmentListFhirAppointments
+    >
+  ) =>
+    new APIPromise(
+      (appointmentListFhirAppointments$module ??= import(
+        "../funcs/appointmentListFhirAppointments.js"
+      ).catch((error: unknown) => {
+        appointmentListFhirAppointments$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.appointmentListFhirAppointments(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/appointmentListFhirAppointments.js").appointmentListFhirAppointments;
 
 let appointmentListHealthcareAppointments$module:
   | Promise<typeof import("../funcs/appointmentListHealthcareAppointments.js")>
@@ -289,6 +329,23 @@ export class Appointment extends ClientSDK {
   }
 
   /**
+   * Read a Appointment
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirAppointment(
+    request: operations.GetFhirAppointmentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirAppointment> {
+    return unwrapAsync(appointmentGetFhirAppointment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve an appointment
    *
    * @remarks
@@ -316,6 +373,23 @@ export class Appointment extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.DmsAppointment>> {
     return unwrapAsync(dmsListDmsAppointments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Appointment resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirAppointments(
+    request: operations.ListFhirAppointmentsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(appointmentListFhirAppointments(
       this,
       request,
       options,

@@ -106,6 +106,24 @@ const locationGetCommerceLocation =
       ),
     )) as typeof import("../funcs/locationGetCommerceLocation.js").locationGetCommerceLocation;
 
+let locationGetFhirLocation$module:
+  | Promise<typeof import("../funcs/locationGetFhirLocation.js")>
+  | undefined;
+const locationGetFhirLocation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/locationGetFhirLocation.js").locationGetFhirLocation
+    >
+  ) =>
+    new APIPromise(
+      (locationGetFhirLocation$module ??= import(
+        "../funcs/locationGetFhirLocation.js"
+      ).catch((error: unknown) => {
+        locationGetFhirLocation$module = undefined;
+        throw error;
+      })).then((module) => module.locationGetFhirLocation(...args).$inspect()),
+    )) as typeof import("../funcs/locationGetFhirLocation.js").locationGetFhirLocation;
+
 let locationGetHealthcareLocation$module:
   | Promise<typeof import("../funcs/locationGetHealthcareLocation.js")>
   | undefined;
@@ -203,6 +221,26 @@ const locationListCommerceLocations =
         module.locationListCommerceLocations(...args).$inspect()
       ),
     )) as typeof import("../funcs/locationListCommerceLocations.js").locationListCommerceLocations;
+
+let locationListFhirLocations$module:
+  | Promise<typeof import("../funcs/locationListFhirLocations.js")>
+  | undefined;
+const locationListFhirLocations =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/locationListFhirLocations.js").locationListFhirLocations
+    >
+  ) =>
+    new APIPromise(
+      (locationListFhirLocations$module ??= import(
+        "../funcs/locationListFhirLocations.js"
+      ).catch((error: unknown) => {
+        locationListFhirLocations$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.locationListFhirLocations(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/locationListFhirLocations.js").locationListFhirLocations;
 
 let locationListHealthcareLocations$module:
   | Promise<typeof import("../funcs/locationListHealthcareLocations.js")>
@@ -451,6 +489,23 @@ export class Location extends ClientSDK {
   }
 
   /**
+   * Read a Location
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirLocation(
+    request: operations.GetFhirLocationRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirLocation> {
+    return unwrapAsync(locationGetFhirLocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a location
    *
    * @remarks
@@ -529,6 +584,23 @@ export class Location extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.CommerceLocation>> {
     return unwrapAsync(locationListCommerceLocations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Location resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirLocations(
+    request: operations.ListFhirLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(locationListFhirLocations(
       this,
       request,
       options,

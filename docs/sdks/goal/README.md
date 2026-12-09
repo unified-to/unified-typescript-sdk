@@ -5,8 +5,10 @@
 ### Available Operations
 
 * [createPerformanceGoal](#createperformancegoal) - Create a goal
+* [getFhirGoal](#getfhirgoal) - Read a Goal
 * [getHealthcareGoal](#gethealthcaregoal) - Retrieve a goal
 * [getPerformanceGoal](#getperformancegoal) - Retrieve a goal
+* [listFhirGoals](#listfhirgoals) - Search Goal resources
 * [listHealthcareGoals](#listhealthcaregoals) - List all goals
 * [listPerformanceGoals](#listperformancegoals) - List all goals
 * [patchPerformanceGoal](#patchperformancegoal) - Update a goal
@@ -34,14 +36,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.956Z"),
-      id: "e8dff2f6-28f9-4eb6-8214-0f94d0d0a49b",
+      dueAt: new Date("2026-09-15T00:42:47.461Z"),
+      id: "409531c9-b445-4e8c-b8c3-a08ce615d5da",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.956Z"),
-          id: "d697864e-ba33-4ed2-9ef9-2364ebd95856",
+          dueAt: new Date("2026-07-20T00:55:06.002Z"),
+          id: "1e95dc86-03a3-4e72-8dc9-a8109cb8a978",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -50,8 +52,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.378Z"),
-          id: "86c25487-1740-4756-ba18-2d73808f52f8",
+          dueAt: new Date("2026-09-24T22:09:32.048Z"),
+          id: "ac26f57f-b75b-4cbc-8572-5d53f733f8d1",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -60,8 +62,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.822Z"),
-          id: "af25afa2-42d8-464d-b010-d7cfd732f7a5",
+          dueAt: new Date("2026-11-28T02:49:58.503Z"),
+          id: "c9c5bdf3-70a9-43a8-99aa-d398b4decab9",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -70,10 +72,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.876Z"),
+      startAt: new Date("2025-09-01T07:27:09.154Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.568Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.808Z"),
       weight: 5,
     },
     connectionId: "<id>",
@@ -106,14 +108,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.956Z"),
-      id: "e8dff2f6-28f9-4eb6-8214-0f94d0d0a49b",
+      dueAt: new Date("2026-09-15T00:42:47.461Z"),
+      id: "409531c9-b445-4e8c-b8c3-a08ce615d5da",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.956Z"),
-          id: "d697864e-ba33-4ed2-9ef9-2364ebd95856",
+          dueAt: new Date("2026-07-20T00:55:06.002Z"),
+          id: "1e95dc86-03a3-4e72-8dc9-a8109cb8a978",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -122,8 +124,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.378Z"),
-          id: "86c25487-1740-4756-ba18-2d73808f52f8",
+          dueAt: new Date("2026-09-24T22:09:32.048Z"),
+          id: "ac26f57f-b75b-4cbc-8572-5d53f733f8d1",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -132,8 +134,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.822Z"),
-          id: "af25afa2-42d8-464d-b010-d7cfd732f7a5",
+          dueAt: new Date("2026-11-28T02:49:58.503Z"),
+          id: "c9c5bdf3-70a9-43a8-99aa-d398b4decab9",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -142,10 +144,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.876Z"),
+      startAt: new Date("2025-09-01T07:27:09.154Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.568Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.808Z"),
       weight: 5,
     },
     connectionId: "<id>",
@@ -173,6 +175,85 @@ run();
 ### Response
 
 **Promise\<[shared.PerformanceGoal](../../sdk/models/shared/performancegoal.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getFhirGoal
+
+Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getFhirGoal" method="get" path="/fhir/{connection_id}/Goal/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.goal.getFhirGoal({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { fhirGetFhirGoal } from "@unified-api/typescript-sdk/funcs/fhirGetFhirGoal.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await fhirGetFhirGoal(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("fhirGetFhirGoal failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetFhirGoalRequest](../../sdk/models/operations/getfhirgoalrequest.md)                                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.FhirGoal](../../sdk/models/shared/fhirgoal.md)\>**
 
 ### Errors
 
@@ -214,7 +295,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareGetHealthcareGoal } from "@unified-api/typescript-sdk/funcs/healthcareGetHealthcareGoal.js";
+import { goalGetHealthcareGoal } from "@unified-api/typescript-sdk/funcs/goalGetHealthcareGoal.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -225,7 +306,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareGetHealthcareGoal(unifiedTo, {
+  const res = await goalGetHealthcareGoal(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -233,7 +314,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareGetHealthcareGoal failed:", res.error);
+    console.log("goalGetHealthcareGoal failed:", res.error);
   }
 }
 
@@ -338,6 +419,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listFhirGoals
+
+Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listFhirGoals" method="get" path="/fhir/{connection_id}/Goal" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.goal.listFhirGoals({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { fhirListFhirGoals } from "@unified-api/typescript-sdk/funcs/fhirListFhirGoals.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await fhirListFhirGoals(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("fhirListFhirGoals failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListFhirGoalsRequest](../../sdk/models/operations/listfhirgoalsrequest.md)                                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.FhirBundle](../../sdk/models/shared/fhirbundle.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listHealthcareGoals
 
 Returns a list of HealthcareGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -371,7 +529,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareListHealthcareGoals } from "@unified-api/typescript-sdk/funcs/healthcareListHealthcareGoals.js";
+import { goalListHealthcareGoals } from "@unified-api/typescript-sdk/funcs/goalListHealthcareGoals.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -382,14 +540,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareListHealthcareGoals(unifiedTo, {
+  const res = await goalListHealthcareGoals(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareListHealthcareGoals failed:", res.error);
+    console.log("goalListHealthcareGoals failed:", res.error);
   }
 }
 
@@ -513,14 +671,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.966Z"),
-      id: "1d16c1ae-f14c-433d-8508-e24f7032883d",
+      dueAt: new Date("2026-09-15T00:42:47.474Z"),
+      id: "9e93ef43-5240-4af0-9c87-daa92fb4c55d",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.965Z"),
-          id: "39ebfa27-1655-4ec9-833f-91028af210ae",
+          dueAt: new Date("2026-07-20T00:55:06.015Z"),
+          id: "532f21f1-5f70-4a7b-ab1f-861fd62730f4",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -529,8 +687,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.388Z"),
-          id: "f8b8afca-426d-414b-8e76-b34b697c4e89",
+          dueAt: new Date("2026-09-24T22:09:32.062Z"),
+          id: "971f0361-69d1-4c9b-90ec-656d5aff411d",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -539,8 +697,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.832Z"),
-          id: "fa8a8be9-d19d-45ce-8d70-a9824b83bccb",
+          dueAt: new Date("2026-11-28T02:49:58.517Z"),
+          id: "61448e2f-0da1-4164-9cd6-229d5df33740",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -549,10 +707,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.884Z"),
+      startAt: new Date("2025-09-01T07:27:09.165Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.572Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.813Z"),
       weight: 5,
     },
     connectionId: "<id>",
@@ -586,14 +744,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.966Z"),
-      id: "1d16c1ae-f14c-433d-8508-e24f7032883d",
+      dueAt: new Date("2026-09-15T00:42:47.474Z"),
+      id: "9e93ef43-5240-4af0-9c87-daa92fb4c55d",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.965Z"),
-          id: "39ebfa27-1655-4ec9-833f-91028af210ae",
+          dueAt: new Date("2026-07-20T00:55:06.015Z"),
+          id: "532f21f1-5f70-4a7b-ab1f-861fd62730f4",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -602,8 +760,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.388Z"),
-          id: "f8b8afca-426d-414b-8e76-b34b697c4e89",
+          dueAt: new Date("2026-09-24T22:09:32.062Z"),
+          id: "971f0361-69d1-4c9b-90ec-656d5aff411d",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -612,8 +770,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.832Z"),
-          id: "fa8a8be9-d19d-45ce-8d70-a9824b83bccb",
+          dueAt: new Date("2026-11-28T02:49:58.517Z"),
+          id: "61448e2f-0da1-4164-9cd6-229d5df33740",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -622,10 +780,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.884Z"),
+      startAt: new Date("2025-09-01T07:27:09.165Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.572Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.813Z"),
       weight: 5,
     },
     connectionId: "<id>",
@@ -761,14 +919,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.966Z"),
-      id: "1d16c1ae-f14c-433d-8508-e24f7032883d",
+      dueAt: new Date("2026-09-15T00:42:47.474Z"),
+      id: "9e93ef43-5240-4af0-9c87-daa92fb4c55d",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.965Z"),
-          id: "39ebfa27-1655-4ec9-833f-91028af210ae",
+          dueAt: new Date("2026-07-20T00:55:06.015Z"),
+          id: "532f21f1-5f70-4a7b-ab1f-861fd62730f4",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -777,8 +935,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.388Z"),
-          id: "f8b8afca-426d-414b-8e76-b34b697c4e89",
+          dueAt: new Date("2026-09-24T22:09:32.062Z"),
+          id: "971f0361-69d1-4c9b-90ec-656d5aff411d",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -787,8 +945,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.832Z"),
-          id: "fa8a8be9-d19d-45ce-8d70-a9824b83bccb",
+          dueAt: new Date("2026-11-28T02:49:58.517Z"),
+          id: "61448e2f-0da1-4164-9cd6-229d5df33740",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -797,10 +955,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.884Z"),
+      startAt: new Date("2025-09-01T07:27:09.165Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.572Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.813Z"),
       weight: 5,
     },
     connectionId: "<id>",
@@ -834,14 +992,14 @@ async function run() {
     performanceGoal: {
       createdAt: new Date("2020-01-09T20:43:07.380Z"),
       description: "Vel facere valeo vallum degero vado thymum patruus.",
-      dueAt: new Date("2026-09-14T03:23:40.966Z"),
-      id: "1d16c1ae-f14c-433d-8508-e24f7032883d",
+      dueAt: new Date("2026-09-15T00:42:47.474Z"),
+      id: "9e93ef43-5240-4af0-9c87-daa92fb4c55d",
       metadata: [],
       milestones: [
         {
           currentValue: 10,
-          dueAt: new Date("2026-07-19T04:05:51.965Z"),
-          id: "39ebfa27-1655-4ec9-833f-91028af210ae",
+          dueAt: new Date("2026-07-20T00:55:06.015Z"),
+          id: "532f21f1-5f70-4a7b-ab1f-861fd62730f4",
           isCompleted: true,
           name: "Balanced system-worthy collaboration",
           targetValue: 32,
@@ -850,8 +1008,8 @@ async function run() {
         },
         {
           currentValue: 0,
-          dueAt: new Date("2026-09-24T00:45:14.388Z"),
-          id: "f8b8afca-426d-414b-8e76-b34b697c4e89",
+          dueAt: new Date("2026-09-24T22:09:32.062Z"),
+          id: "971f0361-69d1-4c9b-90ec-656d5aff411d",
           isCompleted: true,
           name: "Persevering zero tolerance forecast",
           targetValue: 32,
@@ -860,8 +1018,8 @@ async function run() {
         {
           currentValue: 31,
           description: "Adiuvo ullus magnam eos cohors.",
-          dueAt: new Date("2026-11-27T04:52:01.832Z"),
-          id: "fa8a8be9-d19d-45ce-8d70-a9824b83bccb",
+          dueAt: new Date("2026-11-28T02:49:58.517Z"),
+          id: "61448e2f-0da1-4164-9cd6-229d5df33740",
           isCompleted: true,
           name: "Networked logistical toolset",
           targetValue: 32,
@@ -870,10 +1028,10 @@ async function run() {
       ],
       name: "User-centric radical parallelism",
       progress: 3,
-      startAt: new Date("2025-08-31T13:26:33.884Z"),
+      startAt: new Date("2025-09-01T07:27:09.165Z"),
       status: "CLOSED",
       type: "COMPANY",
-      updatedAt: new Date("2022-10-01T23:59:49.572Z"),
+      updatedAt: new Date("2022-10-02T08:42:10.813Z"),
       weight: 5,
     },
     connectionId: "<id>",

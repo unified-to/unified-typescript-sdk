@@ -6,7 +6,7 @@
 import { FhirPatient } from "@unified-api/typescript-sdk/sdk/models/shared";
 
 let value: FhirPatient = {
-  resourceType: "MedicationRequest",
+  resourceType: "CapabilityStatement",
 };
 ```
 

@@ -8,26 +8,24 @@ import { appointmentListHealthcareAppointments } from "../funcs/appointmentListH
 import { appointmentPatchHealthcareAppointment } from "../funcs/appointmentPatchHealthcareAppointment.js";
 import { appointmentRemoveHealthcareAppointment } from "../funcs/appointmentRemoveHealthcareAppointment.js";
 import { appointmentUpdateHealthcareAppointment } from "../funcs/appointmentUpdateHealthcareAppointment.js";
+import { careplanGetHealthcareCareplan } from "../funcs/careplanGetHealthcareCareplan.js";
+import { careplanListHealthcareCareplans } from "../funcs/careplanListHealthcareCareplans.js";
 import { conditionGetHealthcareCondition } from "../funcs/conditionGetHealthcareCondition.js";
 import { conditionListHealthcareConditions } from "../funcs/conditionListHealthcareConditions.js";
+import { coverageGetHealthcareCoverage } from "../funcs/coverageGetHealthcareCoverage.js";
+import { coverageListHealthcareCoverages } from "../funcs/coverageListHealthcareCoverages.js";
 import { documentCreateHealthcareDocument } from "../funcs/documentCreateHealthcareDocument.js";
 import { documentGetHealthcareDocument } from "../funcs/documentGetHealthcareDocument.js";
 import { documentListHealthcareDocuments } from "../funcs/documentListHealthcareDocuments.js";
 import { encounterGetHealthcareEncounter } from "../funcs/encounterGetHealthcareEncounter.js";
 import { encounterListHealthcareEncounters } from "../funcs/encounterListHealthcareEncounters.js";
+import { goalGetHealthcareGoal } from "../funcs/goalGetHealthcareGoal.js";
+import { goalListHealthcareGoals } from "../funcs/goalListHealthcareGoals.js";
 import { healthcareGetHealthcareAllergy } from "../funcs/healthcareGetHealthcareAllergy.js";
-import { healthcareGetHealthcareCareplan } from "../funcs/healthcareGetHealthcareCareplan.js";
-import { healthcareGetHealthcareCoverage } from "../funcs/healthcareGetHealthcareCoverage.js";
-import { healthcareGetHealthcareGoal } from "../funcs/healthcareGetHealthcareGoal.js";
 import { healthcareGetHealthcareMedication } from "../funcs/healthcareGetHealthcareMedication.js";
-import { healthcareGetHealthcareProcedure } from "../funcs/healthcareGetHealthcareProcedure.js";
 import { healthcareGetHealthcareSlot } from "../funcs/healthcareGetHealthcareSlot.js";
 import { healthcareListHealthcareAllergies } from "../funcs/healthcareListHealthcareAllergies.js";
-import { healthcareListHealthcareCareplans } from "../funcs/healthcareListHealthcareCareplans.js";
-import { healthcareListHealthcareCoverages } from "../funcs/healthcareListHealthcareCoverages.js";
-import { healthcareListHealthcareGoals } from "../funcs/healthcareListHealthcareGoals.js";
 import { healthcareListHealthcareMedications } from "../funcs/healthcareListHealthcareMedications.js";
-import { healthcareListHealthcareProcedures } from "../funcs/healthcareListHealthcareProcedures.js";
 import { healthcareListHealthcareSlots } from "../funcs/healthcareListHealthcareSlots.js";
 import { immunizationGetHealthcareImmunization } from "../funcs/immunizationGetHealthcareImmunization.js";
 import { immunizationListHealthcareImmunizations } from "../funcs/immunizationListHealthcareImmunizations.js";
@@ -44,6 +42,8 @@ import { patientPatchHealthcarePatient } from "../funcs/patientPatchHealthcarePa
 import { patientUpdateHealthcarePatient } from "../funcs/patientUpdateHealthcarePatient.js";
 import { practitionerGetHealthcarePractitioner } from "../funcs/practitionerGetHealthcarePractitioner.js";
 import { practitionerListHealthcarePractitioners } from "../funcs/practitionerListHealthcarePractitioners.js";
+import { procedureGetHealthcareProcedure } from "../funcs/procedureGetHealthcareProcedure.js";
+import { procedureListHealthcareProcedures } from "../funcs/procedureListHealthcareProcedures.js";
 import { reportGetHealthcareReport } from "../funcs/reportGetHealthcareReport.js";
 import { reportListHealthcareReports } from "../funcs/reportListHealthcareReports.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -164,7 +164,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareCareplanRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareCareplan> {
-    return unwrapAsync(healthcareGetHealthcareCareplan(
+    return unwrapAsync(careplanGetHealthcareCareplan(
       this,
       request,
       options,
@@ -198,7 +198,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareCoverageRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareCoverage> {
-    return unwrapAsync(healthcareGetHealthcareCoverage(
+    return unwrapAsync(coverageGetHealthcareCoverage(
       this,
       request,
       options,
@@ -249,7 +249,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareGoalRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareGoal> {
-    return unwrapAsync(healthcareGetHealthcareGoal(
+    return unwrapAsync(goalGetHealthcareGoal(
       this,
       request,
       options,
@@ -342,7 +342,7 @@ export class Healthcare extends ClientSDK {
   }
 
   /**
-   * Retrieve a patient's record
+   * Retrieve a patient record
    *
    * @remarks
    * Returns the patient and their encounters, conditions, allergies, medications, observations, immunizations, documents, procedures, reports, care plans, goals, coverages and appointments in one response. Each object type is read with its own list endpoint (`patient_id` filter), which is billed and logged as a separate API call; this endpoint adds no call of its own. Each object type is read up to 500 items, in at most 10 pages. An object type that the integration doesn't support, that the connection may not read, that was cut off or that failed is listed in `issues` instead of failing the request. `updated_gte`, `start_gte` and `end_lt` only filter the object types whose integration supports that filter on its list endpoint; the other object types are returned unfiltered.
@@ -385,7 +385,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareProcedureRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareProcedure> {
-    return unwrapAsync(healthcareGetHealthcareProcedure(
+    return unwrapAsync(procedureGetHealthcareProcedure(
       this,
       request,
       options,
@@ -470,7 +470,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareCareplansRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareCareplan>> {
-    return unwrapAsync(healthcareListHealthcareCareplans(
+    return unwrapAsync(careplanListHealthcareCareplans(
       this,
       request,
       options,
@@ -504,7 +504,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareCoveragesRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareCoverage>> {
-    return unwrapAsync(healthcareListHealthcareCoverages(
+    return unwrapAsync(coverageListHealthcareCoverages(
       this,
       request,
       options,
@@ -555,7 +555,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareGoalsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareGoal>> {
-    return unwrapAsync(healthcareListHealthcareGoals(
+    return unwrapAsync(goalListHealthcareGoals(
       this,
       request,
       options,
@@ -674,7 +674,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareProceduresRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareProcedure>> {
-    return unwrapAsync(healthcareListHealthcareProcedures(
+    return unwrapAsync(procedureListHealthcareProcedures(
       this,
       request,
       options,

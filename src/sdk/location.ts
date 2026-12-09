@@ -8,10 +8,12 @@ import { locationCreateCommerceLocation } from "../funcs/locationCreateCommerceL
 import { locationCreateHrisLocation } from "../funcs/locationCreateHrisLocation.js";
 import { locationGetClubsLocation } from "../funcs/locationGetClubsLocation.js";
 import { locationGetCommerceLocation } from "../funcs/locationGetCommerceLocation.js";
+import { locationGetFhirLocation } from "../funcs/locationGetFhirLocation.js";
 import { locationGetHealthcareLocation } from "../funcs/locationGetHealthcareLocation.js";
 import { locationGetHrisLocation } from "../funcs/locationGetHrisLocation.js";
 import { locationListClubsLocations } from "../funcs/locationListClubsLocations.js";
 import { locationListCommerceLocations } from "../funcs/locationListCommerceLocations.js";
+import { locationListFhirLocations } from "../funcs/locationListFhirLocations.js";
 import { locationListHealthcareLocations } from "../funcs/locationListHealthcareLocations.js";
 import { locationListHrisLocations } from "../funcs/locationListHrisLocations.js";
 import { locationPatchCommerceLocation } from "../funcs/locationPatchCommerceLocation.js";
@@ -112,6 +114,23 @@ export class Location extends ClientSDK {
   }
 
   /**
+   * Read a Location
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirLocation(
+    request: operations.GetFhirLocationRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirLocation> {
+    return unwrapAsync(locationGetFhirLocation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a location
    *
    * @remarks
@@ -190,6 +209,23 @@ export class Location extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.CommerceLocation>> {
     return unwrapAsync(locationListCommerceLocations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Location resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirLocations(
+    request: operations.ListFhirLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(locationListFhirLocations(
       this,
       request,
       options,

@@ -7,7 +7,7 @@ import { FhirImmunization } from "@unified-api/typescript-sdk/sdk/models/shared"
 
 let value: FhirImmunization = {
   patient: {},
-  resourceType: "Encounter",
+  resourceType: "Condition",
   vaccineCode: {},
 };
 ```

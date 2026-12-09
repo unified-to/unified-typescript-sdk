@@ -8,47 +8,99 @@ import * as shared from "./models/shared/index.js";
 import { APIPromise } from "./types/async.js";
 import { unwrapAsync } from "./types/fp.js";
 
-let healthcareGetHealthcareCareplan$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareCareplan.js")>
+let fhirGetFhirCareplan$module:
+  | Promise<typeof import("../funcs/fhirGetFhirCareplan.js")>
   | undefined;
-const healthcareGetHealthcareCareplan =
+const fhirGetFhirCareplan =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareCareplan.js").healthcareGetHealthcareCareplan
+      typeof import("../funcs/fhirGetFhirCareplan.js").fhirGetFhirCareplan
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareCareplan$module ??= import(
-        "../funcs/healthcareGetHealthcareCareplan.js"
-      ).catch((error: unknown) => {
-        healthcareGetHealthcareCareplan$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.healthcareGetHealthcareCareplan(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareGetHealthcareCareplan.js").healthcareGetHealthcareCareplan;
+      (fhirGetFhirCareplan$module ??= import("../funcs/fhirGetFhirCareplan.js")
+        .catch((error: unknown) => {
+          fhirGetFhirCareplan$module = undefined;
+          throw error;
+        })).then((module) => module.fhirGetFhirCareplan(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirCareplan.js").fhirGetFhirCareplan;
 
-let healthcareListHealthcareCareplans$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareCareplans.js")>
+let careplanGetHealthcareCareplan$module:
+  | Promise<typeof import("../funcs/careplanGetHealthcareCareplan.js")>
   | undefined;
-const healthcareListHealthcareCareplans =
+const careplanGetHealthcareCareplan =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareCareplans.js").healthcareListHealthcareCareplans
+      typeof import("../funcs/careplanGetHealthcareCareplan.js").careplanGetHealthcareCareplan
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareCareplans$module ??= import(
-        "../funcs/healthcareListHealthcareCareplans.js"
+      (careplanGetHealthcareCareplan$module ??= import(
+        "../funcs/careplanGetHealthcareCareplan.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareCareplans$module = undefined;
+        careplanGetHealthcareCareplan$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareListHealthcareCareplans(...args).$inspect()
+        module.careplanGetHealthcareCareplan(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareListHealthcareCareplans.js").healthcareListHealthcareCareplans;
+    )) as typeof import("../funcs/careplanGetHealthcareCareplan.js").careplanGetHealthcareCareplan;
+
+let fhirListFhirCareplans$module:
+  | Promise<typeof import("../funcs/fhirListFhirCareplans.js")>
+  | undefined;
+const fhirListFhirCareplans =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirCareplans.js").fhirListFhirCareplans
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirCareplans$module ??= import(
+        "../funcs/fhirListFhirCareplans.js"
+      ).catch((error: unknown) => {
+        fhirListFhirCareplans$module = undefined;
+        throw error;
+      })).then((module) => module.fhirListFhirCareplans(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirCareplans.js").fhirListFhirCareplans;
+
+let careplanListHealthcareCareplans$module:
+  | Promise<typeof import("../funcs/careplanListHealthcareCareplans.js")>
+  | undefined;
+const careplanListHealthcareCareplans =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/careplanListHealthcareCareplans.js").careplanListHealthcareCareplans
+    >
+  ) =>
+    new APIPromise(
+      (careplanListHealthcareCareplans$module ??= import(
+        "../funcs/careplanListHealthcareCareplans.js"
+      ).catch((error: unknown) => {
+        careplanListHealthcareCareplans$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.careplanListHealthcareCareplans(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/careplanListHealthcareCareplans.js").careplanListHealthcareCareplans;
 
 export class Careplan extends ClientSDK {
+  /**
+   * Read a CarePlan
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirCareplan(
+    request: operations.GetFhirCareplanRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirCarePlan> {
+    return unwrapAsync(fhirGetFhirCareplan(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Retrieve a careplan
    *
@@ -59,7 +111,24 @@ export class Careplan extends ClientSDK {
     request: operations.GetHealthcareCareplanRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareCareplan> {
-    return unwrapAsync(healthcareGetHealthcareCareplan(
+    return unwrapAsync(careplanGetHealthcareCareplan(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search CarePlan resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirCareplans(
+    request: operations.ListFhirCareplansRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirCareplans(
       this,
       request,
       options,
@@ -76,7 +145,7 @@ export class Careplan extends ClientSDK {
     request: operations.ListHealthcareCareplansRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareCareplan>> {
-    return unwrapAsync(healthcareListHealthcareCareplans(
+    return unwrapAsync(careplanListHealthcareCareplans(
       this,
       request,
       options,

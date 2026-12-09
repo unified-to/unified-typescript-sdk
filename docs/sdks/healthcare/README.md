@@ -21,7 +21,7 @@
 * [getHealthcareMedication](#gethealthcaremedication) - Retrieve a medication
 * [getHealthcareObservation](#gethealthcareobservation) - Retrieve an observation
 * [getHealthcarePatient](#gethealthcarepatient) - Retrieve a patient
-* [getHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient's record
+* [getHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient record
 * [getHealthcarePractitioner](#gethealthcarepractitioner) - Retrieve a practitioner
 * [getHealthcareProcedure](#gethealthcareprocedure) - Retrieve a procedure
 * [getHealthcareReport](#gethealthcarereport) - Retrieve a report
@@ -71,7 +71,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "ba3e8175-ab0d-4b1a-b934-d7b4f2475f0f",
+      id: "ac292b00-00db-4347-99a5-d1524cf1505c",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -87,7 +87,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.139Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.620Z"),
     },
     connectionId: "<id>",
   });
@@ -120,7 +120,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "ba3e8175-ab0d-4b1a-b934-d7b4f2475f0f",
+      id: "ac292b00-00db-4347-99a5-d1524cf1505c",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -136,7 +136,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.139Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.620Z"),
     },
     connectionId: "<id>",
   });
@@ -200,7 +200,7 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "04bd3400-1152-40eb-8d1e-f0134db03be8",
+      id: "68b35b71-5bd2-4824-8d7f-ce64816e94c6",
       isAiGenerated: false,
       isDraft: false,
       metadata: [],
@@ -208,7 +208,7 @@ async function run() {
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-17T01:51:29.259Z"),
+      updatedAt: new Date("2025-01-17T11:39:09.334Z"),
     },
     connectionId: "<id>",
   });
@@ -249,7 +249,7 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "04bd3400-1152-40eb-8d1e-f0134db03be8",
+      id: "68b35b71-5bd2-4824-8d7f-ce64816e94c6",
       isAiGenerated: false,
       isDraft: false,
       metadata: [],
@@ -257,7 +257,7 @@ async function run() {
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-17T01:51:29.259Z"),
+      updatedAt: new Date("2025-01-17T11:39:09.334Z"),
     },
     connectionId: "<id>",
   });
@@ -342,15 +342,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "bdc05e63-7efa-4af4-afbd-d38dd56712dc",
+      id: "370e6d15-7b02-4a6d-814b-8788b8fb1cd5",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-10T12:31:25.703Z"),
+      issuedAt: new Date("2025-06-11T02:21:14.022Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-15T11:24:51.092Z"),
+      observedAt: new Date("2025-02-15T23:30:30.432Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-04T02:28:55.759Z"),
+      updatedAt: new Date("2026-05-04T21:15:17.364Z"),
     },
     connectionId: "<id>",
   });
@@ -412,15 +412,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "bdc05e63-7efa-4af4-afbd-d38dd56712dc",
+      id: "370e6d15-7b02-4a6d-814b-8788b8fb1cd5",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-10T12:31:25.703Z"),
+      issuedAt: new Date("2025-06-11T02:21:14.022Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-15T11:24:51.092Z"),
+      observedAt: new Date("2025-02-15T23:30:30.432Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-04T02:28:55.759Z"),
+      updatedAt: new Date("2026-05-04T21:15:17.364Z"),
     },
     connectionId: "<id>",
   });
@@ -480,7 +480,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -503,7 +503,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
+      id: "2cbf7503-339e-4388-86ef-4540269a8eb2",
       identifiers: [
         {
           type: "MRN",
@@ -523,7 +523,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.794Z"),
     },
     connectionId: "<id>",
   });
@@ -560,7 +560,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -583,7 +583,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
+      id: "2cbf7503-339e-4388-86ef-4540269a8eb2",
       identifiers: [
         {
           type: "MRN",
@@ -603,7 +603,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.794Z"),
     },
     connectionId: "<id>",
   });
@@ -829,7 +829,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareGetHealthcareCareplan } from "@unified-api/typescript-sdk/funcs/healthcareGetHealthcareCareplan.js";
+import { careplanGetHealthcareCareplan } from "@unified-api/typescript-sdk/funcs/careplanGetHealthcareCareplan.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -840,7 +840,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareGetHealthcareCareplan(unifiedTo, {
+  const res = await careplanGetHealthcareCareplan(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -848,7 +848,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareGetHealthcareCareplan failed:", res.error);
+    console.log("careplanGetHealthcareCareplan failed:", res.error);
   }
 }
 
@@ -987,7 +987,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareGetHealthcareCoverage } from "@unified-api/typescript-sdk/funcs/healthcareGetHealthcareCoverage.js";
+import { coverageGetHealthcareCoverage } from "@unified-api/typescript-sdk/funcs/coverageGetHealthcareCoverage.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -998,7 +998,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareGetHealthcareCoverage(unifiedTo, {
+  const res = await coverageGetHealthcareCoverage(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -1006,7 +1006,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareGetHealthcareCoverage failed:", res.error);
+    console.log("coverageGetHealthcareCoverage failed:", res.error);
   }
 }
 
@@ -1224,7 +1224,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareGetHealthcareGoal } from "@unified-api/typescript-sdk/funcs/healthcareGetHealthcareGoal.js";
+import { goalGetHealthcareGoal } from "@unified-api/typescript-sdk/funcs/goalGetHealthcareGoal.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1235,7 +1235,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareGetHealthcareGoal(unifiedTo, {
+  const res = await goalGetHealthcareGoal(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -1243,7 +1243,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareGetHealthcareGoal failed:", res.error);
+    console.log("goalGetHealthcareGoal failed:", res.error);
   }
 }
 
@@ -1856,7 +1856,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareGetHealthcareProcedure } from "@unified-api/typescript-sdk/funcs/healthcareGetHealthcareProcedure.js";
+import { procedureGetHealthcareProcedure } from "@unified-api/typescript-sdk/funcs/procedureGetHealthcareProcedure.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -1867,7 +1867,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareGetHealthcareProcedure(unifiedTo, {
+  const res = await procedureGetHealthcareProcedure(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -1875,7 +1875,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareGetHealthcareProcedure failed:", res.error);
+    console.log("procedureGetHealthcareProcedure failed:", res.error);
   }
 }
 
@@ -2246,7 +2246,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareListHealthcareCareplans } from "@unified-api/typescript-sdk/funcs/healthcareListHealthcareCareplans.js";
+import { careplanListHealthcareCareplans } from "@unified-api/typescript-sdk/funcs/careplanListHealthcareCareplans.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -2257,14 +2257,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareListHealthcareCareplans(unifiedTo, {
+  const res = await careplanListHealthcareCareplans(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareListHealthcareCareplans failed:", res.error);
+    console.log("careplanListHealthcareCareplans failed:", res.error);
   }
 }
 
@@ -2400,7 +2400,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareListHealthcareCoverages } from "@unified-api/typescript-sdk/funcs/healthcareListHealthcareCoverages.js";
+import { coverageListHealthcareCoverages } from "@unified-api/typescript-sdk/funcs/coverageListHealthcareCoverages.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -2411,14 +2411,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareListHealthcareCoverages(unifiedTo, {
+  const res = await coverageListHealthcareCoverages(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareListHealthcareCoverages failed:", res.error);
+    console.log("coverageListHealthcareCoverages failed:", res.error);
   }
 }
 
@@ -2631,7 +2631,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareListHealthcareGoals } from "@unified-api/typescript-sdk/funcs/healthcareListHealthcareGoals.js";
+import { goalListHealthcareGoals } from "@unified-api/typescript-sdk/funcs/goalListHealthcareGoals.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -2642,14 +2642,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareListHealthcareGoals(unifiedTo, {
+  const res = await goalListHealthcareGoals(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareListHealthcareGoals failed:", res.error);
+    console.log("goalListHealthcareGoals failed:", res.error);
   }
 }
 
@@ -3170,7 +3170,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { healthcareListHealthcareProcedures } from "@unified-api/typescript-sdk/funcs/healthcareListHealthcareProcedures.js";
+import { procedureListHealthcareProcedures } from "@unified-api/typescript-sdk/funcs/procedureListHealthcareProcedures.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -3181,14 +3181,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await healthcareListHealthcareProcedures(unifiedTo, {
+  const res = await procedureListHealthcareProcedures(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("healthcareListHealthcareProcedures failed:", res.error);
+    console.log("procedureListHealthcareProcedures failed:", res.error);
   }
 }
 
@@ -3390,7 +3390,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
+      id: "7b8bb0ea-9833-4195-ae9f-292b34d4d940",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3406,7 +3406,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.634Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3440,7 +3440,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
+      id: "7b8bb0ea-9833-4195-ae9f-292b34d4d940",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3456,7 +3456,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.634Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3517,7 +3517,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -3540,7 +3540,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -3560,7 +3560,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3598,7 +3598,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -3621,7 +3621,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -3641,7 +3641,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3777,7 +3777,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
+      id: "7b8bb0ea-9833-4195-ae9f-292b34d4d940",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3793,7 +3793,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.634Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3827,7 +3827,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "628ffacf-666c-4da1-90fe-903ad86e9bce",
+      id: "7b8bb0ea-9833-4195-ae9f-292b34d4d940",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3843,7 +3843,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-08T03:30:47.148Z"),
+      updatedAt: new Date("2026-11-09T01:04:50.634Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3904,7 +3904,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -3927,7 +3927,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -3947,7 +3947,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3985,7 +3985,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -4008,7 +4008,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -4028,7 +4028,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",

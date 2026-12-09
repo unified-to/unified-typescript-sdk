@@ -1,13 +1,13 @@
 # PropertyFhirBundleEntrySearchMode
 
-match
+match | include | outcome
 
 ## Example Usage
 
 ```typescript
 import { PropertyFhirBundleEntrySearchMode } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: PropertyFhirBundleEntrySearchMode = "match";
+let value: PropertyFhirBundleEntrySearchMode = "include";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: PropertyFhirBundleEntrySearchMode = "match";
 ## Values
 
 ```typescript
-"match" | Unrecognized<string>
+"match" | "include" | "outcome" | Unrecognized<string>
 ```

@@ -28,25 +28,41 @@ const goalCreatePerformanceGoal =
       ),
     )) as typeof import("../funcs/goalCreatePerformanceGoal.js").goalCreatePerformanceGoal;
 
-let healthcareGetHealthcareGoal$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareGoal.js")>
+let fhirGetFhirGoal$module:
+  | Promise<typeof import("../funcs/fhirGetFhirGoal.js")>
   | undefined;
-const healthcareGetHealthcareGoal =
+const fhirGetFhirGoal =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareGoal.js").healthcareGetHealthcareGoal
+      typeof import("../funcs/fhirGetFhirGoal.js").fhirGetFhirGoal
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareGoal$module ??= import(
-        "../funcs/healthcareGetHealthcareGoal.js"
+      (fhirGetFhirGoal$module ??= import("../funcs/fhirGetFhirGoal.js").catch(
+        (error: unknown) => {
+          fhirGetFhirGoal$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.fhirGetFhirGoal(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirGoal.js").fhirGetFhirGoal;
+
+let goalGetHealthcareGoal$module:
+  | Promise<typeof import("../funcs/goalGetHealthcareGoal.js")>
+  | undefined;
+const goalGetHealthcareGoal =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/goalGetHealthcareGoal.js").goalGetHealthcareGoal
+    >
+  ) =>
+    new APIPromise(
+      (goalGetHealthcareGoal$module ??= import(
+        "../funcs/goalGetHealthcareGoal.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareGoal$module = undefined;
+        goalGetHealthcareGoal$module = undefined;
         throw error;
-      })).then((module) =>
-        module.healthcareGetHealthcareGoal(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareGetHealthcareGoal.js").healthcareGetHealthcareGoal;
+      })).then((module) => module.goalGetHealthcareGoal(...args).$inspect()),
+    )) as typeof import("../funcs/goalGetHealthcareGoal.js").goalGetHealthcareGoal;
 
 let goalGetPerformanceGoal$module:
   | Promise<typeof import("../funcs/goalGetPerformanceGoal.js")>
@@ -66,25 +82,40 @@ const goalGetPerformanceGoal =
       })).then((module) => module.goalGetPerformanceGoal(...args).$inspect()),
     )) as typeof import("../funcs/goalGetPerformanceGoal.js").goalGetPerformanceGoal;
 
-let healthcareListHealthcareGoals$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareGoals.js")>
+let fhirListFhirGoals$module:
+  | Promise<typeof import("../funcs/fhirListFhirGoals.js")>
   | undefined;
-const healthcareListHealthcareGoals =
+const fhirListFhirGoals =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareGoals.js").healthcareListHealthcareGoals
+      typeof import("../funcs/fhirListFhirGoals.js").fhirListFhirGoals
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareGoals$module ??= import(
-        "../funcs/healthcareListHealthcareGoals.js"
+      (fhirListFhirGoals$module ??= import("../funcs/fhirListFhirGoals.js")
+        .catch((error: unknown) => {
+          fhirListFhirGoals$module = undefined;
+          throw error;
+        })).then((module) => module.fhirListFhirGoals(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirGoals.js").fhirListFhirGoals;
+
+let goalListHealthcareGoals$module:
+  | Promise<typeof import("../funcs/goalListHealthcareGoals.js")>
+  | undefined;
+const goalListHealthcareGoals =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/goalListHealthcareGoals.js").goalListHealthcareGoals
+    >
+  ) =>
+    new APIPromise(
+      (goalListHealthcareGoals$module ??= import(
+        "../funcs/goalListHealthcareGoals.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareGoals$module = undefined;
+        goalListHealthcareGoals$module = undefined;
         throw error;
-      })).then((module) =>
-        module.healthcareListHealthcareGoals(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareListHealthcareGoals.js").healthcareListHealthcareGoals;
+      })).then((module) => module.goalListHealthcareGoals(...args).$inspect()),
+    )) as typeof import("../funcs/goalListHealthcareGoals.js").goalListHealthcareGoals;
 
 let goalListPerformanceGoals$module:
   | Promise<typeof import("../funcs/goalListPerformanceGoals.js")>
@@ -181,6 +212,23 @@ export class Goal extends ClientSDK {
   }
 
   /**
+   * Read a Goal
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirGoal(
+    request: operations.GetFhirGoalRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirGoal> {
+    return unwrapAsync(fhirGetFhirGoal(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a goal
    *
    * @remarks
@@ -190,7 +238,7 @@ export class Goal extends ClientSDK {
     request: operations.GetHealthcareGoalRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareGoal> {
-    return unwrapAsync(healthcareGetHealthcareGoal(
+    return unwrapAsync(goalGetHealthcareGoal(
       this,
       request,
       options,
@@ -215,6 +263,23 @@ export class Goal extends ClientSDK {
   }
 
   /**
+   * Search Goal resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirGoals(
+    request: operations.ListFhirGoalsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirGoals(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all goals
    *
    * @remarks
@@ -224,7 +289,7 @@ export class Goal extends ClientSDK {
     request: operations.ListHealthcareGoalsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareGoal>> {
-    return unwrapAsync(healthcareListHealthcareGoals(
+    return unwrapAsync(goalListHealthcareGoals(
       this,
       request,
       options,

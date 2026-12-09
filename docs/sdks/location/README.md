@@ -9,11 +9,13 @@
 * [getCalendarLocation](#getcalendarlocation) - Retrieve a location
 * [getClubsLocation](#getclubslocation) - Retrieve a location
 * [getCommerceLocation](#getcommercelocation) - Retrieve a location
+* [getFhirLocation](#getfhirlocation) - Read a Location
 * [getHealthcareLocation](#gethealthcarelocation) - Retrieve a location
 * [getHrisLocation](#gethrislocation) - Retrieve a location
 * [listCalendarLocations](#listcalendarlocations) - List all locations
 * [listClubsLocations](#listclubslocations) - List all locations
 * [listCommerceLocations](#listcommercelocations) - List all locations
+* [listFhirLocations](#listfhirlocations) - Search Location resources
 * [listHealthcareLocations](#listhealthcarelocations) - List all locations
 * [listHrisLocations](#listhrislocations) - List all locations
 * [patchCommerceLocation](#patchcommercelocation) - Update a location
@@ -54,7 +56,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "a3b801bd-1d61-4d64-b716-6f32b608248f",
+      id: "6fab9a12-1959-48c7-bcf3-9a59a1bdcc22",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -65,10 +67,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d25b5190-9322-4746-8cd8-e76371f57275",
+          id: "bb18e95e-2098-4eb9-b0ef-7ce92295c559",
           metadata: [
             {
-              id: "75abbf80-c29c-41d9-9060-8d27e25b0049",
+              id: "5fdb6cfb-28c5-4d8b-a11a-66cc212deb3e",
               slug: "taedium",
               value: "censura",
             },
@@ -94,7 +96,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.224Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.960Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -137,7 +139,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "a3b801bd-1d61-4d64-b716-6f32b608248f",
+      id: "6fab9a12-1959-48c7-bcf3-9a59a1bdcc22",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -148,10 +150,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d25b5190-9322-4746-8cd8-e76371f57275",
+          id: "bb18e95e-2098-4eb9-b0ef-7ce92295c559",
           metadata: [
             {
-              id: "75abbf80-c29c-41d9-9060-8d27e25b0049",
+              id: "5fdb6cfb-28c5-4d8b-a11a-66cc212deb3e",
               slug: "taedium",
               value: "censura",
             },
@@ -177,7 +179,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.224Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.960Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -243,7 +245,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "cb5fd0a4-e450-4ce2-b548-7003d48a90d7",
+      id: "dcbb1457-941a-4b09-a4dc-32b3ed4f1516",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -264,7 +266,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.540Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.793Z"),
     },
     connectionId: "<id>",
   });
@@ -306,7 +308,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "cb5fd0a4-e450-4ce2-b548-7003d48a90d7",
+      id: "dcbb1457-941a-4b09-a4dc-32b3ed4f1516",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -327,7 +329,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.540Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.793Z"),
     },
     connectionId: "<id>",
   });
@@ -591,6 +593,85 @@ run();
 ### Response
 
 **Promise\<[shared.CommerceLocation](../../sdk/models/shared/commercelocation.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getFhirLocation
+
+Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getFhirLocation" method="get" path="/fhir/{connection_id}/Location/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.location.getFhirLocation({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { locationGetFhirLocation } from "@unified-api/typescript-sdk/funcs/locationGetFhirLocation.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await locationGetFhirLocation(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("locationGetFhirLocation failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetFhirLocationRequest](../../sdk/models/operations/getfhirlocationrequest.md)                                                                                     | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.FhirLocation](../../sdk/models/shared/fhirlocation.md)\>**
 
 ### Errors
 
@@ -987,6 +1068,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listFhirLocations
+
+Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listFhirLocations" method="get" path="/fhir/{connection_id}/Location" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.location.listFhirLocations({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { locationListFhirLocations } from "@unified-api/typescript-sdk/funcs/locationListFhirLocations.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await locationListFhirLocations(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("locationListFhirLocations failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListFhirLocationsRequest](../../sdk/models/operations/listfhirlocationsrequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.FhirBundle](../../sdk/models/shared/fhirbundle.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listHealthcareLocations
 
 Returns a list of HealthcareLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -1172,7 +1330,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "75f6c961-ce9b-4c06-8581-cb5a66449068",
+      id: "a459ef67-3705-4b7d-b38d-aa77a08ec2b3",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1183,10 +1341,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "09851494-8989-4504-8eae-077a6ffef09b",
+          id: "34222846-db77-4cc5-a97d-c4805e87e34a",
           metadata: [
             {
-              id: "ba91f110-42d0-4db8-89f5-be5b7d7bc909",
+              id: "8b0aa7e2-3734-4ad8-8eed-56d22a517ce6",
               slug: "taedium",
               value: "censura",
             },
@@ -1212,7 +1370,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.229Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.966Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1256,7 +1414,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "75f6c961-ce9b-4c06-8581-cb5a66449068",
+      id: "a459ef67-3705-4b7d-b38d-aa77a08ec2b3",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1267,10 +1425,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "09851494-8989-4504-8eae-077a6ffef09b",
+          id: "34222846-db77-4cc5-a97d-c4805e87e34a",
           metadata: [
             {
-              id: "ba91f110-42d0-4db8-89f5-be5b7d7bc909",
+              id: "8b0aa7e2-3734-4ad8-8eed-56d22a517ce6",
               slug: "taedium",
               value: "censura",
             },
@@ -1296,7 +1454,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.229Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.966Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1363,7 +1521,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "1ff3543b-ff8c-4aa9-8144-bfd709dbc732",
+      id: "63c87af2-637e-4774-a980-f2d95dbf42c2",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1384,7 +1542,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.543Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.798Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1427,7 +1585,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "1ff3543b-ff8c-4aa9-8144-bfd709dbc732",
+      id: "63c87af2-637e-4774-a980-f2d95dbf42c2",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1448,7 +1606,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.543Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.798Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1672,7 +1830,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "75f6c961-ce9b-4c06-8581-cb5a66449068",
+      id: "a459ef67-3705-4b7d-b38d-aa77a08ec2b3",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1683,10 +1841,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "09851494-8989-4504-8eae-077a6ffef09b",
+          id: "34222846-db77-4cc5-a97d-c4805e87e34a",
           metadata: [
             {
-              id: "ba91f110-42d0-4db8-89f5-be5b7d7bc909",
+              id: "8b0aa7e2-3734-4ad8-8eed-56d22a517ce6",
               slug: "taedium",
               value: "censura",
             },
@@ -1712,7 +1870,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.229Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.966Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1756,7 +1914,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "75f6c961-ce9b-4c06-8581-cb5a66449068",
+      id: "a459ef67-3705-4b7d-b38d-aa77a08ec2b3",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1767,10 +1925,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "09851494-8989-4504-8eae-077a6ffef09b",
+          id: "34222846-db77-4cc5-a97d-c4805e87e34a",
           metadata: [
             {
-              id: "ba91f110-42d0-4db8-89f5-be5b7d7bc909",
+              id: "8b0aa7e2-3734-4ad8-8eed-56d22a517ce6",
               slug: "taedium",
               value: "censura",
             },
@@ -1796,7 +1954,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-07T05:57:11.229Z"),
+      updatedAt: new Date("2024-05-07T13:32:17.966Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1863,7 +2021,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "1ff3543b-ff8c-4aa9-8144-bfd709dbc732",
+      id: "63c87af2-637e-4774-a980-f2d95dbf42c2",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1884,7 +2042,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.543Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.798Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1927,7 +2085,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "1ff3543b-ff8c-4aa9-8144-bfd709dbc732",
+      id: "63c87af2-637e-4774-a980-f2d95dbf42c2",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1948,7 +2106,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-08T15:49:26.543Z"),
+      updatedAt: new Date("2023-07-08T23:53:41.798Z"),
     },
     connectionId: "<id>",
     id: "<id>",

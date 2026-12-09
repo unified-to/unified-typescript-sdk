@@ -57,6 +57,13 @@ export const FhirConditionResourceType = {
   OperationOutcome: "OperationOutcome",
   CapabilityStatement: "CapabilityStatement",
   DiagnosticReport: "DiagnosticReport",
+  DocumentReference: "DocumentReference",
+  Procedure: "Procedure",
+  CarePlan: "CarePlan",
+  Goal: "Goal",
+  Coverage: "Coverage",
+  Appointment: "Appointment",
+  Location: "Location",
 } as const;
 /**
  * Always Condition

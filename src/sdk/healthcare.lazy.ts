@@ -128,25 +128,25 @@ const appointmentGetHealthcareAppointment =
       ),
     )) as typeof import("../funcs/appointmentGetHealthcareAppointment.js").appointmentGetHealthcareAppointment;
 
-let healthcareGetHealthcareCareplan$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareCareplan.js")>
+let careplanGetHealthcareCareplan$module:
+  | Promise<typeof import("../funcs/careplanGetHealthcareCareplan.js")>
   | undefined;
-const healthcareGetHealthcareCareplan =
+const careplanGetHealthcareCareplan =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareCareplan.js").healthcareGetHealthcareCareplan
+      typeof import("../funcs/careplanGetHealthcareCareplan.js").careplanGetHealthcareCareplan
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareCareplan$module ??= import(
-        "../funcs/healthcareGetHealthcareCareplan.js"
+      (careplanGetHealthcareCareplan$module ??= import(
+        "../funcs/careplanGetHealthcareCareplan.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareCareplan$module = undefined;
+        careplanGetHealthcareCareplan$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareGetHealthcareCareplan(...args).$inspect()
+        module.careplanGetHealthcareCareplan(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareGetHealthcareCareplan.js").healthcareGetHealthcareCareplan;
+    )) as typeof import("../funcs/careplanGetHealthcareCareplan.js").careplanGetHealthcareCareplan;
 
 let conditionGetHealthcareCondition$module:
   | Promise<typeof import("../funcs/conditionGetHealthcareCondition.js")>
@@ -168,25 +168,25 @@ const conditionGetHealthcareCondition =
       ),
     )) as typeof import("../funcs/conditionGetHealthcareCondition.js").conditionGetHealthcareCondition;
 
-let healthcareGetHealthcareCoverage$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareCoverage.js")>
+let coverageGetHealthcareCoverage$module:
+  | Promise<typeof import("../funcs/coverageGetHealthcareCoverage.js")>
   | undefined;
-const healthcareGetHealthcareCoverage =
+const coverageGetHealthcareCoverage =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareCoverage.js").healthcareGetHealthcareCoverage
+      typeof import("../funcs/coverageGetHealthcareCoverage.js").coverageGetHealthcareCoverage
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareCoverage$module ??= import(
-        "../funcs/healthcareGetHealthcareCoverage.js"
+      (coverageGetHealthcareCoverage$module ??= import(
+        "../funcs/coverageGetHealthcareCoverage.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareCoverage$module = undefined;
+        coverageGetHealthcareCoverage$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareGetHealthcareCoverage(...args).$inspect()
+        module.coverageGetHealthcareCoverage(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareGetHealthcareCoverage.js").healthcareGetHealthcareCoverage;
+    )) as typeof import("../funcs/coverageGetHealthcareCoverage.js").coverageGetHealthcareCoverage;
 
 let documentGetHealthcareDocument$module:
   | Promise<typeof import("../funcs/documentGetHealthcareDocument.js")>
@@ -228,25 +228,23 @@ const encounterGetHealthcareEncounter =
       ),
     )) as typeof import("../funcs/encounterGetHealthcareEncounter.js").encounterGetHealthcareEncounter;
 
-let healthcareGetHealthcareGoal$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareGoal.js")>
+let goalGetHealthcareGoal$module:
+  | Promise<typeof import("../funcs/goalGetHealthcareGoal.js")>
   | undefined;
-const healthcareGetHealthcareGoal =
+const goalGetHealthcareGoal =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareGoal.js").healthcareGetHealthcareGoal
+      typeof import("../funcs/goalGetHealthcareGoal.js").goalGetHealthcareGoal
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareGoal$module ??= import(
-        "../funcs/healthcareGetHealthcareGoal.js"
+      (goalGetHealthcareGoal$module ??= import(
+        "../funcs/goalGetHealthcareGoal.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareGoal$module = undefined;
+        goalGetHealthcareGoal$module = undefined;
         throw error;
-      })).then((module) =>
-        module.healthcareGetHealthcareGoal(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareGetHealthcareGoal.js").healthcareGetHealthcareGoal;
+      })).then((module) => module.goalGetHealthcareGoal(...args).$inspect()),
+    )) as typeof import("../funcs/goalGetHealthcareGoal.js").goalGetHealthcareGoal;
 
 let immunizationGetHealthcareImmunization$module:
   | Promise<typeof import("../funcs/immunizationGetHealthcareImmunization.js")>
@@ -388,25 +386,25 @@ const practitionerGetHealthcarePractitioner =
       ),
     )) as typeof import("../funcs/practitionerGetHealthcarePractitioner.js").practitionerGetHealthcarePractitioner;
 
-let healthcareGetHealthcareProcedure$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareProcedure.js")>
+let procedureGetHealthcareProcedure$module:
+  | Promise<typeof import("../funcs/procedureGetHealthcareProcedure.js")>
   | undefined;
-const healthcareGetHealthcareProcedure =
+const procedureGetHealthcareProcedure =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareProcedure.js").healthcareGetHealthcareProcedure
+      typeof import("../funcs/procedureGetHealthcareProcedure.js").procedureGetHealthcareProcedure
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareProcedure$module ??= import(
-        "../funcs/healthcareGetHealthcareProcedure.js"
+      (procedureGetHealthcareProcedure$module ??= import(
+        "../funcs/procedureGetHealthcareProcedure.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareProcedure$module = undefined;
+        procedureGetHealthcareProcedure$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareGetHealthcareProcedure(...args).$inspect()
+        module.procedureGetHealthcareProcedure(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareGetHealthcareProcedure.js").healthcareGetHealthcareProcedure;
+    )) as typeof import("../funcs/procedureGetHealthcareProcedure.js").procedureGetHealthcareProcedure;
 
 let reportGetHealthcareReport$module:
   | Promise<typeof import("../funcs/reportGetHealthcareReport.js")>
@@ -488,25 +486,25 @@ const appointmentListHealthcareAppointments =
       ),
     )) as typeof import("../funcs/appointmentListHealthcareAppointments.js").appointmentListHealthcareAppointments;
 
-let healthcareListHealthcareCareplans$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareCareplans.js")>
+let careplanListHealthcareCareplans$module:
+  | Promise<typeof import("../funcs/careplanListHealthcareCareplans.js")>
   | undefined;
-const healthcareListHealthcareCareplans =
+const careplanListHealthcareCareplans =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareCareplans.js").healthcareListHealthcareCareplans
+      typeof import("../funcs/careplanListHealthcareCareplans.js").careplanListHealthcareCareplans
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareCareplans$module ??= import(
-        "../funcs/healthcareListHealthcareCareplans.js"
+      (careplanListHealthcareCareplans$module ??= import(
+        "../funcs/careplanListHealthcareCareplans.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareCareplans$module = undefined;
+        careplanListHealthcareCareplans$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareListHealthcareCareplans(...args).$inspect()
+        module.careplanListHealthcareCareplans(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareListHealthcareCareplans.js").healthcareListHealthcareCareplans;
+    )) as typeof import("../funcs/careplanListHealthcareCareplans.js").careplanListHealthcareCareplans;
 
 let conditionListHealthcareConditions$module:
   | Promise<typeof import("../funcs/conditionListHealthcareConditions.js")>
@@ -528,25 +526,25 @@ const conditionListHealthcareConditions =
       ),
     )) as typeof import("../funcs/conditionListHealthcareConditions.js").conditionListHealthcareConditions;
 
-let healthcareListHealthcareCoverages$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareCoverages.js")>
+let coverageListHealthcareCoverages$module:
+  | Promise<typeof import("../funcs/coverageListHealthcareCoverages.js")>
   | undefined;
-const healthcareListHealthcareCoverages =
+const coverageListHealthcareCoverages =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareCoverages.js").healthcareListHealthcareCoverages
+      typeof import("../funcs/coverageListHealthcareCoverages.js").coverageListHealthcareCoverages
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareCoverages$module ??= import(
-        "../funcs/healthcareListHealthcareCoverages.js"
+      (coverageListHealthcareCoverages$module ??= import(
+        "../funcs/coverageListHealthcareCoverages.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareCoverages$module = undefined;
+        coverageListHealthcareCoverages$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareListHealthcareCoverages(...args).$inspect()
+        module.coverageListHealthcareCoverages(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareListHealthcareCoverages.js").healthcareListHealthcareCoverages;
+    )) as typeof import("../funcs/coverageListHealthcareCoverages.js").coverageListHealthcareCoverages;
 
 let documentListHealthcareDocuments$module:
   | Promise<typeof import("../funcs/documentListHealthcareDocuments.js")>
@@ -588,25 +586,23 @@ const encounterListHealthcareEncounters =
       ),
     )) as typeof import("../funcs/encounterListHealthcareEncounters.js").encounterListHealthcareEncounters;
 
-let healthcareListHealthcareGoals$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareGoals.js")>
+let goalListHealthcareGoals$module:
+  | Promise<typeof import("../funcs/goalListHealthcareGoals.js")>
   | undefined;
-const healthcareListHealthcareGoals =
+const goalListHealthcareGoals =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareGoals.js").healthcareListHealthcareGoals
+      typeof import("../funcs/goalListHealthcareGoals.js").goalListHealthcareGoals
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareGoals$module ??= import(
-        "../funcs/healthcareListHealthcareGoals.js"
+      (goalListHealthcareGoals$module ??= import(
+        "../funcs/goalListHealthcareGoals.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareGoals$module = undefined;
+        goalListHealthcareGoals$module = undefined;
         throw error;
-      })).then((module) =>
-        module.healthcareListHealthcareGoals(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareListHealthcareGoals.js").healthcareListHealthcareGoals;
+      })).then((module) => module.goalListHealthcareGoals(...args).$inspect()),
+    )) as typeof import("../funcs/goalListHealthcareGoals.js").goalListHealthcareGoals;
 
 let immunizationListHealthcareImmunizations$module:
   | Promise<
@@ -732,25 +728,25 @@ const practitionerListHealthcarePractitioners =
       ),
     )) as typeof import("../funcs/practitionerListHealthcarePractitioners.js").practitionerListHealthcarePractitioners;
 
-let healthcareListHealthcareProcedures$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareProcedures.js")>
+let procedureListHealthcareProcedures$module:
+  | Promise<typeof import("../funcs/procedureListHealthcareProcedures.js")>
   | undefined;
-const healthcareListHealthcareProcedures =
+const procedureListHealthcareProcedures =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareProcedures.js").healthcareListHealthcareProcedures
+      typeof import("../funcs/procedureListHealthcareProcedures.js").procedureListHealthcareProcedures
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareProcedures$module ??= import(
-        "../funcs/healthcareListHealthcareProcedures.js"
+      (procedureListHealthcareProcedures$module ??= import(
+        "../funcs/procedureListHealthcareProcedures.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareProcedures$module = undefined;
+        procedureListHealthcareProcedures$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareListHealthcareProcedures(...args).$inspect()
+        module.procedureListHealthcareProcedures(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareListHealthcareProcedures.js").healthcareListHealthcareProcedures;
+    )) as typeof import("../funcs/procedureListHealthcareProcedures.js").procedureListHealthcareProcedures;
 
 let reportListHealthcareReports$module:
   | Promise<typeof import("../funcs/reportListHealthcareReports.js")>
@@ -1005,7 +1001,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareCareplanRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareCareplan> {
-    return unwrapAsync(healthcareGetHealthcareCareplan(
+    return unwrapAsync(careplanGetHealthcareCareplan(
       this,
       request,
       options,
@@ -1039,7 +1035,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareCoverageRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareCoverage> {
-    return unwrapAsync(healthcareGetHealthcareCoverage(
+    return unwrapAsync(coverageGetHealthcareCoverage(
       this,
       request,
       options,
@@ -1090,7 +1086,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareGoalRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareGoal> {
-    return unwrapAsync(healthcareGetHealthcareGoal(
+    return unwrapAsync(goalGetHealthcareGoal(
       this,
       request,
       options,
@@ -1183,7 +1179,7 @@ export class Healthcare extends ClientSDK {
   }
 
   /**
-   * Retrieve a patient's record
+   * Retrieve a patient record
    *
    * @remarks
    * Returns the patient and their encounters, conditions, allergies, medications, observations, immunizations, documents, procedures, reports, care plans, goals, coverages and appointments in one response. Each object type is read with its own list endpoint (`patient_id` filter), which is billed and logged as a separate API call; this endpoint adds no call of its own. Each object type is read up to 500 items, in at most 10 pages. An object type that the integration doesn't support, that the connection may not read, that was cut off or that failed is listed in `issues` instead of failing the request. `updated_gte`, `start_gte` and `end_lt` only filter the object types whose integration supports that filter on its list endpoint; the other object types are returned unfiltered.
@@ -1226,7 +1222,7 @@ export class Healthcare extends ClientSDK {
     request: operations.GetHealthcareProcedureRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareProcedure> {
-    return unwrapAsync(healthcareGetHealthcareProcedure(
+    return unwrapAsync(procedureGetHealthcareProcedure(
       this,
       request,
       options,
@@ -1311,7 +1307,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareCareplansRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareCareplan>> {
-    return unwrapAsync(healthcareListHealthcareCareplans(
+    return unwrapAsync(careplanListHealthcareCareplans(
       this,
       request,
       options,
@@ -1345,7 +1341,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareCoveragesRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareCoverage>> {
-    return unwrapAsync(healthcareListHealthcareCoverages(
+    return unwrapAsync(coverageListHealthcareCoverages(
       this,
       request,
       options,
@@ -1396,7 +1392,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareGoalsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareGoal>> {
-    return unwrapAsync(healthcareListHealthcareGoals(
+    return unwrapAsync(goalListHealthcareGoals(
       this,
       request,
       options,
@@ -1515,7 +1511,7 @@ export class Healthcare extends ClientSDK {
     request: operations.ListHealthcareProceduresRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareProcedure>> {
-    return unwrapAsync(healthcareListHealthcareProcedures(
+    return unwrapAsync(procedureListHealthcareProcedures(
       this,
       request,
       options,

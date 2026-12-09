@@ -9,7 +9,7 @@ let value: FhirCapabilityStatement = {
   date: "2024-09-15",
   fhirVersion: "<value>",
   kind: "instance",
-  resourceType: "CapabilityStatement",
+  resourceType: "Coverage",
   status: "active",
 };
 ```

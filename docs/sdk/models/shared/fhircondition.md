@@ -6,7 +6,7 @@
 import { FhirCondition } from "@unified-api/typescript-sdk/sdk/models/shared";
 
 let value: FhirCondition = {
-  resourceType: "CapabilityStatement",
+  resourceType: "Coverage",
   subject: {},
 };
 ```

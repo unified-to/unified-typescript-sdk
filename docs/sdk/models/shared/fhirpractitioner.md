@@ -6,7 +6,7 @@
 import { FhirPractitioner } from "@unified-api/typescript-sdk/sdk/models/shared";
 
 let value: FhirPractitioner = {
-  resourceType: "Encounter",
+  resourceType: "Observation",
 };
 ```
 

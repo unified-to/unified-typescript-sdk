@@ -6,7 +6,7 @@
 
 * [getUnifiedApicall](#getunifiedapicall) - Retrieve specific API Call by its ID
 * [listUnifiedApicalls](#listunifiedapicalls) - Returns API Calls
-* [listUnifiedApicallusages](#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+* [listUnifiedApicallusages](#listunifiedapicallusages) - Returns API call usage
 
 ## getUnifiedApicall
 
@@ -160,7 +160,7 @@ run();
 
 ## listUnifiedApicallusages
 
-Counts the API calls of your workspace between two dates, for one environment or for every environment the API key can access. Use it to see, or bill for, the usage of each environment. Dates are counted as whole UTC days, and the response shows the days used (gte and lte). The range is limited to 92 days.
+Counts the API calls of your workspace (billable, non-billable and total) between two dates, grouped by environment, by day or by both, for one environment or for every environment the API key can access. Use it to see, or bill for, the usage of each environment. Dates are counted as whole UTC days, and the response shows the days used (gte and lte). The range is limited to 92 days.
 
 ### Example Usage
 

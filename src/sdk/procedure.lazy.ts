@@ -8,47 +8,100 @@ import * as shared from "./models/shared/index.js";
 import { APIPromise } from "./types/async.js";
 import { unwrapAsync } from "./types/fp.js";
 
-let healthcareGetHealthcareProcedure$module:
-  | Promise<typeof import("../funcs/healthcareGetHealthcareProcedure.js")>
+let fhirGetFhirProcedure$module:
+  | Promise<typeof import("../funcs/fhirGetFhirProcedure.js")>
   | undefined;
-const healthcareGetHealthcareProcedure =
+const fhirGetFhirProcedure =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareGetHealthcareProcedure.js").healthcareGetHealthcareProcedure
+      typeof import("../funcs/fhirGetFhirProcedure.js").fhirGetFhirProcedure
     >
   ) =>
     new APIPromise(
-      (healthcareGetHealthcareProcedure$module ??= import(
-        "../funcs/healthcareGetHealthcareProcedure.js"
+      (fhirGetFhirProcedure$module ??= import(
+        "../funcs/fhirGetFhirProcedure.js"
       ).catch((error: unknown) => {
-        healthcareGetHealthcareProcedure$module = undefined;
+        fhirGetFhirProcedure$module = undefined;
         throw error;
-      })).then((module) =>
-        module.healthcareGetHealthcareProcedure(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/healthcareGetHealthcareProcedure.js").healthcareGetHealthcareProcedure;
+      })).then((module) => module.fhirGetFhirProcedure(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirProcedure.js").fhirGetFhirProcedure;
 
-let healthcareListHealthcareProcedures$module:
-  | Promise<typeof import("../funcs/healthcareListHealthcareProcedures.js")>
+let procedureGetHealthcareProcedure$module:
+  | Promise<typeof import("../funcs/procedureGetHealthcareProcedure.js")>
   | undefined;
-const healthcareListHealthcareProcedures =
+const procedureGetHealthcareProcedure =
   ((
     ...args: Parameters<
-      typeof import("../funcs/healthcareListHealthcareProcedures.js").healthcareListHealthcareProcedures
+      typeof import("../funcs/procedureGetHealthcareProcedure.js").procedureGetHealthcareProcedure
     >
   ) =>
     new APIPromise(
-      (healthcareListHealthcareProcedures$module ??= import(
-        "../funcs/healthcareListHealthcareProcedures.js"
+      (procedureGetHealthcareProcedure$module ??= import(
+        "../funcs/procedureGetHealthcareProcedure.js"
       ).catch((error: unknown) => {
-        healthcareListHealthcareProcedures$module = undefined;
+        procedureGetHealthcareProcedure$module = undefined;
         throw error;
       })).then((module) =>
-        module.healthcareListHealthcareProcedures(...args).$inspect()
+        module.procedureGetHealthcareProcedure(...args).$inspect()
       ),
-    )) as typeof import("../funcs/healthcareListHealthcareProcedures.js").healthcareListHealthcareProcedures;
+    )) as typeof import("../funcs/procedureGetHealthcareProcedure.js").procedureGetHealthcareProcedure;
+
+let fhirListFhirProcedures$module:
+  | Promise<typeof import("../funcs/fhirListFhirProcedures.js")>
+  | undefined;
+const fhirListFhirProcedures =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirProcedures.js").fhirListFhirProcedures
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirProcedures$module ??= import(
+        "../funcs/fhirListFhirProcedures.js"
+      ).catch((error: unknown) => {
+        fhirListFhirProcedures$module = undefined;
+        throw error;
+      })).then((module) => module.fhirListFhirProcedures(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirProcedures.js").fhirListFhirProcedures;
+
+let procedureListHealthcareProcedures$module:
+  | Promise<typeof import("../funcs/procedureListHealthcareProcedures.js")>
+  | undefined;
+const procedureListHealthcareProcedures =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/procedureListHealthcareProcedures.js").procedureListHealthcareProcedures
+    >
+  ) =>
+    new APIPromise(
+      (procedureListHealthcareProcedures$module ??= import(
+        "../funcs/procedureListHealthcareProcedures.js"
+      ).catch((error: unknown) => {
+        procedureListHealthcareProcedures$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.procedureListHealthcareProcedures(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/procedureListHealthcareProcedures.js").procedureListHealthcareProcedures;
 
 export class Procedure extends ClientSDK {
+  /**
+   * Read a Procedure
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirProcedure(
+    request: operations.GetFhirProcedureRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirProcedure> {
+    return unwrapAsync(fhirGetFhirProcedure(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Retrieve a procedure
    *
@@ -59,7 +112,24 @@ export class Procedure extends ClientSDK {
     request: operations.GetHealthcareProcedureRequest,
     options?: RequestOptions,
   ): Promise<shared.HealthcareProcedure> {
-    return unwrapAsync(healthcareGetHealthcareProcedure(
+    return unwrapAsync(procedureGetHealthcareProcedure(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Procedure resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirProcedures(
+    request: operations.ListFhirProceduresRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirProcedures(
       this,
       request,
       options,
@@ -76,7 +146,7 @@ export class Procedure extends ClientSDK {
     request: operations.ListHealthcareProceduresRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.HealthcareProcedure>> {
-    return unwrapAsync(healthcareListHealthcareProcedures(
+    return unwrapAsync(procedureListHealthcareProcedures(
       this,
       request,
       options,

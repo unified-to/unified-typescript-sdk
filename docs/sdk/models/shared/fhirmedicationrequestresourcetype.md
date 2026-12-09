@@ -15,5 +15,5 @@ let value: FhirMedicationRequestResourceType = "Patient";
 ## Values
 
 ```typescript
-"Patient" | "Practitioner" | "Encounter" | "Observation" | "Condition" | "AllergyIntolerance" | "MedicationRequest" | "Immunization" | "Bundle" | "OperationOutcome" | "CapabilityStatement" | "DiagnosticReport" | Unrecognized<string>
+"Patient" | "Practitioner" | "Encounter" | "Observation" | "Condition" | "AllergyIntolerance" | "MedicationRequest" | "Immunization" | "Bundle" | "OperationOutcome" | "CapabilityStatement" | "DiagnosticReport" | "DocumentReference" | "Procedure" | "CarePlan" | "Goal" | "Coverage" | "Appointment" | "Location" | Unrecognized<string>
 ```

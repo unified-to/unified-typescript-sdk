@@ -28,6 +28,43 @@ const fhirGetFhirAllergyintolerance =
       ),
     )) as typeof import("../funcs/fhirGetFhirAllergyintolerance.js").fhirGetFhirAllergyintolerance;
 
+let appointmentGetFhirAppointment$module:
+  | Promise<typeof import("../funcs/appointmentGetFhirAppointment.js")>
+  | undefined;
+const appointmentGetFhirAppointment =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/appointmentGetFhirAppointment.js").appointmentGetFhirAppointment
+    >
+  ) =>
+    new APIPromise(
+      (appointmentGetFhirAppointment$module ??= import(
+        "../funcs/appointmentGetFhirAppointment.js"
+      ).catch((error: unknown) => {
+        appointmentGetFhirAppointment$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.appointmentGetFhirAppointment(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/appointmentGetFhirAppointment.js").appointmentGetFhirAppointment;
+
+let fhirGetFhirCareplan$module:
+  | Promise<typeof import("../funcs/fhirGetFhirCareplan.js")>
+  | undefined;
+const fhirGetFhirCareplan =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirCareplan.js").fhirGetFhirCareplan
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirCareplan$module ??= import("../funcs/fhirGetFhirCareplan.js")
+        .catch((error: unknown) => {
+          fhirGetFhirCareplan$module = undefined;
+          throw error;
+        })).then((module) => module.fhirGetFhirCareplan(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirCareplan.js").fhirGetFhirCareplan;
+
 let fhirGetFhirCondition$module:
   | Promise<typeof import("../funcs/fhirGetFhirCondition.js")>
   | undefined;
@@ -45,6 +82,23 @@ const fhirGetFhirCondition =
         throw error;
       })).then((module) => module.fhirGetFhirCondition(...args).$inspect()),
     )) as typeof import("../funcs/fhirGetFhirCondition.js").fhirGetFhirCondition;
+
+let fhirGetFhirCoverage$module:
+  | Promise<typeof import("../funcs/fhirGetFhirCoverage.js")>
+  | undefined;
+const fhirGetFhirCoverage =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirCoverage.js").fhirGetFhirCoverage
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirCoverage$module ??= import("../funcs/fhirGetFhirCoverage.js")
+        .catch((error: unknown) => {
+          fhirGetFhirCoverage$module = undefined;
+          throw error;
+        })).then((module) => module.fhirGetFhirCoverage(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirCoverage.js").fhirGetFhirCoverage;
 
 let fhirGetFhirDiagnosticreport$module:
   | Promise<typeof import("../funcs/fhirGetFhirDiagnosticreport.js")>
@@ -66,6 +120,26 @@ const fhirGetFhirDiagnosticreport =
       ),
     )) as typeof import("../funcs/fhirGetFhirDiagnosticreport.js").fhirGetFhirDiagnosticreport;
 
+let fhirGetFhirDocumentreference$module:
+  | Promise<typeof import("../funcs/fhirGetFhirDocumentreference.js")>
+  | undefined;
+const fhirGetFhirDocumentreference =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirDocumentreference.js").fhirGetFhirDocumentreference
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirDocumentreference$module ??= import(
+        "../funcs/fhirGetFhirDocumentreference.js"
+      ).catch((error: unknown) => {
+        fhirGetFhirDocumentreference$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.fhirGetFhirDocumentreference(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/fhirGetFhirDocumentreference.js").fhirGetFhirDocumentreference;
+
 let fhirGetFhirEncounter$module:
   | Promise<typeof import("../funcs/fhirGetFhirEncounter.js")>
   | undefined;
@@ -84,6 +158,24 @@ const fhirGetFhirEncounter =
       })).then((module) => module.fhirGetFhirEncounter(...args).$inspect()),
     )) as typeof import("../funcs/fhirGetFhirEncounter.js").fhirGetFhirEncounter;
 
+let fhirGetFhirGoal$module:
+  | Promise<typeof import("../funcs/fhirGetFhirGoal.js")>
+  | undefined;
+const fhirGetFhirGoal =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirGoal.js").fhirGetFhirGoal
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirGoal$module ??= import("../funcs/fhirGetFhirGoal.js").catch(
+        (error: unknown) => {
+          fhirGetFhirGoal$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.fhirGetFhirGoal(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirGoal.js").fhirGetFhirGoal;
+
 let fhirGetFhirImmunization$module:
   | Promise<typeof import("../funcs/fhirGetFhirImmunization.js")>
   | undefined;
@@ -101,6 +193,24 @@ const fhirGetFhirImmunization =
         throw error;
       })).then((module) => module.fhirGetFhirImmunization(...args).$inspect()),
     )) as typeof import("../funcs/fhirGetFhirImmunization.js").fhirGetFhirImmunization;
+
+let locationGetFhirLocation$module:
+  | Promise<typeof import("../funcs/locationGetFhirLocation.js")>
+  | undefined;
+const locationGetFhirLocation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/locationGetFhirLocation.js").locationGetFhirLocation
+    >
+  ) =>
+    new APIPromise(
+      (locationGetFhirLocation$module ??= import(
+        "../funcs/locationGetFhirLocation.js"
+      ).catch((error: unknown) => {
+        locationGetFhirLocation$module = undefined;
+        throw error;
+      })).then((module) => module.locationGetFhirLocation(...args).$inspect()),
+    )) as typeof import("../funcs/locationGetFhirLocation.js").locationGetFhirLocation;
 
 let fhirGetFhirMedicationrequest$module:
   | Promise<typeof import("../funcs/fhirGetFhirMedicationrequest.js")>
@@ -157,6 +267,26 @@ const fhirGetFhirPatient =
         })).then((module) => module.fhirGetFhirPatient(...args).$inspect()),
     )) as typeof import("../funcs/fhirGetFhirPatient.js").fhirGetFhirPatient;
 
+let fhirGetFhirPatientDollarEverything$module:
+  | Promise<typeof import("../funcs/fhirGetFhirPatientDollarEverything.js")>
+  | undefined;
+const fhirGetFhirPatientDollarEverything =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirPatientDollarEverything.js").fhirGetFhirPatientDollarEverything
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirPatientDollarEverything$module ??= import(
+        "../funcs/fhirGetFhirPatientDollarEverything.js"
+      ).catch((error: unknown) => {
+        fhirGetFhirPatientDollarEverything$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.fhirGetFhirPatientDollarEverything(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/fhirGetFhirPatientDollarEverything.js").fhirGetFhirPatientDollarEverything;
+
 let fhirGetFhirPractitioner$module:
   | Promise<typeof import("../funcs/fhirGetFhirPractitioner.js")>
   | undefined;
@@ -174,6 +304,24 @@ const fhirGetFhirPractitioner =
         throw error;
       })).then((module) => module.fhirGetFhirPractitioner(...args).$inspect()),
     )) as typeof import("../funcs/fhirGetFhirPractitioner.js").fhirGetFhirPractitioner;
+
+let fhirGetFhirProcedure$module:
+  | Promise<typeof import("../funcs/fhirGetFhirProcedure.js")>
+  | undefined;
+const fhirGetFhirProcedure =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirGetFhirProcedure.js").fhirGetFhirProcedure
+    >
+  ) =>
+    new APIPromise(
+      (fhirGetFhirProcedure$module ??= import(
+        "../funcs/fhirGetFhirProcedure.js"
+      ).catch((error: unknown) => {
+        fhirGetFhirProcedure$module = undefined;
+        throw error;
+      })).then((module) => module.fhirGetFhirProcedure(...args).$inspect()),
+    )) as typeof import("../funcs/fhirGetFhirProcedure.js").fhirGetFhirProcedure;
 
 let fhirListFhirAllergyintolerances$module:
   | Promise<typeof import("../funcs/fhirListFhirAllergyintolerances.js")>
@@ -195,6 +343,44 @@ const fhirListFhirAllergyintolerances =
       ),
     )) as typeof import("../funcs/fhirListFhirAllergyintolerances.js").fhirListFhirAllergyintolerances;
 
+let appointmentListFhirAppointments$module:
+  | Promise<typeof import("../funcs/appointmentListFhirAppointments.js")>
+  | undefined;
+const appointmentListFhirAppointments =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/appointmentListFhirAppointments.js").appointmentListFhirAppointments
+    >
+  ) =>
+    new APIPromise(
+      (appointmentListFhirAppointments$module ??= import(
+        "../funcs/appointmentListFhirAppointments.js"
+      ).catch((error: unknown) => {
+        appointmentListFhirAppointments$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.appointmentListFhirAppointments(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/appointmentListFhirAppointments.js").appointmentListFhirAppointments;
+
+let fhirListFhirCareplans$module:
+  | Promise<typeof import("../funcs/fhirListFhirCareplans.js")>
+  | undefined;
+const fhirListFhirCareplans =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirCareplans.js").fhirListFhirCareplans
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirCareplans$module ??= import(
+        "../funcs/fhirListFhirCareplans.js"
+      ).catch((error: unknown) => {
+        fhirListFhirCareplans$module = undefined;
+        throw error;
+      })).then((module) => module.fhirListFhirCareplans(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirCareplans.js").fhirListFhirCareplans;
+
 let fhirListFhirConditions$module:
   | Promise<typeof import("../funcs/fhirListFhirConditions.js")>
   | undefined;
@@ -212,6 +398,24 @@ const fhirListFhirConditions =
         throw error;
       })).then((module) => module.fhirListFhirConditions(...args).$inspect()),
     )) as typeof import("../funcs/fhirListFhirConditions.js").fhirListFhirConditions;
+
+let fhirListFhirCoverages$module:
+  | Promise<typeof import("../funcs/fhirListFhirCoverages.js")>
+  | undefined;
+const fhirListFhirCoverages =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirCoverages.js").fhirListFhirCoverages
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirCoverages$module ??= import(
+        "../funcs/fhirListFhirCoverages.js"
+      ).catch((error: unknown) => {
+        fhirListFhirCoverages$module = undefined;
+        throw error;
+      })).then((module) => module.fhirListFhirCoverages(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirCoverages.js").fhirListFhirCoverages;
 
 let fhirListFhirDiagnosticreports$module:
   | Promise<typeof import("../funcs/fhirListFhirDiagnosticreports.js")>
@@ -233,6 +437,26 @@ const fhirListFhirDiagnosticreports =
       ),
     )) as typeof import("../funcs/fhirListFhirDiagnosticreports.js").fhirListFhirDiagnosticreports;
 
+let fhirListFhirDocumentreferences$module:
+  | Promise<typeof import("../funcs/fhirListFhirDocumentreferences.js")>
+  | undefined;
+const fhirListFhirDocumentreferences =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirDocumentreferences.js").fhirListFhirDocumentreferences
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirDocumentreferences$module ??= import(
+        "../funcs/fhirListFhirDocumentreferences.js"
+      ).catch((error: unknown) => {
+        fhirListFhirDocumentreferences$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.fhirListFhirDocumentreferences(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/fhirListFhirDocumentreferences.js").fhirListFhirDocumentreferences;
+
 let fhirListFhirEncounters$module:
   | Promise<typeof import("../funcs/fhirListFhirEncounters.js")>
   | undefined;
@@ -250,6 +474,23 @@ const fhirListFhirEncounters =
         throw error;
       })).then((module) => module.fhirListFhirEncounters(...args).$inspect()),
     )) as typeof import("../funcs/fhirListFhirEncounters.js").fhirListFhirEncounters;
+
+let fhirListFhirGoals$module:
+  | Promise<typeof import("../funcs/fhirListFhirGoals.js")>
+  | undefined;
+const fhirListFhirGoals =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirGoals.js").fhirListFhirGoals
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirGoals$module ??= import("../funcs/fhirListFhirGoals.js")
+        .catch((error: unknown) => {
+          fhirListFhirGoals$module = undefined;
+          throw error;
+        })).then((module) => module.fhirListFhirGoals(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirGoals.js").fhirListFhirGoals;
 
 let fhirListFhirImmunizations$module:
   | Promise<typeof import("../funcs/fhirListFhirImmunizations.js")>
@@ -270,6 +511,26 @@ const fhirListFhirImmunizations =
         module.fhirListFhirImmunizations(...args).$inspect()
       ),
     )) as typeof import("../funcs/fhirListFhirImmunizations.js").fhirListFhirImmunizations;
+
+let locationListFhirLocations$module:
+  | Promise<typeof import("../funcs/locationListFhirLocations.js")>
+  | undefined;
+const locationListFhirLocations =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/locationListFhirLocations.js").locationListFhirLocations
+    >
+  ) =>
+    new APIPromise(
+      (locationListFhirLocations$module ??= import(
+        "../funcs/locationListFhirLocations.js"
+      ).catch((error: unknown) => {
+        locationListFhirLocations$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.locationListFhirLocations(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/locationListFhirLocations.js").locationListFhirLocations;
 
 let fhirListFhirMedicationrequests$module:
   | Promise<typeof import("../funcs/fhirListFhirMedicationrequests.js")>
@@ -365,6 +626,24 @@ const fhirListFhirPractitioners =
       ),
     )) as typeof import("../funcs/fhirListFhirPractitioners.js").fhirListFhirPractitioners;
 
+let fhirListFhirProcedures$module:
+  | Promise<typeof import("../funcs/fhirListFhirProcedures.js")>
+  | undefined;
+const fhirListFhirProcedures =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/fhirListFhirProcedures.js").fhirListFhirProcedures
+    >
+  ) =>
+    new APIPromise(
+      (fhirListFhirProcedures$module ??= import(
+        "../funcs/fhirListFhirProcedures.js"
+      ).catch((error: unknown) => {
+        fhirListFhirProcedures$module = undefined;
+        throw error;
+      })).then((module) => module.fhirListFhirProcedures(...args).$inspect()),
+    )) as typeof import("../funcs/fhirListFhirProcedures.js").fhirListFhirProcedures;
+
 export class Fhir extends ClientSDK {
   /**
    * Read a AllergyIntolerance
@@ -377,6 +656,40 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirAllergyIntolerance> {
     return unwrapAsync(fhirGetFhirAllergyintolerance(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a Appointment
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirAppointment(
+    request: operations.GetFhirAppointmentRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirAppointment> {
+    return unwrapAsync(appointmentGetFhirAppointment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a CarePlan
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirCareplan(
+    request: operations.GetFhirCareplanRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirCarePlan> {
+    return unwrapAsync(fhirGetFhirCareplan(
       this,
       request,
       options,
@@ -401,6 +714,23 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Read a Coverage
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirCoverage(
+    request: operations.GetFhirCoverageRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirCoverage> {
+    return unwrapAsync(fhirGetFhirCoverage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Read a DiagnosticReport
    *
    * @remarks
@@ -411,6 +741,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirDiagnosticReport> {
     return unwrapAsync(fhirGetFhirDiagnosticreport(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a DocumentReference
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirDocumentreference(
+    request: operations.GetFhirDocumentreferenceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirDocumentReference> {
+    return unwrapAsync(fhirGetFhirDocumentreference(
       this,
       request,
       options,
@@ -435,6 +782,23 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Read a Goal
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirGoal(
+    request: operations.GetFhirGoalRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirGoal> {
+    return unwrapAsync(fhirGetFhirGoal(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Read a Immunization
    *
    * @remarks
@@ -445,6 +809,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirImmunization> {
     return unwrapAsync(fhirGetFhirImmunization(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a Location
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirLocation(
+    request: operations.GetFhirLocationRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirLocation> {
+    return unwrapAsync(locationGetFhirLocation(
       this,
       request,
       options,
@@ -503,6 +884,23 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Get patient everything
+   *
+   * @remarks
+   * The Patient and every resource in its compartment this connection's integration can search by patient, plus the Practitioners they reference, in one searchset Bundle (Patient: search.mode match, the rest: include). Each resource type is searched like the search route (and billed and logged as such), at most 500 resources per type. A resource type that was capped, failed or could not be filtered as asked is reported in an OperationOutcome entry (search.mode outcome) instead of failing the call. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirPatientDollarEverything(
+    request: operations.GetFhirPatientDollarEverythingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirGetFhirPatientDollarEverything(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Read a Practitioner
    *
    * @remarks
@@ -513,6 +911,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirPractitioner> {
     return unwrapAsync(fhirGetFhirPractitioner(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a Procedure
+   *
+   * @remarks
+   * Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async getFhirProcedure(
+    request: operations.GetFhirProcedureRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirProcedure> {
+    return unwrapAsync(fhirGetFhirProcedure(
       this,
       request,
       options,
@@ -537,6 +952,40 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Search Appointment resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirAppointments(
+    request: operations.ListFhirAppointmentsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(appointmentListFhirAppointments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search CarePlan resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirCareplans(
+    request: operations.ListFhirCareplansRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirCareplans(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Search Condition resources
    *
    * @remarks
@@ -547,6 +996,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirBundle> {
     return unwrapAsync(fhirListFhirConditions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Coverage resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirCoverages(
+    request: operations.ListFhirCoveragesRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirCoverages(
       this,
       request,
       options,
@@ -571,6 +1037,23 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Search DocumentReference resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirDocumentreferences(
+    request: operations.ListFhirDocumentreferencesRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirDocumentreferences(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Search Encounter resources
    *
    * @remarks
@@ -588,6 +1071,23 @@ export class Fhir extends ClientSDK {
   }
 
   /**
+   * Search Goal resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirGoals(
+    request: operations.ListFhirGoalsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirGoals(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Search Immunization resources
    *
    * @remarks
@@ -598,6 +1098,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirBundle> {
     return unwrapAsync(fhirListFhirImmunizations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Location resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirLocations(
+    request: operations.ListFhirLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(locationListFhirLocations(
       this,
       request,
       options,
@@ -683,6 +1200,23 @@ export class Fhir extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.FhirBundle> {
     return unwrapAsync(fhirListFhirPractitioners(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search Procedure resources
+   *
+   * @remarks
+   * Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+   */
+  async listFhirProcedures(
+    request: operations.ListFhirProceduresRequest,
+    options?: RequestOptions,
+  ): Promise<shared.FhirBundle> {
+    return unwrapAsync(fhirListFhirProcedures(
       this,
       request,
       options,

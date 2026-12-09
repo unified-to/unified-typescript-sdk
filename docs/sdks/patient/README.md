@@ -6,8 +6,9 @@
 
 * [createHealthcarePatient](#createhealthcarepatient) - Create a patient
 * [getFhirPatient](#getfhirpatient) - Read a Patient
+* [getFhirPatientDollarEverything](#getfhirpatientdollareverything) - Get patient everything
 * [getHealthcarePatient](#gethealthcarepatient) - Retrieve a patient
-* [getHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient's record
+* [getHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient record
 * [listFhirPatients](#listfhirpatients) - Search Patient resources
 * [listHealthcarePatients](#listhealthcarepatients) - List all patients
 * [patchHealthcarePatient](#patchhealthcarepatient) - Update a patient
@@ -39,7 +40,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -62,7 +63,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
+      id: "2cbf7503-339e-4388-86ef-4540269a8eb2",
       identifiers: [
         {
           type: "MRN",
@@ -82,7 +83,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.794Z"),
     },
     connectionId: "<id>",
   });
@@ -119,7 +120,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -142,7 +143,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "4d6900f1-ae00-47b0-b992-6c4136ae8036",
+      id: "2cbf7503-339e-4388-86ef-4540269a8eb2",
       identifiers: [
         {
           type: "MRN",
@@ -162,7 +163,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.319Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.794Z"),
     },
     connectionId: "<id>",
   });
@@ -268,6 +269,85 @@ run();
 ### Response
 
 **Promise\<[shared.FhirPatient](../../sdk/models/shared/fhirpatient.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getFhirPatientDollarEverything
+
+The Patient and every resource in its compartment this connection's integration can search by patient, plus the Practitioners they reference, in one searchset Bundle (Patient: search.mode match, the rest: include). Each resource type is searched like the search route (and billed and logged as such), at most 500 resources per type. A resource type that was capped, failed or could not be filtered as asked is reported in an OperationOutcome entry (search.mode outcome) instead of failing the call. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getFhirPatient$everything" method="get" path="/fhir/{connection_id}/Patient/{id}/$everything" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.patient.getFhirPatientDollarEverything({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { fhirGetFhirPatientDollarEverything } from "@unified-api/typescript-sdk/funcs/fhirGetFhirPatientDollarEverything.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await fhirGetFhirPatientDollarEverything(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("fhirGetFhirPatientDollarEverything failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetFhirPatientDollarEverythingRequest](../../sdk/models/operations/getfhirpatientdollareverythingrequest.md)                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.FhirBundle](../../sdk/models/shared/fhirbundle.md)\>**
 
 ### Errors
 
@@ -613,7 +693,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -636,7 +716,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -656,7 +736,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -694,7 +774,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -717,7 +797,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -737,7 +817,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -798,7 +878,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -821,7 +901,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -841,7 +921,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -879,7 +959,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-06",
+      birthdate: "1942-01-07",
       contacts: [
         {
           emails: [],
@@ -902,7 +982,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "fd9fd6f6-d380-4ba3-be85-7fec766ed007",
+      id: "f7a75a1d-6023-4fcb-b059-080206f4d81f",
       identifiers: [
         {
           type: "MRN",
@@ -922,7 +1002,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-06T21:30:55.335Z"),
+      updatedAt: new Date("2026-08-07T18:13:30.815Z"),
     },
     connectionId: "<id>",
     id: "<id>",

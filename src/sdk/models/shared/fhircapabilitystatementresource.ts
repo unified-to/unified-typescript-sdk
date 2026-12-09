@@ -11,6 +11,10 @@ import {
   FhirCapabilityStatementInteraction$inboundSchema,
 } from "./fhircapabilitystatementinteraction.js";
 import {
+  FhirCapabilityStatementOperation,
+  FhirCapabilityStatementOperation$inboundSchema,
+} from "./fhircapabilitystatementoperation.js";
+import {
   FhirCapabilityStatementSearchParam,
   FhirCapabilityStatementSearchParam$inboundSchema,
 } from "./fhircapabilitystatementsearchparam.js";
@@ -20,6 +24,10 @@ export type FhirCapabilityStatementResource = {
    * What operations are supported?
    */
   interaction?: Array<FhirCapabilityStatementInteraction> | undefined;
+  /**
+   * Definition of a resource operation
+   */
+  operation?: Array<FhirCapabilityStatementOperation> | undefined;
   /**
    * Search parameters supported by implementation
    */
@@ -38,6 +46,8 @@ export const FhirCapabilityStatementResource$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     interaction: z.array(FhirCapabilityStatementInteraction$inboundSchema)
+      .optional(),
+    operation: z.array(FhirCapabilityStatementOperation$inboundSchema)
       .optional(),
     searchParam: z.array(FhirCapabilityStatementSearchParam$inboundSchema)
       .optional(),

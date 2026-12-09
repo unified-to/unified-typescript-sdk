@@ -7,7 +7,7 @@ import { FhirEncounter } from "@unified-api/typescript-sdk/sdk/models/shared";
 
 let value: FhirEncounter = {
   class: {},
-  resourceType: "AllergyIntolerance",
+  resourceType: "Bundle",
   status: "onleave",
 };
 ```

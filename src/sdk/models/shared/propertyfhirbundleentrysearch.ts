@@ -10,13 +10,15 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * match
+ * match | include | outcome
  */
 export const PropertyFhirBundleEntrySearchMode = {
   Match: "match",
+  Include: "include",
+  Outcome: "outcome",
 } as const;
 /**
- * match
+ * match | include | outcome
  */
 export type PropertyFhirBundleEntrySearchMode = OpenEnum<
   typeof PropertyFhirBundleEntrySearchMode
@@ -27,7 +29,7 @@ export type PropertyFhirBundleEntrySearchMode = OpenEnum<
  */
 export type PropertyFhirBundleEntrySearch = {
   /**
-   * match
+   * match | include | outcome
    */
   mode?: PropertyFhirBundleEntrySearchMode | undefined;
 };
