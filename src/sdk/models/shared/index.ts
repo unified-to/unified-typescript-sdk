@@ -373,6 +373,7 @@ export * from "./hristaxwithholding.js";
 export * from "./hristelephone.js";
 export * from "./hristimeoff.js";
 export * from "./hristimeshift.js";
+export * from "./hrisvisa.js";
 export * from "./integration.js";
 export * from "./integrationsupport.js";
 export * from "./issue.js";

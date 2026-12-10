@@ -4907,3 +4907,13 @@ Based on:
 - [typescript v2.86.43] .
 ### Releases
 - [NPM v2.86.43] https://www.npmjs.com/package/@unified-api/typescript-sdk/v/2.86.43 - .
+
+## 2026-12-10 00:13:25
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v2.86.44] .
+### Releases
+- [NPM v2.86.44] https://www.npmjs.com/package/@unified-api/typescript-sdk/v/2.86.44 - .

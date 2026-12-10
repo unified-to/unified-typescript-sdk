@@ -37,7 +37,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "1dddc594-46f8-4838-b9e8-c992d92e3ad3",
+      id: "ded2ce47-4a41-4c56-9b41-15dd3cb8f736",
       instructors: [],
       isActive: true,
       languages: [
@@ -97,7 +97,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.597Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.537Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -112,7 +112,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.677Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.631Z"),
     },
     connectionId: "<id>",
   });
@@ -149,7 +149,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "1dddc594-46f8-4838-b9e8-c992d92e3ad3",
+      id: "ded2ce47-4a41-4c56-9b41-15dd3cb8f736",
       instructors: [],
       isActive: true,
       languages: [
@@ -209,7 +209,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.597Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.537Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -224,7 +224,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.677Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.631Z"),
     },
     connectionId: "<id>",
   });
@@ -440,7 +440,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "24f10738-05ee-4f46-80cb-6100b73b0ac9",
+      id: "1292ed34-7665-48c2-8e69-4307a2da1474",
       instructors: [],
       isActive: true,
       languages: [
@@ -500,7 +500,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.602Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.541Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -515,7 +515,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.682Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.635Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -553,7 +553,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "24f10738-05ee-4f46-80cb-6100b73b0ac9",
+      id: "1292ed34-7665-48c2-8e69-4307a2da1474",
       instructors: [],
       isActive: true,
       languages: [
@@ -613,7 +613,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.602Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.541Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -628,7 +628,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.682Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.635Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -768,7 +768,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "24f10738-05ee-4f46-80cb-6100b73b0ac9",
+      id: "1292ed34-7665-48c2-8e69-4307a2da1474",
       instructors: [],
       isActive: true,
       languages: [
@@ -828,7 +828,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.602Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.541Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -843,7 +843,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.682Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.635Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -881,7 +881,7 @@ async function run() {
       description: "Adflicto despecto suppellex socius cresco.",
       difficulty: "Beginner",
       durationMinutes: 19,
-      id: "24f10738-05ee-4f46-80cb-6100b73b0ac9",
+      id: "1292ed34-7665-48c2-8e69-4307a2da1474",
       instructors: [],
       isActive: true,
       languages: [
@@ -941,7 +941,7 @@ async function run() {
       metadata: [],
       name: "laboriosam",
       providerName: "Mraz - Keeling",
-      publishedAt: new Date("2022-09-18T11:05:37.602Z"),
+      publishedAt: new Date("2022-09-18T18:05:02.541Z"),
       shortDescription: "Videlicet pauci.",
       skills: [
         "soleo",
@@ -956,7 +956,7 @@ async function run() {
       tags: [
         "audio",
       ],
-      updatedAt: new Date("2022-10-20T01:56:56.682Z"),
+      updatedAt: new Date("2022-10-20T09:15:25.635Z"),
     },
     connectionId: "<id>",
     id: "<id>",

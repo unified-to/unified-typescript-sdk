@@ -52,6 +52,12 @@ import {
   HrisTelephone$outboundSchema,
 } from "./hristelephone.js";
 import {
+  HrisVisa,
+  HrisVisa$inboundSchema,
+  HrisVisa$Outbound,
+  HrisVisa$outboundSchema,
+} from "./hrisvisa.js";
+import {
   PropertyHrisEmployeeAddress,
   PropertyHrisEmployeeAddress$inboundSchema,
   PropertyHrisEmployeeAddress$Outbound,
@@ -296,6 +302,10 @@ export type HrisEmployee = {
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedAt?: Date | undefined;
+  /**
+   * the employee's visas and work permits
+   */
+  visas?: Array<HrisVisa> | undefined;
 };
 
 /** @internal */
@@ -492,6 +502,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    visas: z.array(HrisVisa$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "__unified_person_ids": "unifiedPersonIds",
@@ -589,6 +600,7 @@ export type HrisEmployee$Outbound = {
   timezone?: string | undefined;
   title?: string | undefined;
   updated_at?: string | undefined;
+  visas?: Array<HrisVisa$Outbound> | undefined;
 };
 
 /** @internal */
@@ -653,6 +665,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     timezone: z.string().optional(),
     title: z.string().optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
+    visas: z.array(HrisVisa$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       unifiedPersonIds: "__unified_person_ids",
