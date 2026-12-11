@@ -67,6 +67,10 @@ export type AccountingOrganization = {
   parentId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
+   * Company number in the national business register, e.g. SIREN or SIRET (France) or Companies House number (UK). The VAT / tax ID stays in tax_number
+   */
+  registrationNumber?: string | undefined;
+  /**
    * Organization's tax number.  For example, in the U.S., this is an Employer Identification Number (EIN).
    */
   taxNumber?: string | undefined;
@@ -115,6 +119,7 @@ export const AccountingOrganization$inboundSchema: z.ZodType<
     organization_code: z.string().optional(),
     parent_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    registration_number: z.string().optional(),
     tax_number: z.string().optional(),
     timezone: z.string().optional(),
     type: AccountingOrganizationType$inboundSchema.optional(),
@@ -131,6 +136,7 @@ export const AccountingOrganization$inboundSchema: z.ZodType<
       "legal_name": "legalName",
       "organization_code": "organizationCode",
       "parent_id": "parentId",
+      "registration_number": "registrationNumber",
       "tax_number": "taxNumber",
       "updated_at": "updatedAt",
     });

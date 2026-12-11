@@ -45,6 +45,26 @@ const adsListAdsReports =
         })).then((module) => module.adsListAdsReports(...args).$inspect()),
     )) as typeof import("../funcs/adsListAdsReports.js").adsListAdsReports;
 
+let reportListAffiliateReports$module:
+  | Promise<typeof import("../funcs/reportListAffiliateReports.js")>
+  | undefined;
+const reportListAffiliateReports =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/reportListAffiliateReports.js").reportListAffiliateReports
+    >
+  ) =>
+    new APIPromise(
+      (reportListAffiliateReports$module ??= import(
+        "../funcs/reportListAffiliateReports.js"
+      ).catch((error: unknown) => {
+        reportListAffiliateReports$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.reportListAffiliateReports(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/reportListAffiliateReports.js").reportListAffiliateReports;
+
 let reportListAnalyticsReports$module:
   | Promise<typeof import("../funcs/reportListAnalyticsReports.js")>
   | undefined;
@@ -132,6 +152,23 @@ export class Report extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsReport>> {
     return unwrapAsync(adsListAdsReports(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all reports
+   *
+   * @remarks
+   * Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAffiliateReports(
+    request: operations.ListAffiliateReportsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AffiliateReport>> {
+    return unwrapAsync(reportListAffiliateReports(
       this,
       request,
       options,

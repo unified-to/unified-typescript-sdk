@@ -52,6 +52,7 @@ export const PropertyWorkspaceIntegrationCategories = {
   Dms: "dms",
   Fhir: "fhir",
   Printing: "printing",
+  Affiliate: "affiliate",
 } as const;
 export type PropertyWorkspaceIntegrationCategories = OpenEnum<
   typeof PropertyWorkspaceIntegrationCategories

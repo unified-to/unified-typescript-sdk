@@ -82,6 +82,14 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   adsPromotedRead?: string | undefined;
   adsReportRead?: string | undefined;
   adsTargetRead?: string | undefined;
+  affiliateConversionRead?: string | undefined;
+  affiliateConversionWrite?: string | undefined;
+  affiliatePartnerRead?: string | undefined;
+  affiliatePartnerWrite?: string | undefined;
+  affiliateProgramRead?: string | undefined;
+  affiliateProgramWrite?: string | undefined;
+  affiliateReportRead?: string | undefined;
+  affiliateReportWrite?: string | undefined;
   analyticsEventRead?: string | undefined;
   analyticsEventWrite?: string | undefined;
   analyticsPropertyRead?: string | undefined;
@@ -590,6 +598,14 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       ads_promoted_read: z.string().optional(),
       ads_report_read: z.string().optional(),
       ads_target_read: z.string().optional(),
+      affiliate_conversion_read: z.string().optional(),
+      affiliate_conversion_write: z.string().optional(),
+      affiliate_partner_read: z.string().optional(),
+      affiliate_partner_write: z.string().optional(),
+      affiliate_program_read: z.string().optional(),
+      affiliate_program_write: z.string().optional(),
+      affiliate_report_read: z.string().optional(),
+      affiliate_report_write: z.string().optional(),
       analytics_event_read: z.string().optional(),
       analytics_event_write: z.string().optional(),
       analytics_property_read: z.string().optional(),
@@ -1092,6 +1108,14 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "ads_promoted_read": "adsPromotedRead",
         "ads_report_read": "adsReportRead",
         "ads_target_read": "adsTargetRead",
+        "affiliate_conversion_read": "affiliateConversionRead",
+        "affiliate_conversion_write": "affiliateConversionWrite",
+        "affiliate_partner_read": "affiliatePartnerRead",
+        "affiliate_partner_write": "affiliatePartnerWrite",
+        "affiliate_program_read": "affiliateProgramRead",
+        "affiliate_program_write": "affiliateProgramWrite",
+        "affiliate_report_read": "affiliateReportRead",
+        "affiliate_report_write": "affiliateReportWrite",
         "analytics_event_read": "analyticsEventRead",
         "analytics_event_write": "analyticsEventWrite",
         "analytics_property_read": "analyticsPropertyRead",
@@ -1594,6 +1618,14 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   ads_promoted_read?: string | undefined;
   ads_report_read?: string | undefined;
   ads_target_read?: string | undefined;
+  affiliate_conversion_read?: string | undefined;
+  affiliate_conversion_write?: string | undefined;
+  affiliate_partner_read?: string | undefined;
+  affiliate_partner_write?: string | undefined;
+  affiliate_program_read?: string | undefined;
+  affiliate_program_write?: string | undefined;
+  affiliate_report_read?: string | undefined;
+  affiliate_report_write?: string | undefined;
   analytics_event_read?: string | undefined;
   analytics_event_write?: string | undefined;
   analytics_property_read?: string | undefined;
@@ -2102,6 +2134,14 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       adsPromotedRead: z.string().optional(),
       adsReportRead: z.string().optional(),
       adsTargetRead: z.string().optional(),
+      affiliateConversionRead: z.string().optional(),
+      affiliateConversionWrite: z.string().optional(),
+      affiliatePartnerRead: z.string().optional(),
+      affiliatePartnerWrite: z.string().optional(),
+      affiliateProgramRead: z.string().optional(),
+      affiliateProgramWrite: z.string().optional(),
+      affiliateReportRead: z.string().optional(),
+      affiliateReportWrite: z.string().optional(),
       analyticsEventRead: z.string().optional(),
       analyticsEventWrite: z.string().optional(),
       analyticsPropertyRead: z.string().optional(),
@@ -2604,6 +2644,14 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         adsPromotedRead: "ads_promoted_read",
         adsReportRead: "ads_report_read",
         adsTargetRead: "ads_target_read",
+        affiliateConversionRead: "affiliate_conversion_read",
+        affiliateConversionWrite: "affiliate_conversion_write",
+        affiliatePartnerRead: "affiliate_partner_read",
+        affiliatePartnerWrite: "affiliate_partner_write",
+        affiliateProgramRead: "affiliate_program_read",
+        affiliateProgramWrite: "affiliate_program_write",
+        affiliateReportRead: "affiliate_report_read",
+        affiliateReportWrite: "affiliate_report_write",
         analyticsEventRead: "analytics_event_read",
         analyticsEventWrite: "analytics_event_write",
         analyticsPropertyRead: "analytics_property_read",

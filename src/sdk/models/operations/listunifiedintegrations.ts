@@ -52,6 +52,7 @@ export const ListUnifiedIntegrationsQueryParamCategories = {
   Dms: "dms",
   Fhir: "fhir",
   Printing: "printing",
+  Affiliate: "affiliate",
 } as const;
 export type ListUnifiedIntegrationsQueryParamCategories = ClosedEnum<
   typeof ListUnifiedIntegrationsQueryParamCategories

@@ -123,6 +123,10 @@ export type AccountingBill = {
    */
   createdAt?: Date | undefined;
   currency?: string | undefined;
+  /**
+   * Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  deliveredAt?: Date | undefined;
   discountAmount?: number | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -134,6 +138,10 @@ export type AccountingBill = {
   exchangeRate?: number | undefined;
   extendedNotes?: Array<AccountingExtendedNote> | undefined;
   id?: string | undefined;
+  /**
+   * Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  issuedAt?: Date | undefined;
   /**
    * The bill's line items: what is billed, with the quantity, price and amount of each
    */
@@ -176,6 +184,14 @@ export type AccountingBill = {
    */
   refundedAt?: Date | undefined;
   send?: boolean | undefined;
+  /**
+   * End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceEndAt?: Date | undefined;
+  /**
+   * Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceStartAt?: Date | undefined;
   status?: AccountingBillStatus | undefined;
   /**
    * Total before tax
@@ -270,12 +286,17 @@ export const AccountingBill$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     currency: z.string().optional(),
+    delivered_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     discount_amount: z.number().optional(),
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     exchange_rate: z.number().optional(),
     extended_notes: z.array(AccountingExtendedNote$inboundSchema).optional(),
     id: z.string().optional(),
+    issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
@@ -298,6 +319,12 @@ export const AccountingBill$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     send: z.boolean().optional(),
+    service_end_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    service_start_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     status: AccountingBillStatus$inboundSchema.optional(),
     sub_total_amount: z.number().optional(),
     tax_amount: z.number().optional(),
@@ -315,10 +342,12 @@ export const AccountingBill$inboundSchema: z.ZodType<
       "category_ids": "categoryIds",
       "contact_id": "contactId",
       "created_at": "createdAt",
+      "delivered_at": "deliveredAt",
       "discount_amount": "discountAmount",
       "due_at": "dueAt",
       "exchange_rate": "exchangeRate",
       "extended_notes": "extendedNotes",
+      "issued_at": "issuedAt",
       "organization_id": "organizationId",
       "paid_amount": "paidAmount",
       "paid_at": "paidAt",
@@ -331,6 +360,8 @@ export const AccountingBill$inboundSchema: z.ZodType<
       "refund_amount": "refundAmount",
       "refund_reason": "refundReason",
       "refunded_at": "refundedAt",
+      "service_end_at": "serviceEndAt",
+      "service_start_at": "serviceStartAt",
       "sub_total_amount": "subTotalAmount",
       "tax_amount": "taxAmount",
       "total_amount": "totalAmount",
@@ -348,11 +379,13 @@ export type AccountingBill$Outbound = {
   contact_id?: string | undefined;
   created_at?: string | undefined;
   currency?: string | undefined;
+  delivered_at?: string | undefined;
   discount_amount?: number | undefined;
   due_at?: string | undefined;
   exchange_rate?: number | undefined;
   extended_notes?: Array<AccountingExtendedNote$Outbound> | undefined;
   id?: string | undefined;
+  issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
@@ -371,6 +404,8 @@ export type AccountingBill$Outbound = {
   refund_reason?: string | undefined;
   refunded_at?: string | undefined;
   send?: boolean | undefined;
+  service_end_at?: string | undefined;
+  service_start_at?: string | undefined;
   status?: string | undefined;
   sub_total_amount?: number | undefined;
   tax_amount?: number | undefined;
@@ -395,11 +430,13 @@ export const AccountingBill$outboundSchema: z.ZodType<
     contactId: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     currency: z.string().optional(),
+    deliveredAt: z.date().transform(v => v.toISOString()).optional(),
     discountAmount: z.number().optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     exchangeRate: z.number().optional(),
     extendedNotes: z.array(AccountingExtendedNote$outboundSchema).optional(),
     id: z.string().optional(),
+    issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
@@ -418,6 +455,8 @@ export const AccountingBill$outboundSchema: z.ZodType<
     refundReason: z.string().optional(),
     refundedAt: z.date().transform(v => v.toISOString()).optional(),
     send: z.boolean().optional(),
+    serviceEndAt: z.date().transform(v => v.toISOString()).optional(),
+    serviceStartAt: z.date().transform(v => v.toISOString()).optional(),
     status: AccountingBillStatus$outboundSchema.optional(),
     subTotalAmount: z.number().optional(),
     taxAmount: z.number().optional(),
@@ -433,10 +472,12 @@ export const AccountingBill$outboundSchema: z.ZodType<
       categoryIds: "category_ids",
       contactId: "contact_id",
       createdAt: "created_at",
+      deliveredAt: "delivered_at",
       discountAmount: "discount_amount",
       dueAt: "due_at",
       exchangeRate: "exchange_rate",
       extendedNotes: "extended_notes",
+      issuedAt: "issued_at",
       organizationId: "organization_id",
       paidAmount: "paid_amount",
       paidAt: "paid_at",
@@ -449,6 +490,8 @@ export const AccountingBill$outboundSchema: z.ZodType<
       refundAmount: "refund_amount",
       refundReason: "refund_reason",
       refundedAt: "refunded_at",
+      serviceEndAt: "service_end_at",
+      serviceStartAt: "service_start_at",
       subTotalAmount: "sub_total_amount",
       taxAmount: "tax_amount",
       totalAmount: "total_amount",

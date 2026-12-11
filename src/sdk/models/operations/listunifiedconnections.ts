@@ -52,6 +52,7 @@ export const Categories = {
   Dms: "dms",
   Fhir: "fhir",
   Printing: "printing",
+  Affiliate: "affiliate",
 } as const;
 export type Categories = ClosedEnum<typeof Categories>;
 

@@ -1,0 +1,28 @@
+# AffiliateReport
+
+Performance metrics of a partner, program or product over a period
+
+## Example Usage
+
+```typescript
+import { AffiliateReport } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: AffiliateReport = {};
+```
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `createdAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `currency`                                                                                    | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `endAt`                                                                                       | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `id`                                                                                          | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `itemId`                                                                                      | *string*                                                                                      | :heavy_minus_sign:                                                                            | (reference to CommerceItem)                                                                   |
+| `metadata`                                                                                    | [shared.AffiliateMetadata](../../../sdk/models/shared/affiliatemetadata.md)[]                 | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `metrics`                                                                                     | [shared.AffiliateMetric](../../../sdk/models/shared/affiliatemetric.md)[]                     | :heavy_minus_sign:                                                                            | e.g. videos, lives, commission rate                                                           |
+| `partnerId`                                                                                   | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `programId`                                                                                   | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `raw`                                                                                         | Record<string, *any*>                                                                         | :heavy_minus_sign:                                                                            | Raw data from integration                                                                     |
+| `startAt`                                                                                     | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `updatedAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |

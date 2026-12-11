@@ -83,6 +83,10 @@ export const WebhookObjectType = {
   CommerceTable: "commerce_table",
   CommerceReturn: "commerce_return",
   CommerceAvailability: "commerce_availability",
+  AffiliatePartner: "affiliate_partner",
+  AffiliateProgram: "affiliate_program",
+  AffiliateConversion: "affiliate_conversion",
+  AffiliateReport: "affiliate_report",
   VerificationPackage: "verification_package",
   VerificationRequest: "verification_request",
   AssessmentPackage: "assessment_package",
@@ -328,6 +332,10 @@ export type WebhookType = OpenEnum<typeof WebhookType>;
  */
 export type Webhook = {
   /**
+   * Read-only. For native webhooks the integration has no API to register: the URL to paste into the integration's webhook settings. It carries a per-connection security token; deliveries to the plain URL are rejected.
+   */
+  callbackUrl?: string | undefined;
+  /**
    * Read-only. The time Unified.to last recorded a check on this webhook. Behaviour varies by webhook implementation, so don't use this field to tell whether a webhook is still running. Use is_healthy, and subscribe to WEBHOOK_UNHEALTHY on the notifications webhook, to monitor health. (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   checkedAt?: Date | undefined;
@@ -443,6 +451,7 @@ export const WebhookType$outboundSchema: z.ZodType<
 export const Webhook$inboundSchema: z.ZodType<Webhook, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
+      callback_url: z.string().optional(),
       checked_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
       ).optional(),
@@ -475,6 +484,7 @@ export const Webhook$inboundSchema: z.ZodType<Webhook, z.ZodTypeDef, unknown> =
       workspace_id: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
+        "callback_url": "callbackUrl",
         "checked_at": "checkedAt",
         "connection_id": "connectionId",
         "created_at": "createdAt",
@@ -497,6 +507,7 @@ export const Webhook$inboundSchema: z.ZodType<Webhook, z.ZodTypeDef, unknown> =
   );
 /** @internal */
 export type Webhook$Outbound = {
+  callback_url?: string | undefined;
   checked_at?: string | undefined;
   connection_id: string;
   created_at?: string | undefined;
@@ -530,6 +541,7 @@ export const Webhook$outboundSchema: z.ZodType<
   Webhook
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    callbackUrl: z.string().optional(),
     checkedAt: z.date().transform(v => v.toISOString()).optional(),
     connectionId: z.string(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
@@ -556,6 +568,7 @@ export const Webhook$outboundSchema: z.ZodType<
     workspaceId: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      callbackUrl: "callback_url",
       checkedAt: "checked_at",
       connectionId: "connection_id",
       createdAt: "created_at",

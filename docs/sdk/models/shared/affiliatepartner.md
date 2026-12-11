@@ -1,0 +1,28 @@
+# AffiliatePartner
+
+An affiliate, creator or influencer who promotes products for commission
+
+## Example Usage
+
+```typescript
+import { AffiliatePartner } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: AffiliatePartner = {};
+```
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `avatarUrl`                                                                                   | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `createdAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `description`                                                                                 | *string*                                                                                      | :heavy_minus_sign:                                                                            | Bio                                                                                           |
+| `hasCollaborated`                                                                             | *boolean*                                                                                     | :heavy_minus_sign:                                                                            | Whether the partner has collaborated with this account before                                 |
+| `id`                                                                                          | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `metadata`                                                                                    | [shared.AffiliateMetadata](../../../sdk/models/shared/affiliatemetadata.md)[]                 | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `metrics`                                                                                     | [shared.AffiliateMetric](../../../sdk/models/shared/affiliatemetric.md)[]                     | :heavy_minus_sign:                                                                            | Performance metrics, e.g. followers, revenue (GMV), units sold                                |
+| `name`                                                                                        | *string*                                                                                      | :heavy_minus_sign:                                                                            | Display name of the partner                                                                   |
+| `raw`                                                                                         | Record<string, *any*>                                                                         | :heavy_minus_sign:                                                                            | Raw data from integration                                                                     |
+| `region`                                                                                      | *string*                                                                                      | :heavy_minus_sign:                                                                            | Market or region the partner promotes products in                                             |
+| `updatedAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `username`                                                                                    | *string*                                                                                      | :heavy_minus_sign:                                                                            | Handle of the partner on the platform                                                         |

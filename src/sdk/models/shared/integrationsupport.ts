@@ -156,6 +156,8 @@ import {
   ListParentId$inboundSchema,
   ListPartId,
   ListPartId$inboundSchema,
+  ListPartnerId,
+  ListPartnerId$inboundSchema,
   ListPatientId,
   ListPatientId$inboundSchema,
   ListPaymentId,
@@ -172,6 +174,8 @@ import {
   ListPractitionerId$inboundSchema,
   ListProfileId,
   ListProfileId$inboundSchema,
+  ListProgramId,
+  ListProgramId$inboundSchema,
   ListProjectId,
   ListProjectId$inboundSchema,
   ListPropertyId,
@@ -310,11 +314,21 @@ import {
   SearchLinkedinurl$inboundSchema,
   SearchName,
   SearchName$inboundSchema,
-  SearchTwitter,
-  SearchTwitter$inboundSchema,
-  VirtualWebhookAccountId,
-  VirtualWebhookAccountId$inboundSchema,
-} from "./virtualwebhookaccountid.js";
+} from "./searchname.js";
+
+export const SearchTwitter = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchTwitter = OpenEnum<typeof SearchTwitter>;
+
+export const VirtualWebhookAccountId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type VirtualWebhookAccountId = OpenEnum<typeof VirtualWebhookAccountId>;
 
 export const VirtualWebhookAdId = {
   SupportedRequired: "supported-required",
@@ -1020,6 +1034,7 @@ export type IntegrationSupport = {
   listPageId?: ListPageId | undefined;
   listParentId?: ListParentId | undefined;
   listPartId?: ListPartId | undefined;
+  listPartnerId?: ListPartnerId | undefined;
   listPatientId?: ListPatientId | undefined;
   listPaymentId?: ListPaymentId | undefined;
   listPayslipId?: ListPayslipId | undefined;
@@ -1028,6 +1043,7 @@ export type IntegrationSupport = {
   listPracticeareaId?: ListPracticeareaId | undefined;
   listPractitionerId?: ListPractitionerId | undefined;
   listProfileId?: ListProfileId | undefined;
+  listProgramId?: ListProgramId | undefined;
   listProjectId?: ListProjectId | undefined;
   listPropertyId?: ListPropertyId | undefined;
   listQuery?: ListQuery | undefined;
@@ -1191,6 +1207,22 @@ export type IntegrationSupport = {
   virtualWebhookVisitorId?: VirtualWebhookVisitorId | undefined;
   webhookEvents?: PropertyIntegrationSupportWebhookEvents | undefined;
 };
+
+/** @internal */
+export const SearchTwitter$inboundSchema: z.ZodType<
+  SearchTwitter,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchTwitter));
+
+/** @internal */
+export const VirtualWebhookAccountId$inboundSchema: z.ZodType<
+  VirtualWebhookAccountId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VirtualWebhookAccountId)
+);
 
 /** @internal */
 export const VirtualWebhookAdId$inboundSchema: z.ZodType<
@@ -2018,6 +2050,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_page_id: ListPageId$inboundSchema.optional(),
     list_parent_id: ListParentId$inboundSchema.optional(),
     list_part_id: ListPartId$inboundSchema.optional(),
+    list_partner_id: ListPartnerId$inboundSchema.optional(),
     list_patient_id: ListPatientId$inboundSchema.optional(),
     list_payment_id: ListPaymentId$inboundSchema.optional(),
     list_payslip_id: ListPayslipId$inboundSchema.optional(),
@@ -2026,6 +2059,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_practicearea_id: ListPracticeareaId$inboundSchema.optional(),
     list_practitioner_id: ListPractitionerId$inboundSchema.optional(),
     list_profile_id: ListProfileId$inboundSchema.optional(),
+    list_program_id: ListProgramId$inboundSchema.optional(),
     list_project_id: ListProjectId$inboundSchema.optional(),
     list_property_id: ListPropertyId$inboundSchema.optional(),
     list_query: ListQuery$inboundSchema.optional(),
@@ -2307,6 +2341,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_page_id": "listPageId",
       "list_parent_id": "listParentId",
       "list_part_id": "listPartId",
+      "list_partner_id": "listPartnerId",
       "list_patient_id": "listPatientId",
       "list_payment_id": "listPaymentId",
       "list_payslip_id": "listPayslipId",
@@ -2315,6 +2350,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_practicearea_id": "listPracticeareaId",
       "list_practitioner_id": "listPractitionerId",
       "list_profile_id": "listProfileId",
+      "list_program_id": "listProgramId",
       "list_project_id": "listProjectId",
       "list_property_id": "listPropertyId",
       "list_query": "listQuery",

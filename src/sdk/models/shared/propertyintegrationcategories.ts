@@ -52,6 +52,7 @@ export const PropertyIntegrationCategories = {
   Dms: "dms",
   Fhir: "fhir",
   Printing: "printing",
+  Affiliate: "affiliate",
 } as const;
 export type PropertyIntegrationCategories = OpenEnum<
   typeof PropertyIntegrationCategories

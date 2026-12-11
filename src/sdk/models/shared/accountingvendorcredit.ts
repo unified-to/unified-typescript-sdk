@@ -66,10 +66,18 @@ export type AccountingVendorcredit = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   /**
+   * Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  deliveredAt?: Date | undefined;
+  /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   dueAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  issuedAt?: Date | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
@@ -79,6 +87,14 @@ export type AccountingVendorcredit = {
    */
   postedAt?: Date | undefined;
   raw?: { [k: string]: any } | undefined;
+  /**
+   * End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceEndAt?: Date | undefined;
+  /**
+   * Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceStartAt?: Date | undefined;
   status?: AccountingVendorcreditStatus | undefined;
   totalAmount?: number | undefined;
   /**
@@ -121,9 +137,14 @@ export const AccountingVendorcredit$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     currency: z.string().optional(),
+    delivered_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
@@ -131,6 +152,12 @@ export const AccountingVendorcredit$inboundSchema: z.ZodType<
     posted_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     raw: z.record(z.any()).optional(),
+    service_end_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    service_start_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     status: AccountingVendorcreditStatus$inboundSchema.optional(),
     total_amount: z.number().optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -144,9 +171,13 @@ export const AccountingVendorcredit$inboundSchema: z.ZodType<
       "bill_id": "billId",
       "contact_id": "contactId",
       "created_at": "createdAt",
+      "delivered_at": "deliveredAt",
       "due_at": "dueAt",
+      "issued_at": "issuedAt",
       "organization_id": "organizationId",
       "posted_at": "postedAt",
+      "service_end_at": "serviceEndAt",
+      "service_start_at": "serviceStartAt",
       "total_amount": "totalAmount",
       "updated_at": "updatedAt",
     });
@@ -162,14 +193,18 @@ export type AccountingVendorcredit$Outbound = {
   contact_id?: string | undefined;
   created_at?: string | undefined;
   currency?: string | undefined;
+  delivered_at?: string | undefined;
   due_at?: string | undefined;
   id?: string | undefined;
+  issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
   organization_id?: string | undefined;
   posted_at?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  service_end_at?: string | undefined;
+  service_start_at?: string | undefined;
   status?: string | undefined;
   total_amount?: number | undefined;
   updated_at?: string | undefined;
@@ -191,14 +226,18 @@ export const AccountingVendorcredit$outboundSchema: z.ZodType<
     contactId: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     currency: z.string().optional(),
+    deliveredAt: z.date().transform(v => v.toISOString()).optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     organizationId: z.string().optional(),
     postedAt: z.date().transform(v => v.toISOString()).optional(),
     raw: z.record(z.any()).optional(),
+    serviceEndAt: z.date().transform(v => v.toISOString()).optional(),
+    serviceStartAt: z.date().transform(v => v.toISOString()).optional(),
     status: AccountingVendorcreditStatus$outboundSchema.optional(),
     totalAmount: z.number().optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
@@ -210,9 +249,13 @@ export const AccountingVendorcredit$outboundSchema: z.ZodType<
       billId: "bill_id",
       contactId: "contact_id",
       createdAt: "created_at",
+      deliveredAt: "delivered_at",
       dueAt: "due_at",
+      issuedAt: "issued_at",
       organizationId: "organization_id",
       postedAt: "posted_at",
+      serviceEndAt: "service_end_at",
+      serviceStartAt: "service_start_at",
       totalAmount: "total_amount",
       updatedAt: "updated_at",
     });

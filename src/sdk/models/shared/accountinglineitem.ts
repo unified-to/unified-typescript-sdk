@@ -64,6 +64,18 @@ export type AccountingLineitem = {
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   refundedAt?: Date | undefined;
+  /**
+   * End of the period this line covers (EN 16931 BT-135) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceEndAt?: Date | undefined;
+  /**
+   * Start of the period this line covers (EN 16931 BT-134) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceStartAt?: Date | undefined;
+  /**
+   * Line amount before tax, after the line discount
+   */
+  subTotalAmount?: number | undefined;
   taxAmount?: number | undefined;
   taxrateId?: string | undefined;
   /**
@@ -108,6 +120,13 @@ export const AccountingLineitem$inboundSchema: z.ZodType<
     refunded_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    service_end_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    service_start_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    sub_total_amount: z.number().optional(),
     tax_amount: z.number().optional(),
     taxrate_id: z.string().optional(),
     total_amount: z.number().optional(),
@@ -133,6 +152,9 @@ export const AccountingLineitem$inboundSchema: z.ZodType<
       "project_id": "projectId",
       "refund_amount": "refundAmount",
       "refunded_at": "refundedAt",
+      "service_end_at": "serviceEndAt",
+      "service_start_at": "serviceStartAt",
+      "sub_total_amount": "subTotalAmount",
       "tax_amount": "taxAmount",
       "taxrate_id": "taxrateId",
       "total_amount": "totalAmount",
@@ -163,6 +185,9 @@ export type AccountingLineitem$Outbound = {
   project_id?: string | undefined;
   refund_amount?: number | undefined;
   refunded_at?: string | undefined;
+  service_end_at?: string | undefined;
+  service_start_at?: string | undefined;
+  sub_total_amount?: number | undefined;
   tax_amount?: number | undefined;
   taxrate_id?: string | undefined;
   total_amount?: number | undefined;
@@ -197,6 +222,9 @@ export const AccountingLineitem$outboundSchema: z.ZodType<
     projectId: z.string().optional(),
     refundAmount: z.number().optional(),
     refundedAt: z.date().transform(v => v.toISOString()).optional(),
+    serviceEndAt: z.date().transform(v => v.toISOString()).optional(),
+    serviceStartAt: z.date().transform(v => v.toISOString()).optional(),
+    subTotalAmount: z.number().optional(),
     taxAmount: z.number().optional(),
     taxrateId: z.string().optional(),
     totalAmount: z.number().optional(),
@@ -220,6 +248,9 @@ export const AccountingLineitem$outboundSchema: z.ZodType<
       projectId: "project_id",
       refundAmount: "refund_amount",
       refundedAt: "refunded_at",
+      serviceEndAt: "service_end_at",
+      serviceStartAt: "service_start_at",
+      subTotalAmount: "sub_total_amount",
       taxAmount: "tax_amount",
       taxrateId: "taxrate_id",
       totalAmount: "total_amount",

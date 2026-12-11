@@ -10,6 +10,7 @@ import { Activation } from "./activation.js";
 import { Activity } from "./activity.js";
 import { Ad } from "./ad.js";
 import { Ads } from "./ads.js";
+import { Affiliate } from "./affiliate.js";
 import { Agedpayable } from "./agedpayable.js";
 import { Agedreceivable } from "./agedreceivable.js";
 import { Agent } from "./agent.js";
@@ -63,6 +64,7 @@ import { Connection } from "./connection.js";
 import { Contact } from "./contact.js";
 import { Content } from "./content.js";
 import { Conversation } from "./conversation.js";
+import { Conversion } from "./conversion.js";
 import { Course } from "./course.js";
 import { Coverage } from "./coverage.js";
 import { Creative } from "./creative.js";
@@ -151,6 +153,7 @@ import { Organization } from "./organization.js";
 import { Package } from "./package.js";
 import { Page } from "./page.js";
 import { Part } from "./part.js";
+import { Partner } from "./partner.js";
 import { Partsale } from "./partsale.js";
 import { Passthrough } from "./passthrough.js";
 import { Patient } from "./patient.js";
@@ -172,6 +175,7 @@ import { Procedure } from "./procedure.js";
 import { Product } from "./product.js";
 import { Profile } from "./profile.js";
 import { Profitloss } from "./profitloss.js";
+import { Program } from "./program.js";
 import { Project } from "./project.js";
 import { Promoted } from "./promoted.js";
 import { Prompt } from "./prompt.js";
@@ -462,6 +466,26 @@ export class UnifiedTo extends ClientSDK {
   private _target?: Target;
   get target(): Target {
     return (this._target ??= new Target(this._options));
+  }
+
+  private _affiliate?: Affiliate;
+  get affiliate(): Affiliate {
+    return (this._affiliate ??= new Affiliate(this._options));
+  }
+
+  private _conversion?: Conversion;
+  get conversion(): Conversion {
+    return (this._conversion ??= new Conversion(this._options));
+  }
+
+  private _partner?: Partner;
+  get partner(): Partner {
+    return (this._partner ??= new Partner(this._options));
+  }
+
+  private _program?: Program;
+  get program(): Program {
+    return (this._program ??= new Program(this._options));
   }
 
   private _analytics?: Analytics;

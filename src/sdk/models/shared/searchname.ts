@@ -504,6 +504,13 @@ export const ListPartId = {
 } as const;
 export type ListPartId = OpenEnum<typeof ListPartId>;
 
+export const ListPartnerId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListPartnerId = OpenEnum<typeof ListPartnerId>;
+
 export const ListPatientId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -559,6 +566,13 @@ export const ListProfileId = {
   NotSupported: "not-supported",
 } as const;
 export type ListProfileId = OpenEnum<typeof ListProfileId>;
+
+export const ListProgramId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListProgramId = OpenEnum<typeof ListProgramId>;
 
 export const ListProjectId = {
   SupportedRequired: "supported-required",
@@ -1042,20 +1056,6 @@ export const SearchName = {
   NotSupported: "not-supported",
 } as const;
 export type SearchName = OpenEnum<typeof SearchName>;
-
-export const SearchTwitter = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type SearchTwitter = OpenEnum<typeof SearchTwitter>;
-
-export const VirtualWebhookAccountId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type VirtualWebhookAccountId = OpenEnum<typeof VirtualWebhookAccountId>;
 
 /** @internal */
 export const FromWebhook$inboundSchema: z.ZodType<
@@ -1573,6 +1573,13 @@ export const ListPartId$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListPartId));
 
 /** @internal */
+export const ListPartnerId$inboundSchema: z.ZodType<
+  ListPartnerId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListPartnerId));
+
+/** @internal */
 export const ListPatientId$inboundSchema: z.ZodType<
   ListPatientId,
   z.ZodTypeDef,
@@ -1631,6 +1638,13 @@ export const ListProfileId$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListProfileId));
+
+/** @internal */
+export const ListProgramId$inboundSchema: z.ZodType<
+  ListProgramId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListProgramId));
 
 /** @internal */
 export const ListProjectId$inboundSchema: z.ZodType<
@@ -2176,19 +2190,3 @@ export const SearchName$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchName));
-
-/** @internal */
-export const SearchTwitter$inboundSchema: z.ZodType<
-  SearchTwitter,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchTwitter));
-
-/** @internal */
-export const VirtualWebhookAccountId$inboundSchema: z.ZodType<
-  VirtualWebhookAccountId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(VirtualWebhookAccountId)
-);

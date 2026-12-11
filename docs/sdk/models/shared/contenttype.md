@@ -1,5 +1,7 @@
 # ContentType
 
+The content that drove the sale
+
 ## Example Usage
 
 ```typescript
@@ -13,5 +15,5 @@ let value: ContentType = "OTHER";
 ## Values
 
 ```typescript
-"HTML" | "MARKDOWN" | "TEXT" | "OTHER" | Unrecognized<string>
+"VIDEO" | "LIVE" | "SHOWCASE" | "OTHER" | Unrecognized<string>
 ```

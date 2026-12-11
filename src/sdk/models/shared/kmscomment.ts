@@ -16,13 +16,13 @@ import {
   KmsPageMetadata$outboundSchema,
 } from "./kmspagemetadata.js";
 
-export const ContentType = {
+export const KmsCommentContentType = {
   Html: "HTML",
   Markdown: "MARKDOWN",
   Text: "TEXT",
   Other: "OTHER",
 } as const;
-export type ContentType = OpenEnum<typeof ContentType>;
+export type KmsCommentContentType = OpenEnum<typeof KmsCommentContentType>;
 
 export const KmsCommentType = {
   PageInline: "PAGE_INLINE",
@@ -32,7 +32,7 @@ export type KmsCommentType = OpenEnum<typeof KmsCommentType>;
 
 export type KmsComment = {
   content?: string | undefined;
-  contentType?: ContentType | undefined;
+  contentType?: KmsCommentContentType | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
@@ -57,17 +57,21 @@ export type KmsComment = {
 };
 
 /** @internal */
-export const ContentType$inboundSchema: z.ZodType<
-  ContentType,
+export const KmsCommentContentType$inboundSchema: z.ZodType<
+  KmsCommentContentType,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ContentType));
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(KmsCommentContentType)
+);
 /** @internal */
-export const ContentType$outboundSchema: z.ZodType<
+export const KmsCommentContentType$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
-  ContentType
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(ContentType));
+  KmsCommentContentType
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(KmsCommentContentType)
+);
 
 /** @internal */
 export const KmsCommentType$inboundSchema: z.ZodType<
@@ -90,7 +94,7 @@ export const KmsComment$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     content: z.string().optional(),
-    content_type: ContentType$inboundSchema.optional(),
+    content_type: KmsCommentContentType$inboundSchema.optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
@@ -138,7 +142,7 @@ export const KmsComment$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     content: z.string().optional(),
-    contentType: ContentType$outboundSchema.optional(),
+    contentType: KmsCommentContentType$outboundSchema.optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     metadata: z.array(KmsPageMetadata$outboundSchema).optional(),

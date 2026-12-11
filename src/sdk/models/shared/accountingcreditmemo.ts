@@ -89,6 +89,10 @@ export type AccountingCreditmemo = {
    */
   creditmemoNumber?: string | undefined;
   currency?: string | undefined;
+  /**
+   * Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  deliveredAt?: Date | undefined;
   discountAmount?: number | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -99,6 +103,10 @@ export type AccountingCreditmemo = {
    * (reference to AccountingInvoice)
    */
   invoiceId?: string | undefined;
+  /**
+   * Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  issuedAt?: Date | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
@@ -126,6 +134,14 @@ export type AccountingCreditmemo = {
    */
   refundedAt?: Date | undefined;
   send?: boolean | undefined;
+  /**
+   * End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceEndAt?: Date | undefined;
+  /**
+   * Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  serviceStartAt?: Date | undefined;
   status?: AccountingCreditmemoStatus | undefined;
   taxAmount?: number | undefined;
   totalAmount?: number | undefined;
@@ -192,11 +208,16 @@ export const AccountingCreditmemo$inboundSchema: z.ZodType<
     ).optional(),
     creditmemo_number: z.string().optional(),
     currency: z.string().optional(),
+    delivered_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     discount_amount: z.number().optional(),
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
     invoice_id: z.string().optional(),
+    issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
@@ -215,6 +236,12 @@ export const AccountingCreditmemo$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     send: z.boolean().optional(),
+    service_end_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    service_start_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
     status: AccountingCreditmemoStatus$inboundSchema.optional(),
     tax_amount: z.number().optional(),
     total_amount: z.number().optional(),
@@ -230,9 +257,11 @@ export const AccountingCreditmemo$inboundSchema: z.ZodType<
       "contact_id": "contactId",
       "created_at": "createdAt",
       "creditmemo_number": "creditmemoNumber",
+      "delivered_at": "deliveredAt",
       "discount_amount": "discountAmount",
       "due_at": "dueAt",
       "invoice_id": "invoiceId",
+      "issued_at": "issuedAt",
       "organization_id": "organizationId",
       "paid_amount": "paidAmount",
       "paid_at": "paidAt",
@@ -241,6 +270,8 @@ export const AccountingCreditmemo$inboundSchema: z.ZodType<
       "refund_amount": "refundAmount",
       "refund_reason": "refundReason",
       "refunded_at": "refundedAt",
+      "service_end_at": "serviceEndAt",
+      "service_start_at": "serviceStartAt",
       "tax_amount": "taxAmount",
       "total_amount": "totalAmount",
       "updated_at": "updatedAt",
@@ -258,10 +289,12 @@ export type AccountingCreditmemo$Outbound = {
   created_at?: string | undefined;
   creditmemo_number?: string | undefined;
   currency?: string | undefined;
+  delivered_at?: string | undefined;
   discount_amount?: number | undefined;
   due_at?: string | undefined;
   id?: string | undefined;
   invoice_id?: string | undefined;
+  issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
@@ -275,6 +308,8 @@ export type AccountingCreditmemo$Outbound = {
   refund_reason?: string | undefined;
   refunded_at?: string | undefined;
   send?: boolean | undefined;
+  service_end_at?: string | undefined;
+  service_start_at?: string | undefined;
   status?: string | undefined;
   tax_amount?: number | undefined;
   total_amount?: number | undefined;
@@ -299,10 +334,12 @@ export const AccountingCreditmemo$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     creditmemoNumber: z.string().optional(),
     currency: z.string().optional(),
+    deliveredAt: z.date().transform(v => v.toISOString()).optional(),
     discountAmount: z.number().optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     invoiceId: z.string().optional(),
+    issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
@@ -317,6 +354,8 @@ export const AccountingCreditmemo$outboundSchema: z.ZodType<
     refundReason: z.string().optional(),
     refundedAt: z.date().transform(v => v.toISOString()).optional(),
     send: z.boolean().optional(),
+    serviceEndAt: z.date().transform(v => v.toISOString()).optional(),
+    serviceStartAt: z.date().transform(v => v.toISOString()).optional(),
     status: AccountingCreditmemoStatus$outboundSchema.optional(),
     taxAmount: z.number().optional(),
     totalAmount: z.number().optional(),
@@ -330,9 +369,11 @@ export const AccountingCreditmemo$outboundSchema: z.ZodType<
       contactId: "contact_id",
       createdAt: "created_at",
       creditmemoNumber: "creditmemo_number",
+      deliveredAt: "delivered_at",
       discountAmount: "discount_amount",
       dueAt: "due_at",
       invoiceId: "invoice_id",
+      issuedAt: "issued_at",
       organizationId: "organization_id",
       paidAmount: "paid_amount",
       paidAt: "paid_at",
@@ -341,6 +382,8 @@ export const AccountingCreditmemo$outboundSchema: z.ZodType<
       refundAmount: "refund_amount",
       refundReason: "refund_reason",
       refundedAt: "refunded_at",
+      serviceEndAt: "service_end_at",
+      serviceStartAt: "service_start_at",
       taxAmount: "tax_amount",
       totalAmount: "total_amount",
       updatedAt: "updated_at",

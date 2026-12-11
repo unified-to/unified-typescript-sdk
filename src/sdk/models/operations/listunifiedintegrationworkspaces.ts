@@ -52,6 +52,7 @@ export const QueryParamCategories = {
   Dms: "dms",
   Fhir: "fhir",
   Printing: "printing",
+  Affiliate: "affiliate",
 } as const;
 export type QueryParamCategories = ClosedEnum<typeof QueryParamCategories>;
 

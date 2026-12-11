@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+        id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+        updatedAt: new Date("2023-08-19T20:32:02.757Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8804bff4-5e66-4742-9f9d-8fae274fe7c4",
+      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T13:46:00.628Z"),
+      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
     },
     connectionId: "<id>",
   });
@@ -948,6 +948,34 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsUpdateAdsGroup`](docs/sdks/group/README.md#updateadsgroup) - Update a group
 - [`adsUpdateAdsInsertionorder`](docs/sdks/ads/README.md#updateadsinsertionorder) - Update an insertionorder
 - [`adsUpdateAdsInsertionorder`](docs/sdks/insertionorder/README.md#updateadsinsertionorder) - Update an insertionorder
+- [`affiliateCreateAffiliatePartner`](docs/sdks/affiliate/README.md#createaffiliatepartner) - Create a partner
+- [`affiliateCreateAffiliatePartner`](docs/sdks/partner/README.md#createaffiliatepartner) - Create a partner
+- [`affiliateCreateAffiliateProgram`](docs/sdks/affiliate/README.md#createaffiliateprogram) - Create a program
+- [`affiliateCreateAffiliateProgram`](docs/sdks/program/README.md#createaffiliateprogram) - Create a program
+- [`affiliateGetAffiliateConversion`](docs/sdks/affiliate/README.md#getaffiliateconversion) - Retrieve a conversion
+- [`affiliateGetAffiliateConversion`](docs/sdks/conversion/README.md#getaffiliateconversion) - Retrieve a conversion
+- [`affiliateGetAffiliatePartner`](docs/sdks/affiliate/README.md#getaffiliatepartner) - Retrieve a partner
+- [`affiliateGetAffiliatePartner`](docs/sdks/partner/README.md#getaffiliatepartner) - Retrieve a partner
+- [`affiliateGetAffiliateProgram`](docs/sdks/affiliate/README.md#getaffiliateprogram) - Retrieve a program
+- [`affiliateGetAffiliateProgram`](docs/sdks/program/README.md#getaffiliateprogram) - Retrieve a program
+- [`affiliateListAffiliateConversions`](docs/sdks/affiliate/README.md#listaffiliateconversions) - List all conversions
+- [`affiliateListAffiliateConversions`](docs/sdks/conversion/README.md#listaffiliateconversions) - List all conversions
+- [`affiliateListAffiliatePartners`](docs/sdks/affiliate/README.md#listaffiliatepartners) - List all partners
+- [`affiliateListAffiliatePartners`](docs/sdks/partner/README.md#listaffiliatepartners) - List all partners
+- [`affiliateListAffiliatePrograms`](docs/sdks/affiliate/README.md#listaffiliateprograms) - List all programs
+- [`affiliateListAffiliatePrograms`](docs/sdks/program/README.md#listaffiliateprograms) - List all programs
+- [`affiliatePatchAffiliatePartner`](docs/sdks/affiliate/README.md#patchaffiliatepartner) - Update a partner
+- [`affiliatePatchAffiliatePartner`](docs/sdks/partner/README.md#patchaffiliatepartner) - Update a partner
+- [`affiliatePatchAffiliateProgram`](docs/sdks/affiliate/README.md#patchaffiliateprogram) - Update a program
+- [`affiliatePatchAffiliateProgram`](docs/sdks/program/README.md#patchaffiliateprogram) - Update a program
+- [`affiliateRemoveAffiliatePartner`](docs/sdks/affiliate/README.md#removeaffiliatepartner) - Remove a partner
+- [`affiliateRemoveAffiliatePartner`](docs/sdks/partner/README.md#removeaffiliatepartner) - Remove a partner
+- [`affiliateRemoveAffiliateProgram`](docs/sdks/affiliate/README.md#removeaffiliateprogram) - Remove a program
+- [`affiliateRemoveAffiliateProgram`](docs/sdks/program/README.md#removeaffiliateprogram) - Remove a program
+- [`affiliateUpdateAffiliatePartner`](docs/sdks/affiliate/README.md#updateaffiliatepartner) - Update a partner
+- [`affiliateUpdateAffiliatePartner`](docs/sdks/partner/README.md#updateaffiliatepartner) - Update a partner
+- [`affiliateUpdateAffiliateProgram`](docs/sdks/affiliate/README.md#updateaffiliateprogram) - Update a program
+- [`affiliateUpdateAffiliateProgram`](docs/sdks/program/README.md#updateaffiliateprogram) - Update a program
 - [`analyticsCreateAnalyticsEvent`](docs/sdks/analytics/README.md#createanalyticsevent) - Create an event
 - [`analyticsCreateAnalyticsEvent`](docs/sdks/event/README.md#createanalyticsevent) - Create an event
 - [`analyticsCreateAnalyticsProperty`](docs/sdks/analytics/README.md#createanalyticsproperty) - Create a property
@@ -2840,6 +2868,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`repoRemoveRepoRepository`](docs/sdks/repository/README.md#removereporepository) - Remove a repository
 - [`reportGetHealthcareReport`](docs/sdks/healthcare/README.md#gethealthcarereport) - Retrieve a report
 - [`reportGetHealthcareReport`](docs/sdks/report/README.md#gethealthcarereport) - Retrieve a report
+- [`reportListAffiliateReports`](docs/sdks/affiliate/README.md#listaffiliatereports) - List all reports
+- [`reportListAffiliateReports`](docs/sdks/report/README.md#listaffiliatereports) - List all reports
 - [`reportListAnalyticsReports`](docs/sdks/analytics/README.md#listanalyticsreports) - List all reports
 - [`reportListAnalyticsReports`](docs/sdks/report/README.md#listanalyticsreports) - List all reports
 - [`reportListHealthcareReports`](docs/sdks/healthcare/README.md#listhealthcarereports) - List all reports

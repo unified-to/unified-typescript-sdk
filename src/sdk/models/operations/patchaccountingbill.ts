@@ -46,6 +46,10 @@ export const PatchAccountingBillQueryParamFields = {
   SubTotalAmount: "sub_total_amount",
   ExchangeRate: "exchange_rate",
   PurchaseorderIds: "purchaseorder_ids",
+  IssuedAt: "issued_at",
+  DeliveredAt: "delivered_at",
+  ServiceStartAt: "service_start_at",
+  ServiceEndAt: "service_end_at",
   Raw: "raw",
 } as const;
 export type PatchAccountingBillQueryParamFields = ClosedEnum<

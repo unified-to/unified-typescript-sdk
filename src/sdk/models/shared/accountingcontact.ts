@@ -130,6 +130,10 @@ export type AccountingContact = {
    */
   portalUrl?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  /**
+   * Company number in the national business register, e.g. SIREN or SIRET (France) or Companies House number (UK). The VAT / tax ID stays in tax_number
+   */
+  registrationNumber?: string | undefined;
   shippingAddress?: PropertyAccountingContactShippingAddress | undefined;
   taxExemption?: TaxExemption | undefined;
   /**
@@ -210,6 +214,7 @@ export const AccountingContact$inboundSchema: z.ZodType<
     paymentterm_id: z.string().optional(),
     portal_url: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    registration_number: z.string().optional(),
     shipping_address: PropertyAccountingContactShippingAddress$inboundSchema
       .optional(),
     tax_exemption: TaxExemption$inboundSchema.optional(),
@@ -237,6 +242,7 @@ export const AccountingContact$inboundSchema: z.ZodType<
       "payment_terms": "paymentTerms",
       "paymentterm_id": "paymenttermId",
       "portal_url": "portalUrl",
+      "registration_number": "registrationNumber",
       "shipping_address": "shippingAddress",
       "tax_exemption": "taxExemption",
       "tax_number": "taxNumber",
@@ -272,6 +278,7 @@ export type AccountingContact$Outbound = {
   paymentterm_id?: string | undefined;
   portal_url?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  registration_number?: string | undefined;
   shipping_address?:
     | PropertyAccountingContactShippingAddress$Outbound
     | undefined;
@@ -316,6 +323,7 @@ export const AccountingContact$outboundSchema: z.ZodType<
     paymenttermId: z.string().optional(),
     portalUrl: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    registrationNumber: z.string().optional(),
     shippingAddress: PropertyAccountingContactShippingAddress$outboundSchema
       .optional(),
     taxExemption: TaxExemption$outboundSchema.optional(),
@@ -341,6 +349,7 @@ export const AccountingContact$outboundSchema: z.ZodType<
       paymentTerms: "payment_terms",
       paymenttermId: "paymentterm_id",
       portalUrl: "portal_url",
+      registrationNumber: "registration_number",
       shippingAddress: "shipping_address",
       taxExemption: "tax_exemption",
       taxNumber: "tax_number",

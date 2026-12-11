@@ -10,6 +10,7 @@ import { Activation } from "./activation.lazy.js";
 import { Activity } from "./activity.lazy.js";
 import { Ad } from "./ad.lazy.js";
 import { Ads } from "./ads.lazy.js";
+import { Affiliate } from "./affiliate.lazy.js";
 import { Agedpayable } from "./agedpayable.lazy.js";
 import { Agedreceivable } from "./agedreceivable.lazy.js";
 import { Agent } from "./agent.lazy.js";
@@ -63,6 +64,7 @@ import { Connection } from "./connection.lazy.js";
 import { Contact } from "./contact.lazy.js";
 import { Content } from "./content.lazy.js";
 import { Conversation } from "./conversation.lazy.js";
+import { Conversion } from "./conversion.lazy.js";
 import { Course } from "./course.lazy.js";
 import { Coverage } from "./coverage.lazy.js";
 import { Creative } from "./creative.lazy.js";
@@ -151,6 +153,7 @@ import { Organization } from "./organization.lazy.js";
 import { Package } from "./package.lazy.js";
 import { Page } from "./page.lazy.js";
 import { Part } from "./part.lazy.js";
+import { Partner } from "./partner.lazy.js";
 import { Partsale } from "./partsale.lazy.js";
 import { Passthrough } from "./passthrough.lazy.js";
 import { Patient } from "./patient.lazy.js";
@@ -172,6 +175,7 @@ import { Procedure } from "./procedure.lazy.js";
 import { Product } from "./product.lazy.js";
 import { Profile } from "./profile.lazy.js";
 import { Profitloss } from "./profitloss.lazy.js";
+import { Program } from "./program.lazy.js";
 import { Project } from "./project.lazy.js";
 import { Promoted } from "./promoted.lazy.js";
 import { Prompt } from "./prompt.lazy.js";
@@ -462,6 +466,26 @@ export class UnifiedTo extends ClientSDK {
   private _target?: Target;
   get target(): Target {
     return (this._target ??= new Target(this._options));
+  }
+
+  private _affiliate?: Affiliate;
+  get affiliate(): Affiliate {
+    return (this._affiliate ??= new Affiliate(this._options));
+  }
+
+  private _conversion?: Conversion;
+  get conversion(): Conversion {
+    return (this._conversion ??= new Conversion(this._options));
+  }
+
+  private _partner?: Partner;
+  get partner(): Partner {
+    return (this._partner ??= new Partner(this._options));
+  }
+
+  private _program?: Program;
+  get program(): Program {
+    return (this._program ??= new Program(this._options));
   }
 
   private _analytics?: Analytics;

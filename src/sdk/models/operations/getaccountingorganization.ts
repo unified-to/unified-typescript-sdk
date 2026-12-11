@@ -25,6 +25,7 @@ export const GetAccountingOrganizationQueryParamFields = {
   IsElimination: "is_elimination",
   BooksCloseAt: "books_close_at",
   Metadata: "metadata",
+  RegistrationNumber: "registration_number",
   Raw: "raw",
 } as const;
 export type GetAccountingOrganizationQueryParamFields = ClosedEnum<
