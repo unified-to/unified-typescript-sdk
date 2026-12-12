@@ -14,6 +14,7 @@ generation:
     sharedNestedComponentsJan2026: false
     nameOverrideFeb2026: false
     openSingleValueEnumsOct2026: false
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: false
     oAuth2PasswordEnabled: false
@@ -30,7 +31,7 @@ generation:
   baseServerURL: ""
   flattenGlobalSecurity: true
 typescript:
-  version: 2.86.45
+  version: 2.86.46
   acceptHeaderEnum: true
   additionalDependencies:
     dependencies: {}

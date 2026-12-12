@@ -43,7 +43,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "f76af811-d701-4e2b-80a2-cc70f2cfe8b0",
+      id: "26861dbf-bc6d-4c0a-84c1-9711d46c6616",
       metadata: [],
       metrics: [
         {
@@ -66,7 +66,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.979Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.464Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -101,7 +101,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "f76af811-d701-4e2b-80a2-cc70f2cfe8b0",
+      id: "26861dbf-bc6d-4c0a-84c1-9711d46c6616",
       metadata: [],
       metrics: [
         {
@@ -124,7 +124,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.979Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.464Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -181,9 +181,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.914Z"),
+      endAt: new Date("2025-03-25T05:57:41.968Z"),
       hasFreeSample: true,
-      id: "f9a6e257-55df-4fad-99b9-f62fd83996d3",
+      id: "a49e080e-faab-425b-9600-8e3e3610f93a",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -198,10 +198,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.781Z"),
+      startAt: new Date("2025-03-06T09:30:36.835Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.527Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.902Z"),
     },
     connectionId: "<id>",
   });
@@ -234,9 +234,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.914Z"),
+      endAt: new Date("2025-03-25T05:57:41.968Z"),
       hasFreeSample: true,
-      id: "f9a6e257-55df-4fad-99b9-f62fd83996d3",
+      id: "a49e080e-faab-425b-9600-8e3e3610f93a",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -251,10 +251,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.781Z"),
+      startAt: new Date("2025-03-06T09:30:36.835Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.527Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.902Z"),
     },
     connectionId: "<id>",
   });
@@ -322,7 +322,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { affiliateGetAffiliateConversion } from "@unified-api/typescript-sdk/funcs/affiliateGetAffiliateConversion.js";
+import { conversionGetAffiliateConversion } from "@unified-api/typescript-sdk/funcs/conversionGetAffiliateConversion.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -333,7 +333,7 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await affiliateGetAffiliateConversion(unifiedTo, {
+  const res = await conversionGetAffiliateConversion(unifiedTo, {
     connectionId: "<id>",
     id: "<id>",
   });
@@ -341,7 +341,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("affiliateGetAffiliateConversion failed:", res.error);
+    console.log("conversionGetAffiliateConversion failed:", res.error);
   }
 }
 
@@ -558,7 +558,7 @@ The standalone function version of this method:
 
 ```typescript
 import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
-import { affiliateListAffiliateConversions } from "@unified-api/typescript-sdk/funcs/affiliateListAffiliateConversions.js";
+import { conversionListAffiliateConversions } from "@unified-api/typescript-sdk/funcs/conversionListAffiliateConversions.js";
 
 // Use `UnifiedToCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -569,14 +569,14 @@ const unifiedTo = new UnifiedToCore({
 });
 
 async function run() {
-  const res = await affiliateListAffiliateConversions(unifiedTo, {
+  const res = await conversionListAffiliateConversions(unifiedTo, {
     connectionId: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("affiliateListAffiliateConversions failed:", res.error);
+    console.log("conversionListAffiliateConversions failed:", res.error);
   }
 }
 
@@ -856,7 +856,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "bd46f4d0-175f-4ed8-946f-f1c47eb77b85",
+      id: "38098385-2cf6-4583-be71-461bd728412e",
       metadata: [],
       metrics: [
         {
@@ -879,7 +879,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.983Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.467Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -915,7 +915,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "bd46f4d0-175f-4ed8-946f-f1c47eb77b85",
+      id: "38098385-2cf6-4583-be71-461bd728412e",
       metadata: [],
       metrics: [
         {
@@ -938,7 +938,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.983Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.467Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -996,9 +996,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.919Z"),
+      endAt: new Date("2025-03-25T05:57:41.971Z"),
       hasFreeSample: true,
-      id: "6f6eada9-cffa-4e41-9b04-fbae4a176620",
+      id: "9416df73-2dd0-474d-bf03-4faaab423370",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1013,10 +1013,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.786Z"),
+      startAt: new Date("2025-03-06T09:30:36.838Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.535Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.907Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1050,9 +1050,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.919Z"),
+      endAt: new Date("2025-03-25T05:57:41.971Z"),
       hasFreeSample: true,
-      id: "6f6eada9-cffa-4e41-9b04-fbae4a176620",
+      id: "9416df73-2dd0-474d-bf03-4faaab423370",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1067,10 +1067,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.786Z"),
+      startAt: new Date("2025-03-06T09:30:36.838Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.535Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.907Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1286,7 +1286,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "bd46f4d0-175f-4ed8-946f-f1c47eb77b85",
+      id: "38098385-2cf6-4583-be71-461bd728412e",
       metadata: [],
       metrics: [
         {
@@ -1309,7 +1309,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.983Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.467Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1345,7 +1345,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "bd46f4d0-175f-4ed8-946f-f1c47eb77b85",
+      id: "38098385-2cf6-4583-be71-461bd728412e",
       metadata: [],
       metrics: [
         {
@@ -1368,7 +1368,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-28T00:16:06.983Z"),
+      updatedAt: new Date("2024-08-28T16:06:56.467Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1426,9 +1426,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.919Z"),
+      endAt: new Date("2025-03-25T05:57:41.971Z"),
       hasFreeSample: true,
-      id: "6f6eada9-cffa-4e41-9b04-fbae4a176620",
+      id: "9416df73-2dd0-474d-bf03-4faaab423370",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1443,10 +1443,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.786Z"),
+      startAt: new Date("2025-03-06T09:30:36.838Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.535Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.907Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1480,9 +1480,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-24T14:30:30.919Z"),
+      endAt: new Date("2025-03-25T05:57:41.971Z"),
       hasFreeSample: true,
-      id: "6f6eada9-cffa-4e41-9b04-fbae4a176620",
+      id: "9416df73-2dd0-474d-bf03-4faaab423370",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1497,10 +1497,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-05T18:03:25.786Z"),
+      startAt: new Date("2025-03-06T09:30:36.838Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-22T17:43:58.535Z"),
+      updatedAt: new Date("2026-07-23T16:03:42.907Z"),
     },
     connectionId: "<id>",
     id: "<id>",

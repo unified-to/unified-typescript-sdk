@@ -58,6 +58,9 @@ export type AccountingSalesreceipt = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   discountAmount?: number | undefined;
+  /**
+   * Exchange rate to the base/home currency; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
+   */
   exchangeRate?: number | undefined;
   id?: string | undefined;
   isInclusiveOfTax?: boolean | undefined;

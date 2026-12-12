@@ -48,25 +48,25 @@ const affiliateCreateAffiliateProgram =
       ),
     )) as typeof import("../funcs/affiliateCreateAffiliateProgram.js").affiliateCreateAffiliateProgram;
 
-let affiliateGetAffiliateConversion$module:
-  | Promise<typeof import("../funcs/affiliateGetAffiliateConversion.js")>
+let conversionGetAffiliateConversion$module:
+  | Promise<typeof import("../funcs/conversionGetAffiliateConversion.js")>
   | undefined;
-const affiliateGetAffiliateConversion =
+const conversionGetAffiliateConversion =
   ((
     ...args: Parameters<
-      typeof import("../funcs/affiliateGetAffiliateConversion.js").affiliateGetAffiliateConversion
+      typeof import("../funcs/conversionGetAffiliateConversion.js").conversionGetAffiliateConversion
     >
   ) =>
     new APIPromise(
-      (affiliateGetAffiliateConversion$module ??= import(
-        "../funcs/affiliateGetAffiliateConversion.js"
+      (conversionGetAffiliateConversion$module ??= import(
+        "../funcs/conversionGetAffiliateConversion.js"
       ).catch((error: unknown) => {
-        affiliateGetAffiliateConversion$module = undefined;
+        conversionGetAffiliateConversion$module = undefined;
         throw error;
       })).then((module) =>
-        module.affiliateGetAffiliateConversion(...args).$inspect()
+        module.conversionGetAffiliateConversion(...args).$inspect()
       ),
-    )) as typeof import("../funcs/affiliateGetAffiliateConversion.js").affiliateGetAffiliateConversion;
+    )) as typeof import("../funcs/conversionGetAffiliateConversion.js").conversionGetAffiliateConversion;
 
 let affiliateGetAffiliatePartner$module:
   | Promise<typeof import("../funcs/affiliateGetAffiliatePartner.js")>
@@ -108,25 +108,25 @@ const affiliateGetAffiliateProgram =
       ),
     )) as typeof import("../funcs/affiliateGetAffiliateProgram.js").affiliateGetAffiliateProgram;
 
-let affiliateListAffiliateConversions$module:
-  | Promise<typeof import("../funcs/affiliateListAffiliateConversions.js")>
+let conversionListAffiliateConversions$module:
+  | Promise<typeof import("../funcs/conversionListAffiliateConversions.js")>
   | undefined;
-const affiliateListAffiliateConversions =
+const conversionListAffiliateConversions =
   ((
     ...args: Parameters<
-      typeof import("../funcs/affiliateListAffiliateConversions.js").affiliateListAffiliateConversions
+      typeof import("../funcs/conversionListAffiliateConversions.js").conversionListAffiliateConversions
     >
   ) =>
     new APIPromise(
-      (affiliateListAffiliateConversions$module ??= import(
-        "../funcs/affiliateListAffiliateConversions.js"
+      (conversionListAffiliateConversions$module ??= import(
+        "../funcs/conversionListAffiliateConversions.js"
       ).catch((error: unknown) => {
-        affiliateListAffiliateConversions$module = undefined;
+        conversionListAffiliateConversions$module = undefined;
         throw error;
       })).then((module) =>
-        module.affiliateListAffiliateConversions(...args).$inspect()
+        module.conversionListAffiliateConversions(...args).$inspect()
       ),
-    )) as typeof import("../funcs/affiliateListAffiliateConversions.js").affiliateListAffiliateConversions;
+    )) as typeof import("../funcs/conversionListAffiliateConversions.js").conversionListAffiliateConversions;
 
 let affiliateListAffiliatePartners$module:
   | Promise<typeof import("../funcs/affiliateListAffiliatePartners.js")>
@@ -353,7 +353,7 @@ export class Affiliate extends ClientSDK {
     request: operations.GetAffiliateConversionRequest,
     options?: RequestOptions,
   ): Promise<shared.AffiliateConversion> {
-    return unwrapAsync(affiliateGetAffiliateConversion(
+    return unwrapAsync(conversionGetAffiliateConversion(
       this,
       request,
       options,
@@ -404,7 +404,7 @@ export class Affiliate extends ClientSDK {
     request: operations.ListAffiliateConversionsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.AffiliateConversion>> {
-    return unwrapAsync(affiliateListAffiliateConversions(
+    return unwrapAsync(conversionListAffiliateConversions(
       this,
       request,
       options,

@@ -158,6 +158,28 @@ export const DeliveryType = {
  */
 export type DeliveryType = OpenEnum<typeof DeliveryType>;
 
+/**
+ * Where people go when they act on the ad
+ */
+export const DestinationType = {
+  Website: "WEBSITE",
+  App: "APP",
+  Messaging: "MESSAGING",
+  Messenger: "MESSENGER",
+  Whatsapp: "WHATSAPP",
+  InstagramDirect: "INSTAGRAM_DIRECT",
+  LeadForm: "LEAD_FORM",
+  PhoneCall: "PHONE_CALL",
+  Profile: "PROFILE",
+  Shop: "SHOP",
+  OnAd: "ON_AD",
+  Other: "OTHER",
+} as const;
+/**
+ * Where people go when they act on the ad
+ */
+export type DestinationType = OpenEnum<typeof DestinationType>;
+
 export const AdsGroupEffectiveStatus = {
   Unspecified: "UNSPECIFIED",
   Serving: "SERVING",
@@ -229,6 +251,10 @@ export const AdsGroupType = {
 export type AdsGroupType = OpenEnum<typeof AdsGroupType>;
 
 export type AdsGroup = {
+  /**
+   * Person or organization the ads benefit, shown in the EU ad transparency disclosure (Meta dsa_beneficiary)
+   */
+  beneficiaryName?: string | undefined;
   bidAmount?: number | undefined;
   /**
    * YOUTUBE_AND_PARTNERS
@@ -277,11 +303,19 @@ export type AdsGroup = {
    * Ad server line item type / delivery class (Google Ad Manager lineItemType)
    */
   deliveryType?: DeliveryType | undefined;
+  /**
+   * Where people go when they act on the ad
+   */
+  destinationType?: DestinationType | undefined;
   effectiveStatus?: AdsGroupEffectiveStatus | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   endAt?: Date | undefined;
+  /**
+   * Landing page for the group (Google Ads Performance Max asset group final_urls)
+   */
+  finalUrl?: string | undefined;
   frequencyCap?: PropertyAdsGroupFrequencyCap | undefined;
   hasEuPoliticalAds?: boolean | undefined;
   id?: string | undefined;
@@ -302,6 +336,10 @@ export type AdsGroup = {
   organizationId?: string | undefined;
   pacing?: PropertyAdsGroupPacing | undefined;
   parentId?: string | undefined;
+  /**
+   * Person or organization paying for the ads, if different from the beneficiary (Meta dsa_payor)
+   */
+  payerName?: string | undefined;
   /**
    * Ad server delivery priority, lower serves first (Google Ad Manager priority, Kevel priority)
    */
@@ -429,6 +467,21 @@ export const DeliveryType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(DeliveryType));
 
 /** @internal */
+export const DestinationType$inboundSchema: z.ZodType<
+  DestinationType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(DestinationType));
+/** @internal */
+export const DestinationType$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  DestinationType
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(DestinationType)
+);
+
+/** @internal */
 export const AdsGroupEffectiveStatus$inboundSchema: z.ZodType<
   AdsGroupEffectiveStatus,
   z.ZodTypeDef,
@@ -495,6 +548,7 @@ export const AdsGroup$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    beneficiary_name: z.string().optional(),
     bid_amount: z.number().optional(),
     bid_strategy: PropertyAdsGroupBidStrategy$inboundSchema.optional(),
     billing_event: BillingEvent$inboundSchema.optional(),
@@ -516,9 +570,11 @@ export const AdsGroup$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     delivery_goal: PropertyAdsGroupDeliveryGoal$inboundSchema.optional(),
     delivery_type: DeliveryType$inboundSchema.optional(),
+    destination_type: DestinationType$inboundSchema.optional(),
     effective_status: AdsGroupEffectiveStatus$inboundSchema.optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    final_url: z.string().optional(),
     frequency_cap: PropertyAdsGroupFrequencyCap$inboundSchema.optional(),
     has_eu_political_ads: z.boolean().optional(),
     id: z.string().optional(),
@@ -530,6 +586,7 @@ export const AdsGroup$inboundSchema: z.ZodType<
     organization_id: z.string().optional(),
     pacing: PropertyAdsGroupPacing$inboundSchema.optional(),
     parent_id: z.string().optional(),
+    payer_name: z.string().optional(),
     priority: z.number().optional(),
     promoted: z.array(AdsPromoted$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -543,6 +600,7 @@ export const AdsGroup$inboundSchema: z.ZodType<
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "beneficiary_name": "beneficiaryName",
       "bid_amount": "bidAmount",
       "bid_strategy": "bidStrategy",
       "billing_event": "billingEvent",
@@ -560,8 +618,10 @@ export const AdsGroup$inboundSchema: z.ZodType<
       "creative_sizes": "creativeSizes",
       "delivery_goal": "deliveryGoal",
       "delivery_type": "deliveryType",
+      "destination_type": "destinationType",
       "effective_status": "effectiveStatus",
       "end_at": "endAt",
+      "final_url": "finalUrl",
       "frequency_cap": "frequencyCap",
       "has_eu_political_ads": "hasEuPoliticalAds",
       "insertionorder_id": "insertionorderId",
@@ -569,6 +629,7 @@ export const AdsGroup$inboundSchema: z.ZodType<
       "optimization_goal": "optimizationGoal",
       "organization_id": "organizationId",
       "parent_id": "parentId",
+      "payer_name": "payerName",
       "start_at": "startAt",
       "updated_at": "updatedAt",
     });
@@ -576,6 +637,7 @@ export const AdsGroup$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type AdsGroup$Outbound = {
+  beneficiary_name?: string | undefined;
   bid_amount?: number | undefined;
   bid_strategy?: PropertyAdsGroupBidStrategy$Outbound | undefined;
   billing_event?: string | undefined;
@@ -594,8 +656,10 @@ export type AdsGroup$Outbound = {
   currency?: string | undefined;
   delivery_goal?: PropertyAdsGroupDeliveryGoal$Outbound | undefined;
   delivery_type?: string | undefined;
+  destination_type?: string | undefined;
   effective_status?: string | undefined;
   end_at?: string | undefined;
+  final_url?: string | undefined;
   frequency_cap?: PropertyAdsGroupFrequencyCap$Outbound | undefined;
   has_eu_political_ads?: boolean | undefined;
   id?: string | undefined;
@@ -607,6 +671,7 @@ export type AdsGroup$Outbound = {
   organization_id?: string | undefined;
   pacing?: PropertyAdsGroupPacing$Outbound | undefined;
   parent_id?: string | undefined;
+  payer_name?: string | undefined;
   priority?: number | undefined;
   promoted?: Array<AdsPromoted$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -624,6 +689,7 @@ export const AdsGroup$outboundSchema: z.ZodType<
   AdsGroup
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    beneficiaryName: z.string().optional(),
     bidAmount: z.number().optional(),
     bidStrategy: PropertyAdsGroupBidStrategy$outboundSchema.optional(),
     billingEvent: BillingEvent$outboundSchema.optional(),
@@ -643,8 +709,10 @@ export const AdsGroup$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     deliveryGoal: PropertyAdsGroupDeliveryGoal$outboundSchema.optional(),
     deliveryType: DeliveryType$outboundSchema.optional(),
+    destinationType: DestinationType$outboundSchema.optional(),
     effectiveStatus: AdsGroupEffectiveStatus$outboundSchema.optional(),
     endAt: z.date().transform(v => v.toISOString()).optional(),
+    finalUrl: z.string().optional(),
     frequencyCap: PropertyAdsGroupFrequencyCap$outboundSchema.optional(),
     hasEuPoliticalAds: z.boolean().optional(),
     id: z.string().optional(),
@@ -656,6 +724,7 @@ export const AdsGroup$outboundSchema: z.ZodType<
     organizationId: z.string().optional(),
     pacing: PropertyAdsGroupPacing$outboundSchema.optional(),
     parentId: z.string().optional(),
+    payerName: z.string().optional(),
     priority: z.number().optional(),
     promoted: z.array(AdsPromoted$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -666,6 +735,7 @@ export const AdsGroup$outboundSchema: z.ZodType<
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
   }).transform((v) => {
     return remap$(v, {
+      beneficiaryName: "beneficiary_name",
       bidAmount: "bid_amount",
       bidStrategy: "bid_strategy",
       billingEvent: "billing_event",
@@ -683,8 +753,10 @@ export const AdsGroup$outboundSchema: z.ZodType<
       creativeSizes: "creative_sizes",
       deliveryGoal: "delivery_goal",
       deliveryType: "delivery_type",
+      destinationType: "destination_type",
       effectiveStatus: "effective_status",
       endAt: "end_at",
+      finalUrl: "final_url",
       frequencyCap: "frequency_cap",
       hasEuPoliticalAds: "has_eu_political_ads",
       insertionorderId: "insertionorder_id",
@@ -692,6 +764,7 @@ export const AdsGroup$outboundSchema: z.ZodType<
       optimizationGoal: "optimization_goal",
       organizationId: "organization_id",
       parentId: "parent_id",
+      payerName: "payer_name",
       startAt: "start_at",
       updatedAt: "updated_at",
     });

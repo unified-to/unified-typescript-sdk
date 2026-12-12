@@ -10,6 +10,12 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  AdsAdText,
+  AdsAdText$inboundSchema,
+  AdsAdText$Outbound,
+  AdsAdText$outboundSchema,
+} from "./adsadtext.js";
+import {
   AdsMetadata,
   AdsMetadata$inboundSchema,
   AdsMetadata$Outbound,
@@ -21,6 +27,21 @@ import {
   AdsPromoted$Outbound,
   AdsPromoted$outboundSchema,
 } from "./adspromoted.js";
+
+/**
+ * read-only
+ */
+export const AdStrength = {
+  Excellent: "EXCELLENT",
+  Good: "GOOD",
+  Average: "AVERAGE",
+  Poor: "POOR",
+  Pending: "PENDING",
+} as const;
+/**
+ * read-only
+ */
+export type AdStrength = OpenEnum<typeof AdStrength>;
 
 export const AdType = {
   Text: "TEXT",
@@ -43,6 +64,41 @@ export const AdType = {
 } as const;
 export type AdType = OpenEnum<typeof AdType>;
 
+/**
+ * read-only; provider policy review outcome
+ */
+export const ApprovalStatus = {
+  Approved: "APPROVED",
+  ApprovedLimited: "APPROVED_LIMITED",
+  Disapproved: "DISAPPROVED",
+  UnderReview: "UNDER_REVIEW",
+} as const;
+/**
+ * read-only; provider policy review outcome
+ */
+export type ApprovalStatus = OpenEnum<typeof ApprovalStatus>;
+
+/**
+ * read-only; whether / why the ad can serve, like the campaign and group effective_status
+ */
+export const EffectiveStatus = {
+  Unspecified: "UNSPECIFIED",
+  Serving: "SERVING",
+  Limited: "LIMITED",
+  Learning: "LEARNING",
+  Paused: "PAUSED",
+  Pending: "PENDING",
+  Ended: "ENDED",
+  Misconfigured: "MISCONFIGURED",
+  NotEligible: "NOT_ELIGIBLE",
+  Archived: "ARCHIVED",
+  Removed: "REMOVED",
+} as const;
+/**
+ * read-only; whether / why the ad can serve, like the campaign and group effective_status
+ */
+export type EffectiveStatus = OpenEnum<typeof EffectiveStatus>;
+
 export const AdsAdStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -57,8 +113,21 @@ export type AdsAdStatus = OpenEnum<typeof AdsAdStatus>;
 
 export type AdsAd = {
   adCopy?: string | undefined;
+  /**
+   * read-only
+   */
+  adStrength?: AdStrength | undefined;
   adType?: AdType | undefined;
   advertiserName?: string | undefined;
+  /**
+   * read-only; provider policy review outcome
+   */
+  approvalStatus?: ApprovalStatus | undefined;
+  /**
+   * AdsAsset IDs used by the ad (images, logos, videos)
+   */
+  assetIds?: Array<string> | undefined;
+  businessName?: string | undefined;
   campaignId?: string | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -68,15 +137,28 @@ export type AdsAd = {
   creativeIds?: Array<string> | undefined;
   cta?: string | undefined;
   description?: string | undefined;
+  /**
+   * All descriptions of a multi-description ad
+   */
+  descriptions?: Array<AdsAdText> | undefined;
   displayUrl?: string | undefined;
+  /**
+   * read-only; whether / why the ad can serve, like the campaign and group effective_status
+   */
+  effectiveStatus?: EffectiveStatus | undefined;
   finalUrl?: string | undefined;
   /**
    * (reference to AdsGroup)
    */
   groupId?: string | undefined;
   headline?: string | undefined;
+  /**
+   * All headlines of a multi-headline ad (e.g. Google responsive search / display ads)
+   */
+  headlines?: Array<AdsAdText> | undefined;
   id?: string | undefined;
   logoCreativeId?: string | undefined;
+  longHeadline?: string | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad's name
@@ -85,6 +167,10 @@ export type AdsAd = {
   organizationId?: string | undefined;
   path1?: string | undefined;
   path2?: string | undefined;
+  /**
+   * read-only; policy topics flagged during review
+   */
+  policyIssues?: Array<string> | undefined;
   promoted?: Array<AdsPromoted> | undefined;
   raw?: { [k: string]: any } | undefined;
   status?: AdsAdStatus | undefined;
@@ -95,11 +181,52 @@ export type AdsAd = {
 };
 
 /** @internal */
+export const AdStrength$inboundSchema: z.ZodType<
+  AdStrength,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AdStrength));
+/** @internal */
+export const AdStrength$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  AdStrength
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(AdStrength));
+
+/** @internal */
 export const AdType$inboundSchema: z.ZodType<AdType, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AdType));
 /** @internal */
 export const AdType$outboundSchema: z.ZodType<string, z.ZodTypeDef, AdType> =
   /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(AdType));
+
+/** @internal */
+export const ApprovalStatus$inboundSchema: z.ZodType<
+  ApprovalStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ApprovalStatus));
+/** @internal */
+export const ApprovalStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  ApprovalStatus
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(ApprovalStatus));
+
+/** @internal */
+export const EffectiveStatus$inboundSchema: z.ZodType<
+  EffectiveStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(EffectiveStatus));
+/** @internal */
+export const EffectiveStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  EffectiveStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(EffectiveStatus)
+);
 
 /** @internal */
 export const AdsAdStatus$inboundSchema: z.ZodType<
@@ -119,8 +246,12 @@ export const AdsAd$inboundSchema: z.ZodType<AdsAd, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       ad_copy: z.string().optional(),
+      ad_strength: AdStrength$inboundSchema.optional(),
       ad_type: AdType$inboundSchema.optional(),
       advertiser_name: z.string().optional(),
+      approval_status: ApprovalStatus$inboundSchema.optional(),
+      asset_ids: z.array(z.string()).optional(),
+      business_name: z.string().optional(),
       campaign_id: z.string().optional(),
       created_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
@@ -129,17 +260,22 @@ export const AdsAd$inboundSchema: z.ZodType<AdsAd, z.ZodTypeDef, unknown> =
       creative_ids: z.array(z.string()).optional(),
       cta: z.string().optional(),
       description: z.string().optional(),
+      descriptions: z.array(AdsAdText$inboundSchema).optional(),
       display_url: z.string().optional(),
+      effective_status: EffectiveStatus$inboundSchema.optional(),
       final_url: z.string().optional(),
       group_id: z.string().optional(),
       headline: z.string().optional(),
+      headlines: z.array(AdsAdText$inboundSchema).optional(),
       id: z.string().optional(),
       logo_creative_id: z.string().optional(),
+      long_headline: z.string().optional(),
       metadata: z.array(AdsMetadata$inboundSchema).optional(),
       name: z.string().optional(),
       organization_id: z.string().optional(),
       path1: z.string().optional(),
       path2: z.string().optional(),
+      policy_issues: z.array(z.string()).optional(),
       promoted: z.array(AdsPromoted$inboundSchema).optional(),
       raw: z.record(z.any()).optional(),
       status: AdsAdStatus$inboundSchema.optional(),
@@ -149,17 +285,24 @@ export const AdsAd$inboundSchema: z.ZodType<AdsAd, z.ZodTypeDef, unknown> =
     }).transform((v) => {
       return remap$(v, {
         "ad_copy": "adCopy",
+        "ad_strength": "adStrength",
         "ad_type": "adType",
         "advertiser_name": "advertiserName",
+        "approval_status": "approvalStatus",
+        "asset_ids": "assetIds",
+        "business_name": "businessName",
         "campaign_id": "campaignId",
         "created_at": "createdAt",
         "creative_asset_url": "creativeAssetUrl",
         "creative_ids": "creativeIds",
         "display_url": "displayUrl",
+        "effective_status": "effectiveStatus",
         "final_url": "finalUrl",
         "group_id": "groupId",
         "logo_creative_id": "logoCreativeId",
+        "long_headline": "longHeadline",
         "organization_id": "organizationId",
+        "policy_issues": "policyIssues",
         "updated_at": "updatedAt",
       });
     })
@@ -167,25 +310,34 @@ export const AdsAd$inboundSchema: z.ZodType<AdsAd, z.ZodTypeDef, unknown> =
 /** @internal */
 export type AdsAd$Outbound = {
   ad_copy?: string | undefined;
+  ad_strength?: string | undefined;
   ad_type?: string | undefined;
   advertiser_name?: string | undefined;
+  approval_status?: string | undefined;
+  asset_ids?: Array<string> | undefined;
+  business_name?: string | undefined;
   campaign_id?: string | undefined;
   created_at?: string | undefined;
   creative_asset_url?: string | undefined;
   creative_ids?: Array<string> | undefined;
   cta?: string | undefined;
   description?: string | undefined;
+  descriptions?: Array<AdsAdText$Outbound> | undefined;
   display_url?: string | undefined;
+  effective_status?: string | undefined;
   final_url?: string | undefined;
   group_id?: string | undefined;
   headline?: string | undefined;
+  headlines?: Array<AdsAdText$Outbound> | undefined;
   id?: string | undefined;
   logo_creative_id?: string | undefined;
+  long_headline?: string | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
   path1?: string | undefined;
   path2?: string | undefined;
+  policy_issues?: Array<string> | undefined;
   promoted?: Array<AdsPromoted$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   status?: string | undefined;
@@ -200,25 +352,34 @@ export const AdsAd$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     adCopy: z.string().optional(),
+    adStrength: AdStrength$outboundSchema.optional(),
     adType: AdType$outboundSchema.optional(),
     advertiserName: z.string().optional(),
+    approvalStatus: ApprovalStatus$outboundSchema.optional(),
+    assetIds: z.array(z.string()).optional(),
+    businessName: z.string().optional(),
     campaignId: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     creativeAssetUrl: z.string().optional(),
     creativeIds: z.array(z.string()).optional(),
     cta: z.string().optional(),
     description: z.string().optional(),
+    descriptions: z.array(AdsAdText$outboundSchema).optional(),
     displayUrl: z.string().optional(),
+    effectiveStatus: EffectiveStatus$outboundSchema.optional(),
     finalUrl: z.string().optional(),
     groupId: z.string().optional(),
     headline: z.string().optional(),
+    headlines: z.array(AdsAdText$outboundSchema).optional(),
     id: z.string().optional(),
     logoCreativeId: z.string().optional(),
+    longHeadline: z.string().optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),
     path1: z.string().optional(),
     path2: z.string().optional(),
+    policyIssues: z.array(z.string()).optional(),
     promoted: z.array(AdsPromoted$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     status: AdsAdStatus$outboundSchema.optional(),
@@ -226,17 +387,24 @@ export const AdsAd$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       adCopy: "ad_copy",
+      adStrength: "ad_strength",
       adType: "ad_type",
       advertiserName: "advertiser_name",
+      approvalStatus: "approval_status",
+      assetIds: "asset_ids",
+      businessName: "business_name",
       campaignId: "campaign_id",
       createdAt: "created_at",
       creativeAssetUrl: "creative_asset_url",
       creativeIds: "creative_ids",
       displayUrl: "display_url",
+      effectiveStatus: "effective_status",
       finalUrl: "final_url",
       groupId: "group_id",
       logoCreativeId: "logo_creative_id",
+      longHeadline: "long_headline",
       organizationId: "organization_id",
+      policyIssues: "policy_issues",
       updatedAt: "updated_at",
     });
   })

@@ -40,6 +40,8 @@ export const GetAdsCreativeQueryParamFields = {
   Labels: "labels",
   Metadata: "metadata",
   Raw: "raw",
+  Headlines: "headlines",
+  Descriptions: "descriptions",
 } as const;
 export type GetAdsCreativeQueryParamFields = ClosedEnum<
   typeof GetAdsCreativeQueryParamFields

@@ -1,13 +1,13 @@
 # Source
 
-Whether a part is made in-house or bought
+Where the conversion happened (Meta action_source)
 
 ## Example Usage
 
 ```typescript
 import { Source } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: Source = "MAKE";
+let value: Source = "WEBSITE";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: Source = "MAKE";
 ## Values
 
 ```typescript
-"MAKE" | "BUY" | "OTHER" | Unrecognized<string>
+"WEBSITE" | "APP" | "EMAIL" | "PHONE_CALL" | "CHAT" | "PHYSICAL_STORE" | "BUSINESS_MESSAGING" | "SYSTEM_GENERATED" | "OTHER" | Unrecognized<string>
 ```

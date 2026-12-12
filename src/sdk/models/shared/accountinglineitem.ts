@@ -36,7 +36,7 @@ export type AccountingLineitem = {
   createdAt?: Date | undefined;
   discountAmount?: number | undefined;
   /**
-   * The exchange rate applied to this line, for multi-currency documents
+   * The exchange rate applied to this line, for multi-currency documents; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
    */
   exchangeRate?: number | undefined;
   fees?: Array<AccountingFee> | undefined;

@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+        id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+        updatedAt: new Date("2023-08-20T02:41:59.834Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "58d1258e-a1f5-4ffc-8c98-0fd7939b274e",
+      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-19T20:32:02.757Z"),
+      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
     },
     connectionId: "<id>",
   });
@@ -872,20 +872,34 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsCreateAdsAd`](docs/sdks/ads/README.md#createadsad) - Create an ad
 - [`adsCreateAdsAsset`](docs/sdks/ads/README.md#createadsasset) - Create an asset
 - [`adsCreateAdsAsset`](docs/sdks/asset/README.md#createadsasset) - Create an asset
+- [`adsCreateAdsAudience`](docs/sdks/ads/README.md#createadsaudience) - Create an audience
+- [`adsCreateAdsAudience`](docs/sdks/audience/README.md#createadsaudience) - Create an audience
+- [`adsCreateAdsAudiencemember`](docs/sdks/ads/README.md#createadsaudiencemember) - Create an audiencemember
+- [`adsCreateAdsAudiencemember`](docs/sdks/audiencemember/README.md#createadsaudiencemember) - Create an audiencemember
 - [`adsCreateAdsCampaign`](docs/sdks/ads/README.md#createadscampaign) - Create a campaign
 - [`adsCreateAdsCampaign`](docs/sdks/campaign/README.md#createadscampaign) - Create a campaign
+- [`adsCreateAdsConversion`](docs/sdks/ads/README.md#createadsconversion) - Create a conversion
+- [`adsCreateAdsConversion`](docs/sdks/conversion/README.md#createadsconversion) - Create a conversion
+- [`adsCreateAdsConversionevent`](docs/sdks/ads/README.md#createadsconversionevent) - Create a conversionevent
+- [`adsCreateAdsConversionevent`](docs/sdks/conversionevent/README.md#createadsconversionevent) - Create a conversionevent
 - [`adsCreateAdsCreative`](docs/sdks/ads/README.md#createadscreative) - Create a creative
 - [`adsCreateAdsCreative`](docs/sdks/creative/README.md#createadscreative) - Create a creative
 - [`adsCreateAdsGroup`](docs/sdks/ads/README.md#createadsgroup) - Create a group
 - [`adsCreateAdsGroup`](docs/sdks/group/README.md#createadsgroup) - Create a group
 - [`adsCreateAdsInsertionorder`](docs/sdks/ads/README.md#createadsinsertionorder) - Create an insertionorder
 - [`adsCreateAdsInsertionorder`](docs/sdks/insertionorder/README.md#createadsinsertionorder) - Create an insertionorder
+- [`adsCreateAdsKeyword`](docs/sdks/ads/README.md#createadskeyword) - Create a keyword
+- [`adsCreateAdsKeyword`](docs/sdks/keyword/README.md#createadskeyword) - Create a keyword
 - [`adsGetAdsAd`](docs/sdks/ad/README.md#getadsad) - Retrieve an ad
 - [`adsGetAdsAd`](docs/sdks/ads/README.md#getadsad) - Retrieve an ad
 - [`adsGetAdsAsset`](docs/sdks/ads/README.md#getadsasset) - Retrieve an asset
 - [`adsGetAdsAsset`](docs/sdks/asset/README.md#getadsasset) - Retrieve an asset
+- [`adsGetAdsAudience`](docs/sdks/ads/README.md#getadsaudience) - Retrieve an audience
+- [`adsGetAdsAudience`](docs/sdks/audience/README.md#getadsaudience) - Retrieve an audience
 - [`adsGetAdsCampaign`](docs/sdks/ads/README.md#getadscampaign) - Retrieve a campaign
 - [`adsGetAdsCampaign`](docs/sdks/campaign/README.md#getadscampaign) - Retrieve a campaign
+- [`adsGetAdsConversion`](docs/sdks/ads/README.md#getadsconversion) - Retrieve a conversion
+- [`adsGetAdsConversion`](docs/sdks/conversion/README.md#getadsconversion) - Retrieve a conversion
 - [`adsGetAdsCreative`](docs/sdks/ads/README.md#getadscreative) - Retrieve a creative
 - [`adsGetAdsCreative`](docs/sdks/creative/README.md#getadscreative) - Retrieve a creative
 - [`adsGetAdsGroup`](docs/sdks/ads/README.md#getadsgroup) - Retrieve a group
@@ -894,6 +908,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsGetAdsInsertionorder`](docs/sdks/insertionorder/README.md#getadsinsertionorder) - Retrieve an insertionorder
 - [`adsGetAdsInventory`](docs/sdks/ads/README.md#getadsinventory) - Retrieve an inventory
 - [`adsGetAdsInventory`](docs/sdks/inventory/README.md#getadsinventory) - Retrieve an inventory
+- [`adsGetAdsKeyword`](docs/sdks/ads/README.md#getadskeyword) - Retrieve a keyword
+- [`adsGetAdsKeyword`](docs/sdks/keyword/README.md#getadskeyword) - Retrieve a keyword
 - [`adsGetAdsPromoted`](docs/sdks/ads/README.md#getadspromoted) - Retrieve a promoted
 - [`adsGetAdsPromoted`](docs/sdks/promoted/README.md#getadspromoted) - Retrieve a promoted
 - [`adsGetAdsTarget`](docs/sdks/ads/README.md#getadstarget) - Retrieve a target
@@ -902,8 +918,12 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsListAdsAds`](docs/sdks/ads/README.md#listadsads) - List all ads
 - [`adsListAdsAssets`](docs/sdks/ads/README.md#listadsassets) - List all assets
 - [`adsListAdsAssets`](docs/sdks/asset/README.md#listadsassets) - List all assets
+- [`adsListAdsAudiences`](docs/sdks/ads/README.md#listadsaudiences) - List all audiences
+- [`adsListAdsAudiences`](docs/sdks/audience/README.md#listadsaudiences) - List all audiences
 - [`adsListAdsCampaigns`](docs/sdks/ads/README.md#listadscampaigns) - List all campaigns
 - [`adsListAdsCampaigns`](docs/sdks/campaign/README.md#listadscampaigns) - List all campaigns
+- [`adsListAdsConversions`](docs/sdks/ads/README.md#listadsconversions) - List all conversions
+- [`adsListAdsConversions`](docs/sdks/conversion/README.md#listadsconversions) - List all conversions
 - [`adsListAdsCreatives`](docs/sdks/ads/README.md#listadscreatives) - List all creatives
 - [`adsListAdsCreatives`](docs/sdks/creative/README.md#listadscreatives) - List all creatives
 - [`adsListAdsGroups`](docs/sdks/ads/README.md#listadsgroups) - List all groups
@@ -912,6 +932,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsListAdsInsertionorders`](docs/sdks/insertionorder/README.md#listadsinsertionorders) - List all insertionorders
 - [`adsListAdsInventories`](docs/sdks/ads/README.md#listadsinventories) - List all inventories
 - [`adsListAdsInventories`](docs/sdks/inventory/README.md#listadsinventories) - List all inventories
+- [`adsListAdsKeywords`](docs/sdks/ads/README.md#listadskeywords) - List all keywords
+- [`adsListAdsKeywords`](docs/sdks/keyword/README.md#listadskeywords) - List all keywords
 - [`adsListAdsPromoteds`](docs/sdks/ads/README.md#listadspromoteds) - List all promoteds
 - [`adsListAdsPromoteds`](docs/sdks/promoted/README.md#listadspromoteds) - List all promoteds
 - [`adsListAdsReports`](docs/sdks/ads/README.md#listadsreports) - List all reports
@@ -920,46 +942,64 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adsListAdsTargets`](docs/sdks/target/README.md#listadstargets) - List all targets
 - [`adsPatchAdsAd`](docs/sdks/ad/README.md#patchadsad) - Update an ad
 - [`adsPatchAdsAd`](docs/sdks/ads/README.md#patchadsad) - Update an ad
+- [`adsPatchAdsAsset`](docs/sdks/ads/README.md#patchadsasset) - Update an asset
+- [`adsPatchAdsAsset`](docs/sdks/asset/README.md#patchadsasset) - Update an asset
+- [`adsPatchAdsAudience`](docs/sdks/ads/README.md#patchadsaudience) - Update an audience
+- [`adsPatchAdsAudience`](docs/sdks/audience/README.md#patchadsaudience) - Update an audience
 - [`adsPatchAdsCampaign`](docs/sdks/ads/README.md#patchadscampaign) - Update a campaign
 - [`adsPatchAdsCampaign`](docs/sdks/campaign/README.md#patchadscampaign) - Update a campaign
+- [`adsPatchAdsConversion`](docs/sdks/ads/README.md#patchadsconversion) - Update a conversion
+- [`adsPatchAdsConversion`](docs/sdks/conversion/README.md#patchadsconversion) - Update a conversion
 - [`adsPatchAdsCreative`](docs/sdks/ads/README.md#patchadscreative) - Update a creative
 - [`adsPatchAdsCreative`](docs/sdks/creative/README.md#patchadscreative) - Update a creative
 - [`adsPatchAdsGroup`](docs/sdks/ads/README.md#patchadsgroup) - Update a group
 - [`adsPatchAdsGroup`](docs/sdks/group/README.md#patchadsgroup) - Update a group
 - [`adsPatchAdsInsertionorder`](docs/sdks/ads/README.md#patchadsinsertionorder) - Update an insertionorder
 - [`adsPatchAdsInsertionorder`](docs/sdks/insertionorder/README.md#patchadsinsertionorder) - Update an insertionorder
+- [`adsPatchAdsKeyword`](docs/sdks/ads/README.md#patchadskeyword) - Update a keyword
+- [`adsPatchAdsKeyword`](docs/sdks/keyword/README.md#patchadskeyword) - Update a keyword
 - [`adsRemoveAdsAd`](docs/sdks/ad/README.md#removeadsad) - Remove an ad
 - [`adsRemoveAdsAd`](docs/sdks/ads/README.md#removeadsad) - Remove an ad
+- [`adsRemoveAdsAudience`](docs/sdks/ads/README.md#removeadsaudience) - Remove an audience
+- [`adsRemoveAdsAudience`](docs/sdks/audience/README.md#removeadsaudience) - Remove an audience
 - [`adsRemoveAdsCampaign`](docs/sdks/ads/README.md#removeadscampaign) - Remove a campaign
 - [`adsRemoveAdsCampaign`](docs/sdks/campaign/README.md#removeadscampaign) - Remove a campaign
+- [`adsRemoveAdsConversion`](docs/sdks/ads/README.md#removeadsconversion) - Remove a conversion
+- [`adsRemoveAdsConversion`](docs/sdks/conversion/README.md#removeadsconversion) - Remove a conversion
 - [`adsRemoveAdsCreative`](docs/sdks/ads/README.md#removeadscreative) - Remove a creative
 - [`adsRemoveAdsCreative`](docs/sdks/creative/README.md#removeadscreative) - Remove a creative
 - [`adsRemoveAdsGroup`](docs/sdks/ads/README.md#removeadsgroup) - Remove a group
 - [`adsRemoveAdsGroup`](docs/sdks/group/README.md#removeadsgroup) - Remove a group
 - [`adsRemoveAdsInsertionorder`](docs/sdks/ads/README.md#removeadsinsertionorder) - Remove an insertionorder
 - [`adsRemoveAdsInsertionorder`](docs/sdks/insertionorder/README.md#removeadsinsertionorder) - Remove an insertionorder
+- [`adsRemoveAdsKeyword`](docs/sdks/ads/README.md#removeadskeyword) - Remove a keyword
+- [`adsRemoveAdsKeyword`](docs/sdks/keyword/README.md#removeadskeyword) - Remove a keyword
 - [`adsUpdateAdsAd`](docs/sdks/ad/README.md#updateadsad) - Update an ad
 - [`adsUpdateAdsAd`](docs/sdks/ads/README.md#updateadsad) - Update an ad
+- [`adsUpdateAdsAsset`](docs/sdks/ads/README.md#updateadsasset) - Update an asset
+- [`adsUpdateAdsAsset`](docs/sdks/asset/README.md#updateadsasset) - Update an asset
+- [`adsUpdateAdsAudience`](docs/sdks/ads/README.md#updateadsaudience) - Update an audience
+- [`adsUpdateAdsAudience`](docs/sdks/audience/README.md#updateadsaudience) - Update an audience
 - [`adsUpdateAdsCampaign`](docs/sdks/ads/README.md#updateadscampaign) - Update a campaign
 - [`adsUpdateAdsCampaign`](docs/sdks/campaign/README.md#updateadscampaign) - Update a campaign
+- [`adsUpdateAdsConversion`](docs/sdks/ads/README.md#updateadsconversion) - Update a conversion
+- [`adsUpdateAdsConversion`](docs/sdks/conversion/README.md#updateadsconversion) - Update a conversion
 - [`adsUpdateAdsCreative`](docs/sdks/ads/README.md#updateadscreative) - Update a creative
 - [`adsUpdateAdsCreative`](docs/sdks/creative/README.md#updateadscreative) - Update a creative
 - [`adsUpdateAdsGroup`](docs/sdks/ads/README.md#updateadsgroup) - Update a group
 - [`adsUpdateAdsGroup`](docs/sdks/group/README.md#updateadsgroup) - Update a group
 - [`adsUpdateAdsInsertionorder`](docs/sdks/ads/README.md#updateadsinsertionorder) - Update an insertionorder
 - [`adsUpdateAdsInsertionorder`](docs/sdks/insertionorder/README.md#updateadsinsertionorder) - Update an insertionorder
+- [`adsUpdateAdsKeyword`](docs/sdks/ads/README.md#updateadskeyword) - Update a keyword
+- [`adsUpdateAdsKeyword`](docs/sdks/keyword/README.md#updateadskeyword) - Update a keyword
 - [`affiliateCreateAffiliatePartner`](docs/sdks/affiliate/README.md#createaffiliatepartner) - Create a partner
 - [`affiliateCreateAffiliatePartner`](docs/sdks/partner/README.md#createaffiliatepartner) - Create a partner
 - [`affiliateCreateAffiliateProgram`](docs/sdks/affiliate/README.md#createaffiliateprogram) - Create a program
 - [`affiliateCreateAffiliateProgram`](docs/sdks/program/README.md#createaffiliateprogram) - Create a program
-- [`affiliateGetAffiliateConversion`](docs/sdks/affiliate/README.md#getaffiliateconversion) - Retrieve a conversion
-- [`affiliateGetAffiliateConversion`](docs/sdks/conversion/README.md#getaffiliateconversion) - Retrieve a conversion
 - [`affiliateGetAffiliatePartner`](docs/sdks/affiliate/README.md#getaffiliatepartner) - Retrieve a partner
 - [`affiliateGetAffiliatePartner`](docs/sdks/partner/README.md#getaffiliatepartner) - Retrieve a partner
 - [`affiliateGetAffiliateProgram`](docs/sdks/affiliate/README.md#getaffiliateprogram) - Retrieve a program
 - [`affiliateGetAffiliateProgram`](docs/sdks/program/README.md#getaffiliateprogram) - Retrieve a program
-- [`affiliateListAffiliateConversions`](docs/sdks/affiliate/README.md#listaffiliateconversions) - List all conversions
-- [`affiliateListAffiliateConversions`](docs/sdks/conversion/README.md#listaffiliateconversions) - List all conversions
 - [`affiliateListAffiliatePartners`](docs/sdks/affiliate/README.md#listaffiliatepartners) - List all partners
 - [`affiliateListAffiliatePartners`](docs/sdks/partner/README.md#listaffiliatepartners) - List all partners
 - [`affiliateListAffiliatePrograms`](docs/sdks/affiliate/README.md#listaffiliateprograms) - List all programs
@@ -1584,6 +1624,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`contactUpdateCrmContact`](docs/sdks/crm/README.md#updatecrmcontact) - Update a contact
 - [`contactUpdateUcContact`](docs/sdks/contact/README.md#updateuccontact) - Update a contact
 - [`contactUpdateUcContact`](docs/sdks/uc/README.md#updateuccontact) - Update a contact
+- [`conversionGetAffiliateConversion`](docs/sdks/affiliate/README.md#getaffiliateconversion) - Retrieve a conversion
+- [`conversionGetAffiliateConversion`](docs/sdks/conversion/README.md#getaffiliateconversion) - Retrieve a conversion
+- [`conversionListAffiliateConversions`](docs/sdks/affiliate/README.md#listaffiliateconversions) - List all conversions
+- [`conversionListAffiliateConversions`](docs/sdks/conversion/README.md#listaffiliateconversions) - List all conversions
 - [`coverageGetHealthcareCoverage`](docs/sdks/coverage/README.md#gethealthcarecoverage) - Retrieve a coverage
 - [`coverageGetHealthcareCoverage`](docs/sdks/healthcare/README.md#gethealthcarecoverage) - Retrieve a coverage
 - [`coverageListHealthcareCoverages`](docs/sdks/coverage/README.md#listhealthcarecoverages) - List all coverages

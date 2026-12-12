@@ -9,34 +9,170 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  AdsMetadata,
+  AdsMetadata$inboundSchema,
+  AdsMetadata$Outbound,
+  AdsMetadata$outboundSchema,
+} from "./adsmetadata.js";
 
-export const MatchType = {
+export const AdsKeywordApprovalStatus = {
+  Approved: "APPROVED",
+  ApprovedLimited: "APPROVED_LIMITED",
+  Disapproved: "DISAPPROVED",
+  UnderReview: "UNDER_REVIEW",
+} as const;
+export type AdsKeywordApprovalStatus = OpenEnum<
+  typeof AdsKeywordApprovalStatus
+>;
+
+export const AdsKeywordEffectiveStatus = {
+  Unspecified: "UNSPECIFIED",
+  Serving: "SERVING",
+  Limited: "LIMITED",
+  Learning: "LEARNING",
+  Paused: "PAUSED",
+  Pending: "PENDING",
+  Ended: "ENDED",
+  Misconfigured: "MISCONFIGURED",
+  NotEligible: "NOT_ELIGIBLE",
+  Archived: "ARCHIVED",
+  Removed: "REMOVED",
+} as const;
+export type AdsKeywordEffectiveStatus = OpenEnum<
+  typeof AdsKeywordEffectiveStatus
+>;
+
+export const AdsKeywordMatchType = {
   Broad: "BROAD",
   Phrase: "PHRASE",
   Exact: "EXACT",
 } as const;
-export type MatchType = OpenEnum<typeof MatchType>;
+export type AdsKeywordMatchType = OpenEnum<typeof AdsKeywordMatchType>;
+
+export const AdsKeywordStatus = {
+  Unspecified: "UNSPECIFIED",
+  Active: "ACTIVE",
+  Paused: "PAUSED",
+  Archived: "ARCHIVED",
+  Draft: "DRAFT",
+  ScheduledForDeletion: "SCHEDULED_FOR_DELETION",
+  Processing: "PROCESSING",
+  ProcessingFailed: "PROCESSING_FAILED",
+} as const;
+export type AdsKeywordStatus = OpenEnum<typeof AdsKeywordStatus>;
 
 /**
- * Content targeting (keywords, topics, placements, video)
+ * A search keyword: a targeting entry ({ text, match_type }) or an ads_keyword object
  */
 export type AdsKeyword = {
-  matchType?: MatchType | undefined;
+  approvalStatus?: AdsKeywordApprovalStatus | undefined;
+  /**
+   * Max cost-per-click bid for this keyword, overriding the ad group's bid
+   */
+  bidAmount?: number | undefined;
+  campaignId?: string | undefined;
+  /**
+   * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  createdAt?: Date | undefined;
+  effectiveStatus?: AdsKeywordEffectiveStatus | undefined;
+  /**
+   * Landing page for this keyword, overriding the ad's
+   */
+  finalUrl?: string | undefined;
+  /**
+   * Unset for campaign-level (negative) keywords (reference to AdsGroup)
+   */
+  groupId?: string | undefined;
+  /**
+   * Set when the keyword is an ads_keyword object; targeting entries leave the fields below unset
+   */
+  id?: string | undefined;
+  isNegative?: boolean | undefined;
+  matchType?: AdsKeywordMatchType | undefined;
+  metadata?: Array<AdsMetadata> | undefined;
+  organizationId?: string | undefined;
+  /**
+   * Platform quality score (Google: 1-10)
+   */
+  qualityScore?: number | undefined;
+  raw?: { [k: string]: any } | undefined;
+  status?: AdsKeywordStatus | undefined;
   text: string;
+  /**
+   * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  updatedAt?: Date | undefined;
 };
 
 /** @internal */
-export const MatchType$inboundSchema: z.ZodType<
-  MatchType,
+export const AdsKeywordApprovalStatus$inboundSchema: z.ZodType<
+  AdsKeywordApprovalStatus,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(MatchType));
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdsKeywordApprovalStatus)
+);
 /** @internal */
-export const MatchType$outboundSchema: z.ZodType<
+export const AdsKeywordApprovalStatus$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
-  MatchType
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(MatchType));
+  AdsKeywordApprovalStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdsKeywordApprovalStatus)
+);
+
+/** @internal */
+export const AdsKeywordEffectiveStatus$inboundSchema: z.ZodType<
+  AdsKeywordEffectiveStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdsKeywordEffectiveStatus)
+);
+/** @internal */
+export const AdsKeywordEffectiveStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  AdsKeywordEffectiveStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdsKeywordEffectiveStatus)
+);
+
+/** @internal */
+export const AdsKeywordMatchType$inboundSchema: z.ZodType<
+  AdsKeywordMatchType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdsKeywordMatchType)
+);
+/** @internal */
+export const AdsKeywordMatchType$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  AdsKeywordMatchType
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdsKeywordMatchType)
+);
+
+/** @internal */
+export const AdsKeywordStatus$inboundSchema: z.ZodType<
+  AdsKeywordStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdsKeywordStatus)
+);
+/** @internal */
+export const AdsKeywordStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  AdsKeywordStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(AdsKeywordStatus)
+);
 
 /** @internal */
 export const AdsKeyword$inboundSchema: z.ZodType<
@@ -45,18 +181,63 @@ export const AdsKeyword$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    match_type: MatchType$inboundSchema.optional(),
+    approval_status: AdsKeywordApprovalStatus$inboundSchema.optional(),
+    bid_amount: z.number().optional(),
+    campaign_id: z.string().optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    effective_status: AdsKeywordEffectiveStatus$inboundSchema.optional(),
+    final_url: z.string().optional(),
+    group_id: z.string().optional(),
+    id: z.string().optional(),
+    is_negative: z.boolean().optional(),
+    match_type: AdsKeywordMatchType$inboundSchema.optional(),
+    metadata: z.array(AdsMetadata$inboundSchema).optional(),
+    organization_id: z.string().optional(),
+    quality_score: z.number().optional(),
+    raw: z.record(z.any()).optional(),
+    status: AdsKeywordStatus$inboundSchema.optional(),
     text: z.string(),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "approval_status": "approvalStatus",
+      "bid_amount": "bidAmount",
+      "campaign_id": "campaignId",
+      "created_at": "createdAt",
+      "effective_status": "effectiveStatus",
+      "final_url": "finalUrl",
+      "group_id": "groupId",
+      "is_negative": "isNegative",
       "match_type": "matchType",
+      "organization_id": "organizationId",
+      "quality_score": "qualityScore",
+      "updated_at": "updatedAt",
     });
   })
 );
 /** @internal */
 export type AdsKeyword$Outbound = {
+  approval_status?: string | undefined;
+  bid_amount?: number | undefined;
+  campaign_id?: string | undefined;
+  created_at?: string | undefined;
+  effective_status?: string | undefined;
+  final_url?: string | undefined;
+  group_id?: string | undefined;
+  id?: string | undefined;
+  is_negative?: boolean | undefined;
   match_type?: string | undefined;
+  metadata?: Array<AdsMetadata$Outbound> | undefined;
+  organization_id?: string | undefined;
+  quality_score?: number | undefined;
+  raw?: { [k: string]: any } | undefined;
+  status?: string | undefined;
   text: string;
+  updated_at?: string | undefined;
 };
 
 /** @internal */
@@ -66,11 +247,37 @@ export const AdsKeyword$outboundSchema: z.ZodType<
   AdsKeyword
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    matchType: MatchType$outboundSchema.optional(),
+    approvalStatus: AdsKeywordApprovalStatus$outboundSchema.optional(),
+    bidAmount: z.number().optional(),
+    campaignId: z.string().optional(),
+    createdAt: z.date().transform(v => v.toISOString()).optional(),
+    effectiveStatus: AdsKeywordEffectiveStatus$outboundSchema.optional(),
+    finalUrl: z.string().optional(),
+    groupId: z.string().optional(),
+    id: z.string().optional(),
+    isNegative: z.boolean().optional(),
+    matchType: AdsKeywordMatchType$outboundSchema.optional(),
+    metadata: z.array(AdsMetadata$outboundSchema).optional(),
+    organizationId: z.string().optional(),
+    qualityScore: z.number().optional(),
+    raw: z.record(z.any()).optional(),
+    status: AdsKeywordStatus$outboundSchema.optional(),
     text: z.string(),
+    updatedAt: z.date().transform(v => v.toISOString()).optional(),
   }).transform((v) => {
     return remap$(v, {
+      approvalStatus: "approval_status",
+      bidAmount: "bid_amount",
+      campaignId: "campaign_id",
+      createdAt: "created_at",
+      effectiveStatus: "effective_status",
+      finalUrl: "final_url",
+      groupId: "group_id",
+      isNegative: "is_negative",
       matchType: "match_type",
+      organizationId: "organization_id",
+      qualityScore: "quality_score",
+      updatedAt: "updated_at",
     });
   })
 );

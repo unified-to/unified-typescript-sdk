@@ -66,8 +66,16 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes = {
   adsAdWrite?: string | undefined;
   adsAssetRead?: string | undefined;
   adsAssetWrite?: string | undefined;
+  adsAudienceRead?: string | undefined;
+  adsAudienceWrite?: string | undefined;
+  adsAudiencememberRead?: string | undefined;
+  adsAudiencememberWrite?: string | undefined;
   adsCampaignRead?: string | undefined;
   adsCampaignWrite?: string | undefined;
+  adsConversionRead?: string | undefined;
+  adsConversionWrite?: string | undefined;
+  adsConversioneventRead?: string | undefined;
+  adsConversioneventWrite?: string | undefined;
   adsCreativeRead?: string | undefined;
   adsCreativeWrite?: string | undefined;
   adsGroupRead?: string | undefined;
@@ -75,6 +83,8 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes = {
   adsInsertionorderRead?: string | undefined;
   adsInsertionorderWrite?: string | undefined;
   adsInventoryRead?: string | undefined;
+  adsKeywordRead?: string | undefined;
+  adsKeywordWrite?: string | undefined;
   adsOrganizationRead?: string | undefined;
   adsOrganizationWrite?: string | undefined;
   adsPromotedRead?: string | undefined;
@@ -576,8 +586,16 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes$Outbound = {
   ads_ad_write?: string | undefined;
   ads_asset_read?: string | undefined;
   ads_asset_write?: string | undefined;
+  ads_audience_read?: string | undefined;
+  ads_audience_write?: string | undefined;
+  ads_audiencemember_read?: string | undefined;
+  ads_audiencemember_write?: string | undefined;
   ads_campaign_read?: string | undefined;
   ads_campaign_write?: string | undefined;
+  ads_conversion_read?: string | undefined;
+  ads_conversion_write?: string | undefined;
+  ads_conversionevent_read?: string | undefined;
+  ads_conversionevent_write?: string | undefined;
   ads_creative_read?: string | undefined;
   ads_creative_write?: string | undefined;
   ads_group_read?: string | undefined;
@@ -585,6 +603,8 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes$Outbound = {
   ads_insertionorder_read?: string | undefined;
   ads_insertionorder_write?: string | undefined;
   ads_inventory_read?: string | undefined;
+  ads_keyword_read?: string | undefined;
+  ads_keyword_write?: string | undefined;
   ads_organization_read?: string | undefined;
   ads_organization_write?: string | undefined;
   ads_promoted_read?: string | undefined;
@@ -1092,8 +1112,16 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
       adsAdWrite: z.string().optional(),
       adsAssetRead: z.string().optional(),
       adsAssetWrite: z.string().optional(),
+      adsAudienceRead: z.string().optional(),
+      adsAudienceWrite: z.string().optional(),
+      adsAudiencememberRead: z.string().optional(),
+      adsAudiencememberWrite: z.string().optional(),
       adsCampaignRead: z.string().optional(),
       adsCampaignWrite: z.string().optional(),
+      adsConversionRead: z.string().optional(),
+      adsConversionWrite: z.string().optional(),
+      adsConversioneventRead: z.string().optional(),
+      adsConversioneventWrite: z.string().optional(),
       adsCreativeRead: z.string().optional(),
       adsCreativeWrite: z.string().optional(),
       adsGroupRead: z.string().optional(),
@@ -1101,6 +1129,8 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
       adsInsertionorderRead: z.string().optional(),
       adsInsertionorderWrite: z.string().optional(),
       adsInventoryRead: z.string().optional(),
+      adsKeywordRead: z.string().optional(),
+      adsKeywordWrite: z.string().optional(),
       adsOrganizationRead: z.string().optional(),
       adsOrganizationWrite: z.string().optional(),
       adsPromotedRead: z.string().optional(),
@@ -1602,8 +1632,16 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
         adsAdWrite: "ads_ad_write",
         adsAssetRead: "ads_asset_read",
         adsAssetWrite: "ads_asset_write",
+        adsAudienceRead: "ads_audience_read",
+        adsAudienceWrite: "ads_audience_write",
+        adsAudiencememberRead: "ads_audiencemember_read",
+        adsAudiencememberWrite: "ads_audiencemember_write",
         adsCampaignRead: "ads_campaign_read",
         adsCampaignWrite: "ads_campaign_write",
+        adsConversionRead: "ads_conversion_read",
+        adsConversionWrite: "ads_conversion_write",
+        adsConversioneventRead: "ads_conversionevent_read",
+        adsConversioneventWrite: "ads_conversionevent_write",
         adsCreativeRead: "ads_creative_read",
         adsCreativeWrite: "ads_creative_write",
         adsGroupRead: "ads_group_read",
@@ -1611,6 +1649,8 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
         adsInsertionorderRead: "ads_insertionorder_read",
         adsInsertionorderWrite: "ads_insertionorder_write",
         adsInventoryRead: "ads_inventory_read",
+        adsKeywordRead: "ads_keyword_read",
+        adsKeywordWrite: "ads_keyword_write",
         adsOrganizationRead: "ads_organization_read",
         adsOrganizationWrite: "ads_organization_write",
         adsPromotedRead: "ads_promoted_read",

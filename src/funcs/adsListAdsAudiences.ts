@@ -27,18 +27,18 @@ import { APICall, APIPromise } from "../sdk/types/async.js";
 import { Result } from "../sdk/types/fp.js";
 
 /**
- * List all conversions
+ * List all audiences
  *
  * @remarks
- * Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+ * Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
  */
-export function affiliateListAffiliateConversions(
+export function adsListAdsAudiences(
   client: UnifiedToCore,
-  request: operations.ListAffiliateConversionsRequest,
+  request: operations.ListAdsAudiencesRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    Array<shared.AffiliateConversion>,
+    Array<shared.AdsAudience>,
     | UnifiedToError
     | ResponseValidationError
     | ConnectionError
@@ -58,12 +58,12 @@ export function affiliateListAffiliateConversions(
 
 async function $do(
   client: UnifiedToCore,
-  request: operations.ListAffiliateConversionsRequest,
+  request: operations.ListAdsAudiencesRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      Array<shared.AffiliateConversion>,
+      Array<shared.AdsAudience>,
       | UnifiedToError
       | ResponseValidationError
       | ConnectionError
@@ -78,8 +78,7 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) =>
-      operations.ListAffiliateConversionsRequest$outboundSchema.parse(value),
+    (value) => operations.ListAdsAudiencesRequest$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -94,27 +93,22 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const pathResult = encodePath(
-    "/affiliate/{connection_id}/conversion",
-    pathParams,
-  );
+  const pathResult = encodePath("/ads/{connection_id}/audience", pathParams);
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
   const path = pathResult.value;
 
   const query = encodeFormQuery({
-    "end_lt": payload.end_lt,
     "fields": payload.fields,
     "limit": payload.limit,
     "offset": payload.offset,
     "order": payload.order,
-    "partner_id": payload.partner_id,
-    "program_id": payload.program_id,
+    "org_id": payload.org_id,
     "query": payload.query,
     "raw": payload.raw,
     "sort": payload.sort,
-    "start_gte": payload.start_gte,
+    "type": payload.type,
     "updated_gte": payload.updated_gte,
   });
 
@@ -128,7 +122,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "listAffiliateConversions",
+    operationID: "listAdsAudiences",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -169,7 +163,7 @@ async function $do(
   const response = doResult.value;
 
   const [result] = await M.match<
-    Array<shared.AffiliateConversion>,
+    Array<shared.AdsAudience>,
     | UnifiedToError
     | ResponseValidationError
     | ConnectionError
@@ -179,7 +173,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, z.array(shared.AffiliateConversion$inboundSchema)),
+    M.json(200, z.array(shared.AdsAudience$inboundSchema)),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req);

@@ -27,11 +27,31 @@ export type PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType
     typeof PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType
   >;
 
+export const PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation =
+  {
+    AnywhereOnPage: "ANYWHERE_ON_PAGE",
+    TopOfPage: "TOP_OF_PAGE",
+    AbsoluteTopOfPage: "ABSOLUTE_TOP_OF_PAGE",
+  } as const;
+export type PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation =
+  OpenEnum<
+    typeof PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation
+  >;
+
 export const PropertyAdsReportMetricsInsertionorderBidStrategyType = {
   FixedBid: "FIXED_BID",
   MaximizeSpend: "MAXIMIZE_SPEND",
   PerformanceGoal: "PERFORMANCE_GOAL",
   YoutubeAndPartners: "YOUTUBE_AND_PARTNERS",
+  ManualCpc: "MANUAL_CPC",
+  ManualCpm: "MANUAL_CPM",
+  ManualCpv: "MANUAL_CPV",
+  MaximizeClicks: "MAXIMIZE_CLICKS",
+  MaximizeConversions: "MAXIMIZE_CONVERSIONS",
+  MaximizeConversionValue: "MAXIMIZE_CONVERSION_VALUE",
+  TargetCpa: "TARGET_CPA",
+  TargetRoas: "TARGET_ROAS",
+  TargetImpressionShare: "TARGET_IMPRESSION_SHARE",
 } as const;
 export type PropertyAdsReportMetricsInsertionorderBidStrategyType = OpenEnum<
   typeof PropertyAdsReportMetricsInsertionorderBidStrategyType
@@ -62,12 +82,28 @@ export type PropertyAdsReportMetricsInsertionorderBidStrategyYoutubeAndPartnersT
 export type PropertyAdsReportMetricsInsertionorderBidStrategy = {
   customBiddingAlgorithmId?: string | undefined;
   fixedBidAmount?: number | undefined;
+  /**
+   * Portfolio (shared) bid strategy the campaign uses (Google Ads bidding_strategy id); unset for a campaign's own strategy
+   */
+  id?: string | undefined;
   maxAverageCpmBidAmount?: number | undefined;
+  /**
+   * Bid ceiling for automated strategies
+   */
+  maxCpcBidAmount?: number | undefined;
   performanceGoalAmount?: number | undefined;
   performanceGoalType?:
     | PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType
     | undefined;
   raiseBidForDeals?: boolean | undefined;
+  targetCpaAmount?: number | undefined;
+  /**
+   * 0-1
+   */
+  targetImpressionShare?: number | undefined;
+  targetImpressionShareLocation?:
+    | PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation
+    | undefined;
   /**
    * Target ROAS e.g. 2.5 = 250% (Google)
    */
@@ -88,6 +124,18 @@ export const PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalTyp
   > = /* @__PURE__ */ lazySchema$(() =>
     openEnums.inboundSchema(
       PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType,
+    )
+  );
+
+/** @internal */
+export const PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation$inboundSchema:
+  z.ZodType<
+    PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(
+      PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation,
     )
   );
 
@@ -125,12 +173,19 @@ export const PropertyAdsReportMetricsInsertionorderBidStrategy$inboundSchema:
     z.object({
       custom_bidding_algorithm_id: z.string().optional(),
       fixed_bid_amount: z.number().optional(),
+      id: z.string().optional(),
       max_average_cpm_bid_amount: z.number().optional(),
+      max_cpc_bid_amount: z.number().optional(),
       performance_goal_amount: z.number().optional(),
       performance_goal_type:
         PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType$inboundSchema
           .optional(),
       raise_bid_for_deals: z.boolean().optional(),
+      target_cpa_amount: z.number().optional(),
+      target_impression_share: z.number().optional(),
+      target_impression_share_location:
+        PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation$inboundSchema
+          .optional(),
       target_roas: z.number().optional(),
       type: PropertyAdsReportMetricsInsertionorderBidStrategyType$inboundSchema,
       youtube_and_partners_type:
@@ -142,9 +197,13 @@ export const PropertyAdsReportMetricsInsertionorderBidStrategy$inboundSchema:
         "custom_bidding_algorithm_id": "customBiddingAlgorithmId",
         "fixed_bid_amount": "fixedBidAmount",
         "max_average_cpm_bid_amount": "maxAverageCpmBidAmount",
+        "max_cpc_bid_amount": "maxCpcBidAmount",
         "performance_goal_amount": "performanceGoalAmount",
         "performance_goal_type": "performanceGoalType",
         "raise_bid_for_deals": "raiseBidForDeals",
+        "target_cpa_amount": "targetCpaAmount",
+        "target_impression_share": "targetImpressionShare",
+        "target_impression_share_location": "targetImpressionShareLocation",
         "target_roas": "targetRoas",
         "youtube_and_partners_type": "youtubeAndPartnersType",
         "youtube_and_partners_value": "youtubeAndPartnersValue",

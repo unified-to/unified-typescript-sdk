@@ -8,47 +8,188 @@ import * as shared from "./models/shared/index.js";
 import { APIPromise } from "./types/async.js";
 import { unwrapAsync } from "./types/fp.js";
 
-let affiliateGetAffiliateConversion$module:
-  | Promise<typeof import("../funcs/affiliateGetAffiliateConversion.js")>
+let adsCreateAdsConversion$module:
+  | Promise<typeof import("../funcs/adsCreateAdsConversion.js")>
   | undefined;
-const affiliateGetAffiliateConversion =
+const adsCreateAdsConversion =
   ((
     ...args: Parameters<
-      typeof import("../funcs/affiliateGetAffiliateConversion.js").affiliateGetAffiliateConversion
+      typeof import("../funcs/adsCreateAdsConversion.js").adsCreateAdsConversion
     >
   ) =>
     new APIPromise(
-      (affiliateGetAffiliateConversion$module ??= import(
-        "../funcs/affiliateGetAffiliateConversion.js"
+      (adsCreateAdsConversion$module ??= import(
+        "../funcs/adsCreateAdsConversion.js"
       ).catch((error: unknown) => {
-        affiliateGetAffiliateConversion$module = undefined;
+        adsCreateAdsConversion$module = undefined;
         throw error;
-      })).then((module) =>
-        module.affiliateGetAffiliateConversion(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/affiliateGetAffiliateConversion.js").affiliateGetAffiliateConversion;
+      })).then((module) => module.adsCreateAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsCreateAdsConversion.js").adsCreateAdsConversion;
 
-let affiliateListAffiliateConversions$module:
-  | Promise<typeof import("../funcs/affiliateListAffiliateConversions.js")>
+let adsGetAdsConversion$module:
+  | Promise<typeof import("../funcs/adsGetAdsConversion.js")>
   | undefined;
-const affiliateListAffiliateConversions =
+const adsGetAdsConversion =
   ((
     ...args: Parameters<
-      typeof import("../funcs/affiliateListAffiliateConversions.js").affiliateListAffiliateConversions
+      typeof import("../funcs/adsGetAdsConversion.js").adsGetAdsConversion
     >
   ) =>
     new APIPromise(
-      (affiliateListAffiliateConversions$module ??= import(
-        "../funcs/affiliateListAffiliateConversions.js"
+      (adsGetAdsConversion$module ??= import("../funcs/adsGetAdsConversion.js")
+        .catch((error: unknown) => {
+          adsGetAdsConversion$module = undefined;
+          throw error;
+        })).then((module) => module.adsGetAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsGetAdsConversion.js").adsGetAdsConversion;
+
+let conversionGetAffiliateConversion$module:
+  | Promise<typeof import("../funcs/conversionGetAffiliateConversion.js")>
+  | undefined;
+const conversionGetAffiliateConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/conversionGetAffiliateConversion.js").conversionGetAffiliateConversion
+    >
+  ) =>
+    new APIPromise(
+      (conversionGetAffiliateConversion$module ??= import(
+        "../funcs/conversionGetAffiliateConversion.js"
       ).catch((error: unknown) => {
-        affiliateListAffiliateConversions$module = undefined;
+        conversionGetAffiliateConversion$module = undefined;
         throw error;
       })).then((module) =>
-        module.affiliateListAffiliateConversions(...args).$inspect()
+        module.conversionGetAffiliateConversion(...args).$inspect()
       ),
-    )) as typeof import("../funcs/affiliateListAffiliateConversions.js").affiliateListAffiliateConversions;
+    )) as typeof import("../funcs/conversionGetAffiliateConversion.js").conversionGetAffiliateConversion;
+
+let adsListAdsConversions$module:
+  | Promise<typeof import("../funcs/adsListAdsConversions.js")>
+  | undefined;
+const adsListAdsConversions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsListAdsConversions.js").adsListAdsConversions
+    >
+  ) =>
+    new APIPromise(
+      (adsListAdsConversions$module ??= import(
+        "../funcs/adsListAdsConversions.js"
+      ).catch((error: unknown) => {
+        adsListAdsConversions$module = undefined;
+        throw error;
+      })).then((module) => module.adsListAdsConversions(...args).$inspect()),
+    )) as typeof import("../funcs/adsListAdsConversions.js").adsListAdsConversions;
+
+let conversionListAffiliateConversions$module:
+  | Promise<typeof import("../funcs/conversionListAffiliateConversions.js")>
+  | undefined;
+const conversionListAffiliateConversions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/conversionListAffiliateConversions.js").conversionListAffiliateConversions
+    >
+  ) =>
+    new APIPromise(
+      (conversionListAffiliateConversions$module ??= import(
+        "../funcs/conversionListAffiliateConversions.js"
+      ).catch((error: unknown) => {
+        conversionListAffiliateConversions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.conversionListAffiliateConversions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/conversionListAffiliateConversions.js").conversionListAffiliateConversions;
+
+let adsPatchAdsConversion$module:
+  | Promise<typeof import("../funcs/adsPatchAdsConversion.js")>
+  | undefined;
+const adsPatchAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsConversion.js").adsPatchAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsConversion$module ??= import(
+        "../funcs/adsPatchAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsPatchAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsPatchAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsConversion.js").adsPatchAdsConversion;
+
+let adsRemoveAdsConversion$module:
+  | Promise<typeof import("../funcs/adsRemoveAdsConversion.js")>
+  | undefined;
+const adsRemoveAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsRemoveAdsConversion.js").adsRemoveAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsRemoveAdsConversion$module ??= import(
+        "../funcs/adsRemoveAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsRemoveAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsRemoveAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsRemoveAdsConversion.js").adsRemoveAdsConversion;
+
+let adsUpdateAdsConversion$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsConversion.js")>
+  | undefined;
+const adsUpdateAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsConversion.js").adsUpdateAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsConversion$module ??= import(
+        "../funcs/adsUpdateAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsUpdateAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsUpdateAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsConversion.js").adsUpdateAdsConversion;
 
 export class Conversion extends ClientSDK {
+  /**
+   * Create a conversion
+   *
+   * @remarks
+   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+   */
+  async createAdsConversion(
+    request: operations.CreateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsCreateAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a conversion
+   *
+   * @remarks
+   * Retrieves a single AdsConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsConversion(
+    request: operations.GetAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsGetAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Retrieve a conversion
    *
@@ -59,7 +200,24 @@ export class Conversion extends ClientSDK {
     request: operations.GetAffiliateConversionRequest,
     options?: RequestOptions,
   ): Promise<shared.AffiliateConversion> {
-    return unwrapAsync(affiliateGetAffiliateConversion(
+    return unwrapAsync(conversionGetAffiliateConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all conversions
+   *
+   * @remarks
+   * Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsConversions(
+    request: operations.ListAdsConversionsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsConversion>> {
+    return unwrapAsync(adsListAdsConversions(
       this,
       request,
       options,
@@ -76,7 +234,58 @@ export class Conversion extends ClientSDK {
     request: operations.ListAffiliateConversionsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.AffiliateConversion>> {
-    return unwrapAsync(affiliateListAffiliateConversions(
+    return unwrapAsync(conversionListAffiliateConversions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async patchAdsConversion(
+    request: operations.PatchAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsPatchAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a conversion
+   *
+   * @remarks
+   * Deletes the AdsConversion identified by `id`.
+   */
+  async removeAdsConversion(
+    request: operations.RemoveAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsConversionResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async updateAdsConversion(
+    request: operations.UpdateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsUpdateAdsConversion(
       this,
       request,
       options,

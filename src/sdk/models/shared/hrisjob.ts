@@ -80,6 +80,10 @@ export type HrisJob = {
   id?: string | undefined;
   isActive?: boolean | undefined;
   /**
+   * the job level or seniority, as the integration names it (eg. Junior, Senior, L3)
+   */
+  jobLevel?: string | undefined;
+  /**
    * where this job is worked. May not have all of the Location fields present, but should have id and name
    */
   locations?: Array<HrisLocation> | undefined;
@@ -135,6 +139,7 @@ export const HrisJob$inboundSchema: z.ZodType<HrisJob, z.ZodTypeDef, unknown> =
       groups: z.array(HrisGroup$inboundSchema).optional(),
       id: z.string().optional(),
       is_active: z.boolean().optional(),
+      job_level: z.string().optional(),
       locations: z.array(HrisLocation$inboundSchema).optional(),
       metadata: z.array(HrisMetadata$inboundSchema).optional(),
       name: z.string().optional(),
@@ -150,6 +155,7 @@ export const HrisJob$inboundSchema: z.ZodType<HrisJob, z.ZodTypeDef, unknown> =
         "created_at": "createdAt",
         "employment_type": "employmentType",
         "is_active": "isActive",
+        "job_level": "jobLevel",
         "parent_id": "parentId",
         "updated_at": "updatedAt",
       });
@@ -166,6 +172,7 @@ export type HrisJob$Outbound = {
   groups?: Array<HrisGroup$Outbound> | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  job_level?: string | undefined;
   locations?: Array<HrisLocation$Outbound> | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -191,6 +198,7 @@ export const HrisJob$outboundSchema: z.ZodType<
     groups: z.array(HrisGroup$outboundSchema).optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    jobLevel: z.string().optional(),
     locations: z.array(HrisLocation$outboundSchema).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
@@ -204,6 +212,7 @@ export const HrisJob$outboundSchema: z.ZodType<
       createdAt: "created_at",
       employmentType: "employment_type",
       isActive: "is_active",
+      jobLevel: "job_level",
       parentId: "parent_id",
       updatedAt: "updated_at",
     });

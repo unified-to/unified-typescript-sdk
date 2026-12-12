@@ -61,6 +61,41 @@ const adsListAdsAssets =
       )).then((module) => module.adsListAdsAssets(...args).$inspect()),
     )) as typeof import("../funcs/adsListAdsAssets.js").adsListAdsAssets;
 
+let adsPatchAdsAsset$module:
+  | Promise<typeof import("../funcs/adsPatchAdsAsset.js")>
+  | undefined;
+const adsPatchAdsAsset =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsAsset.js").adsPatchAdsAsset
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsAsset$module ??= import("../funcs/adsPatchAdsAsset.js").catch(
+        (error: unknown) => {
+          adsPatchAdsAsset$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.adsPatchAdsAsset(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsAsset.js").adsPatchAdsAsset;
+
+let adsUpdateAdsAsset$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsAsset.js")>
+  | undefined;
+const adsUpdateAdsAsset =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsAsset.js").adsUpdateAdsAsset
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsAsset$module ??= import("../funcs/adsUpdateAdsAsset.js")
+        .catch((error: unknown) => {
+          adsUpdateAdsAsset$module = undefined;
+          throw error;
+        })).then((module) => module.adsUpdateAdsAsset(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsAsset.js").adsUpdateAdsAsset;
+
 export class Asset extends ClientSDK {
   /**
    * Create an asset
@@ -107,6 +142,40 @@ export class Asset extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsAsset>> {
     return unwrapAsync(adsListAdsAssets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async patchAdsAsset(
+    request: operations.PatchAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsPatchAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async updateAdsAsset(
+    request: operations.UpdateAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsUpdateAdsAsset(
       this,
       request,
       options,

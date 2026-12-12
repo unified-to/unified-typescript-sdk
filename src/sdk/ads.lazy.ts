@@ -43,6 +43,44 @@ const adsCreateAdsAsset =
         })).then((module) => module.adsCreateAdsAsset(...args).$inspect()),
     )) as typeof import("../funcs/adsCreateAdsAsset.js").adsCreateAdsAsset;
 
+let adsCreateAdsAudience$module:
+  | Promise<typeof import("../funcs/adsCreateAdsAudience.js")>
+  | undefined;
+const adsCreateAdsAudience =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsCreateAdsAudience.js").adsCreateAdsAudience
+    >
+  ) =>
+    new APIPromise(
+      (adsCreateAdsAudience$module ??= import(
+        "../funcs/adsCreateAdsAudience.js"
+      ).catch((error: unknown) => {
+        adsCreateAdsAudience$module = undefined;
+        throw error;
+      })).then((module) => module.adsCreateAdsAudience(...args).$inspect()),
+    )) as typeof import("../funcs/adsCreateAdsAudience.js").adsCreateAdsAudience;
+
+let adsCreateAdsAudiencemember$module:
+  | Promise<typeof import("../funcs/adsCreateAdsAudiencemember.js")>
+  | undefined;
+const adsCreateAdsAudiencemember =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsCreateAdsAudiencemember.js").adsCreateAdsAudiencemember
+    >
+  ) =>
+    new APIPromise(
+      (adsCreateAdsAudiencemember$module ??= import(
+        "../funcs/adsCreateAdsAudiencemember.js"
+      ).catch((error: unknown) => {
+        adsCreateAdsAudiencemember$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.adsCreateAdsAudiencemember(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/adsCreateAdsAudiencemember.js").adsCreateAdsAudiencemember;
+
 let adsCreateAdsCampaign$module:
   | Promise<typeof import("../funcs/adsCreateAdsCampaign.js")>
   | undefined;
@@ -60,6 +98,44 @@ const adsCreateAdsCampaign =
         throw error;
       })).then((module) => module.adsCreateAdsCampaign(...args).$inspect()),
     )) as typeof import("../funcs/adsCreateAdsCampaign.js").adsCreateAdsCampaign;
+
+let adsCreateAdsConversion$module:
+  | Promise<typeof import("../funcs/adsCreateAdsConversion.js")>
+  | undefined;
+const adsCreateAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsCreateAdsConversion.js").adsCreateAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsCreateAdsConversion$module ??= import(
+        "../funcs/adsCreateAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsCreateAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsCreateAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsCreateAdsConversion.js").adsCreateAdsConversion;
+
+let adsCreateAdsConversionevent$module:
+  | Promise<typeof import("../funcs/adsCreateAdsConversionevent.js")>
+  | undefined;
+const adsCreateAdsConversionevent =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsCreateAdsConversionevent.js").adsCreateAdsConversionevent
+    >
+  ) =>
+    new APIPromise(
+      (adsCreateAdsConversionevent$module ??= import(
+        "../funcs/adsCreateAdsConversionevent.js"
+      ).catch((error: unknown) => {
+        adsCreateAdsConversionevent$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.adsCreateAdsConversionevent(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/adsCreateAdsConversionevent.js").adsCreateAdsConversionevent;
 
 let adsCreateAdsCreative$module:
   | Promise<typeof import("../funcs/adsCreateAdsCreative.js")>
@@ -116,6 +192,23 @@ const adsCreateAdsInsertionorder =
       ),
     )) as typeof import("../funcs/adsCreateAdsInsertionorder.js").adsCreateAdsInsertionorder;
 
+let adsCreateAdsKeyword$module:
+  | Promise<typeof import("../funcs/adsCreateAdsKeyword.js")>
+  | undefined;
+const adsCreateAdsKeyword =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsCreateAdsKeyword.js").adsCreateAdsKeyword
+    >
+  ) =>
+    new APIPromise(
+      (adsCreateAdsKeyword$module ??= import("../funcs/adsCreateAdsKeyword.js")
+        .catch((error: unknown) => {
+          adsCreateAdsKeyword$module = undefined;
+          throw error;
+        })).then((module) => module.adsCreateAdsKeyword(...args).$inspect()),
+    )) as typeof import("../funcs/adsCreateAdsKeyword.js").adsCreateAdsKeyword;
+
 let organizationCreateAdsOrganization$module:
   | Promise<typeof import("../funcs/organizationCreateAdsOrganization.js")>
   | undefined;
@@ -170,6 +263,23 @@ const adsGetAdsAsset =
       )).then((module) => module.adsGetAdsAsset(...args).$inspect()),
     )) as typeof import("../funcs/adsGetAdsAsset.js").adsGetAdsAsset;
 
+let adsGetAdsAudience$module:
+  | Promise<typeof import("../funcs/adsGetAdsAudience.js")>
+  | undefined;
+const adsGetAdsAudience =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsGetAdsAudience.js").adsGetAdsAudience
+    >
+  ) =>
+    new APIPromise(
+      (adsGetAdsAudience$module ??= import("../funcs/adsGetAdsAudience.js")
+        .catch((error: unknown) => {
+          adsGetAdsAudience$module = undefined;
+          throw error;
+        })).then((module) => module.adsGetAdsAudience(...args).$inspect()),
+    )) as typeof import("../funcs/adsGetAdsAudience.js").adsGetAdsAudience;
+
 let adsGetAdsCampaign$module:
   | Promise<typeof import("../funcs/adsGetAdsCampaign.js")>
   | undefined;
@@ -186,6 +296,23 @@ const adsGetAdsCampaign =
           throw error;
         })).then((module) => module.adsGetAdsCampaign(...args).$inspect()),
     )) as typeof import("../funcs/adsGetAdsCampaign.js").adsGetAdsCampaign;
+
+let adsGetAdsConversion$module:
+  | Promise<typeof import("../funcs/adsGetAdsConversion.js")>
+  | undefined;
+const adsGetAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsGetAdsConversion.js").adsGetAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsGetAdsConversion$module ??= import("../funcs/adsGetAdsConversion.js")
+        .catch((error: unknown) => {
+          adsGetAdsConversion$module = undefined;
+          throw error;
+        })).then((module) => module.adsGetAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsGetAdsConversion.js").adsGetAdsConversion;
 
 let adsGetAdsCreative$module:
   | Promise<typeof import("../funcs/adsGetAdsCreative.js")>
@@ -256,6 +383,24 @@ const adsGetAdsInventory =
           throw error;
         })).then((module) => module.adsGetAdsInventory(...args).$inspect()),
     )) as typeof import("../funcs/adsGetAdsInventory.js").adsGetAdsInventory;
+
+let adsGetAdsKeyword$module:
+  | Promise<typeof import("../funcs/adsGetAdsKeyword.js")>
+  | undefined;
+const adsGetAdsKeyword =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsGetAdsKeyword.js").adsGetAdsKeyword
+    >
+  ) =>
+    new APIPromise(
+      (adsGetAdsKeyword$module ??= import("../funcs/adsGetAdsKeyword.js").catch(
+        (error: unknown) => {
+          adsGetAdsKeyword$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.adsGetAdsKeyword(...args).$inspect()),
+    )) as typeof import("../funcs/adsGetAdsKeyword.js").adsGetAdsKeyword;
 
 let organizationGetAdsOrganization$module:
   | Promise<typeof import("../funcs/organizationGetAdsOrganization.js")>
@@ -348,6 +493,23 @@ const adsListAdsAssets =
       )).then((module) => module.adsListAdsAssets(...args).$inspect()),
     )) as typeof import("../funcs/adsListAdsAssets.js").adsListAdsAssets;
 
+let adsListAdsAudiences$module:
+  | Promise<typeof import("../funcs/adsListAdsAudiences.js")>
+  | undefined;
+const adsListAdsAudiences =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsListAdsAudiences.js").adsListAdsAudiences
+    >
+  ) =>
+    new APIPromise(
+      (adsListAdsAudiences$module ??= import("../funcs/adsListAdsAudiences.js")
+        .catch((error: unknown) => {
+          adsListAdsAudiences$module = undefined;
+          throw error;
+        })).then((module) => module.adsListAdsAudiences(...args).$inspect()),
+    )) as typeof import("../funcs/adsListAdsAudiences.js").adsListAdsAudiences;
+
 let adsListAdsCampaigns$module:
   | Promise<typeof import("../funcs/adsListAdsCampaigns.js")>
   | undefined;
@@ -364,6 +526,24 @@ const adsListAdsCampaigns =
           throw error;
         })).then((module) => module.adsListAdsCampaigns(...args).$inspect()),
     )) as typeof import("../funcs/adsListAdsCampaigns.js").adsListAdsCampaigns;
+
+let adsListAdsConversions$module:
+  | Promise<typeof import("../funcs/adsListAdsConversions.js")>
+  | undefined;
+const adsListAdsConversions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsListAdsConversions.js").adsListAdsConversions
+    >
+  ) =>
+    new APIPromise(
+      (adsListAdsConversions$module ??= import(
+        "../funcs/adsListAdsConversions.js"
+      ).catch((error: unknown) => {
+        adsListAdsConversions$module = undefined;
+        throw error;
+      })).then((module) => module.adsListAdsConversions(...args).$inspect()),
+    )) as typeof import("../funcs/adsListAdsConversions.js").adsListAdsConversions;
 
 let adsListAdsCreatives$module:
   | Promise<typeof import("../funcs/adsListAdsCreatives.js")>
@@ -437,6 +617,23 @@ const adsListAdsInventories =
         throw error;
       })).then((module) => module.adsListAdsInventories(...args).$inspect()),
     )) as typeof import("../funcs/adsListAdsInventories.js").adsListAdsInventories;
+
+let adsListAdsKeywords$module:
+  | Promise<typeof import("../funcs/adsListAdsKeywords.js")>
+  | undefined;
+const adsListAdsKeywords =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsListAdsKeywords.js").adsListAdsKeywords
+    >
+  ) =>
+    new APIPromise(
+      (adsListAdsKeywords$module ??= import("../funcs/adsListAdsKeywords.js")
+        .catch((error: unknown) => {
+          adsListAdsKeywords$module = undefined;
+          throw error;
+        })).then((module) => module.adsListAdsKeywords(...args).$inspect()),
+    )) as typeof import("../funcs/adsListAdsKeywords.js").adsListAdsKeywords;
 
 let organizationListAdsOrganizations$module:
   | Promise<typeof import("../funcs/organizationListAdsOrganizations.js")>
@@ -527,6 +724,41 @@ const adsPatchAdsAd =
       )).then((module) => module.adsPatchAdsAd(...args).$inspect()),
     )) as typeof import("../funcs/adsPatchAdsAd.js").adsPatchAdsAd;
 
+let adsPatchAdsAsset$module:
+  | Promise<typeof import("../funcs/adsPatchAdsAsset.js")>
+  | undefined;
+const adsPatchAdsAsset =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsAsset.js").adsPatchAdsAsset
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsAsset$module ??= import("../funcs/adsPatchAdsAsset.js").catch(
+        (error: unknown) => {
+          adsPatchAdsAsset$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.adsPatchAdsAsset(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsAsset.js").adsPatchAdsAsset;
+
+let adsPatchAdsAudience$module:
+  | Promise<typeof import("../funcs/adsPatchAdsAudience.js")>
+  | undefined;
+const adsPatchAdsAudience =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsAudience.js").adsPatchAdsAudience
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsAudience$module ??= import("../funcs/adsPatchAdsAudience.js")
+        .catch((error: unknown) => {
+          adsPatchAdsAudience$module = undefined;
+          throw error;
+        })).then((module) => module.adsPatchAdsAudience(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsAudience.js").adsPatchAdsAudience;
+
 let adsPatchAdsCampaign$module:
   | Promise<typeof import("../funcs/adsPatchAdsCampaign.js")>
   | undefined;
@@ -543,6 +775,24 @@ const adsPatchAdsCampaign =
           throw error;
         })).then((module) => module.adsPatchAdsCampaign(...args).$inspect()),
     )) as typeof import("../funcs/adsPatchAdsCampaign.js").adsPatchAdsCampaign;
+
+let adsPatchAdsConversion$module:
+  | Promise<typeof import("../funcs/adsPatchAdsConversion.js")>
+  | undefined;
+const adsPatchAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsConversion.js").adsPatchAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsConversion$module ??= import(
+        "../funcs/adsPatchAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsPatchAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsPatchAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsConversion.js").adsPatchAdsConversion;
 
 let adsPatchAdsCreative$module:
   | Promise<typeof import("../funcs/adsPatchAdsCreative.js")>
@@ -599,6 +849,23 @@ const adsPatchAdsInsertionorder =
       ),
     )) as typeof import("../funcs/adsPatchAdsInsertionorder.js").adsPatchAdsInsertionorder;
 
+let adsPatchAdsKeyword$module:
+  | Promise<typeof import("../funcs/adsPatchAdsKeyword.js")>
+  | undefined;
+const adsPatchAdsKeyword =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsPatchAdsKeyword.js").adsPatchAdsKeyword
+    >
+  ) =>
+    new APIPromise(
+      (adsPatchAdsKeyword$module ??= import("../funcs/adsPatchAdsKeyword.js")
+        .catch((error: unknown) => {
+          adsPatchAdsKeyword$module = undefined;
+          throw error;
+        })).then((module) => module.adsPatchAdsKeyword(...args).$inspect()),
+    )) as typeof import("../funcs/adsPatchAdsKeyword.js").adsPatchAdsKeyword;
+
 let organizationPatchAdsOrganization$module:
   | Promise<typeof import("../funcs/organizationPatchAdsOrganization.js")>
   | undefined;
@@ -637,6 +904,24 @@ const adsRemoveAdsAd =
       )).then((module) => module.adsRemoveAdsAd(...args).$inspect()),
     )) as typeof import("../funcs/adsRemoveAdsAd.js").adsRemoveAdsAd;
 
+let adsRemoveAdsAudience$module:
+  | Promise<typeof import("../funcs/adsRemoveAdsAudience.js")>
+  | undefined;
+const adsRemoveAdsAudience =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsRemoveAdsAudience.js").adsRemoveAdsAudience
+    >
+  ) =>
+    new APIPromise(
+      (adsRemoveAdsAudience$module ??= import(
+        "../funcs/adsRemoveAdsAudience.js"
+      ).catch((error: unknown) => {
+        adsRemoveAdsAudience$module = undefined;
+        throw error;
+      })).then((module) => module.adsRemoveAdsAudience(...args).$inspect()),
+    )) as typeof import("../funcs/adsRemoveAdsAudience.js").adsRemoveAdsAudience;
+
 let adsRemoveAdsCampaign$module:
   | Promise<typeof import("../funcs/adsRemoveAdsCampaign.js")>
   | undefined;
@@ -654,6 +939,24 @@ const adsRemoveAdsCampaign =
         throw error;
       })).then((module) => module.adsRemoveAdsCampaign(...args).$inspect()),
     )) as typeof import("../funcs/adsRemoveAdsCampaign.js").adsRemoveAdsCampaign;
+
+let adsRemoveAdsConversion$module:
+  | Promise<typeof import("../funcs/adsRemoveAdsConversion.js")>
+  | undefined;
+const adsRemoveAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsRemoveAdsConversion.js").adsRemoveAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsRemoveAdsConversion$module ??= import(
+        "../funcs/adsRemoveAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsRemoveAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsRemoveAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsRemoveAdsConversion.js").adsRemoveAdsConversion;
 
 let adsRemoveAdsCreative$module:
   | Promise<typeof import("../funcs/adsRemoveAdsCreative.js")>
@@ -710,6 +1013,23 @@ const adsRemoveAdsInsertionorder =
       ),
     )) as typeof import("../funcs/adsRemoveAdsInsertionorder.js").adsRemoveAdsInsertionorder;
 
+let adsRemoveAdsKeyword$module:
+  | Promise<typeof import("../funcs/adsRemoveAdsKeyword.js")>
+  | undefined;
+const adsRemoveAdsKeyword =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsRemoveAdsKeyword.js").adsRemoveAdsKeyword
+    >
+  ) =>
+    new APIPromise(
+      (adsRemoveAdsKeyword$module ??= import("../funcs/adsRemoveAdsKeyword.js")
+        .catch((error: unknown) => {
+          adsRemoveAdsKeyword$module = undefined;
+          throw error;
+        })).then((module) => module.adsRemoveAdsKeyword(...args).$inspect()),
+    )) as typeof import("../funcs/adsRemoveAdsKeyword.js").adsRemoveAdsKeyword;
+
 let organizationRemoveAdsOrganization$module:
   | Promise<typeof import("../funcs/organizationRemoveAdsOrganization.js")>
   | undefined;
@@ -748,6 +1068,41 @@ const adsUpdateAdsAd =
       )).then((module) => module.adsUpdateAdsAd(...args).$inspect()),
     )) as typeof import("../funcs/adsUpdateAdsAd.js").adsUpdateAdsAd;
 
+let adsUpdateAdsAsset$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsAsset.js")>
+  | undefined;
+const adsUpdateAdsAsset =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsAsset.js").adsUpdateAdsAsset
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsAsset$module ??= import("../funcs/adsUpdateAdsAsset.js")
+        .catch((error: unknown) => {
+          adsUpdateAdsAsset$module = undefined;
+          throw error;
+        })).then((module) => module.adsUpdateAdsAsset(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsAsset.js").adsUpdateAdsAsset;
+
+let adsUpdateAdsAudience$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsAudience.js")>
+  | undefined;
+const adsUpdateAdsAudience =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsAudience.js").adsUpdateAdsAudience
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsAudience$module ??= import(
+        "../funcs/adsUpdateAdsAudience.js"
+      ).catch((error: unknown) => {
+        adsUpdateAdsAudience$module = undefined;
+        throw error;
+      })).then((module) => module.adsUpdateAdsAudience(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsAudience.js").adsUpdateAdsAudience;
+
 let adsUpdateAdsCampaign$module:
   | Promise<typeof import("../funcs/adsUpdateAdsCampaign.js")>
   | undefined;
@@ -765,6 +1120,24 @@ const adsUpdateAdsCampaign =
         throw error;
       })).then((module) => module.adsUpdateAdsCampaign(...args).$inspect()),
     )) as typeof import("../funcs/adsUpdateAdsCampaign.js").adsUpdateAdsCampaign;
+
+let adsUpdateAdsConversion$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsConversion.js")>
+  | undefined;
+const adsUpdateAdsConversion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsConversion.js").adsUpdateAdsConversion
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsConversion$module ??= import(
+        "../funcs/adsUpdateAdsConversion.js"
+      ).catch((error: unknown) => {
+        adsUpdateAdsConversion$module = undefined;
+        throw error;
+      })).then((module) => module.adsUpdateAdsConversion(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsConversion.js").adsUpdateAdsConversion;
 
 let adsUpdateAdsCreative$module:
   | Promise<typeof import("../funcs/adsUpdateAdsCreative.js")>
@@ -820,6 +1193,23 @@ const adsUpdateAdsInsertionorder =
         module.adsUpdateAdsInsertionorder(...args).$inspect()
       ),
     )) as typeof import("../funcs/adsUpdateAdsInsertionorder.js").adsUpdateAdsInsertionorder;
+
+let adsUpdateAdsKeyword$module:
+  | Promise<typeof import("../funcs/adsUpdateAdsKeyword.js")>
+  | undefined;
+const adsUpdateAdsKeyword =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/adsUpdateAdsKeyword.js").adsUpdateAdsKeyword
+    >
+  ) =>
+    new APIPromise(
+      (adsUpdateAdsKeyword$module ??= import("../funcs/adsUpdateAdsKeyword.js")
+        .catch((error: unknown) => {
+          adsUpdateAdsKeyword$module = undefined;
+          throw error;
+        })).then((module) => module.adsUpdateAdsKeyword(...args).$inspect()),
+    )) as typeof import("../funcs/adsUpdateAdsKeyword.js").adsUpdateAdsKeyword;
 
 let organizationUpdateAdsOrganization$module:
   | Promise<typeof import("../funcs/organizationUpdateAdsOrganization.js")>
@@ -877,6 +1267,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Create an audience
+   *
+   * @remarks
+   * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+   */
+  async createAdsAudience(
+    request: operations.CreateAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsCreateAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an audiencemember
+   *
+   * @remarks
+   * Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+   */
+  async createAdsAudiencemember(
+    request: operations.CreateAdsAudiencememberRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudiencemember> {
+    return unwrapAsync(adsCreateAdsAudiencemember(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create a campaign
    *
    * @remarks
@@ -887,6 +1311,40 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsCreateAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a conversion
+   *
+   * @remarks
+   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+   */
+  async createAdsConversion(
+    request: operations.CreateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsCreateAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a conversionevent
+   *
+   * @remarks
+   * Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+   */
+  async createAdsConversionevent(
+    request: operations.CreateAdsConversioneventRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversionevent> {
+    return unwrapAsync(adsCreateAdsConversionevent(
       this,
       request,
       options,
@@ -945,6 +1403,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Create a keyword
+   *
+   * @remarks
+   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+   */
+  async createAdsKeyword(
+    request: operations.CreateAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsCreateAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create an organization
    *
    * @remarks
@@ -996,6 +1471,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Retrieve an audience
+   *
+   * @remarks
+   * Retrieves a single AdsAudience by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsAudience(
+    request: operations.GetAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsGetAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a campaign
    *
    * @remarks
@@ -1006,6 +1498,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsGetAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a conversion
+   *
+   * @remarks
+   * Retrieves a single AdsConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsConversion(
+    request: operations.GetAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsGetAdsConversion(
       this,
       request,
       options,
@@ -1074,6 +1583,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsInventory> {
     return unwrapAsync(adsGetAdsInventory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a keyword
+   *
+   * @remarks
+   * Retrieves a single AdsKeyword by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsKeyword(
+    request: operations.GetAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsGetAdsKeyword(
       this,
       request,
       options,
@@ -1166,6 +1692,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * List all audiences
+   *
+   * @remarks
+   * Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsAudiences(
+    request: operations.ListAdsAudiencesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsAudience>> {
+    return unwrapAsync(adsListAdsAudiences(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all campaigns
    *
    * @remarks
@@ -1176,6 +1719,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsCampaign>> {
     return unwrapAsync(adsListAdsCampaigns(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all conversions
+   *
+   * @remarks
+   * Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsConversions(
+    request: operations.ListAdsConversionsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsConversion>> {
+    return unwrapAsync(adsListAdsConversions(
       this,
       request,
       options,
@@ -1244,6 +1804,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsInventory>> {
     return unwrapAsync(adsListAdsInventories(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all keywords
+   *
+   * @remarks
+   * Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsKeywords(
+    request: operations.ListAdsKeywordsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsKeyword>> {
+    return unwrapAsync(adsListAdsKeywords(
       this,
       request,
       options,
@@ -1336,6 +1913,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async patchAdsAsset(
+    request: operations.PatchAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsPatchAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an audience
+   *
+   * @remarks
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   */
+  async patchAdsAudience(
+    request: operations.PatchAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsPatchAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a campaign
    *
    * @remarks
@@ -1346,6 +1957,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsPatchAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async patchAdsConversion(
+    request: operations.PatchAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsPatchAdsConversion(
       this,
       request,
       options,
@@ -1404,6 +2032,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update a keyword
+   *
+   * @remarks
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   */
+  async patchAdsKeyword(
+    request: operations.PatchAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsPatchAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update an organization
    *
    * @remarks
@@ -1438,6 +2083,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Remove an audience
+   *
+   * @remarks
+   * Deletes the AdsAudience identified by `id`.
+   */
+  async removeAdsAudience(
+    request: operations.RemoveAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsAudienceResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a campaign
    *
    * @remarks
@@ -1448,6 +2110,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveAdsCampaignResponse | undefined> {
     return unwrapAsync(adsRemoveAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a conversion
+   *
+   * @remarks
+   * Deletes the AdsConversion identified by `id`.
+   */
+  async removeAdsConversion(
+    request: operations.RemoveAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsConversionResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsConversion(
       this,
       request,
       options,
@@ -1506,6 +2185,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Remove a keyword
+   *
+   * @remarks
+   * Deletes the AdsKeyword identified by `id`.
+   */
+  async removeAdsKeyword(
+    request: operations.RemoveAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsKeywordResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove an organization
    *
    * @remarks
@@ -1540,6 +2236,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async updateAdsAsset(
+    request: operations.UpdateAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsUpdateAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an audience
+   *
+   * @remarks
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   */
+  async updateAdsAudience(
+    request: operations.UpdateAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsUpdateAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a campaign
    *
    * @remarks
@@ -1550,6 +2280,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsUpdateAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async updateAdsConversion(
+    request: operations.UpdateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsUpdateAdsConversion(
       this,
       request,
       options,
@@ -1601,6 +2348,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsInsertionorder> {
     return unwrapAsync(adsUpdateAdsInsertionorder(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a keyword
+   *
+   * @remarks
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   */
+  async updateAdsKeyword(
+    request: operations.UpdateAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsUpdateAdsKeyword(
       this,
       request,
       options,

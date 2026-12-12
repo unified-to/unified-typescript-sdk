@@ -34,6 +34,8 @@ export const AdsPromotedType = {
   ProductId: "PRODUCT_ID",
   TweetId: "TWEET_ID",
   AdGroupType: "AD_GROUP_TYPE",
+  InstagramAccountId: "INSTAGRAM_ACCOUNT_ID",
+  PostId: "POST_ID",
 } as const;
 /**
  * Promoted entity types for ads_promoted list endpoint

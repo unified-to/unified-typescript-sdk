@@ -4,44 +4,66 @@
 
 import { adsCreateAdsAd } from "../funcs/adsCreateAdsAd.js";
 import { adsCreateAdsAsset } from "../funcs/adsCreateAdsAsset.js";
+import { adsCreateAdsAudience } from "../funcs/adsCreateAdsAudience.js";
+import { adsCreateAdsAudiencemember } from "../funcs/adsCreateAdsAudiencemember.js";
 import { adsCreateAdsCampaign } from "../funcs/adsCreateAdsCampaign.js";
+import { adsCreateAdsConversion } from "../funcs/adsCreateAdsConversion.js";
+import { adsCreateAdsConversionevent } from "../funcs/adsCreateAdsConversionevent.js";
 import { adsCreateAdsCreative } from "../funcs/adsCreateAdsCreative.js";
 import { adsCreateAdsGroup } from "../funcs/adsCreateAdsGroup.js";
 import { adsCreateAdsInsertionorder } from "../funcs/adsCreateAdsInsertionorder.js";
+import { adsCreateAdsKeyword } from "../funcs/adsCreateAdsKeyword.js";
 import { adsGetAdsAd } from "../funcs/adsGetAdsAd.js";
 import { adsGetAdsAsset } from "../funcs/adsGetAdsAsset.js";
+import { adsGetAdsAudience } from "../funcs/adsGetAdsAudience.js";
 import { adsGetAdsCampaign } from "../funcs/adsGetAdsCampaign.js";
+import { adsGetAdsConversion } from "../funcs/adsGetAdsConversion.js";
 import { adsGetAdsCreative } from "../funcs/adsGetAdsCreative.js";
 import { adsGetAdsGroup } from "../funcs/adsGetAdsGroup.js";
 import { adsGetAdsInsertionorder } from "../funcs/adsGetAdsInsertionorder.js";
 import { adsGetAdsInventory } from "../funcs/adsGetAdsInventory.js";
+import { adsGetAdsKeyword } from "../funcs/adsGetAdsKeyword.js";
 import { adsGetAdsPromoted } from "../funcs/adsGetAdsPromoted.js";
 import { adsGetAdsTarget } from "../funcs/adsGetAdsTarget.js";
 import { adsListAdsAds } from "../funcs/adsListAdsAds.js";
 import { adsListAdsAssets } from "../funcs/adsListAdsAssets.js";
+import { adsListAdsAudiences } from "../funcs/adsListAdsAudiences.js";
 import { adsListAdsCampaigns } from "../funcs/adsListAdsCampaigns.js";
+import { adsListAdsConversions } from "../funcs/adsListAdsConversions.js";
 import { adsListAdsCreatives } from "../funcs/adsListAdsCreatives.js";
 import { adsListAdsGroups } from "../funcs/adsListAdsGroups.js";
 import { adsListAdsInsertionorders } from "../funcs/adsListAdsInsertionorders.js";
 import { adsListAdsInventories } from "../funcs/adsListAdsInventories.js";
+import { adsListAdsKeywords } from "../funcs/adsListAdsKeywords.js";
 import { adsListAdsPromoteds } from "../funcs/adsListAdsPromoteds.js";
 import { adsListAdsReports } from "../funcs/adsListAdsReports.js";
 import { adsListAdsTargets } from "../funcs/adsListAdsTargets.js";
 import { adsPatchAdsAd } from "../funcs/adsPatchAdsAd.js";
+import { adsPatchAdsAsset } from "../funcs/adsPatchAdsAsset.js";
+import { adsPatchAdsAudience } from "../funcs/adsPatchAdsAudience.js";
 import { adsPatchAdsCampaign } from "../funcs/adsPatchAdsCampaign.js";
+import { adsPatchAdsConversion } from "../funcs/adsPatchAdsConversion.js";
 import { adsPatchAdsCreative } from "../funcs/adsPatchAdsCreative.js";
 import { adsPatchAdsGroup } from "../funcs/adsPatchAdsGroup.js";
 import { adsPatchAdsInsertionorder } from "../funcs/adsPatchAdsInsertionorder.js";
+import { adsPatchAdsKeyword } from "../funcs/adsPatchAdsKeyword.js";
 import { adsRemoveAdsAd } from "../funcs/adsRemoveAdsAd.js";
+import { adsRemoveAdsAudience } from "../funcs/adsRemoveAdsAudience.js";
 import { adsRemoveAdsCampaign } from "../funcs/adsRemoveAdsCampaign.js";
+import { adsRemoveAdsConversion } from "../funcs/adsRemoveAdsConversion.js";
 import { adsRemoveAdsCreative } from "../funcs/adsRemoveAdsCreative.js";
 import { adsRemoveAdsGroup } from "../funcs/adsRemoveAdsGroup.js";
 import { adsRemoveAdsInsertionorder } from "../funcs/adsRemoveAdsInsertionorder.js";
+import { adsRemoveAdsKeyword } from "../funcs/adsRemoveAdsKeyword.js";
 import { adsUpdateAdsAd } from "../funcs/adsUpdateAdsAd.js";
+import { adsUpdateAdsAsset } from "../funcs/adsUpdateAdsAsset.js";
+import { adsUpdateAdsAudience } from "../funcs/adsUpdateAdsAudience.js";
 import { adsUpdateAdsCampaign } from "../funcs/adsUpdateAdsCampaign.js";
+import { adsUpdateAdsConversion } from "../funcs/adsUpdateAdsConversion.js";
 import { adsUpdateAdsCreative } from "../funcs/adsUpdateAdsCreative.js";
 import { adsUpdateAdsGroup } from "../funcs/adsUpdateAdsGroup.js";
 import { adsUpdateAdsInsertionorder } from "../funcs/adsUpdateAdsInsertionorder.js";
+import { adsUpdateAdsKeyword } from "../funcs/adsUpdateAdsKeyword.js";
 import { organizationCreateAdsOrganization } from "../funcs/organizationCreateAdsOrganization.js";
 import { organizationGetAdsOrganization } from "../funcs/organizationGetAdsOrganization.js";
 import { organizationListAdsOrganizations } from "../funcs/organizationListAdsOrganizations.js";
@@ -89,6 +111,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Create an audience
+   *
+   * @remarks
+   * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+   */
+  async createAdsAudience(
+    request: operations.CreateAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsCreateAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an audiencemember
+   *
+   * @remarks
+   * Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+   */
+  async createAdsAudiencemember(
+    request: operations.CreateAdsAudiencememberRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudiencemember> {
+    return unwrapAsync(adsCreateAdsAudiencemember(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create a campaign
    *
    * @remarks
@@ -99,6 +155,40 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsCreateAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a conversion
+   *
+   * @remarks
+   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+   */
+  async createAdsConversion(
+    request: operations.CreateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsCreateAdsConversion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a conversionevent
+   *
+   * @remarks
+   * Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+   */
+  async createAdsConversionevent(
+    request: operations.CreateAdsConversioneventRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversionevent> {
+    return unwrapAsync(adsCreateAdsConversionevent(
       this,
       request,
       options,
@@ -157,6 +247,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Create a keyword
+   *
+   * @remarks
+   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+   */
+  async createAdsKeyword(
+    request: operations.CreateAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsCreateAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create an organization
    *
    * @remarks
@@ -208,6 +315,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Retrieve an audience
+   *
+   * @remarks
+   * Retrieves a single AdsAudience by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsAudience(
+    request: operations.GetAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsGetAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a campaign
    *
    * @remarks
@@ -218,6 +342,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsGetAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a conversion
+   *
+   * @remarks
+   * Retrieves a single AdsConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsConversion(
+    request: operations.GetAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsGetAdsConversion(
       this,
       request,
       options,
@@ -286,6 +427,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsInventory> {
     return unwrapAsync(adsGetAdsInventory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a keyword
+   *
+   * @remarks
+   * Retrieves a single AdsKeyword by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getAdsKeyword(
+    request: operations.GetAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsGetAdsKeyword(
       this,
       request,
       options,
@@ -378,6 +536,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * List all audiences
+   *
+   * @remarks
+   * Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsAudiences(
+    request: operations.ListAdsAudiencesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsAudience>> {
+    return unwrapAsync(adsListAdsAudiences(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List all campaigns
    *
    * @remarks
@@ -388,6 +563,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsCampaign>> {
     return unwrapAsync(adsListAdsCampaigns(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all conversions
+   *
+   * @remarks
+   * Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsConversions(
+    request: operations.ListAdsConversionsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsConversion>> {
+    return unwrapAsync(adsListAdsConversions(
       this,
       request,
       options,
@@ -456,6 +648,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsInventory>> {
     return unwrapAsync(adsListAdsInventories(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all keywords
+   *
+   * @remarks
+   * Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listAdsKeywords(
+    request: operations.ListAdsKeywordsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.AdsKeyword>> {
+    return unwrapAsync(adsListAdsKeywords(
       this,
       request,
       options,
@@ -548,6 +757,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async patchAdsAsset(
+    request: operations.PatchAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsPatchAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an audience
+   *
+   * @remarks
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   */
+  async patchAdsAudience(
+    request: operations.PatchAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsPatchAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a campaign
    *
    * @remarks
@@ -558,6 +801,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsPatchAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async patchAdsConversion(
+    request: operations.PatchAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsPatchAdsConversion(
       this,
       request,
       options,
@@ -616,6 +876,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update a keyword
+   *
+   * @remarks
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   */
+  async patchAdsKeyword(
+    request: operations.PatchAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsPatchAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update an organization
    *
    * @remarks
@@ -650,6 +927,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Remove an audience
+   *
+   * @remarks
+   * Deletes the AdsAudience identified by `id`.
+   */
+  async removeAdsAudience(
+    request: operations.RemoveAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsAudienceResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove a campaign
    *
    * @remarks
@@ -660,6 +954,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveAdsCampaignResponse | undefined> {
     return unwrapAsync(adsRemoveAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a conversion
+   *
+   * @remarks
+   * Deletes the AdsConversion identified by `id`.
+   */
+  async removeAdsConversion(
+    request: operations.RemoveAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsConversionResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsConversion(
       this,
       request,
       options,
@@ -718,6 +1029,23 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Remove a keyword
+   *
+   * @remarks
+   * Deletes the AdsKeyword identified by `id`.
+   */
+  async removeAdsKeyword(
+    request: operations.RemoveAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveAdsKeywordResponse | undefined> {
+    return unwrapAsync(adsRemoveAdsKeyword(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Remove an organization
    *
    * @remarks
@@ -752,6 +1080,40 @@ export class Ads extends ClientSDK {
   }
 
   /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async updateAdsAsset(
+    request: operations.UpdateAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsUpdateAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an audience
+   *
+   * @remarks
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   */
+  async updateAdsAudience(
+    request: operations.UpdateAdsAudienceRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAudience> {
+    return unwrapAsync(adsUpdateAdsAudience(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update a campaign
    *
    * @remarks
@@ -762,6 +1124,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsCampaign> {
     return unwrapAsync(adsUpdateAdsCampaign(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a conversion
+   *
+   * @remarks
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   */
+  async updateAdsConversion(
+    request: operations.UpdateAdsConversionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsConversion> {
+    return unwrapAsync(adsUpdateAdsConversion(
       this,
       request,
       options,
@@ -813,6 +1192,23 @@ export class Ads extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.AdsInsertionorder> {
     return unwrapAsync(adsUpdateAdsInsertionorder(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a keyword
+   *
+   * @remarks
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   */
+  async updateAdsKeyword(
+    request: operations.UpdateAdsKeywordRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsKeyword> {
+    return unwrapAsync(adsUpdateAdsKeyword(
       this,
       request,
       options,

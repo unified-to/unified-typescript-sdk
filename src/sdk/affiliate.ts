@@ -4,10 +4,8 @@
 
 import { affiliateCreateAffiliatePartner } from "../funcs/affiliateCreateAffiliatePartner.js";
 import { affiliateCreateAffiliateProgram } from "../funcs/affiliateCreateAffiliateProgram.js";
-import { affiliateGetAffiliateConversion } from "../funcs/affiliateGetAffiliateConversion.js";
 import { affiliateGetAffiliatePartner } from "../funcs/affiliateGetAffiliatePartner.js";
 import { affiliateGetAffiliateProgram } from "../funcs/affiliateGetAffiliateProgram.js";
-import { affiliateListAffiliateConversions } from "../funcs/affiliateListAffiliateConversions.js";
 import { affiliateListAffiliatePartners } from "../funcs/affiliateListAffiliatePartners.js";
 import { affiliateListAffiliatePrograms } from "../funcs/affiliateListAffiliatePrograms.js";
 import { affiliatePatchAffiliatePartner } from "../funcs/affiliatePatchAffiliatePartner.js";
@@ -16,6 +14,8 @@ import { affiliateRemoveAffiliatePartner } from "../funcs/affiliateRemoveAffilia
 import { affiliateRemoveAffiliateProgram } from "../funcs/affiliateRemoveAffiliateProgram.js";
 import { affiliateUpdateAffiliatePartner } from "../funcs/affiliateUpdateAffiliatePartner.js";
 import { affiliateUpdateAffiliateProgram } from "../funcs/affiliateUpdateAffiliateProgram.js";
+import { conversionGetAffiliateConversion } from "../funcs/conversionGetAffiliateConversion.js";
+import { conversionListAffiliateConversions } from "../funcs/conversionListAffiliateConversions.js";
 import { reportListAffiliateReports } from "../funcs/reportListAffiliateReports.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
@@ -67,7 +67,7 @@ export class Affiliate extends ClientSDK {
     request: operations.GetAffiliateConversionRequest,
     options?: RequestOptions,
   ): Promise<shared.AffiliateConversion> {
-    return unwrapAsync(affiliateGetAffiliateConversion(
+    return unwrapAsync(conversionGetAffiliateConversion(
       this,
       request,
       options,
@@ -118,7 +118,7 @@ export class Affiliate extends ClientSDK {
     request: operations.ListAffiliateConversionsRequest,
     options?: RequestOptions,
   ): Promise<Array<shared.AffiliateConversion>> {
-    return unwrapAsync(affiliateListAffiliateConversions(
+    return unwrapAsync(conversionListAffiliateConversions(
       this,
       request,
       options,

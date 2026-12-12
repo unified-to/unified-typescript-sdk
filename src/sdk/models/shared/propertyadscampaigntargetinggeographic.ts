@@ -27,11 +27,13 @@ import {
   TargetRef$outboundSchema,
 } from "./targetref.js";
 
-export const PresenceType = {
+export const PropertyAdsCampaignTargetingGeographicPresenceType = {
   Presence: "PRESENCE",
   PresenceOrInterest: "PRESENCE_OR_INTEREST",
 } as const;
-export type PresenceType = OpenEnum<typeof PresenceType>;
+export type PropertyAdsCampaignTargetingGeographicPresenceType = OpenEnum<
+  typeof PropertyAdsCampaignTargetingGeographicPresenceType
+>;
 
 export type PropertyAdsCampaignTargetingGeographic = {
   cities?: Array<CityTarget> | undefined;
@@ -45,23 +47,29 @@ export type PropertyAdsCampaignTargetingGeographic = {
     | Array<PropertyAdsCampaignTargetingGeographicLocationTypes>
     | undefined;
   postalCodes?: Array<TargetRef> | undefined;
-  presenceType?: PresenceType | undefined;
+  presenceType?: PropertyAdsCampaignTargetingGeographicPresenceType | undefined;
   regions?: Array<TargetRef> | undefined;
   usDmas?: Array<TargetRef> | undefined;
 };
 
 /** @internal */
-export const PresenceType$inboundSchema: z.ZodType<
-  PresenceType,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PresenceType));
+export const PropertyAdsCampaignTargetingGeographicPresenceType$inboundSchema:
+  z.ZodType<
+    PropertyAdsCampaignTargetingGeographicPresenceType,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(PropertyAdsCampaignTargetingGeographicPresenceType)
+  );
 /** @internal */
-export const PresenceType$outboundSchema: z.ZodType<
-  string,
-  z.ZodTypeDef,
-  PresenceType
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(PresenceType));
+export const PropertyAdsCampaignTargetingGeographicPresenceType$outboundSchema:
+  z.ZodType<
+    string,
+    z.ZodTypeDef,
+    PropertyAdsCampaignTargetingGeographicPresenceType
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(PropertyAdsCampaignTargetingGeographicPresenceType)
+  );
 
 /** @internal */
 export const PropertyAdsCampaignTargetingGeographic$inboundSchema: z.ZodType<
@@ -81,7 +89,9 @@ export const PropertyAdsCampaignTargetingGeographic$inboundSchema: z.ZodType<
       PropertyAdsCampaignTargetingGeographicLocationTypes$inboundSchema,
     ).optional(),
     postal_codes: z.array(TargetRef$inboundSchema).optional(),
-    presence_type: PresenceType$inboundSchema.optional(),
+    presence_type:
+      PropertyAdsCampaignTargetingGeographicPresenceType$inboundSchema
+        .optional(),
     regions: z.array(TargetRef$inboundSchema).optional(),
     us_dmas: z.array(TargetRef$inboundSchema).optional(),
   }).transform((v) => {
@@ -132,7 +142,9 @@ export const PropertyAdsCampaignTargetingGeographic$outboundSchema: z.ZodType<
       PropertyAdsCampaignTargetingGeographicLocationTypes$outboundSchema,
     ).optional(),
     postalCodes: z.array(TargetRef$outboundSchema).optional(),
-    presenceType: PresenceType$outboundSchema.optional(),
+    presenceType:
+      PropertyAdsCampaignTargetingGeographicPresenceType$outboundSchema
+        .optional(),
     regions: z.array(TargetRef$outboundSchema).optional(),
     usDmas: z.array(TargetRef$outboundSchema).optional(),
   }).transform((v) => {

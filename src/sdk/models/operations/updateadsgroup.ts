@@ -48,6 +48,10 @@ export const UpdateAdsGroupQueryParamFields = {
   DeliveryGoal: "delivery_goal",
   CreativeSizes: "creative_sizes",
   ConversionTracking: "conversion_tracking",
+  BeneficiaryName: "beneficiary_name",
+  PayerName: "payer_name",
+  DestinationType: "destination_type",
+  FinalUrl: "final_url",
 } as const;
 export type UpdateAdsGroupQueryParamFields = ClosedEnum<
   typeof UpdateAdsGroupQueryParamFields

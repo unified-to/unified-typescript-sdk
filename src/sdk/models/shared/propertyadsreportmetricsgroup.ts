@@ -145,6 +145,30 @@ export type PropertyAdsReportMetricsGroupDeliveryType = OpenEnum<
   typeof PropertyAdsReportMetricsGroupDeliveryType
 >;
 
+/**
+ * Where people go when they act on the ad
+ */
+export const PropertyAdsReportMetricsGroupDestinationType = {
+  Website: "WEBSITE",
+  App: "APP",
+  Messaging: "MESSAGING",
+  Messenger: "MESSENGER",
+  Whatsapp: "WHATSAPP",
+  InstagramDirect: "INSTAGRAM_DIRECT",
+  LeadForm: "LEAD_FORM",
+  PhoneCall: "PHONE_CALL",
+  Profile: "PROFILE",
+  Shop: "SHOP",
+  OnAd: "ON_AD",
+  Other: "OTHER",
+} as const;
+/**
+ * Where people go when they act on the ad
+ */
+export type PropertyAdsReportMetricsGroupDestinationType = OpenEnum<
+  typeof PropertyAdsReportMetricsGroupDestinationType
+>;
+
 export const PropertyAdsReportMetricsGroupEffectiveStatus = {
   Unspecified: "UNSPECIFIED",
   Serving: "SERVING",
@@ -224,6 +248,10 @@ export type PropertyAdsReportMetricsGroupType = OpenEnum<
 >;
 
 export type PropertyAdsReportMetricsGroup = {
+  /**
+   * Person or organization the ads benefit, shown in the EU ad transparency disclosure (Meta dsa_beneficiary)
+   */
+  beneficiaryName?: string | undefined;
   bidAmount?: number | undefined;
   /**
    * YOUTUBE_AND_PARTNERS
@@ -276,11 +304,19 @@ export type PropertyAdsReportMetricsGroup = {
    * Ad server line item type / delivery class (Google Ad Manager lineItemType)
    */
   deliveryType?: PropertyAdsReportMetricsGroupDeliveryType | undefined;
+  /**
+   * Where people go when they act on the ad
+   */
+  destinationType?: PropertyAdsReportMetricsGroupDestinationType | undefined;
   effectiveStatus?: PropertyAdsReportMetricsGroupEffectiveStatus | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   endAt?: Date | undefined;
+  /**
+   * Landing page for the group (Google Ads Performance Max asset group final_urls)
+   */
+  finalUrl?: string | undefined;
   frequencyCap?: PropertyAdsReportMetricsGroupFrequencyCap | undefined;
   hasEuPoliticalAds?: boolean | undefined;
   id?: string | undefined;
@@ -301,6 +337,10 @@ export type PropertyAdsReportMetricsGroup = {
   organizationId?: string | undefined;
   pacing?: PropertyAdsReportMetricsGroupPacing | undefined;
   parentId?: string | undefined;
+  /**
+   * Person or organization paying for the ads, if different from the beneficiary (Meta dsa_payor)
+   */
+  payerName?: string | undefined;
   /**
    * Ad server delivery priority, lower serves first (Google Ad Manager priority, Kevel priority)
    */
@@ -386,6 +426,16 @@ export const PropertyAdsReportMetricsGroupDeliveryType$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const PropertyAdsReportMetricsGroupDestinationType$inboundSchema:
+  z.ZodType<
+    PropertyAdsReportMetricsGroupDestinationType,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(PropertyAdsReportMetricsGroupDestinationType)
+  );
+
+/** @internal */
 export const PropertyAdsReportMetricsGroupEffectiveStatus$inboundSchema:
   z.ZodType<
     PropertyAdsReportMetricsGroupEffectiveStatus,
@@ -430,6 +480,7 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    beneficiary_name: z.string().optional(),
     bid_amount: z.number().optional(),
     bid_strategy: PropertyAdsReportMetricsGroupBidStrategy$inboundSchema
       .optional(),
@@ -460,10 +511,13 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
       .optional(),
     delivery_type: PropertyAdsReportMetricsGroupDeliveryType$inboundSchema
       .optional(),
+    destination_type: PropertyAdsReportMetricsGroupDestinationType$inboundSchema
+      .optional(),
     effective_status: PropertyAdsReportMetricsGroupEffectiveStatus$inboundSchema
       .optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    final_url: z.string().optional(),
     frequency_cap: PropertyAdsReportMetricsGroupFrequencyCap$inboundSchema
       .optional(),
     has_eu_political_ads: z.boolean().optional(),
@@ -477,6 +531,7 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
     organization_id: z.string().optional(),
     pacing: PropertyAdsReportMetricsGroupPacing$inboundSchema.optional(),
     parent_id: z.string().optional(),
+    payer_name: z.string().optional(),
     priority: z.number().optional(),
     promoted: z.array(AdsPromoted$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -490,6 +545,7 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "beneficiary_name": "beneficiaryName",
       "bid_amount": "bidAmount",
       "bid_strategy": "bidStrategy",
       "billing_event": "billingEvent",
@@ -507,8 +563,10 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
       "creative_sizes": "creativeSizes",
       "delivery_goal": "deliveryGoal",
       "delivery_type": "deliveryType",
+      "destination_type": "destinationType",
       "effective_status": "effectiveStatus",
       "end_at": "endAt",
+      "final_url": "finalUrl",
       "frequency_cap": "frequencyCap",
       "has_eu_political_ads": "hasEuPoliticalAds",
       "insertionorder_id": "insertionorderId",
@@ -516,6 +574,7 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
       "optimization_goal": "optimizationGoal",
       "organization_id": "organizationId",
       "parent_id": "parentId",
+      "payer_name": "payerName",
       "start_at": "startAt",
       "updated_at": "updatedAt",
     });

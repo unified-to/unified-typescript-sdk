@@ -231,6 +231,10 @@ export type HrisEmployee = {
    * the hris_job (position) this employee holds; their primary job when they hold more than one
    */
   jobId?: string | undefined;
+  /**
+   * the job level or seniority, as the integration names it (eg. Junior, Senior, L3)
+   */
+  jobLevel?: string | undefined;
   languageLocale?: string | undefined;
   /**
    * The employee's last (family) name
@@ -459,6 +463,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     image_url: z.string().optional(),
     is_i9_verified: z.boolean().optional(),
     job_id: z.string().optional(),
+    job_level: z.string().optional(),
     language_locale: z.string().optional(),
     last_name: z.string().optional(),
     leave_end_at: z.string().datetime({ offset: true }).transform(v =>
@@ -522,6 +527,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
       "image_url": "imageUrl",
       "is_i9_verified": "isI9Verified",
       "job_id": "jobId",
+      "job_level": "jobLevel",
       "language_locale": "languageLocale",
       "last_name": "lastName",
       "leave_end_at": "leaveEndAt",
@@ -571,6 +577,7 @@ export type HrisEmployee$Outbound = {
   image_url?: string | undefined;
   is_i9_verified?: boolean | undefined;
   job_id?: string | undefined;
+  job_level?: string | undefined;
   language_locale?: string | undefined;
   last_name?: string | undefined;
   leave_end_at?: string | undefined;
@@ -636,6 +643,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     imageUrl: z.string().optional(),
     isI9Verified: z.boolean().optional(),
     jobId: z.string().optional(),
+    jobLevel: z.string().optional(),
     languageLocale: z.string().optional(),
     lastName: z.string().optional(),
     leaveEndAt: z.date().transform(v => v.toISOString()).optional(),
@@ -685,6 +693,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
       imageUrl: "image_url",
       isI9Verified: "is_i9_verified",
       jobId: "job_id",
+      jobLevel: "job_level",
       languageLocale: "language_locale",
       lastName: "last_name",
       leaveEndAt: "leave_end_at",

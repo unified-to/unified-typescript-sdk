@@ -33,6 +33,12 @@ export const PatchAdsCampaignQueryParamFields = {
   HasEuPoliticalAds: "has_eu_political_ads",
   Labels: "labels",
   Kpi: "kpi",
+  BidStrategy: "bid_strategy",
+  TrackingUrlTemplate: "tracking_url_template",
+  FinalUrlSuffix: "final_url_suffix",
+  UrlCustomParameters: "url_custom_parameters",
+  Networks: "networks",
+  OptimizationScore: "optimization_score",
   Metadata: "metadata",
   Raw: "raw",
 } as const;

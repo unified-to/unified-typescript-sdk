@@ -25,6 +25,8 @@ import { Assessment } from "./assessment.lazy.js";
 import { Asset } from "./asset.lazy.js";
 import { Ats } from "./ats.lazy.js";
 import { Attendance } from "./attendance.lazy.js";
+import { Audience } from "./audience.lazy.js";
+import { Audiencemember } from "./audiencemember.lazy.js";
 import { Audit } from "./audit.lazy.js";
 import { Auth } from "./auth.lazy.js";
 import { Availability } from "./availability.lazy.js";
@@ -65,6 +67,7 @@ import { Contact } from "./contact.lazy.js";
 import { Content } from "./content.lazy.js";
 import { Conversation } from "./conversation.lazy.js";
 import { Conversion } from "./conversion.lazy.js";
+import { Conversionevent } from "./conversionevent.lazy.js";
 import { Course } from "./course.lazy.js";
 import { Coverage } from "./coverage.lazy.js";
 import { Creative } from "./creative.lazy.js";
@@ -123,6 +126,7 @@ import { Itemvariant } from "./itemvariant.lazy.js";
 import { Job } from "./job.lazy.js";
 import { Journal } from "./journal.lazy.js";
 import { Key } from "./key.lazy.js";
+import { Keyword } from "./keyword.lazy.js";
 import { Kms } from "./kms.lazy.js";
 import { Label } from "./label.lazy.js";
 import { Lead } from "./lead.lazy.js";
@@ -428,9 +432,29 @@ export class UnifiedTo extends ClientSDK {
     return (this._asset ??= new Asset(this._options));
   }
 
+  private _audience?: Audience;
+  get audience(): Audience {
+    return (this._audience ??= new Audience(this._options));
+  }
+
+  private _audiencemember?: Audiencemember;
+  get audiencemember(): Audiencemember {
+    return (this._audiencemember ??= new Audiencemember(this._options));
+  }
+
   private _campaign?: Campaign;
   get campaign(): Campaign {
     return (this._campaign ??= new Campaign(this._options));
+  }
+
+  private _conversion?: Conversion;
+  get conversion(): Conversion {
+    return (this._conversion ??= new Conversion(this._options));
+  }
+
+  private _conversionevent?: Conversionevent;
+  get conversionevent(): Conversionevent {
+    return (this._conversionevent ??= new Conversionevent(this._options));
   }
 
   private _creative?: Creative;
@@ -453,6 +477,11 @@ export class UnifiedTo extends ClientSDK {
     return (this._inventory ??= new Inventory(this._options));
   }
 
+  private _keyword?: Keyword;
+  get keyword(): Keyword {
+    return (this._keyword ??= new Keyword(this._options));
+  }
+
   private _promoted?: Promoted;
   get promoted(): Promoted {
     return (this._promoted ??= new Promoted(this._options));
@@ -471,11 +500,6 @@ export class UnifiedTo extends ClientSDK {
   private _affiliate?: Affiliate;
   get affiliate(): Affiliate {
     return (this._affiliate ??= new Affiliate(this._options));
-  }
-
-  private _conversion?: Conversion;
-  get conversion(): Conversion {
-    return (this._conversion ??= new Conversion(this._options));
   }
 
   private _partner?: Partner;

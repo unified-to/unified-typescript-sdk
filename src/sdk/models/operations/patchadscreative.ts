@@ -41,6 +41,8 @@ export const PatchAdsCreativeQueryParamFields = {
   Labels: "labels",
   Metadata: "metadata",
   Raw: "raw",
+  Headlines: "headlines",
+  Descriptions: "descriptions",
 } as const;
 export type PatchAdsCreativeQueryParamFields = ClosedEnum<
   typeof PatchAdsCreativeQueryParamFields

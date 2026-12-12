@@ -6,49 +6,71 @@
 
 * [createAdsAd](#createadsad) - Create an ad
 * [createAdsAsset](#createadsasset) - Create an asset
+* [createAdsAudience](#createadsaudience) - Create an audience
+* [createAdsAudiencemember](#createadsaudiencemember) - Create an audiencemember
 * [createAdsCampaign](#createadscampaign) - Create a campaign
+* [createAdsConversion](#createadsconversion) - Create a conversion
+* [createAdsConversionevent](#createadsconversionevent) - Create a conversionevent
 * [createAdsCreative](#createadscreative) - Create a creative
 * [createAdsGroup](#createadsgroup) - Create a group
 * [createAdsInsertionorder](#createadsinsertionorder) - Create an insertionorder
+* [createAdsKeyword](#createadskeyword) - Create a keyword
 * [createAdsOrganization](#createadsorganization) - Create an organization
 * [getAdsAd](#getadsad) - Retrieve an ad
 * [getAdsAsset](#getadsasset) - Retrieve an asset
+* [getAdsAudience](#getadsaudience) - Retrieve an audience
 * [getAdsCampaign](#getadscampaign) - Retrieve a campaign
+* [getAdsConversion](#getadsconversion) - Retrieve a conversion
 * [getAdsCreative](#getadscreative) - Retrieve a creative
 * [getAdsGroup](#getadsgroup) - Retrieve a group
 * [getAdsInsertionorder](#getadsinsertionorder) - Retrieve an insertionorder
 * [getAdsInventory](#getadsinventory) - Retrieve an inventory
+* [getAdsKeyword](#getadskeyword) - Retrieve a keyword
 * [getAdsOrganization](#getadsorganization) - Retrieve an organization
 * [getAdsPromoted](#getadspromoted) - Retrieve a promoted
 * [getAdsTarget](#getadstarget) - Retrieve a target
 * [listAdsAds](#listadsads) - List all ads
 * [listAdsAssets](#listadsassets) - List all assets
+* [listAdsAudiences](#listadsaudiences) - List all audiences
 * [listAdsCampaigns](#listadscampaigns) - List all campaigns
+* [listAdsConversions](#listadsconversions) - List all conversions
 * [listAdsCreatives](#listadscreatives) - List all creatives
 * [listAdsGroups](#listadsgroups) - List all groups
 * [listAdsInsertionorders](#listadsinsertionorders) - List all insertionorders
 * [listAdsInventories](#listadsinventories) - List all inventories
+* [listAdsKeywords](#listadskeywords) - List all keywords
 * [listAdsOrganizations](#listadsorganizations) - List all organizations
 * [listAdsPromoteds](#listadspromoteds) - List all promoteds
 * [listAdsReports](#listadsreports) - List all reports
 * [listAdsTargets](#listadstargets) - List all targets
 * [patchAdsAd](#patchadsad) - Update an ad
+* [patchAdsAsset](#patchadsasset) - Update an asset
+* [patchAdsAudience](#patchadsaudience) - Update an audience
 * [patchAdsCampaign](#patchadscampaign) - Update a campaign
+* [patchAdsConversion](#patchadsconversion) - Update a conversion
 * [patchAdsCreative](#patchadscreative) - Update a creative
 * [patchAdsGroup](#patchadsgroup) - Update a group
 * [patchAdsInsertionorder](#patchadsinsertionorder) - Update an insertionorder
+* [patchAdsKeyword](#patchadskeyword) - Update a keyword
 * [patchAdsOrganization](#patchadsorganization) - Update an organization
 * [removeAdsAd](#removeadsad) - Remove an ad
+* [removeAdsAudience](#removeadsaudience) - Remove an audience
 * [removeAdsCampaign](#removeadscampaign) - Remove a campaign
+* [removeAdsConversion](#removeadsconversion) - Remove a conversion
 * [removeAdsCreative](#removeadscreative) - Remove a creative
 * [removeAdsGroup](#removeadsgroup) - Remove a group
 * [removeAdsInsertionorder](#removeadsinsertionorder) - Remove an insertionorder
+* [removeAdsKeyword](#removeadskeyword) - Remove a keyword
 * [removeAdsOrganization](#removeadsorganization) - Remove an organization
 * [updateAdsAd](#updateadsad) - Update an ad
+* [updateAdsAsset](#updateadsasset) - Update an asset
+* [updateAdsAudience](#updateadsaudience) - Update an audience
 * [updateAdsCampaign](#updateadscampaign) - Update a campaign
+* [updateAdsConversion](#updateadsconversion) - Update a conversion
 * [updateAdsCreative](#updateadscreative) - Update a creative
 * [updateAdsGroup](#updateadsgroup) - Update a group
 * [updateAdsInsertionorder](#updateadsinsertionorder) - Update an insertionorder
+* [updateAdsKeyword](#updateadskeyword) - Update a keyword
 * [updateAdsOrganization](#updateadsorganization) - Update an organization
 
 ## createAdsAd
@@ -76,12 +98,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "10bf9541-6a45-44d8-b1e5-191f98a03976",
+      id: "34d1599c-bdef-4537-b224-813ad3378e72",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.671Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.744Z"),
     },
     connectionId: "<id>",
   });
@@ -117,12 +140,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "10bf9541-6a45-44d8-b1e5-191f98a03976",
+      id: "34d1599c-bdef-4537-b224-813ad3378e72",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.671Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.744Z"),
     },
     connectionId: "<id>",
   });
@@ -176,15 +200,18 @@ async function run() {
   const result = await unifiedTo.ads.createAdsAsset({
     adsAsset: {
       createdAt: new Date("2020-03-27T20:14:38.603Z"),
-      height: 400,
-      id: "dcc0dc14-824c-44f5-ad71-c25e5e5a9d71",
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "30115d77-04de-4250-9951-9676317c1a19",
+      isOrganizationLevel: false,
       metadata: [],
-      mimeType: "IMAGE_PNG",
       name: "Gibson and Sons",
-      type: "IMAGE",
-      updatedAt: new Date("2022-04-09T15:32:31.355Z"),
-      url: "https://soulful-mom.net",
-      width: 600,
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
     },
     connectionId: "<id>",
   });
@@ -215,15 +242,18 @@ async function run() {
   const res = await adsCreateAdsAsset(unifiedTo, {
     adsAsset: {
       createdAt: new Date("2020-03-27T20:14:38.603Z"),
-      height: 400,
-      id: "dcc0dc14-824c-44f5-ad71-c25e5e5a9d71",
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "30115d77-04de-4250-9951-9676317c1a19",
+      isOrganizationLevel: false,
       metadata: [],
-      mimeType: "IMAGE_PNG",
       name: "Gibson and Sons",
-      type: "IMAGE",
-      updatedAt: new Date("2022-04-09T15:32:31.355Z"),
-      url: "https://soulful-mom.net",
-      width: 600,
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
     },
     connectionId: "<id>",
   });
@@ -257,6 +287,222 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## createAdsAudience
+
+Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createAdsAudience" method="post" path="/ads/{connection_id}/audience" example="ads_audience" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.createAdsAudience({
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "bf50701f-7844-44bd-9cd8-5e6ed8725517",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.516Z"),
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsCreateAdsAudience } from "@unified-api/typescript-sdk/funcs/adsCreateAdsAudience.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsCreateAdsAudience(unifiedTo, {
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "bf50701f-7844-44bd-9cd8-5e6ed8725517",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.516Z"),
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsCreateAdsAudience failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreateAdsAudienceRequest](../../sdk/models/operations/createadsaudiencerequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudience](../../sdk/models/shared/adsaudience.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## createAdsAudiencemember
+
+Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createAdsAudiencemember" method="post" path="/ads/{connection_id}/audiencemember" example="ads_audiencemember" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.createAdsAudiencemember({
+    adsAudiencemember: {
+      action: "ADD",
+      adPersonalizationConsent: "GRANTED",
+      adUserDataConsent: "GRANTED",
+      companyName: "Crist, Moen and Shanahan",
+      country: "US",
+      createdAt: new Date("2021-05-06T13:32:24.653Z"),
+      emails: [
+        "Dolly.Johnson30@gmail.com",
+      ],
+      firstName: "Amber",
+      id: "c3707ad2-093d-42c4-8128-74269d38841e",
+      jobTitle: "Chief Assurance Administrator",
+      lastName: "O'Reilly",
+      metadata: [],
+      postalCode: "92677",
+      updatedAt: new Date("2025-09-06T05:24:24.416Z"),
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsCreateAdsAudiencemember } from "@unified-api/typescript-sdk/funcs/adsCreateAdsAudiencemember.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsCreateAdsAudiencemember(unifiedTo, {
+    adsAudiencemember: {
+      action: "ADD",
+      adPersonalizationConsent: "GRANTED",
+      adUserDataConsent: "GRANTED",
+      companyName: "Crist, Moen and Shanahan",
+      country: "US",
+      createdAt: new Date("2021-05-06T13:32:24.653Z"),
+      emails: [
+        "Dolly.Johnson30@gmail.com",
+      ],
+      firstName: "Amber",
+      id: "c3707ad2-093d-42c4-8128-74269d38841e",
+      jobTitle: "Chief Assurance Administrator",
+      lastName: "O'Reilly",
+      metadata: [],
+      postalCode: "92677",
+      updatedAt: new Date("2025-09-06T05:24:24.416Z"),
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsCreateAdsAudiencemember failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreateAdsAudiencememberRequest](../../sdk/models/operations/createadsaudiencememberrequest.md)                                                                     | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudiencemember](../../sdk/models/shared/adsaudiencemember.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## createAdsCampaign
 
 Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
@@ -282,18 +528,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.820Z"),
-      id: "1ba99bfa-4f79-4893-a718-41b5e8b06f8b",
+      endAt: new Date("2025-07-06T14:46:25.723Z"),
+      id: "8c09213e-1575-4343-88bd-86d2442d4767",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.681Z"),
+      startAt: new Date("2022-07-23T10:02:53.138Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:09.947Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.375Z"),
     },
     connectionId: "<id>",
   });
@@ -329,18 +575,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.820Z"),
-      id: "1ba99bfa-4f79-4893-a718-41b5e8b06f8b",
+      endAt: new Date("2025-07-06T14:46:25.723Z"),
+      id: "8c09213e-1575-4343-88bd-86d2442d4767",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.681Z"),
+      startAt: new Date("2022-07-23T10:02:53.138Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:09.947Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.375Z"),
     },
     connectionId: "<id>",
   });
@@ -374,6 +620,260 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## createAdsConversion
+
+Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createAdsConversion" method="post" path="/ads/{connection_id}/conversion" example="ads_conversion" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.createAdsConversion({
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "28366d30-bb36-4633-992d-a3cd2f813c43",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.093Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsCreateAdsConversion } from "@unified-api/typescript-sdk/funcs/adsCreateAdsConversion.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsCreateAdsConversion(unifiedTo, {
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "28366d30-bb36-4633-992d-a3cd2f813c43",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.093Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsCreateAdsConversion failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreateAdsConversionRequest](../../sdk/models/operations/createadsconversionrequest.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversion](../../sdk/models/shared/adsconversion.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## createAdsConversionevent
+
+Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createAdsConversionevent" method="post" path="/ads/{connection_id}/conversionevent" example="ads_conversionevent" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.createAdsConversionevent({
+    adsConversionevent: {
+      adUserDataConsent: "GRANTED",
+      category: "PURCHASE",
+      clickIdentifier: "zP0SnlEAm31SxzqDwKN64seOZNbVauqmHxJ92aed",
+      clickIdentifierType: "GCLID",
+      createdAt: new Date("2022-10-25T23:05:38.574Z"),
+      currency: "USD",
+      emails: [
+        "Giuseppe71@gmail.com",
+      ],
+      eventIdentifier: "43af85e4-db0e-4351-968f-8df92f480f7e",
+      id: "6521cea2-eb41-4bef-8379-da9c8cad406a",
+      items: [
+        {
+          identifier: "uVc1e9Ay",
+          priceAmount: 59.20555452397093,
+          quantity: 1,
+        },
+      ],
+      metadata: [],
+      occurredAt: new Date("2022-10-25T23:05:38.574Z"),
+      orderIdentifier: "mkjGTPiZL0HX",
+      source: "WEBSITE",
+      sourceUrl: "https://circular-mixture.name/",
+      type: "CONVERSION",
+      updatedAt: new Date("2024-10-13T06:17:39.087Z"),
+      userAgent: "Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)",
+      valueAmount: 23.588218060322106,
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsCreateAdsConversionevent } from "@unified-api/typescript-sdk/funcs/adsCreateAdsConversionevent.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsCreateAdsConversionevent(unifiedTo, {
+    adsConversionevent: {
+      adUserDataConsent: "GRANTED",
+      category: "PURCHASE",
+      clickIdentifier: "zP0SnlEAm31SxzqDwKN64seOZNbVauqmHxJ92aed",
+      clickIdentifierType: "GCLID",
+      createdAt: new Date("2022-10-25T23:05:38.574Z"),
+      currency: "USD",
+      emails: [
+        "Giuseppe71@gmail.com",
+      ],
+      eventIdentifier: "43af85e4-db0e-4351-968f-8df92f480f7e",
+      id: "6521cea2-eb41-4bef-8379-da9c8cad406a",
+      items: [
+        {
+          identifier: "uVc1e9Ay",
+          priceAmount: 59.20555452397093,
+          quantity: 1,
+        },
+      ],
+      metadata: [],
+      occurredAt: new Date("2022-10-25T23:05:38.574Z"),
+      orderIdentifier: "mkjGTPiZL0HX",
+      source: "WEBSITE",
+      sourceUrl: "https://circular-mixture.name/",
+      type: "CONVERSION",
+      updatedAt: new Date("2024-10-13T06:17:39.087Z"),
+      userAgent: "Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)",
+      valueAmount: 23.588218060322106,
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsCreateAdsConversionevent failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreateAdsConversioneventRequest](../../sdk/models/operations/createadsconversioneventrequest.md)                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversionevent](../../sdk/models/shared/adsconversionevent.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## createAdsCreative
 
 Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
@@ -394,7 +894,7 @@ async function run() {
   const result = await unifiedTo.ads.createAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "20088ea1-bcc1-4f0b-8f25-c95026ba1f5c",
+      id: "956f89f5-3e10-4ae6-a31d-4559b44330e2",
       labels: [
         "ventosus",
         "in",
@@ -403,7 +903,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.793Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.563Z"),
     },
     connectionId: "<id>",
   });
@@ -434,7 +934,7 @@ async function run() {
   const res = await adsCreateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "20088ea1-bcc1-4f0b-8f25-c95026ba1f5c",
+      id: "956f89f5-3e10-4ae6-a31d-4559b44330e2",
       labels: [
         "ventosus",
         "in",
@@ -443,7 +943,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.793Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.563Z"),
     },
     connectionId: "<id>",
   });
@@ -496,21 +996,23 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.ads.createAdsGroup({
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.729Z"),
-      id: "11926036-d617-4090-9a24-24e7e1190a55",
+      endAt: new Date("2026-08-13T16:20:15.904Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "6f477cd6-2500-4658-a446-fa0c1981f0d6",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.888Z"),
+      startAt: new Date("2026-02-24T13:51:39.561Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.327Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.286Z"),
     },
     connectionId: "<id>",
   });
@@ -540,21 +1042,23 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await adsCreateAdsGroup(unifiedTo, {
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.729Z"),
-      id: "11926036-d617-4090-9a24-24e7e1190a55",
+      endAt: new Date("2026-08-13T16:20:15.904Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "6f477cd6-2500-4658-a446-fa0c1981f0d6",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.888Z"),
+      startAt: new Date("2026-02-24T13:51:39.561Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.327Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.286Z"),
     },
     connectionId: "<id>",
   });
@@ -608,11 +1112,11 @@ async function run() {
   const result = await unifiedTo.ads.createAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "dca67ad5-16d3-40e8-ad76-d40844da4c12",
+      id: "333e2a07-4164-4f49-a8c9-261ebd7caf70",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
   });
@@ -643,11 +1147,11 @@ async function run() {
   const res = await adsCreateAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "dca67ad5-16d3-40e8-ad76-d40844da4c12",
+      id: "333e2a07-4164-4f49-a8c9-261ebd7caf70",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
   });
@@ -681,6 +1185,111 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## createAdsKeyword
+
+Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="createAdsKeyword" method="post" path="/ads/{connection_id}/keyword" example="ads_keyword" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.createAdsKeyword({
+    adsKeyword: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "39d6713c-fc0a-4e0a-9b5a-521e6977326c",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.144Z"),
+    },
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsCreateAdsKeyword } from "@unified-api/typescript-sdk/funcs/adsCreateAdsKeyword.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsCreateAdsKeyword(unifiedTo, {
+    adsKeyword: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "39d6713c-fc0a-4e0a-9b5a-521e6977326c",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.144Z"),
+    },
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsCreateAdsKeyword failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.CreateAdsKeywordRequest](../../sdk/models/operations/createadskeywordrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsKeyword](../../sdk/models/shared/adskeyword.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## createAdsOrganization
 
 Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Returns the created AdsOrganization.
@@ -703,13 +1312,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "f888e511-4dc4-4369-b150-7dbab96e7655",
+      id: "87ee0b82-dd09-4d67-8047-396305d56a80",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.187Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.868Z"),
     },
     connectionId: "<id>",
   });
@@ -742,13 +1351,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "f888e511-4dc4-4369-b150-7dbab96e7655",
+      id: "87ee0b82-dd09-4d67-8047-396305d56a80",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.187Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.868Z"),
     },
     connectionId: "<id>",
   });
@@ -940,6 +1549,85 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## getAdsAudience
+
+Retrieves a single AdsAudience by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getAdsAudience" method="get" path="/ads/{connection_id}/audience/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.getAdsAudience({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsGetAdsAudience } from "@unified-api/typescript-sdk/funcs/adsGetAdsAudience.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsGetAdsAudience(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsGetAdsAudience failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetAdsAudienceRequest](../../sdk/models/operations/getadsaudiencerequest.md)                                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudience](../../sdk/models/shared/adsaudience.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## getAdsCampaign
 
 Retrieves a single AdsCampaign by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
@@ -1012,6 +1700,85 @@ run();
 ### Response
 
 **Promise\<[shared.AdsCampaign](../../sdk/models/shared/adscampaign.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getAdsConversion
+
+Retrieves a single AdsConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getAdsConversion" method="get" path="/ads/{connection_id}/conversion/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.getAdsConversion({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsGetAdsConversion } from "@unified-api/typescript-sdk/funcs/adsGetAdsConversion.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsGetAdsConversion(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsGetAdsConversion failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetAdsConversionRequest](../../sdk/models/operations/getadsconversionrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversion](../../sdk/models/shared/adsconversion.md)\>**
 
 ### Errors
 
@@ -1328,6 +2095,85 @@ run();
 ### Response
 
 **Promise\<[shared.AdsInventory](../../sdk/models/shared/adsinventory.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getAdsKeyword
+
+Retrieves a single AdsKeyword by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getAdsKeyword" method="get" path="/ads/{connection_id}/keyword/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.getAdsKeyword({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsGetAdsKeyword } from "@unified-api/typescript-sdk/funcs/adsGetAdsKeyword.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsGetAdsKeyword(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsGetAdsKeyword failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetAdsKeywordRequest](../../sdk/models/operations/getadskeywordrequest.md)                                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsKeyword](../../sdk/models/shared/adskeyword.md)\>**
 
 ### Errors
 
@@ -1726,6 +2572,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listAdsAudiences
+
+Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listAdsAudiences" method="get" path="/ads/{connection_id}/audience" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.listAdsAudiences({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsListAdsAudiences } from "@unified-api/typescript-sdk/funcs/adsListAdsAudiences.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsListAdsAudiences(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsListAdsAudiences failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListAdsAudiencesRequest](../../sdk/models/operations/listadsaudiencesrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudience[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listAdsCampaigns
 
 Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -1796,6 +2719,83 @@ run();
 ### Response
 
 **Promise\<[shared.AdsCampaign[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## listAdsConversions
+
+Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listAdsConversions" method="get" path="/ads/{connection_id}/conversion" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.listAdsConversions({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsListAdsConversions } from "@unified-api/typescript-sdk/funcs/adsListAdsConversions.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsListAdsConversions(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsListAdsConversions failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListAdsConversionsRequest](../../sdk/models/operations/listadsconversionsrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversion[]](../../models/.md)\>**
 
 ### Errors
 
@@ -2104,6 +3104,83 @@ run();
 ### Response
 
 **Promise\<[shared.AdsInventory[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## listAdsKeywords
+
+Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listAdsKeywords" method="get" path="/ads/{connection_id}/keyword" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.listAdsKeywords({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsListAdsKeywords } from "@unified-api/typescript-sdk/funcs/adsListAdsKeywords.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsListAdsKeywords(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsListAdsKeywords failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListAdsKeywordsRequest](../../sdk/models/operations/listadskeywordsrequest.md)                                                                                     | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsKeyword[]](../../models/.md)\>**
 
 ### Errors
 
@@ -2444,12 +3521,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "e7a0bba2-4bae-4481-971a-974eb0d87893",
+      id: "ff224003-6ec8-40ce-82d5-a9f21fb3f77f",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.677Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.749Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2486,12 +3564,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "e7a0bba2-4bae-4481-971a-974eb0d87893",
+      id: "ff224003-6ec8-40ce-82d5-a9f21fb3f77f",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.677Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.749Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2526,6 +3605,220 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## patchAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patchAdsAsset" method="patch" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.patchAdsAsset({
+    adsAsset: {
+      createdAt: new Date("2020-03-27T20:14:38.603Z"),
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "ae1c636f-cb30-4a37-9446-dd3f641b9048",
+      isOrganizationLevel: false,
+      metadata: [],
+      name: "Gibson and Sons",
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsPatchAdsAsset } from "@unified-api/typescript-sdk/funcs/adsPatchAdsAsset.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsPatchAdsAsset(unifiedTo, {
+    adsAsset: {
+      createdAt: new Date("2020-03-27T20:14:38.603Z"),
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "ae1c636f-cb30-4a37-9446-dd3f641b9048",
+      isOrganizationLevel: false,
+      metadata: [],
+      name: "Gibson and Sons",
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsPatchAdsAsset failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchAdsAssetRequest](../../sdk/models/operations/patchadsassetrequest.md)                                                                                         | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAsset](../../sdk/models/shared/adsasset.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## patchAdsAudience
+
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patchAdsAudience" method="patch" path="/ads/{connection_id}/audience/{id}" example="ads_audience" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.patchAdsAudience({
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "25f085c7-182b-478c-93a1-1a8c2fa28bf7",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.528Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsPatchAdsAudience } from "@unified-api/typescript-sdk/funcs/adsPatchAdsAudience.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsPatchAdsAudience(unifiedTo, {
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "25f085c7-182b-478c-93a1-1a8c2fa28bf7",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.528Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsPatchAdsAudience failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchAdsAudienceRequest](../../sdk/models/operations/patchadsaudiencerequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudience](../../sdk/models/shared/adsaudience.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## patchAdsCampaign
 
 Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
@@ -2551,18 +3844,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.867Z"),
-      id: "2072940f-569c-4c77-9081-7b635a10aa3a",
+      endAt: new Date("2025-07-06T14:46:25.758Z"),
+      id: "c4eb01c1-af3d-44fe-8458-2c5b1a0896d7",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.683Z"),
+      startAt: new Date("2022-07-23T10:02:53.140Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:10.004Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.417Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2599,18 +3892,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.867Z"),
-      id: "2072940f-569c-4c77-9081-7b635a10aa3a",
+      endAt: new Date("2025-07-06T14:46:25.758Z"),
+      id: "c4eb01c1-af3d-44fe-8458-2c5b1a0896d7",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.683Z"),
+      startAt: new Date("2022-07-23T10:02:53.140Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:10.004Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.417Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2645,6 +3938,127 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## patchAdsConversion
+
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patchAdsConversion" method="patch" path="/ads/{connection_id}/conversion/{id}" example="ads_conversion" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.patchAdsConversion({
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "70f12c11-208d-4b43-92d0-9ce8ccb0996e",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.098Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsPatchAdsConversion } from "@unified-api/typescript-sdk/funcs/adsPatchAdsConversion.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsPatchAdsConversion(unifiedTo, {
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "70f12c11-208d-4b43-92d0-9ce8ccb0996e",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.098Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsPatchAdsConversion failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchAdsConversionRequest](../../sdk/models/operations/patchadsconversionrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversion](../../sdk/models/shared/adsconversion.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## patchAdsCreative
 
 Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
@@ -2665,7 +4079,7 @@ async function run() {
   const result = await unifiedTo.ads.patchAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "16e6424f-8d6f-4b7b-8b01-95c6a64083b0",
+      id: "6f687f12-34c1-4a75-94cb-c873efcd3f93",
       labels: [
         "ventosus",
         "in",
@@ -2674,7 +4088,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.796Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.566Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2706,7 +4120,7 @@ async function run() {
   const res = await adsPatchAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "16e6424f-8d6f-4b7b-8b01-95c6a64083b0",
+      id: "6f687f12-34c1-4a75-94cb-c873efcd3f93",
       labels: [
         "ventosus",
         "in",
@@ -2715,7 +4129,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.796Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.566Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2769,21 +4183,23 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.ads.patchAdsGroup({
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.808Z"),
-      id: "fbbd12f0-75a8-4196-a960-e3b6178ceaff",
+      endAt: new Date("2026-08-13T16:20:15.958Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "999559e1-9b83-487d-9b6a-82acfddf50a5",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.963Z"),
+      startAt: new Date("2026-02-24T13:51:39.612Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.354Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.305Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2814,21 +4230,23 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await adsPatchAdsGroup(unifiedTo, {
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.808Z"),
-      id: "fbbd12f0-75a8-4196-a960-e3b6178ceaff",
+      endAt: new Date("2026-08-13T16:20:15.958Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "999559e1-9b83-487d-9b6a-82acfddf50a5",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.963Z"),
+      startAt: new Date("2026-02-24T13:51:39.612Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.354Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.305Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2883,11 +4301,11 @@ async function run() {
   const result = await unifiedTo.ads.patchAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "72fc9b38-2522-4089-a763-5a979deee27a",
+      id: "af08f3b5-0514-43e2-9a50-6b97bcbc1c92",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2919,11 +4337,11 @@ async function run() {
   const res = await adsPatchAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "72fc9b38-2522-4089-a763-5a979deee27a",
+      id: "af08f3b5-0514-43e2-9a50-6b97bcbc1c92",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2958,6 +4376,113 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## patchAdsKeyword
+
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patchAdsKeyword" method="patch" path="/ads/{connection_id}/keyword/{id}" example="ads_keyword" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.patchAdsKeyword({
+    adsKeywordPatch: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "2854cd07-be1b-4f94-8b83-bdd4d5dcebc6",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.146Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsPatchAdsKeyword } from "@unified-api/typescript-sdk/funcs/adsPatchAdsKeyword.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsPatchAdsKeyword(unifiedTo, {
+    adsKeywordPatch: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "2854cd07-be1b-4f94-8b83-bdd4d5dcebc6",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.146Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsPatchAdsKeyword failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchAdsKeywordRequest](../../sdk/models/operations/patchadskeywordrequest.md)                                                                                     | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsKeyword](../../sdk/models/shared/adskeyword.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## patchAdsOrganization
 
 Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
@@ -2980,13 +4505,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "40b4dffa-453c-4b44-bc22-bca6ab90b76d",
+      id: "9114ee76-9d92-4f27-bb53-ee36c821f8fd",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.193Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.870Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3020,13 +4545,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "40b4dffa-453c-4b44-bc22-bca6ab90b76d",
+      id: "9114ee76-9d92-4f27-bb53-ee36c821f8fd",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.193Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.870Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3140,6 +4665,85 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## removeAdsAudience
+
+Deletes the AdsAudience identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="removeAdsAudience" method="delete" path="/ads/{connection_id}/audience/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.removeAdsAudience({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsRemoveAdsAudience } from "@unified-api/typescript-sdk/funcs/adsRemoveAdsAudience.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsRemoveAdsAudience(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsRemoveAdsAudience failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.RemoveAdsAudienceRequest](../../sdk/models/operations/removeadsaudiencerequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.RemoveAdsAudienceResponse](../../sdk/models/operations/removeadsaudienceresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## removeAdsCampaign
 
 Deletes the AdsCampaign identified by `id`.
@@ -3212,6 +4816,85 @@ run();
 ### Response
 
 **Promise\<[operations.RemoveAdsCampaignResponse](../../sdk/models/operations/removeadscampaignresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## removeAdsConversion
+
+Deletes the AdsConversion identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="removeAdsConversion" method="delete" path="/ads/{connection_id}/conversion/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.removeAdsConversion({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsRemoveAdsConversion } from "@unified-api/typescript-sdk/funcs/adsRemoveAdsConversion.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsRemoveAdsConversion(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsRemoveAdsConversion failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.RemoveAdsConversionRequest](../../sdk/models/operations/removeadsconversionrequest.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.RemoveAdsConversionResponse](../../sdk/models/operations/removeadsconversionresponse.md)\>**
 
 ### Errors
 
@@ -3456,6 +5139,85 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## removeAdsKeyword
+
+Deletes the AdsKeyword identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="removeAdsKeyword" method="delete" path="/ads/{connection_id}/keyword/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.removeAdsKeyword({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsRemoveAdsKeyword } from "@unified-api/typescript-sdk/funcs/adsRemoveAdsKeyword.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsRemoveAdsKeyword(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsRemoveAdsKeyword failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.RemoveAdsKeywordRequest](../../sdk/models/operations/removeadskeywordrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.RemoveAdsKeywordResponse](../../sdk/models/operations/removeadskeywordresponse.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## removeAdsOrganization
 
 Deletes the AdsOrganization identified by `id`.
@@ -3560,12 +5322,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "e7a0bba2-4bae-4481-971a-974eb0d87893",
+      id: "ff224003-6ec8-40ce-82d5-a9f21fb3f77f",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.677Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.749Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3602,12 +5365,13 @@ async function run() {
       createdAt: new Date("2022-11-08T03:38:20.978Z"),
       creativeAssetUrl: "https://picsum.photos/seed/RjqoANMizQ/2569/2440",
       description: "Adulescens cursim clam vorago fugiat amitto tardus bibo.",
+      effectiveStatus: "REMOVED",
       finalUrl: "https://tight-horde.biz",
-      id: "e7a0bba2-4bae-4481-971a-974eb0d87893",
+      id: "ff224003-6ec8-40ce-82d5-a9f21fb3f77f",
       metadata: [],
       name: "Rau, Runolfsson and Leannon",
       status: "ARCHIVED",
-      updatedAt: new Date("2024-07-09T08:22:07.677Z"),
+      updatedAt: new Date("2024-07-09T18:15:38.749Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3642,6 +5406,220 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## updateAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="updateAdsAsset" method="put" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.updateAdsAsset({
+    adsAsset: {
+      createdAt: new Date("2020-03-27T20:14:38.603Z"),
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "ae1c636f-cb30-4a37-9446-dd3f641b9048",
+      isOrganizationLevel: false,
+      metadata: [],
+      name: "Gibson and Sons",
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsUpdateAdsAsset } from "@unified-api/typescript-sdk/funcs/adsUpdateAdsAsset.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsUpdateAdsAsset(unifiedTo, {
+    adsAsset: {
+      createdAt: new Date("2020-03-27T20:14:38.603Z"),
+      descriptions: [
+        "incidunt terga nobis",
+        "talus coma alienus",
+      ],
+      finalUrl: "https://distant-rosemary.org/",
+      id: "ae1c636f-cb30-4a37-9446-dd3f641b9048",
+      isOrganizationLevel: false,
+      metadata: [],
+      name: "Gibson and Sons",
+      text: "Shop now",
+      type: "SITELINK",
+      updatedAt: new Date("2020-07-11T05:48:59.315Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsUpdateAdsAsset failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UpdateAdsAssetRequest](../../sdk/models/operations/updateadsassetrequest.md)                                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAsset](../../sdk/models/shared/adsasset.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## updateAdsAudience
+
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="updateAdsAudience" method="put" path="/ads/{connection_id}/audience/{id}" example="ads_audience" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.updateAdsAudience({
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "25f085c7-182b-478c-93a1-1a8c2fa28bf7",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.528Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsUpdateAdsAudience } from "@unified-api/typescript-sdk/funcs/adsUpdateAdsAudience.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsUpdateAdsAudience(unifiedTo, {
+    adsAudience: {
+      createdAt: new Date("2023-11-10T10:18:59.315Z"),
+      id: "25f085c7-182b-478c-93a1-1a8c2fa28bf7",
+      isReadOnly: false,
+      matchRatePercent: 32,
+      membershipDurationDays: 30,
+      metadata: [],
+      name: "Customers",
+      size: 352652,
+      status: "ACTIVE",
+      type: "LOOKALIKE",
+      updatedAt: new Date("2024-09-18T22:45:56.528Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsUpdateAdsAudience failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UpdateAdsAudienceRequest](../../sdk/models/operations/updateadsaudiencerequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsAudience](../../sdk/models/shared/adsaudience.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## updateAdsCampaign
 
 Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
@@ -3667,18 +5645,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.867Z"),
-      id: "2072940f-569c-4c77-9081-7b635a10aa3a",
+      endAt: new Date("2025-07-06T14:46:25.758Z"),
+      id: "c4eb01c1-af3d-44fe-8458-2c5b1a0896d7",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.683Z"),
+      startAt: new Date("2022-07-23T10:02:53.140Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:10.004Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.417Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3715,18 +5693,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-05T22:08:21.867Z"),
-      id: "2072940f-569c-4c77-9081-7b635a10aa3a",
+      endAt: new Date("2025-07-06T14:46:25.758Z"),
+      id: "c4eb01c1-af3d-44fe-8458-2c5b1a0896d7",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T09:07:47.683Z"),
+      startAt: new Date("2022-07-23T10:02:53.140Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-12T07:24:10.004Z"),
+      updatedAt: new Date("2026-02-13T03:15:47.417Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3761,6 +5739,127 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## updateAdsConversion
+
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="updateAdsConversion" method="put" path="/ads/{connection_id}/conversion/{id}" example="ads_conversion" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.updateAdsConversion({
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "70f12c11-208d-4b43-92d0-9ce8ccb0996e",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.098Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsUpdateAdsConversion } from "@unified-api/typescript-sdk/funcs/adsUpdateAdsConversion.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsUpdateAdsConversion(unifiedTo, {
+    adsConversion: {
+      category: "DOWNLOAD",
+      countType: "ONE",
+      createdAt: new Date("2023-01-11T01:33:27.791Z"),
+      currency: "USD",
+      defaultValueAmount: 61.52031909348443,
+      id: "70f12c11-208d-4b43-92d0-9ce8ccb0996e",
+      metadata: [],
+      name: "Phone call",
+      postClickWindowDays: 30,
+      postViewWindowDays: 1,
+      status: "ACTIVE",
+      type: "OTHER",
+      updatedAt: new Date("2026-10-18T01:09:56.098Z"),
+      urlRules: [
+        {
+          matchType: "CONTAINS",
+          value: "thank-you",
+        },
+      ],
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsUpdateAdsConversion failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UpdateAdsConversionRequest](../../sdk/models/operations/updateadsconversionrequest.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsConversion](../../sdk/models/shared/adsconversion.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## updateAdsCreative
 
 Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
@@ -3781,7 +5880,7 @@ async function run() {
   const result = await unifiedTo.ads.updateAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "16e6424f-8d6f-4b7b-8b01-95c6a64083b0",
+      id: "6f687f12-34c1-4a75-94cb-c873efcd3f93",
       labels: [
         "ventosus",
         "in",
@@ -3790,7 +5889,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.796Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.566Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3822,7 +5921,7 @@ async function run() {
   const res = await adsUpdateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "16e6424f-8d6f-4b7b-8b01-95c6a64083b0",
+      id: "6f687f12-34c1-4a75-94cb-c873efcd3f93",
       labels: [
         "ventosus",
         "in",
@@ -3831,7 +5930,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T03:16:18.796Z"),
+      updatedAt: new Date("2021-07-08T08:12:37.566Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3885,21 +5984,23 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.ads.updateAdsGroup({
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.808Z"),
-      id: "fbbd12f0-75a8-4196-a960-e3b6178ceaff",
+      endAt: new Date("2026-08-13T16:20:15.958Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "999559e1-9b83-487d-9b6a-82acfddf50a5",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.963Z"),
+      startAt: new Date("2026-02-24T13:51:39.612Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.354Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.305Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3930,21 +6031,23 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await adsUpdateAdsGroup(unifiedTo, {
     adsGroup: {
+      beneficiaryName: "Wiza, Pollich-Wiegand and Frami",
       bidAmount: 26.16030164062977,
       budgetAmount: 5099.175239447504,
       budgetPeriod: "MONTHLY",
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-12T17:10:41.808Z"),
-      id: "fbbd12f0-75a8-4196-a960-e3b6178ceaff",
+      endAt: new Date("2026-08-13T16:20:15.958Z"),
+      finalUrl: "https://extra-large-fort.info",
+      id: "999559e1-9b83-487d-9b6a-82acfddf50a5",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-02-23T16:15:06.963Z"),
+      startAt: new Date("2026-02-24T13:51:39.612Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-01-30T15:00:07.354Z"),
+      updatedAt: new Date("2022-01-30T23:04:13.305Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3999,11 +6102,11 @@ async function run() {
   const result = await unifiedTo.ads.updateAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "72fc9b38-2522-4089-a763-5a979deee27a",
+      id: "af08f3b5-0514-43e2-9a50-6b97bcbc1c92",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4035,11 +6138,11 @@ async function run() {
   const res = await adsUpdateAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "72fc9b38-2522-4089-a763-5a979deee27a",
+      id: "af08f3b5-0514-43e2-9a50-6b97bcbc1c92",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T07:00:49.342Z"),
+      updatedAt: new Date("2021-04-29T07:14:10.677Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4074,6 +6177,113 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## updateAdsKeyword
+
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="updateAdsKeyword" method="put" path="/ads/{connection_id}/keyword/{id}" example="ads_keyword" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.ads.updateAdsKeyword({
+    adsKeyword: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "c5bfb720-d48b-4a69-b3ba-1b83cd2821be",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.145Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { adsUpdateAdsKeyword } from "@unified-api/typescript-sdk/funcs/adsUpdateAdsKeyword.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await adsUpdateAdsKeyword(unifiedTo, {
+    adsKeyword: {
+      approvalStatus: "APPROVED_LIMITED",
+      bidAmount: 1.4326869390904902,
+      createdAt: new Date("2019-02-09T06:31:13.682Z"),
+      finalUrl: "https://focused-utilization.info/",
+      id: "c5bfb720-d48b-4a69-b3ba-1b83cd2821be",
+      isNegative: false,
+      matchType: "PHRASE",
+      metadata: [],
+      qualityScore: 10,
+      status: "PAUSED",
+      text: "trail running shoes",
+      updatedAt: new Date("2020-12-15T11:16:08.145Z"),
+    },
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("adsUpdateAdsKeyword failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UpdateAdsKeywordRequest](../../sdk/models/operations/updateadskeywordrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.AdsKeyword](../../sdk/models/shared/adskeyword.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## updateAdsOrganization
 
 Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
@@ -4096,13 +6306,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "40b4dffa-453c-4b44-bc22-bca6ab90b76d",
+      id: "9114ee76-9d92-4f27-bb53-ee36c821f8fd",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.193Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.870Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4136,13 +6346,13 @@ async function run() {
       accountNumber: "TgWQyrQXzW",
       createdAt: new Date("2020-07-23T21:47:11.440Z"),
       currency: "USD",
-      id: "40b4dffa-453c-4b44-bc22-bca6ab90b76d",
+      id: "9114ee76-9d92-4f27-bb53-ee36c821f8fd",
       managers: [],
       metadata: [],
       name: "Ullrich, Collier and Metz",
       status: "PROCESSING",
       timezone: "Pacific/Kanton",
-      updatedAt: new Date("2026-05-14T11:32:08.193Z"),
+      updatedAt: new Date("2026-05-15T09:36:04.870Z"),
     },
     connectionId: "<id>",
     id: "<id>",

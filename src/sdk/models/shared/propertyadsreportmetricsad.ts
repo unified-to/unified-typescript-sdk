@@ -9,8 +9,26 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { AdsAdText, AdsAdText$inboundSchema } from "./adsadtext.js";
 import { AdsMetadata, AdsMetadata$inboundSchema } from "./adsmetadata.js";
 import { AdsPromoted, AdsPromoted$inboundSchema } from "./adspromoted.js";
+
+/**
+ * read-only
+ */
+export const PropertyAdsReportMetricsAdAdStrength = {
+  Excellent: "EXCELLENT",
+  Good: "GOOD",
+  Average: "AVERAGE",
+  Poor: "POOR",
+  Pending: "PENDING",
+} as const;
+/**
+ * read-only
+ */
+export type PropertyAdsReportMetricsAdAdStrength = OpenEnum<
+  typeof PropertyAdsReportMetricsAdAdStrength
+>;
 
 export const PropertyAdsReportMetricsAdAdType = {
   Text: "TEXT",
@@ -35,6 +53,45 @@ export type PropertyAdsReportMetricsAdAdType = OpenEnum<
   typeof PropertyAdsReportMetricsAdAdType
 >;
 
+/**
+ * read-only; provider policy review outcome
+ */
+export const PropertyAdsReportMetricsAdApprovalStatus = {
+  Approved: "APPROVED",
+  ApprovedLimited: "APPROVED_LIMITED",
+  Disapproved: "DISAPPROVED",
+  UnderReview: "UNDER_REVIEW",
+} as const;
+/**
+ * read-only; provider policy review outcome
+ */
+export type PropertyAdsReportMetricsAdApprovalStatus = OpenEnum<
+  typeof PropertyAdsReportMetricsAdApprovalStatus
+>;
+
+/**
+ * read-only; whether / why the ad can serve, like the campaign and group effective_status
+ */
+export const PropertyAdsReportMetricsAdEffectiveStatus = {
+  Unspecified: "UNSPECIFIED",
+  Serving: "SERVING",
+  Limited: "LIMITED",
+  Learning: "LEARNING",
+  Paused: "PAUSED",
+  Pending: "PENDING",
+  Ended: "ENDED",
+  Misconfigured: "MISCONFIGURED",
+  NotEligible: "NOT_ELIGIBLE",
+  Archived: "ARCHIVED",
+  Removed: "REMOVED",
+} as const;
+/**
+ * read-only; whether / why the ad can serve, like the campaign and group effective_status
+ */
+export type PropertyAdsReportMetricsAdEffectiveStatus = OpenEnum<
+  typeof PropertyAdsReportMetricsAdEffectiveStatus
+>;
+
 export const PropertyAdsReportMetricsAdStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -51,8 +108,21 @@ export type PropertyAdsReportMetricsAdStatus = OpenEnum<
 
 export type PropertyAdsReportMetricsAd = {
   adCopy?: string | undefined;
+  /**
+   * read-only
+   */
+  adStrength?: PropertyAdsReportMetricsAdAdStrength | undefined;
   adType?: PropertyAdsReportMetricsAdAdType | undefined;
   advertiserName?: string | undefined;
+  /**
+   * read-only; provider policy review outcome
+   */
+  approvalStatus?: PropertyAdsReportMetricsAdApprovalStatus | undefined;
+  /**
+   * AdsAsset IDs used by the ad (images, logos, videos)
+   */
+  assetIds?: Array<string> | undefined;
+  businessName?: string | undefined;
   campaignId?: string | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -62,15 +132,28 @@ export type PropertyAdsReportMetricsAd = {
   creativeIds?: Array<string> | undefined;
   cta?: string | undefined;
   description?: string | undefined;
+  /**
+   * All descriptions of a multi-description ad
+   */
+  descriptions?: Array<AdsAdText> | undefined;
   displayUrl?: string | undefined;
+  /**
+   * read-only; whether / why the ad can serve, like the campaign and group effective_status
+   */
+  effectiveStatus?: PropertyAdsReportMetricsAdEffectiveStatus | undefined;
   finalUrl?: string | undefined;
   /**
    * (reference to AdsGroup)
    */
   groupId?: string | undefined;
   headline?: string | undefined;
+  /**
+   * All headlines of a multi-headline ad (e.g. Google responsive search / display ads)
+   */
+  headlines?: Array<AdsAdText> | undefined;
   id?: string | undefined;
   logoCreativeId?: string | undefined;
+  longHeadline?: string | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad's name
@@ -79,6 +162,10 @@ export type PropertyAdsReportMetricsAd = {
   organizationId?: string | undefined;
   path1?: string | undefined;
   path2?: string | undefined;
+  /**
+   * read-only; policy topics flagged during review
+   */
+  policyIssues?: Array<string> | undefined;
   promoted?: Array<AdsPromoted> | undefined;
   raw?: { [k: string]: any } | undefined;
   status?: PropertyAdsReportMetricsAdStatus | undefined;
@@ -89,12 +176,39 @@ export type PropertyAdsReportMetricsAd = {
 };
 
 /** @internal */
+export const PropertyAdsReportMetricsAdAdStrength$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAdAdStrength,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PropertyAdsReportMetricsAdAdStrength)
+);
+
+/** @internal */
 export const PropertyAdsReportMetricsAdAdType$inboundSchema: z.ZodType<
   PropertyAdsReportMetricsAdAdType,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(PropertyAdsReportMetricsAdAdType)
+);
+
+/** @internal */
+export const PropertyAdsReportMetricsAdApprovalStatus$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAdApprovalStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PropertyAdsReportMetricsAdApprovalStatus)
+);
+
+/** @internal */
+export const PropertyAdsReportMetricsAdEffectiveStatus$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAdEffectiveStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PropertyAdsReportMetricsAdEffectiveStatus)
 );
 
 /** @internal */
@@ -114,8 +228,13 @@ export const PropertyAdsReportMetricsAd$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     ad_copy: z.string().optional(),
+    ad_strength: PropertyAdsReportMetricsAdAdStrength$inboundSchema.optional(),
     ad_type: PropertyAdsReportMetricsAdAdType$inboundSchema.optional(),
     advertiser_name: z.string().optional(),
+    approval_status: PropertyAdsReportMetricsAdApprovalStatus$inboundSchema
+      .optional(),
+    asset_ids: z.array(z.string()).optional(),
+    business_name: z.string().optional(),
     campaign_id: z.string().optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -124,17 +243,23 @@ export const PropertyAdsReportMetricsAd$inboundSchema: z.ZodType<
     creative_ids: z.array(z.string()).optional(),
     cta: z.string().optional(),
     description: z.string().optional(),
+    descriptions: z.array(AdsAdText$inboundSchema).optional(),
     display_url: z.string().optional(),
+    effective_status: PropertyAdsReportMetricsAdEffectiveStatus$inboundSchema
+      .optional(),
     final_url: z.string().optional(),
     group_id: z.string().optional(),
     headline: z.string().optional(),
+    headlines: z.array(AdsAdText$inboundSchema).optional(),
     id: z.string().optional(),
     logo_creative_id: z.string().optional(),
+    long_headline: z.string().optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
     path1: z.string().optional(),
     path2: z.string().optional(),
+    policy_issues: z.array(z.string()).optional(),
     promoted: z.array(AdsPromoted$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     status: PropertyAdsReportMetricsAdStatus$inboundSchema.optional(),
@@ -144,17 +269,24 @@ export const PropertyAdsReportMetricsAd$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "ad_copy": "adCopy",
+      "ad_strength": "adStrength",
       "ad_type": "adType",
       "advertiser_name": "advertiserName",
+      "approval_status": "approvalStatus",
+      "asset_ids": "assetIds",
+      "business_name": "businessName",
       "campaign_id": "campaignId",
       "created_at": "createdAt",
       "creative_asset_url": "creativeAssetUrl",
       "creative_ids": "creativeIds",
       "display_url": "displayUrl",
+      "effective_status": "effectiveStatus",
       "final_url": "finalUrl",
       "group_id": "groupId",
       "logo_creative_id": "logoCreativeId",
+      "long_headline": "longHeadline",
       "organization_id": "organizationId",
+      "policy_issues": "policyIssues",
       "updated_at": "updatedAt",
     });
   })

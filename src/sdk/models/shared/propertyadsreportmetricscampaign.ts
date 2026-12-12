@@ -11,6 +11,14 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AdsMetadata, AdsMetadata$inboundSchema } from "./adsmetadata.js";
 import {
+  AdsUrlParameter,
+  AdsUrlParameter$inboundSchema,
+} from "./adsurlparameter.js";
+import {
+  PropertyAdsReportMetricsCampaignBidStrategy,
+  PropertyAdsReportMetricsCampaignBidStrategy$inboundSchema,
+} from "./propertyadsreportmetricscampaignbidstrategy.js";
+import {
   PropertyAdsReportMetricsCampaignFrequencyCap,
   PropertyAdsReportMetricsCampaignFrequencyCap$inboundSchema,
 } from "./propertyadsreportmetricscampaignfrequencycap.js";
@@ -18,6 +26,10 @@ import {
   PropertyAdsReportMetricsCampaignKpi,
   PropertyAdsReportMetricsCampaignKpi$inboundSchema,
 } from "./propertyadsreportmetricscampaignkpi.js";
+import {
+  PropertyAdsReportMetricsCampaignNetworks,
+  PropertyAdsReportMetricsCampaignNetworks$inboundSchema,
+} from "./propertyadsreportmetricscampaignnetworks.js";
 import {
   PropertyAdsReportMetricsCampaignTargeting,
   PropertyAdsReportMetricsCampaignTargeting$inboundSchema,
@@ -120,6 +132,10 @@ export type PropertyAdsReportMetricsCampaign = {
   advertisingChannelType?:
     | PropertyAdsReportMetricsCampaignAdvertisingChannelType
     | undefined;
+  /**
+   * YOUTUBE_AND_PARTNERS
+   */
+  bidStrategy?: PropertyAdsReportMetricsCampaignBidStrategy | undefined;
   budgetAmount?: number | undefined;
   budgetPeriod?: PropertyAdsReportMetricsCampaignBudgetPeriod | undefined;
   budgetUnit?: PropertyAdsReportMetricsCampaignBudgetUnit | undefined;
@@ -144,6 +160,7 @@ export type PropertyAdsReportMetricsCampaign = {
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   endAt?: Date | undefined;
+  finalUrlSuffix?: string | undefined;
   frequencyCap?: PropertyAdsReportMetricsCampaignFrequencyCap | undefined;
   goal?: PropertyAdsReportMetricsCampaignGoal | undefined;
   hasEuPoliticalAds?: boolean | undefined;
@@ -155,6 +172,11 @@ export type PropertyAdsReportMetricsCampaign = {
    * The campaign's name
    */
   name?: string | undefined;
+  networks?: Array<PropertyAdsReportMetricsCampaignNetworks> | undefined;
+  /**
+   * read-only; 0-1
+   */
+  optimizationScore?: number | undefined;
   /**
    * The ID of the ad account the campaign belongs to (an AdsOrganization ID)
    */
@@ -168,10 +190,12 @@ export type PropertyAdsReportMetricsCampaign = {
   status?: PropertyAdsReportMetricsCampaignStatus | undefined;
   targeting?: PropertyAdsReportMetricsCampaignTargeting | undefined;
   totalSpendAmount?: number | undefined;
+  trackingUrlTemplate?: string | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedAt?: Date | undefined;
+  urlCustomParameters?: Array<AdsUrlParameter> | undefined;
 };
 
 /** @internal */
@@ -241,6 +265,8 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
     advertising_channel_type:
       PropertyAdsReportMetricsCampaignAdvertisingChannelType$inboundSchema
         .optional(),
+    bid_strategy: PropertyAdsReportMetricsCampaignBidStrategy$inboundSchema
+      .optional(),
     budget_amount: z.number().optional(),
     budget_period: PropertyAdsReportMetricsCampaignBudgetPeriod$inboundSchema
       .optional(),
@@ -256,6 +282,7 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
       PropertyAdsReportMetricsCampaignEffectiveStatus$inboundSchema.optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    final_url_suffix: z.string().optional(),
     frequency_cap: PropertyAdsReportMetricsCampaignFrequencyCap$inboundSchema
       .optional(),
     goal: PropertyAdsReportMetricsCampaignGoal$inboundSchema.optional(),
@@ -265,6 +292,9 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
     labels: z.array(z.string()).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
+    networks: z.array(PropertyAdsReportMetricsCampaignNetworks$inboundSchema)
+      .optional(),
+    optimization_score: z.number().optional(),
     organization_id: z.string().optional(),
     planned_spend_amount: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -274,12 +304,15 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
     targeting: PropertyAdsReportMetricsCampaignTargeting$inboundSchema
       .optional(),
     total_spend_amount: z.number().optional(),
+    tracking_url_template: z.string().optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    url_custom_parameters: z.array(AdsUrlParameter$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "advertising_channel_type": "advertisingChannelType",
+      "bid_strategy": "bidStrategy",
       "budget_amount": "budgetAmount",
       "budget_period": "budgetPeriod",
       "budget_unit": "budgetUnit",
@@ -287,13 +320,17 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "effective_status": "effectiveStatus",
       "end_at": "endAt",
+      "final_url_suffix": "finalUrlSuffix",
       "frequency_cap": "frequencyCap",
       "has_eu_political_ads": "hasEuPoliticalAds",
+      "optimization_score": "optimizationScore",
       "organization_id": "organizationId",
       "planned_spend_amount": "plannedSpendAmount",
       "start_at": "startAt",
       "total_spend_amount": "totalSpendAmount",
+      "tracking_url_template": "trackingUrlTemplate",
       "updated_at": "updatedAt",
+      "url_custom_parameters": "urlCustomParameters",
     });
   })
 );

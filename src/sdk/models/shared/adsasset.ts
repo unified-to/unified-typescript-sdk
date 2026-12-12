@@ -10,11 +10,37 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  AdsAssetPriceOffering,
+  AdsAssetPriceOffering$inboundSchema,
+  AdsAssetPriceOffering$Outbound,
+  AdsAssetPriceOffering$outboundSchema,
+} from "./adsassetpriceoffering.js";
+import {
   AdsMetadata,
   AdsMetadata$inboundSchema,
   AdsMetadata$Outbound,
   AdsMetadata$outboundSchema,
 } from "./adsmetadata.js";
+
+export const PriceQualifier = {
+  From: "FROM",
+  UpTo: "UP_TO",
+  Average: "AVERAGE",
+} as const;
+export type PriceQualifier = OpenEnum<typeof PriceQualifier>;
+
+export const PriceType = {
+  Brands: "BRANDS",
+  Events: "EVENTS",
+  Locations: "LOCATIONS",
+  Neighborhoods: "NEIGHBORHOODS",
+  ProductCategories: "PRODUCT_CATEGORIES",
+  ProductTiers: "PRODUCT_TIERS",
+  Services: "SERVICES",
+  ServiceCategories: "SERVICE_CATEGORIES",
+  ServiceTiers: "SERVICE_TIERS",
+} as const;
+export type PriceType = OpenEnum<typeof PriceType>;
 
 export const AdsAssetType = {
   Image: "IMAGE",
@@ -22,29 +48,121 @@ export const AdsAssetType = {
   YoutubeVideo: "YOUTUBE_VIDEO",
   MediaBundle: "MEDIA_BUNDLE",
   Text: "TEXT",
+  Sitelink: "SITELINK",
+  Callout: "CALLOUT",
+  StructuredSnippet: "STRUCTURED_SNIPPET",
+  Call: "CALL",
+  Price: "PRICE",
+  Promotion: "PROMOTION",
+  LeadForm: "LEAD_FORM",
+  Location: "LOCATION",
 } as const;
 export type AdsAssetType = OpenEnum<typeof AdsAssetType>;
 
 export type AdsAsset = {
   /**
+   * Campaigns the asset is attached to
+   */
+  campaignIds?: Array<string> | undefined;
+  /**
    * inbound create-only: base64-encoded image/media bytes to upload
    */
   content?: string | undefined;
   /**
+   * CALL: ISO 3166-1 alpha-2 country of the phone number
+   */
+  country?: string | undefined;
+  /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   createdAt?: Date | undefined;
+  /**
+   * PRICE, PROMOTION: ISO 4217 currency of the amounts
+   */
+  currency?: string | undefined;
+  /**
+   * SITELINK description lines
+   */
+  descriptions?: Array<string> | undefined;
+  /**
+   * Last day the asset may serve (SITELINK, CALLOUT, PROMOTION) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  endAt?: Date | undefined;
   fileSize?: number | undefined;
+  /**
+   * Landing page (SITELINK, PROMOTION)
+   */
+  finalUrl?: string | undefined;
+  /**
+   * Ad groups the asset is attached to
+   */
+  groupIds?: Array<string> | undefined;
   height?: number | undefined;
   /**
    * provider asset resource name/id (e.g. Google Ads customers/{cid}/assets/{id}, TikTok image/video id, DV360 mediaId)
    */
   id?: string | undefined;
+  /**
+   * Attached to the whole account
+   */
+  isOrganizationLevel?: boolean | undefined;
+  /**
+   * The discount is "up to" the percent or amount
+   */
+  isPromotionUpTo?: boolean | undefined;
+  /**
+   * PRICE, PROMOTION: BCP 47 language tag
+   */
+  language?: string | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   mimeType?: string | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
+  priceOfferings?: Array<AdsAssetPriceOffering> | undefined;
+  priceQualifier?: PriceQualifier | undefined;
+  priceType?: PriceType | undefined;
+  promotionCode?: string | undefined;
+  /**
+   * Money off; set this or promotion_percent_off
+   */
+  promotionDiscountAmount?: number | undefined;
+  /**
+   * Minimum order total to qualify
+   */
+  promotionMinOrderAmount?: number | undefined;
+  /**
+   * Platform occasion value (e.g. BLACK_FRIDAY)
+   */
+  promotionOccasion?: string | undefined;
+  /**
+   * 0-100; set this or promotion_discount_amount
+   */
+  promotionPercentOff?: number | undefined;
+  /**
+   * What the promotion is for (e.g. "Summer shoes")
+   */
+  promotionTarget?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  /**
+   * STRUCTURED_SNIPPET: header from the platform's predefined list (e.g. Brands, Services)
+   */
+  snippetHeader?: string | undefined;
+  /**
+   * STRUCTURED_SNIPPET values
+   */
+  snippetValues?: Array<string> | undefined;
+  /**
+   * First day the asset may serve (SITELINK, CALLOUT, PROMOTION) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  startAt?: Date | undefined;
+  /**
+   * CALL: phone number
+   */
+  telephone?: string | undefined;
+  /**
+   * TEXT asset text, SITELINK link text, CALLOUT text
+   */
+  text?: string | undefined;
   type?: AdsAssetType | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -56,6 +174,32 @@ export type AdsAsset = {
   url?: string | undefined;
   width?: number | undefined;
 };
+
+/** @internal */
+export const PriceQualifier$inboundSchema: z.ZodType<
+  PriceQualifier,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PriceQualifier));
+/** @internal */
+export const PriceQualifier$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  PriceQualifier
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(PriceQualifier));
+
+/** @internal */
+export const PriceType$inboundSchema: z.ZodType<
+  PriceType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PriceType));
+/** @internal */
+export const PriceType$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  PriceType
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(PriceType));
 
 /** @internal */
 export const AdsAssetType$inboundSchema: z.ZodType<
@@ -77,18 +221,44 @@ export const AdsAsset$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    campaign_ids: z.array(z.string()).optional(),
     content: z.string().optional(),
+    country: z.string().optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    currency: z.string().optional(),
+    descriptions: z.array(z.string()).optional(),
+    end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
     file_size: z.number().optional(),
+    final_url: z.string().optional(),
+    group_ids: z.array(z.string()).optional(),
     height: z.number().optional(),
     id: z.string().optional(),
+    is_organization_level: z.boolean().optional(),
+    is_promotion_up_to: z.boolean().optional(),
+    language: z.string().optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
+    price_offerings: z.array(AdsAssetPriceOffering$inboundSchema).optional(),
+    price_qualifier: PriceQualifier$inboundSchema.optional(),
+    price_type: PriceType$inboundSchema.optional(),
+    promotion_code: z.string().optional(),
+    promotion_discount_amount: z.number().optional(),
+    promotion_min_order_amount: z.number().optional(),
+    promotion_occasion: z.string().optional(),
+    promotion_percent_off: z.number().optional(),
+    promotion_target: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    snippet_header: z.string().optional(),
+    snippet_values: z.array(z.string()).optional(),
+    start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
+    telephone: z.string().optional(),
+    text: z.string().optional(),
     type: AdsAssetType$inboundSchema.optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -97,26 +267,68 @@ export const AdsAsset$inboundSchema: z.ZodType<
     width: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "campaign_ids": "campaignIds",
       "created_at": "createdAt",
+      "end_at": "endAt",
       "file_size": "fileSize",
+      "final_url": "finalUrl",
+      "group_ids": "groupIds",
+      "is_organization_level": "isOrganizationLevel",
+      "is_promotion_up_to": "isPromotionUpTo",
       "mime_type": "mimeType",
       "organization_id": "organizationId",
+      "price_offerings": "priceOfferings",
+      "price_qualifier": "priceQualifier",
+      "price_type": "priceType",
+      "promotion_code": "promotionCode",
+      "promotion_discount_amount": "promotionDiscountAmount",
+      "promotion_min_order_amount": "promotionMinOrderAmount",
+      "promotion_occasion": "promotionOccasion",
+      "promotion_percent_off": "promotionPercentOff",
+      "promotion_target": "promotionTarget",
+      "snippet_header": "snippetHeader",
+      "snippet_values": "snippetValues",
+      "start_at": "startAt",
       "updated_at": "updatedAt",
     });
   })
 );
 /** @internal */
 export type AdsAsset$Outbound = {
+  campaign_ids?: Array<string> | undefined;
   content?: string | undefined;
+  country?: string | undefined;
   created_at?: string | undefined;
+  currency?: string | undefined;
+  descriptions?: Array<string> | undefined;
+  end_at?: string | undefined;
   file_size?: number | undefined;
+  final_url?: string | undefined;
+  group_ids?: Array<string> | undefined;
   height?: number | undefined;
   id?: string | undefined;
+  is_organization_level?: boolean | undefined;
+  is_promotion_up_to?: boolean | undefined;
+  language?: string | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
+  price_offerings?: Array<AdsAssetPriceOffering$Outbound> | undefined;
+  price_qualifier?: string | undefined;
+  price_type?: string | undefined;
+  promotion_code?: string | undefined;
+  promotion_discount_amount?: number | undefined;
+  promotion_min_order_amount?: number | undefined;
+  promotion_occasion?: string | undefined;
+  promotion_percent_off?: number | undefined;
+  promotion_target?: string | undefined;
   raw?: { [k: string]: any } | undefined;
+  snippet_header?: string | undefined;
+  snippet_values?: Array<string> | undefined;
+  start_at?: string | undefined;
+  telephone?: string | undefined;
+  text?: string | undefined;
   type?: string | undefined;
   updated_at?: string | undefined;
   url?: string | undefined;
@@ -130,26 +342,68 @@ export const AdsAsset$outboundSchema: z.ZodType<
   AdsAsset
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    campaignIds: z.array(z.string()).optional(),
     content: z.string().optional(),
+    country: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
+    currency: z.string().optional(),
+    descriptions: z.array(z.string()).optional(),
+    endAt: z.date().transform(v => v.toISOString()).optional(),
     fileSize: z.number().optional(),
+    finalUrl: z.string().optional(),
+    groupIds: z.array(z.string()).optional(),
     height: z.number().optional(),
     id: z.string().optional(),
+    isOrganizationLevel: z.boolean().optional(),
+    isPromotionUpTo: z.boolean().optional(),
+    language: z.string().optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),
+    priceOfferings: z.array(AdsAssetPriceOffering$outboundSchema).optional(),
+    priceQualifier: PriceQualifier$outboundSchema.optional(),
+    priceType: PriceType$outboundSchema.optional(),
+    promotionCode: z.string().optional(),
+    promotionDiscountAmount: z.number().optional(),
+    promotionMinOrderAmount: z.number().optional(),
+    promotionOccasion: z.string().optional(),
+    promotionPercentOff: z.number().optional(),
+    promotionTarget: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    snippetHeader: z.string().optional(),
+    snippetValues: z.array(z.string()).optional(),
+    startAt: z.date().transform(v => v.toISOString()).optional(),
+    telephone: z.string().optional(),
+    text: z.string().optional(),
     type: AdsAssetType$outboundSchema.optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
     url: z.string().optional(),
     width: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
+      campaignIds: "campaign_ids",
       createdAt: "created_at",
+      endAt: "end_at",
       fileSize: "file_size",
+      finalUrl: "final_url",
+      groupIds: "group_ids",
+      isOrganizationLevel: "is_organization_level",
+      isPromotionUpTo: "is_promotion_up_to",
       mimeType: "mime_type",
       organizationId: "organization_id",
+      priceOfferings: "price_offerings",
+      priceQualifier: "price_qualifier",
+      priceType: "price_type",
+      promotionCode: "promotion_code",
+      promotionDiscountAmount: "promotion_discount_amount",
+      promotionMinOrderAmount: "promotion_min_order_amount",
+      promotionOccasion: "promotion_occasion",
+      promotionPercentOff: "promotion_percent_off",
+      promotionTarget: "promotion_target",
+      snippetHeader: "snippet_header",
+      snippetValues: "snippet_values",
+      startAt: "start_at",
       updatedAt: "updated_at",
     });
   })

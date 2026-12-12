@@ -19,7 +19,7 @@ import {
 /**
  * ads.txt seller authorization to buy from
  */
-export const AuthorizedSellerStatus = {
+export const PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus = {
   AuthorizedDirectOnly: "AUTHORIZED_DIRECT_ONLY",
   AuthorizedDirectAndResellers: "AUTHORIZED_DIRECT_AND_RESELLERS",
   AuthorizedAndNonParticipating: "AUTHORIZED_AND_NON_PARTICIPATING",
@@ -27,7 +27,9 @@ export const AuthorizedSellerStatus = {
 /**
  * ads.txt seller authorization to buy from
  */
-export type AuthorizedSellerStatus = OpenEnum<typeof AuthorizedSellerStatus>;
+export type PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus = OpenEnum<
+  typeof PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus
+>;
 
 /**
  * Buy-side inventory: exchanges, deals, deal groups and seller authorization (DSPs)
@@ -36,7 +38,9 @@ export type PropertyAdsCampaignTargetingSupply = {
   /**
    * ads.txt seller authorization to buy from
    */
-  authorizedSellerStatus?: AuthorizedSellerStatus | undefined;
+  authorizedSellerStatus?:
+    | PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus
+    | undefined;
   /**
    * Groups of deals (ads_target type DEAL_GROUP)
    */
@@ -52,21 +56,27 @@ export type PropertyAdsCampaignTargetingSupply = {
 };
 
 /** @internal */
-export const AuthorizedSellerStatus$inboundSchema: z.ZodType<
-  AuthorizedSellerStatus,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(AuthorizedSellerStatus)
-);
+export const PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus$inboundSchema:
+  z.ZodType<
+    PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(
+      PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus,
+    )
+  );
 /** @internal */
-export const AuthorizedSellerStatus$outboundSchema: z.ZodType<
-  string,
-  z.ZodTypeDef,
-  AuthorizedSellerStatus
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(AuthorizedSellerStatus)
-);
+export const PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus$outboundSchema:
+  z.ZodType<
+    string,
+    z.ZodTypeDef,
+    PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.outboundSchema(
+      PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus,
+    )
+  );
 
 /** @internal */
 export const PropertyAdsCampaignTargetingSupply$inboundSchema: z.ZodType<
@@ -75,7 +85,9 @@ export const PropertyAdsCampaignTargetingSupply$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    authorized_seller_status: AuthorizedSellerStatus$inboundSchema.optional(),
+    authorized_seller_status:
+      PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus$inboundSchema
+        .optional(),
     deal_groups: z.array(TargetRef$inboundSchema).optional(),
     deals: z.array(TargetRef$inboundSchema).optional(),
     exchanges: z.array(TargetRef$inboundSchema).optional(),
@@ -101,7 +113,9 @@ export const PropertyAdsCampaignTargetingSupply$outboundSchema: z.ZodType<
   PropertyAdsCampaignTargetingSupply
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    authorizedSellerStatus: AuthorizedSellerStatus$outboundSchema.optional(),
+    authorizedSellerStatus:
+      PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus$outboundSchema
+        .optional(),
     dealGroups: z.array(TargetRef$outboundSchema).optional(),
     deals: z.array(TargetRef$outboundSchema).optional(),
     exchanges: z.array(TargetRef$outboundSchema).optional(),

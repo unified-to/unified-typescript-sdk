@@ -16,6 +16,18 @@ import {
   AdsMetadata$outboundSchema,
 } from "./adsmetadata.js";
 import {
+  AdsUrlParameter,
+  AdsUrlParameter$inboundSchema,
+  AdsUrlParameter$Outbound,
+  AdsUrlParameter$outboundSchema,
+} from "./adsurlparameter.js";
+import {
+  PropertyAdsCampaignBidStrategy,
+  PropertyAdsCampaignBidStrategy$inboundSchema,
+  PropertyAdsCampaignBidStrategy$Outbound,
+  PropertyAdsCampaignBidStrategy$outboundSchema,
+} from "./propertyadscampaignbidstrategy.js";
+import {
   PropertyAdsCampaignFrequencyCap,
   PropertyAdsCampaignFrequencyCap$inboundSchema,
   PropertyAdsCampaignFrequencyCap$Outbound,
@@ -27,6 +39,11 @@ import {
   PropertyAdsCampaignKpi$Outbound,
   PropertyAdsCampaignKpi$outboundSchema,
 } from "./propertyadscampaignkpi.js";
+import {
+  PropertyAdsCampaignNetworks,
+  PropertyAdsCampaignNetworks$inboundSchema,
+  PropertyAdsCampaignNetworks$outboundSchema,
+} from "./propertyadscampaignnetworks.js";
 import {
   PropertyAdsCampaignTargeting,
   PropertyAdsCampaignTargeting$inboundSchema,
@@ -73,7 +90,7 @@ export type BudgetUnit = OpenEnum<typeof BudgetUnit>;
 /**
  * read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
  */
-export const EffectiveStatus = {
+export const AdsCampaignEffectiveStatus = {
   Unspecified: "UNSPECIFIED",
   Serving: "SERVING",
   Limited: "LIMITED",
@@ -89,7 +106,9 @@ export const EffectiveStatus = {
 /**
  * read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
  */
-export type EffectiveStatus = OpenEnum<typeof EffectiveStatus>;
+export type AdsCampaignEffectiveStatus = OpenEnum<
+  typeof AdsCampaignEffectiveStatus
+>;
 
 export const Goal = {
   Unspecified: "UNSPECIFIED",
@@ -117,6 +136,10 @@ export type AdsCampaignStatus = OpenEnum<typeof AdsCampaignStatus>;
 
 export type AdsCampaign = {
   advertisingChannelType?: AdvertisingChannelType | undefined;
+  /**
+   * YOUTUBE_AND_PARTNERS
+   */
+  bidStrategy?: PropertyAdsCampaignBidStrategy | undefined;
   budgetAmount?: number | undefined;
   budgetPeriod?: BudgetPeriod | undefined;
   budgetUnit?: BudgetUnit | undefined;
@@ -136,11 +159,12 @@ export type AdsCampaign = {
   /**
    * read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
    */
-  effectiveStatus?: EffectiveStatus | undefined;
+  effectiveStatus?: AdsCampaignEffectiveStatus | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   endAt?: Date | undefined;
+  finalUrlSuffix?: string | undefined;
   frequencyCap?: PropertyAdsCampaignFrequencyCap | undefined;
   goal?: Goal | undefined;
   hasEuPoliticalAds?: boolean | undefined;
@@ -152,6 +176,11 @@ export type AdsCampaign = {
    * The campaign's name
    */
   name?: string | undefined;
+  networks?: Array<PropertyAdsCampaignNetworks> | undefined;
+  /**
+   * read-only; 0-1
+   */
+  optimizationScore?: number | undefined;
   /**
    * The ID of the ad account the campaign belongs to (an AdsOrganization ID)
    */
@@ -165,10 +194,12 @@ export type AdsCampaign = {
   status?: AdsCampaignStatus | undefined;
   targeting?: PropertyAdsCampaignTargeting | undefined;
   totalSpendAmount?: number | undefined;
+  trackingUrlTemplate?: string | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedAt?: Date | undefined;
+  urlCustomParameters?: Array<AdsUrlParameter> | undefined;
 };
 
 /** @internal */
@@ -215,18 +246,20 @@ export const BudgetUnit$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(BudgetUnit));
 
 /** @internal */
-export const EffectiveStatus$inboundSchema: z.ZodType<
-  EffectiveStatus,
+export const AdsCampaignEffectiveStatus$inboundSchema: z.ZodType<
+  AdsCampaignEffectiveStatus,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(EffectiveStatus));
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AdsCampaignEffectiveStatus)
+);
 /** @internal */
-export const EffectiveStatus$outboundSchema: z.ZodType<
+export const AdsCampaignEffectiveStatus$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
-  EffectiveStatus
+  AdsCampaignEffectiveStatus
 > = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.outboundSchema(EffectiveStatus)
+  openEnums.outboundSchema(AdsCampaignEffectiveStatus)
 );
 
 /** @internal */
@@ -261,6 +294,7 @@ export const AdsCampaign$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     advertising_channel_type: AdvertisingChannelType$inboundSchema.optional(),
+    bid_strategy: PropertyAdsCampaignBidStrategy$inboundSchema.optional(),
     budget_amount: z.number().optional(),
     budget_period: BudgetPeriod$inboundSchema.optional(),
     budget_unit: BudgetUnit$inboundSchema.optional(),
@@ -270,9 +304,10 @@ export const AdsCampaign$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     currency: z.string().optional(),
-    effective_status: EffectiveStatus$inboundSchema.optional(),
+    effective_status: AdsCampaignEffectiveStatus$inboundSchema.optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    final_url_suffix: z.string().optional(),
     frequency_cap: PropertyAdsCampaignFrequencyCap$inboundSchema.optional(),
     goal: Goal$inboundSchema.optional(),
     has_eu_political_ads: z.boolean().optional(),
@@ -281,6 +316,8 @@ export const AdsCampaign$inboundSchema: z.ZodType<
     labels: z.array(z.string()).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
+    networks: z.array(PropertyAdsCampaignNetworks$inboundSchema).optional(),
+    optimization_score: z.number().optional(),
     organization_id: z.string().optional(),
     planned_spend_amount: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -289,12 +326,15 @@ export const AdsCampaign$inboundSchema: z.ZodType<
     status: AdsCampaignStatus$inboundSchema.optional(),
     targeting: PropertyAdsCampaignTargeting$inboundSchema.optional(),
     total_spend_amount: z.number().optional(),
+    tracking_url_template: z.string().optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    url_custom_parameters: z.array(AdsUrlParameter$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "advertising_channel_type": "advertisingChannelType",
+      "bid_strategy": "bidStrategy",
       "budget_amount": "budgetAmount",
       "budget_period": "budgetPeriod",
       "budget_unit": "budgetUnit",
@@ -302,19 +342,24 @@ export const AdsCampaign$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "effective_status": "effectiveStatus",
       "end_at": "endAt",
+      "final_url_suffix": "finalUrlSuffix",
       "frequency_cap": "frequencyCap",
       "has_eu_political_ads": "hasEuPoliticalAds",
+      "optimization_score": "optimizationScore",
       "organization_id": "organizationId",
       "planned_spend_amount": "plannedSpendAmount",
       "start_at": "startAt",
       "total_spend_amount": "totalSpendAmount",
+      "tracking_url_template": "trackingUrlTemplate",
       "updated_at": "updatedAt",
+      "url_custom_parameters": "urlCustomParameters",
     });
   })
 );
 /** @internal */
 export type AdsCampaign$Outbound = {
   advertising_channel_type?: string | undefined;
+  bid_strategy?: PropertyAdsCampaignBidStrategy$Outbound | undefined;
   budget_amount?: number | undefined;
   budget_period?: string | undefined;
   budget_unit?: string | undefined;
@@ -324,6 +369,7 @@ export type AdsCampaign$Outbound = {
   currency?: string | undefined;
   effective_status?: string | undefined;
   end_at?: string | undefined;
+  final_url_suffix?: string | undefined;
   frequency_cap?: PropertyAdsCampaignFrequencyCap$Outbound | undefined;
   goal?: string | undefined;
   has_eu_political_ads?: boolean | undefined;
@@ -332,6 +378,8 @@ export type AdsCampaign$Outbound = {
   labels?: Array<string> | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
+  networks?: Array<string> | undefined;
+  optimization_score?: number | undefined;
   organization_id?: string | undefined;
   planned_spend_amount?: number | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -339,7 +387,9 @@ export type AdsCampaign$Outbound = {
   status?: string | undefined;
   targeting?: PropertyAdsCampaignTargeting$Outbound | undefined;
   total_spend_amount?: number | undefined;
+  tracking_url_template?: string | undefined;
   updated_at?: string | undefined;
+  url_custom_parameters?: Array<AdsUrlParameter$Outbound> | undefined;
 };
 
 /** @internal */
@@ -350,6 +400,7 @@ export const AdsCampaign$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     advertisingChannelType: AdvertisingChannelType$outboundSchema.optional(),
+    bidStrategy: PropertyAdsCampaignBidStrategy$outboundSchema.optional(),
     budgetAmount: z.number().optional(),
     budgetPeriod: BudgetPeriod$outboundSchema.optional(),
     budgetUnit: BudgetUnit$outboundSchema.optional(),
@@ -357,8 +408,9 @@ export const AdsCampaign$outboundSchema: z.ZodType<
     category: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     currency: z.string().optional(),
-    effectiveStatus: EffectiveStatus$outboundSchema.optional(),
+    effectiveStatus: AdsCampaignEffectiveStatus$outboundSchema.optional(),
     endAt: z.date().transform(v => v.toISOString()).optional(),
+    finalUrlSuffix: z.string().optional(),
     frequencyCap: PropertyAdsCampaignFrequencyCap$outboundSchema.optional(),
     goal: Goal$outboundSchema.optional(),
     hasEuPoliticalAds: z.boolean().optional(),
@@ -367,6 +419,8 @@ export const AdsCampaign$outboundSchema: z.ZodType<
     labels: z.array(z.string()).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
+    networks: z.array(PropertyAdsCampaignNetworks$outboundSchema).optional(),
+    optimizationScore: z.number().optional(),
     organizationId: z.string().optional(),
     plannedSpendAmount: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -374,10 +428,13 @@ export const AdsCampaign$outboundSchema: z.ZodType<
     status: AdsCampaignStatus$outboundSchema.optional(),
     targeting: PropertyAdsCampaignTargeting$outboundSchema.optional(),
     totalSpendAmount: z.number().optional(),
+    trackingUrlTemplate: z.string().optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
+    urlCustomParameters: z.array(AdsUrlParameter$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       advertisingChannelType: "advertising_channel_type",
+      bidStrategy: "bid_strategy",
       budgetAmount: "budget_amount",
       budgetPeriod: "budget_period",
       budgetUnit: "budget_unit",
@@ -385,13 +442,17 @@ export const AdsCampaign$outboundSchema: z.ZodType<
       createdAt: "created_at",
       effectiveStatus: "effective_status",
       endAt: "end_at",
+      finalUrlSuffix: "final_url_suffix",
       frequencyCap: "frequency_cap",
       hasEuPoliticalAds: "has_eu_political_ads",
+      optimizationScore: "optimization_score",
       organizationId: "organization_id",
       plannedSpendAmount: "planned_spend_amount",
       startAt: "start_at",
       totalSpendAmount: "total_spend_amount",
+      trackingUrlTemplate: "tracking_url_template",
       updatedAt: "updated_at",
+      urlCustomParameters: "url_custom_parameters",
     });
   })
 );

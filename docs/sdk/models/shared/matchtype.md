@@ -5,7 +5,7 @@
 ```typescript
 import { MatchType } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: MatchType = "BROAD";
+let value: MatchType = "CONTAINS";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: MatchType = "BROAD";
 ## Values
 
 ```typescript
-"BROAD" | "PHRASE" | "EXACT" | Unrecognized<string>
+"CONTAINS" | "EQUALS" | "STARTS_WITH" | Unrecognized<string>
 ```

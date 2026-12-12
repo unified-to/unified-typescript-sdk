@@ -14,6 +14,7 @@ export const AdsConversionTrackingType = {
   FloodlightActivity: "FLOODLIGHT_ACTIVITY",
   ConversionTag: "CONVERSION_TAG",
   Pixel: "PIXEL",
+  ConversionAction: "CONVERSION_ACTION",
   Other: "OTHER",
 } as const;
 export type AdsConversionTrackingType = OpenEnum<

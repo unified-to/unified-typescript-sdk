@@ -13,5 +13,5 @@ let value: HrisGroupType = "BUSINESS_UNIT";
 ## Values
 
 ```typescript
-"TEAM" | "GROUP" | "DEPARTMENT" | "DIVISION" | "BUSINESS_UNIT" | "BRANCH" | "SUB_DEPARTMENT" | "PAY_GROUP" | Unrecognized<string>
+"TEAM" | "GROUP" | "DEPARTMENT" | "DIVISION" | "BUSINESS_UNIT" | "BRANCH" | "SUB_DEPARTMENT" | "PAY_GROUP" | "COST_CENTER" | Unrecognized<string>
 ```

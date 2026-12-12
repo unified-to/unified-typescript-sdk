@@ -3,7 +3,7 @@
  */
 
 import { UnifiedToCore } from "../core.js";
-import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeJSON, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
@@ -26,18 +26,18 @@ import { APICall, APIPromise } from "../sdk/types/async.js";
 import { Result } from "../sdk/types/fp.js";
 
 /**
- * Retrieve a conversion
+ * Update an audience
  *
  * @remarks
- * Retrieves a single AffiliateConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+ * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
  */
-export function affiliateGetAffiliateConversion(
+export function adsPatchAdsAudience(
   client: UnifiedToCore,
-  request: operations.GetAffiliateConversionRequest,
+  request: operations.PatchAdsAudienceRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    shared.AffiliateConversion,
+    shared.AdsAudience,
     | UnifiedToError
     | ResponseValidationError
     | ConnectionError
@@ -57,12 +57,12 @@ export function affiliateGetAffiliateConversion(
 
 async function $do(
   client: UnifiedToCore,
-  request: operations.GetAffiliateConversionRequest,
+  request: operations.PatchAdsAudienceRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      shared.AffiliateConversion,
+      shared.AdsAudience,
       | UnifiedToError
       | ResponseValidationError
       | ConnectionError
@@ -77,15 +77,14 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) =>
-      operations.GetAffiliateConversionRequest$outboundSchema.parse(value),
+    (value) => operations.PatchAdsAudienceRequest$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = null;
+  const body = encodeJSON("body", payload.AdsAudience, { explode: true });
 
   const pathParams = {
     connection_id: encodeSimple("connection_id", payload.connection_id, {
@@ -98,7 +97,7 @@ async function $do(
     }),
   };
   const pathResult = encodePath(
-    "/affiliate/{connection_id}/conversion/{id}",
+    "/ads/{connection_id}/audience/{id}",
     pathParams,
   );
   if (!pathResult.ok) {
@@ -112,6 +111,7 @@ async function $do(
   });
 
   const headers = new Headers(compactMap({
+    "Content-Type": "application/json",
     Accept: "application/json",
   }));
 
@@ -121,7 +121,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "getAffiliateConversion",
+    operationID: "patchAdsAudience",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -135,7 +135,7 @@ async function $do(
 
   const requestRes = client._createRequest(context, {
     security: requestSecurity,
-    method: "GET",
+    method: "PATCH",
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
@@ -162,7 +162,7 @@ async function $do(
   const response = doResult.value;
 
   const [result] = await M.match<
-    shared.AffiliateConversion,
+    shared.AdsAudience,
     | UnifiedToError
     | ResponseValidationError
     | ConnectionError
@@ -172,7 +172,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, shared.AffiliateConversion$inboundSchema),
+    M.json(200, shared.AdsAudience$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req);

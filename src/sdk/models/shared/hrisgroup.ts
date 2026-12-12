@@ -44,6 +44,7 @@ export const HrisGroupType = {
   Branch: "BRANCH",
   SubDepartment: "SUB_DEPARTMENT",
   PayGroup: "PAY_GROUP",
+  CostCenter: "COST_CENTER",
 } as const;
 export type HrisGroupType = OpenEnum<typeof HrisGroupType>;
 

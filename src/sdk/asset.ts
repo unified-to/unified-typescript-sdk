@@ -5,6 +5,8 @@
 import { adsCreateAdsAsset } from "../funcs/adsCreateAdsAsset.js";
 import { adsGetAdsAsset } from "../funcs/adsGetAdsAsset.js";
 import { adsListAdsAssets } from "../funcs/adsListAdsAssets.js";
+import { adsPatchAdsAsset } from "../funcs/adsPatchAdsAsset.js";
+import { adsUpdateAdsAsset } from "../funcs/adsUpdateAdsAsset.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
 import * as shared from "./models/shared/index.js";
@@ -56,6 +58,40 @@ export class Asset extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.AdsAsset>> {
     return unwrapAsync(adsListAdsAssets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async patchAdsAsset(
+    request: operations.PatchAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsPatchAdsAsset(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an asset
+   *
+   * @remarks
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   */
+  async updateAdsAsset(
+    request: operations.UpdateAdsAssetRequest,
+    options?: RequestOptions,
+  ): Promise<shared.AdsAsset> {
+    return unwrapAsync(adsUpdateAdsAsset(
       this,
       request,
       options,

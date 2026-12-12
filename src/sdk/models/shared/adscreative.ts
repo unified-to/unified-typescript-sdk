@@ -10,6 +10,12 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  AdsAdText,
+  AdsAdText$inboundSchema,
+  AdsAdText$Outbound,
+  AdsAdText$outboundSchema,
+} from "./adsadtext.js";
+import {
   AdsCreativeCard,
   AdsCreativeCard$inboundSchema,
   AdsCreativeCard$Outbound,
@@ -83,6 +89,10 @@ export type AdsCreative = {
   creativeType?: CreativeType | undefined;
   cta?: string | undefined;
   data?: string | undefined;
+  /**
+   * Body text options the platform rotates (Meta asset_feed_spec bodies)
+   */
+  descriptions?: Array<AdsAdText> | undefined;
   externalAdReference?: string | undefined;
   externalCreativeReference?: string | undefined;
   externalPlacementReference?: string | undefined;
@@ -90,6 +100,10 @@ export type AdsCreative = {
    * (reference to AdsGroup)
    */
   groupId?: string | undefined;
+  /**
+   * Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
+   */
+  headlines?: Array<AdsAdText> | undefined;
   height?: number | undefined;
   hostingSource?: HostingSource | undefined;
   id?: string | undefined;
@@ -193,10 +207,12 @@ export const AdsCreative$inboundSchema: z.ZodType<
     creative_type: CreativeType$inboundSchema.optional(),
     cta: z.string().optional(),
     data: z.string().optional(),
+    descriptions: z.array(AdsAdText$inboundSchema).optional(),
     external_ad_reference: z.string().optional(),
     external_creative_reference: z.string().optional(),
     external_placement_reference: z.string().optional(),
     group_id: z.string().optional(),
+    headlines: z.array(AdsAdText$inboundSchema).optional(),
     height: z.number().optional(),
     hosting_source: HostingSource$inboundSchema.optional(),
     id: z.string().optional(),
@@ -250,10 +266,12 @@ export type AdsCreative$Outbound = {
   creative_type?: string | undefined;
   cta?: string | undefined;
   data?: string | undefined;
+  descriptions?: Array<AdsAdText$Outbound> | undefined;
   external_ad_reference?: string | undefined;
   external_creative_reference?: string | undefined;
   external_placement_reference?: string | undefined;
   group_id?: string | undefined;
+  headlines?: Array<AdsAdText$Outbound> | undefined;
   height?: number | undefined;
   hosting_source?: string | undefined;
   id?: string | undefined;
@@ -291,10 +309,12 @@ export const AdsCreative$outboundSchema: z.ZodType<
     creativeType: CreativeType$outboundSchema.optional(),
     cta: z.string().optional(),
     data: z.string().optional(),
+    descriptions: z.array(AdsAdText$outboundSchema).optional(),
     externalAdReference: z.string().optional(),
     externalCreativeReference: z.string().optional(),
     externalPlacementReference: z.string().optional(),
     groupId: z.string().optional(),
+    headlines: z.array(AdsAdText$outboundSchema).optional(),
     height: z.number().optional(),
     hostingSource: HostingSource$outboundSchema.optional(),
     id: z.string().optional(),

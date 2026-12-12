@@ -19,7 +19,7 @@ import {
 /**
  * Whether a part is made in-house or bought
  */
-export const Source = {
+export const PlmPartSource = {
   Make: "MAKE",
   Buy: "BUY",
   Other: "OTHER",
@@ -27,7 +27,7 @@ export const Source = {
 /**
  * Whether a part is made in-house or bought
  */
-export type Source = OpenEnum<typeof Source>;
+export type PlmPartSource = OpenEnum<typeof PlmPartSource>;
 
 /**
  * Normalized lifecycle status
@@ -118,7 +118,7 @@ export type PlmPart = {
   /**
    * Whether a part is made in-house or bought
    */
-  source?: Source | undefined;
+  source?: PlmPartSource | undefined;
   /**
    * Normalized lifecycle status
    */
@@ -143,11 +143,17 @@ export type PlmPart = {
 };
 
 /** @internal */
-export const Source$inboundSchema: z.ZodType<Source, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Source));
+export const PlmPartSource$inboundSchema: z.ZodType<
+  PlmPartSource,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(PlmPartSource));
 /** @internal */
-export const Source$outboundSchema: z.ZodType<string, z.ZodTypeDef, Source> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Source));
+export const PlmPartSource$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  PlmPartSource
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(PlmPartSource));
 
 /** @internal */
 export const PlmPartStatus$inboundSchema: z.ZodType<
@@ -196,7 +202,7 @@ export const PlmPart$inboundSchema: z.ZodType<PlmPart, z.ZodTypeDef, unknown> =
       original_type: z.string().optional(),
       raw: z.record(z.any()).optional(),
       revision: z.string().optional(),
-      source: Source$inboundSchema.optional(),
+      source: PlmPartSource$inboundSchema.optional(),
       status: PlmPartStatus$inboundSchema.optional(),
       type: PlmPartType$inboundSchema.optional(),
       unit_of_measure: z.string().optional(),
@@ -269,7 +275,7 @@ export const PlmPart$outboundSchema: z.ZodType<
     originalType: z.string().optional(),
     raw: z.record(z.any()).optional(),
     revision: z.string().optional(),
-    source: Source$outboundSchema.optional(),
+    source: PlmPartSource$outboundSchema.optional(),
     status: PlmPartStatus$outboundSchema.optional(),
     type: PlmPartType$outboundSchema.optional(),
     unitOfMeasure: z.string().optional(),

@@ -33,7 +33,7 @@ export type ComputeUsageCategory = OpenEnum<typeof ComputeUsageCategory>;
 /**
  * Unit of quantity
  */
-export const Unit = {
+export const ComputeUsageUnit = {
   GpuHour: "GPU_HOUR",
   VcpuSecond: "VCPU_SECOND",
   GbSecond: "GB_SECOND",
@@ -45,7 +45,7 @@ export const Unit = {
 /**
  * Unit of quantity
  */
-export type Unit = OpenEnum<typeof Unit>;
+export type ComputeUsageUnit = OpenEnum<typeof ComputeUsageUnit>;
 
 export type ComputeUsage = {
   /**
@@ -92,7 +92,7 @@ export type ComputeUsage = {
   /**
    * Unit of quantity
    */
-  unit?: Unit | undefined;
+  unit?: ComputeUsageUnit | undefined;
   /**
    * When the usage record was last updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
@@ -109,8 +109,13 @@ export const ComputeUsageCategory$inboundSchema: z.ZodType<
 );
 
 /** @internal */
-export const Unit$inboundSchema: z.ZodType<Unit, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Unit));
+export const ComputeUsageUnit$inboundSchema: z.ZodType<
+  ComputeUsageUnit,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ComputeUsageUnit)
+);
 
 /** @internal */
 export const ComputeUsage$inboundSchema: z.ZodType<
@@ -134,7 +139,7 @@ export const ComputeUsage$inboundSchema: z.ZodType<
     raw: z.record(z.any()).optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
-    unit: Unit$inboundSchema.optional(),
+    unit: ComputeUsageUnit$inboundSchema.optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),

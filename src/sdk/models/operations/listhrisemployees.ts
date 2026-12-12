@@ -61,6 +61,7 @@ export const ListHrisEmployeesQueryParamFields = {
   IsI9Verified: "is_i9_verified",
   I9VerifiedAt: "i9_verified_at",
   Visas: "visas",
+  JobLevel: "job_level",
   Raw: "raw",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;

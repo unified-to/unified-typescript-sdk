@@ -5,7 +5,7 @@
 ```typescript
 import { AdsConversionTrackingType } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: AdsConversionTrackingType = "CONVERSION_TAG";
+let value: AdsConversionTrackingType = "PIXEL";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: AdsConversionTrackingType = "CONVERSION_TAG";
 ## Values
 
 ```typescript
-"FLOODLIGHT_ACTIVITY" | "CONVERSION_TAG" | "PIXEL" | "OTHER" | Unrecognized<string>
+"FLOODLIGHT_ACTIVITY" | "CONVERSION_TAG" | "PIXEL" | "CONVERSION_ACTION" | "OTHER" | Unrecognized<string>
 ```

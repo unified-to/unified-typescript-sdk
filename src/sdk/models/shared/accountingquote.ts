@@ -105,7 +105,7 @@ export type AccountingQuote = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   /**
-   * exchange rate to the organization's base currency
+   * exchange rate to the organization's base currency; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
    */
   currencyRate?: number | undefined;
   /**

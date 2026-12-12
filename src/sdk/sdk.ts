@@ -25,6 +25,8 @@ import { Assessment } from "./assessment.js";
 import { Asset } from "./asset.js";
 import { Ats } from "./ats.js";
 import { Attendance } from "./attendance.js";
+import { Audience } from "./audience.js";
+import { Audiencemember } from "./audiencemember.js";
 import { Audit } from "./audit.js";
 import { Auth } from "./auth.js";
 import { Availability } from "./availability.js";
@@ -65,6 +67,7 @@ import { Contact } from "./contact.js";
 import { Content } from "./content.js";
 import { Conversation } from "./conversation.js";
 import { Conversion } from "./conversion.js";
+import { Conversionevent } from "./conversionevent.js";
 import { Course } from "./course.js";
 import { Coverage } from "./coverage.js";
 import { Creative } from "./creative.js";
@@ -123,6 +126,7 @@ import { Itemvariant } from "./itemvariant.js";
 import { Job } from "./job.js";
 import { Journal } from "./journal.js";
 import { Key } from "./key.js";
+import { Keyword } from "./keyword.js";
 import { Kms } from "./kms.js";
 import { Label } from "./label.js";
 import { Lead } from "./lead.js";
@@ -428,9 +432,29 @@ export class UnifiedTo extends ClientSDK {
     return (this._asset ??= new Asset(this._options));
   }
 
+  private _audience?: Audience;
+  get audience(): Audience {
+    return (this._audience ??= new Audience(this._options));
+  }
+
+  private _audiencemember?: Audiencemember;
+  get audiencemember(): Audiencemember {
+    return (this._audiencemember ??= new Audiencemember(this._options));
+  }
+
   private _campaign?: Campaign;
   get campaign(): Campaign {
     return (this._campaign ??= new Campaign(this._options));
+  }
+
+  private _conversion?: Conversion;
+  get conversion(): Conversion {
+    return (this._conversion ??= new Conversion(this._options));
+  }
+
+  private _conversionevent?: Conversionevent;
+  get conversionevent(): Conversionevent {
+    return (this._conversionevent ??= new Conversionevent(this._options));
   }
 
   private _creative?: Creative;
@@ -453,6 +477,11 @@ export class UnifiedTo extends ClientSDK {
     return (this._inventory ??= new Inventory(this._options));
   }
 
+  private _keyword?: Keyword;
+  get keyword(): Keyword {
+    return (this._keyword ??= new Keyword(this._options));
+  }
+
   private _promoted?: Promoted;
   get promoted(): Promoted {
     return (this._promoted ??= new Promoted(this._options));
@@ -471,11 +500,6 @@ export class UnifiedTo extends ClientSDK {
   private _affiliate?: Affiliate;
   get affiliate(): Affiliate {
     return (this._affiliate ??= new Affiliate(this._options));
-  }
-
-  private _conversion?: Conversion;
-  get conversion(): Conversion {
-    return (this._conversion ??= new Conversion(this._options));
   }
 
   private _partner?: Partner;

@@ -9,6 +9,7 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { AdsAdText, AdsAdText$inboundSchema } from "./adsadtext.js";
 import {
   AdsCreativeCard,
   AdsCreativeCard$inboundSchema,
@@ -77,6 +78,10 @@ export type PropertyAdsReportMetricsCreative = {
   creativeType?: PropertyAdsReportMetricsCreativeCreativeType | undefined;
   cta?: string | undefined;
   data?: string | undefined;
+  /**
+   * Body text options the platform rotates (Meta asset_feed_spec bodies)
+   */
+  descriptions?: Array<AdsAdText> | undefined;
   externalAdReference?: string | undefined;
   externalCreativeReference?: string | undefined;
   externalPlacementReference?: string | undefined;
@@ -84,6 +89,10 @@ export type PropertyAdsReportMetricsCreative = {
    * (reference to AdsGroup)
    */
   groupId?: string | undefined;
+  /**
+   * Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
+   */
+  headlines?: Array<AdsAdText> | undefined;
   height?: number | undefined;
   hostingSource?: PropertyAdsReportMetricsCreativeHostingSource | undefined;
   id?: string | undefined;
@@ -174,10 +183,12 @@ export const PropertyAdsReportMetricsCreative$inboundSchema: z.ZodType<
       .optional(),
     cta: z.string().optional(),
     data: z.string().optional(),
+    descriptions: z.array(AdsAdText$inboundSchema).optional(),
     external_ad_reference: z.string().optional(),
     external_creative_reference: z.string().optional(),
     external_placement_reference: z.string().optional(),
     group_id: z.string().optional(),
+    headlines: z.array(AdsAdText$inboundSchema).optional(),
     height: z.number().optional(),
     hosting_source: PropertyAdsReportMetricsCreativeHostingSource$inboundSchema
       .optional(),

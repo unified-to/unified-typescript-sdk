@@ -1,13 +1,11 @@
 # Unit
 
-Unit of quantity
-
 ## Example Usage
 
 ```typescript
 import { Unit } from "@unified-api/typescript-sdk/sdk/models/shared";
 
-let value: Unit = "SECOND";
+let value: Unit = "PER_YEAR";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +13,5 @@ let value: Unit = "SECOND";
 ## Values
 
 ```typescript
-"GPU_HOUR" | "VCPU_SECOND" | "GB_SECOND" | "GB_MONTH" | "BYTE" | "SECOND" | "OTHER" | Unrecognized<string>
+"PER_HOUR" | "PER_DAY" | "PER_WEEK" | "PER_MONTH" | "PER_YEAR" | "PER_NIGHT" | Unrecognized<string>
 ```
