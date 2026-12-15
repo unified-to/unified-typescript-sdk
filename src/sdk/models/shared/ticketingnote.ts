@@ -25,6 +25,10 @@ export type TicketingNote = {
    */
   description?: string | undefined;
   id?: string | undefined;
+  /**
+   * Whether the note is internal (visible to agents only) rather than a reply the customer can see. Defaults to true (internal) on create
+   */
+  isPrivate?: boolean | undefined;
   metadata?: Array<TicketingMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -54,6 +58,7 @@ export const TicketingNote$inboundSchema: z.ZodType<
     customer_id: z.string().optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    is_private: z.boolean().optional(),
     metadata: z.array(TicketingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     ticket_id: z.string().optional(),
@@ -65,6 +70,7 @@ export const TicketingNote$inboundSchema: z.ZodType<
     return remap$(v, {
       "created_at": "createdAt",
       "customer_id": "customerId",
+      "is_private": "isPrivate",
       "ticket_id": "ticketId",
       "updated_at": "updatedAt",
       "user_id": "userId",
@@ -77,6 +83,7 @@ export type TicketingNote$Outbound = {
   customer_id?: string | undefined;
   description?: string | undefined;
   id?: string | undefined;
+  is_private?: boolean | undefined;
   metadata?: Array<TicketingMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   ticket_id?: string | undefined;
@@ -95,6 +102,7 @@ export const TicketingNote$outboundSchema: z.ZodType<
     customerId: z.string().optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    isPrivate: z.boolean().optional(),
     metadata: z.array(TicketingMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     ticketId: z.string().optional(),
@@ -104,6 +112,7 @@ export const TicketingNote$outboundSchema: z.ZodType<
     return remap$(v, {
       createdAt: "created_at",
       customerId: "customer_id",
+      isPrivate: "is_private",
       ticketId: "ticket_id",
       updatedAt: "updated_at",
       userId: "user_id",

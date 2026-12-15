@@ -1144,6 +1144,8 @@ export * from "./removeunifiedsecretsmanager.js";
 export * from "./removeunifiedwebhook.js";
 export * from "./removeunifiedworkspaceintegration.js";
 export * from "./removeverificationrequest.js";
+export * from "./searchenrichcompanies.js";
+export * from "./searchenrichpeople.js";
 export * from "./updateaccountingaccount.js";
 export * from "./updateaccountingbankfeedaccount.js";
 export * from "./updateaccountingbankfeedtransaction.js";

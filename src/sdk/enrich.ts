@@ -3,7 +3,9 @@
  */
 
 import { companyListEnrichCompanies } from "../funcs/companyListEnrichCompanies.js";
+import { companySearchEnrichCompanies } from "../funcs/companySearchEnrichCompanies.js";
 import { enrichListEnrichPeople } from "../funcs/enrichListEnrichPeople.js";
+import { enrichSearchEnrichPeople } from "../funcs/enrichSearchEnrichPeople.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
 import * as shared from "./models/shared/index.js";
@@ -32,6 +34,40 @@ export class Enrich extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.EnrichPerson> {
     return unwrapAsync(enrichListEnrichPeople(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for companies
+   *
+   * @remarks
+   * Returns the companies matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its domain for the rest.
+   */
+  async searchEnrichCompanies(
+    request: operations.SearchEnrichCompaniesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichCompany>> {
+    return unwrapAsync(companySearchEnrichCompanies(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for people
+   *
+   * @remarks
+   * Returns the people matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its id for the rest.
+   */
+  async searchEnrichPeople(
+    request: operations.SearchEnrichPeopleRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichPerson>> {
+    return unwrapAsync(enrichSearchEnrichPeople(
       this,
       request,
       options,

@@ -294,6 +294,26 @@ const companyRemoveHrisCompany =
       })).then((module) => module.companyRemoveHrisCompany(...args).$inspect()),
     )) as typeof import("../funcs/companyRemoveHrisCompany.js").companyRemoveHrisCompany;
 
+let companySearchEnrichCompanies$module:
+  | Promise<typeof import("../funcs/companySearchEnrichCompanies.js")>
+  | undefined;
+const companySearchEnrichCompanies =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/companySearchEnrichCompanies.js").companySearchEnrichCompanies
+    >
+  ) =>
+    new APIPromise(
+      (companySearchEnrichCompanies$module ??= import(
+        "../funcs/companySearchEnrichCompanies.js"
+      ).catch((error: unknown) => {
+        companySearchEnrichCompanies$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.companySearchEnrichCompanies(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/companySearchEnrichCompanies.js").companySearchEnrichCompanies;
+
 let atsUpdateAtsCompany$module:
   | Promise<typeof import("../funcs/atsUpdateAtsCompany.js")>
   | undefined;
@@ -611,6 +631,23 @@ export class Company extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveHrisCompanyResponse | undefined> {
     return unwrapAsync(companyRemoveHrisCompany(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for companies
+   *
+   * @remarks
+   * Returns the companies matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its domain for the rest.
+   */
+  async searchEnrichCompanies(
+    request: operations.SearchEnrichCompaniesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichCompany>> {
+    return unwrapAsync(companySearchEnrichCompanies(
       this,
       request,
       options,

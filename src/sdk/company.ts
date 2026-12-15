@@ -19,6 +19,7 @@ import { companyPatchCrmCompany } from "../funcs/companyPatchCrmCompany.js";
 import { companyPatchHrisCompany } from "../funcs/companyPatchHrisCompany.js";
 import { companyRemoveCrmCompany } from "../funcs/companyRemoveCrmCompany.js";
 import { companyRemoveHrisCompany } from "../funcs/companyRemoveHrisCompany.js";
+import { companySearchEnrichCompanies } from "../funcs/companySearchEnrichCompanies.js";
 import { companyUpdateCrmCompany } from "../funcs/companyUpdateCrmCompany.js";
 import { companyUpdateHrisCompany } from "../funcs/companyUpdateHrisCompany.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -290,6 +291,23 @@ export class Company extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveHrisCompanyResponse | undefined> {
     return unwrapAsync(companyRemoveHrisCompany(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for companies
+   *
+   * @remarks
+   * Returns the companies matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its domain for the rest.
+   */
+  async searchEnrichCompanies(
+    request: operations.SearchEnrichCompaniesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichCompany>> {
+    return unwrapAsync(companySearchEnrichCompanies(
       this,
       request,
       options,

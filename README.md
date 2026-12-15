@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+      id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+      updatedAt: new Date("2023-08-20T20:29:32.892Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+      id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+      updatedAt: new Date("2023-08-20T20:29:32.892Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+      id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+      updatedAt: new Date("2023-08-20T20:29:32.892Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+        id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+        updatedAt: new Date("2023-08-20T20:29:32.892Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+      id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+      updatedAt: new Date("2023-08-20T20:29:32.892Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8bb00474-0258-4f02-80aa-833d18d36ec6",
+      id: "67b19629-ac2b-4e79-b2fc-5c4ed0832ca9",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-20T02:41:59.834Z"),
+      updatedAt: new Date("2023-08-20T20:29:32.892Z"),
     },
     connectionId: "<id>",
   });
@@ -1474,6 +1474,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`companyRemoveCrmCompany`](docs/sdks/crm/README.md#removecrmcompany) - Remove a company
 - [`companyRemoveHrisCompany`](docs/sdks/company/README.md#removehriscompany) - Remove a company
 - [`companyRemoveHrisCompany`](docs/sdks/hris/README.md#removehriscompany) - Remove a company
+- [`companySearchEnrichCompanies`](docs/sdks/company/README.md#searchenrichcompanies) - Search for companies
+- [`companySearchEnrichCompanies`](docs/sdks/enrich/README.md#searchenrichcompanies) - Search for companies
 - [`companyUpdateCrmCompany`](docs/sdks/company/README.md#updatecrmcompany) - Update a company
 - [`companyUpdateCrmCompany`](docs/sdks/crm/README.md#updatecrmcompany) - Update a company
 - [`companyUpdateHrisCompany`](docs/sdks/company/README.md#updatehriscompany) - Update a company
@@ -1814,6 +1816,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`encounterListHealthcareEncounters`](docs/sdks/healthcare/README.md#listhealthcareencounters) - List all encounters
 - [`enrichListEnrichPeople`](docs/sdks/enrich/README.md#listenrichpeople) - Retrieve enrichment information for a person
 - [`enrichListEnrichPeople`](docs/sdks/person/README.md#listenrichpeople) - Retrieve enrichment information for a person
+- [`enrichSearchEnrichPeople`](docs/sdks/enrich/README.md#searchenrichpeople) - Search for people
+- [`enrichSearchEnrichPeople`](docs/sdks/person/README.md#searchenrichpeople) - Search for people
 - [`eventCreateCalendarEvent`](docs/sdks/calendar/README.md#createcalendarevent) - Create an event
 - [`eventCreateCalendarEvent`](docs/sdks/event/README.md#createcalendarevent) - Create an event
 - [`eventCreateCdpEvent`](docs/sdks/cdp/README.md#createcdpevent) - Create an event

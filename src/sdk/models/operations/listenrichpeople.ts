@@ -20,6 +20,10 @@ export type ListEnrichPeopleRequest = {
    */
   email?: string | undefined;
   /**
+   * The integration's id of the person (from a person search)
+   */
+  id?: string | undefined;
+  /**
    * The LinkedIn URL of the person to search
    */
   linkedinUrl?: string | undefined;
@@ -38,6 +42,7 @@ export type ListEnrichPeopleRequest$Outbound = {
   company_name?: string | undefined;
   connection_id: string;
   email?: string | undefined;
+  id?: string | undefined;
   linkedin_url?: string | undefined;
   name?: string | undefined;
   twitter?: string | undefined;
@@ -53,6 +58,7 @@ export const ListEnrichPeopleRequest$outboundSchema: z.ZodType<
     companyName: z.string().optional(),
     connectionId: z.string(),
     email: z.string().optional(),
+    id: z.string().optional(),
     linkedinUrl: z.string().optional(),
     name: z.string().optional(),
     twitter: z.string().optional(),

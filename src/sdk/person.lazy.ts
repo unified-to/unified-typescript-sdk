@@ -82,6 +82,24 @@ const personRemoveUnifiedPerson =
       ),
     )) as typeof import("../funcs/personRemoveUnifiedPerson.js").personRemoveUnifiedPerson;
 
+let enrichSearchEnrichPeople$module:
+  | Promise<typeof import("../funcs/enrichSearchEnrichPeople.js")>
+  | undefined;
+const enrichSearchEnrichPeople =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/enrichSearchEnrichPeople.js").enrichSearchEnrichPeople
+    >
+  ) =>
+    new APIPromise(
+      (enrichSearchEnrichPeople$module ??= import(
+        "../funcs/enrichSearchEnrichPeople.js"
+      ).catch((error: unknown) => {
+        enrichSearchEnrichPeople$module = undefined;
+        throw error;
+      })).then((module) => module.enrichSearchEnrichPeople(...args).$inspect()),
+    )) as typeof import("../funcs/enrichSearchEnrichPeople.js").enrichSearchEnrichPeople;
+
 export class Person extends ClientSDK {
   /**
    * Retrieve a person by ID
@@ -133,6 +151,23 @@ export class Person extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveUnifiedPersonResponse | undefined> {
     return unwrapAsync(personRemoveUnifiedPerson(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for people
+   *
+   * @remarks
+   * Returns the people matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its id for the rest.
+   */
+  async searchEnrichPeople(
+    request: operations.SearchEnrichPeopleRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichPerson>> {
+    return unwrapAsync(enrichSearchEnrichPeople(
       this,
       request,
       options,

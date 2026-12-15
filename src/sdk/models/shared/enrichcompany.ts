@@ -5,6 +5,8 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -15,6 +17,27 @@ import {
   PropertyEnrichCompanyAddress,
   PropertyEnrichCompanyAddress$inboundSchema,
 } from "./propertyenrichcompanyaddress.js";
+
+/**
+ * The type of the company's latest funding round
+ */
+export const LastFundingType = {
+  PreSeed: "PRE_SEED",
+  Seed: "SEED",
+  SeriesA: "SERIES_A",
+  SeriesB: "SERIES_B",
+  SeriesC: "SERIES_C",
+  SeriesD: "SERIES_D",
+  SeriesEPlus: "SERIES_E_PLUS",
+  Debt: "DEBT",
+  Grant: "GRANT",
+  PrivateEquity: "PRIVATE_EQUITY",
+  Other: "OTHER",
+} as const;
+/**
+ * The type of the company's latest funding round
+ */
+export type LastFundingType = OpenEnum<typeof LastFundingType>;
 
 /**
  * A company object from an enrichment integration
@@ -69,6 +92,18 @@ export type EnrichCompany = {
    */
   instagramUrl?: string | undefined;
   /**
+   * The amount raised in the company's latest funding round, in USD
+   */
+  lastFundingAmount?: number | undefined;
+  /**
+   * When the company's latest funding round was announced (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+   */
+  lastFundingAt?: Date | undefined;
+  /**
+   * The type of the company's latest funding round
+   */
+  lastFundingType?: LastFundingType | undefined;
+  /**
    * The LinkedIn URL of the company
    */
   linkedinUrl?: string | undefined;
@@ -101,9 +136,17 @@ export type EnrichCompany = {
    */
   stock?: string | undefined;
   /**
+   * Keyword tags or categories that the integration gives the company
+   */
+  tags?: Array<string> | undefined;
+  /**
    * An array of telephones for this company
    */
   telephones?: Array<EnrichTelephone> | undefined;
+  /**
+   * The total amount the company has raised across all funding rounds, in USD
+   */
+  totalFundingAmount?: number | undefined;
   /**
    * The twitter handle of the company
    */
@@ -131,6 +174,13 @@ export type EnrichCompany = {
 };
 
 /** @internal */
+export const LastFundingType$inboundSchema: z.ZodType<
+  LastFundingType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(LastFundingType));
+
+/** @internal */
 export const EnrichCompany$inboundSchema: z.ZodType<
   EnrichCompany,
   z.ZodTypeDef,
@@ -151,6 +201,11 @@ export const EnrichCompany$inboundSchema: z.ZodType<
     id: z.string().optional(),
     industry: z.string().optional(),
     instagram_url: z.string().optional(),
+    last_funding_amount: z.number().optional(),
+    last_funding_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    last_funding_type: LastFundingType$inboundSchema.optional(),
     linkedin_url: z.string().optional(),
     logo_url: z.string().optional(),
     naics_code: z.number().optional(),
@@ -159,7 +214,9 @@ export const EnrichCompany$inboundSchema: z.ZodType<
     revenue: z.string().optional(),
     sic_code: z.number().optional(),
     stock: z.string().optional(),
+    tags: z.array(z.string()).optional(),
     telephones: z.array(EnrichTelephone$inboundSchema).optional(),
+    total_funding_amount: z.number().optional(),
     twitter_handle: z.string().optional(),
     twitter_url: z.string().optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -175,10 +232,14 @@ export const EnrichCompany$inboundSchema: z.ZodType<
       "crunchbase_url": "crunchbaseUrl",
       "facebook_url": "facebookUrl",
       "instagram_url": "instagramUrl",
+      "last_funding_amount": "lastFundingAmount",
+      "last_funding_at": "lastFundingAt",
+      "last_funding_type": "lastFundingType",
       "linkedin_url": "linkedinUrl",
       "logo_url": "logoUrl",
       "naics_code": "naicsCode",
       "sic_code": "sicCode",
+      "total_funding_amount": "totalFundingAmount",
       "twitter_handle": "twitterHandle",
       "twitter_url": "twitterUrl",
       "updated_at": "updatedAt",

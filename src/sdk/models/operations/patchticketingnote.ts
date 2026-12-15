@@ -18,6 +18,7 @@ export const PatchTicketingNoteQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  IsPrivate: "is_private",
 } as const;
 export type PatchTicketingNoteQueryParamFields = ClosedEnum<
   typeof PatchTicketingNoteQueryParamFields

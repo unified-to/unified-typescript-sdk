@@ -3,6 +3,7 @@
  */
 
 import { enrichListEnrichPeople } from "../funcs/enrichListEnrichPeople.js";
+import { enrichSearchEnrichPeople } from "../funcs/enrichSearchEnrichPeople.js";
 import { personGetUnifiedPerson } from "../funcs/personGetUnifiedPerson.js";
 import { personListUnifiedPeople } from "../funcs/personListUnifiedPeople.js";
 import { personRemoveUnifiedPerson } from "../funcs/personRemoveUnifiedPerson.js";
@@ -62,6 +63,23 @@ export class Person extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveUnifiedPersonResponse | undefined> {
     return unwrapAsync(personRemoveUnifiedPerson(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for people
+   *
+   * @remarks
+   * Returns the people matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its id for the rest.
+   */
+  async searchEnrichPeople(
+    request: operations.SearchEnrichPeopleRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichPerson>> {
+    return unwrapAsync(enrichSearchEnrichPeople(
       this,
       request,
       options,

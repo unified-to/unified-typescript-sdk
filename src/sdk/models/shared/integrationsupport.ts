@@ -10,10 +10,6 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
-  PropertyIntegrationSupportWebhookEvents,
-  PropertyIntegrationSupportWebhookEvents$inboundSchema,
-} from "./propertyintegrationsupportwebhookevents.js";
-import {
   FromWebhook,
   FromWebhook$inboundSchema,
   ListAccountId,
@@ -56,12 +52,16 @@ import {
   ListClassId$inboundSchema,
   ListCollectionId,
   ListCollectionId$inboundSchema,
+  ListCompanyDomain,
+  ListCompanyDomain$inboundSchema,
   ListCompanyId,
   ListCompanyId$inboundSchema,
   ListContactId,
   ListContactId$inboundSchema,
   ListContentId,
   ListContentId$inboundSchema,
+  ListCountry,
+  ListCountry$inboundSchema,
   ListCourseId,
   ListCourseId$inboundSchema,
   ListCustomerId,
@@ -82,6 +82,10 @@ import {
   ListEffectiveStatus$inboundSchema,
   ListEmail,
   ListEmail$inboundSchema,
+  ListEmployeesGte,
+  ListEmployeesGte$inboundSchema,
+  ListEmployeesLte,
+  ListEmployeesLte$inboundSchema,
   ListEndLt,
   ListEndLt$inboundSchema,
   ListEventId,
@@ -118,6 +122,16 @@ import {
   ListJobId$inboundSchema,
   ListLabelId,
   ListLabelId$inboundSchema,
+  ListLastFundedGte,
+  ListLastFundedGte$inboundSchema,
+  ListLastFundedLte,
+  ListLastFundedLte$inboundSchema,
+  ListLastFundingAmountGte,
+  ListLastFundingAmountGte$inboundSchema,
+  ListLastFundingAmountLte,
+  ListLastFundingAmountLte$inboundSchema,
+  ListLastFundingType,
+  ListLastFundingType$inboundSchema,
   ListLeadId,
   ListLeadId$inboundSchema,
   ListLeaseId,
@@ -232,6 +246,8 @@ import {
   ListStudentId$inboundSchema,
   ListTableId,
   ListTableId$inboundSchema,
+  ListTags,
+  ListTags$inboundSchema,
   ListTaskId,
   ListTaskId$inboundSchema,
   ListTeacherId,
@@ -240,6 +256,12 @@ import {
   ListTemplateId$inboundSchema,
   ListTicketId,
   ListTicketId$inboundSchema,
+  ListTitle,
+  ListTitle$inboundSchema,
+  ListTotalFundingAmountGte,
+  ListTotalFundingAmountGte$inboundSchema,
+  ListTotalFundingAmountLte,
+  ListTotalFundingAmountLte$inboundSchema,
   ListType,
   ListType$inboundSchema,
   ListUnitId,
@@ -288,33 +310,109 @@ import {
   NativeWebhookProjectId$inboundSchema,
   NativeWebhookPropertyId,
   NativeWebhookPropertyId$inboundSchema,
-  NativeWebhookSessionId,
-  NativeWebhookSessionId$inboundSchema,
-  NativeWebhookShipmentId,
-  NativeWebhookShipmentId$inboundSchema,
-  NativeWebhookStudentId,
-  NativeWebhookStudentId$inboundSchema,
-  NativeWebhookTableId,
-  NativeWebhookTableId$inboundSchema,
-  NativeWebhookTaskId,
-  NativeWebhookTaskId$inboundSchema,
-  NativeWebhookTemplateId,
-  NativeWebhookTemplateId$inboundSchema,
-  NativeWebhookType,
-  NativeWebhookType$inboundSchema,
-  NativeWebhookUpdatedGte,
-  NativeWebhookUpdatedGte$inboundSchema,
-  NativeWebhookVisitorId,
-  NativeWebhookVisitorId$inboundSchema,
-  SearchDomain,
-  SearchDomain$inboundSchema,
-  SearchEmail,
-  SearchEmail$inboundSchema,
-  SearchLinkedinurl,
-  SearchLinkedinurl$inboundSchema,
-  SearchName,
-  SearchName$inboundSchema,
-} from "./searchname.js";
+} from "./nativewebhookpropertyid.js";
+import {
+  PropertyIntegrationSupportWebhookEvents,
+  PropertyIntegrationSupportWebhookEvents$inboundSchema,
+} from "./propertyintegrationsupportwebhookevents.js";
+
+export const NativeWebhookSessionId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookSessionId = OpenEnum<typeof NativeWebhookSessionId>;
+
+export const NativeWebhookShipmentId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookShipmentId = OpenEnum<typeof NativeWebhookShipmentId>;
+
+export const NativeWebhookStudentId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookStudentId = OpenEnum<typeof NativeWebhookStudentId>;
+
+export const NativeWebhookTableId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookTableId = OpenEnum<typeof NativeWebhookTableId>;
+
+export const NativeWebhookTaskId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookTaskId = OpenEnum<typeof NativeWebhookTaskId>;
+
+export const NativeWebhookTemplateId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookTemplateId = OpenEnum<typeof NativeWebhookTemplateId>;
+
+export const NativeWebhookType = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookType = OpenEnum<typeof NativeWebhookType>;
+
+export const NativeWebhookUpdatedGte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookUpdatedGte = OpenEnum<typeof NativeWebhookUpdatedGte>;
+
+export const NativeWebhookVisitorId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookVisitorId = OpenEnum<typeof NativeWebhookVisitorId>;
+
+export const SearchDomain = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchDomain = OpenEnum<typeof SearchDomain>;
+
+export const SearchEmail = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchEmail = OpenEnum<typeof SearchEmail>;
+
+export const SearchId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchId = OpenEnum<typeof SearchId>;
+
+export const SearchLinkedinurl = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchLinkedinurl = OpenEnum<typeof SearchLinkedinurl>;
+
+export const SearchName = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchName = OpenEnum<typeof SearchName>;
 
 export const SearchTwitter = {
   SupportedRequired: "supported-required",
@@ -984,9 +1082,11 @@ export type IntegrationSupport = {
   listChannelId?: ListChannelId | undefined;
   listClassId?: ListClassId | undefined;
   listCollectionId?: ListCollectionId | undefined;
+  listCompanyDomain?: ListCompanyDomain | undefined;
   listCompanyId?: ListCompanyId | undefined;
   listContactId?: ListContactId | undefined;
   listContentId?: ListContentId | undefined;
+  listCountry?: ListCountry | undefined;
   listCourseId?: ListCourseId | undefined;
   listCustomerId?: ListCustomerId | undefined;
   listCycleId?: ListCycleId | undefined;
@@ -997,6 +1097,8 @@ export type IntegrationSupport = {
   listDocumentId?: ListDocumentId | undefined;
   listEffectiveStatus?: ListEffectiveStatus | undefined;
   listEmail?: ListEmail | undefined;
+  listEmployeesGte?: ListEmployeesGte | undefined;
+  listEmployeesLte?: ListEmployeesLte | undefined;
   listEndLt?: ListEndLt | undefined;
   listEventId?: ListEventId | undefined;
   listExpand?: ListExpand | undefined;
@@ -1015,6 +1117,11 @@ export type IntegrationSupport = {
   listItemVariantId?: ListItemVariantId | undefined;
   listJobId?: ListJobId | undefined;
   listLabelId?: ListLabelId | undefined;
+  listLastFundedGte?: ListLastFundedGte | undefined;
+  listLastFundedLte?: ListLastFundedLte | undefined;
+  listLastFundingAmountGte?: ListLastFundingAmountGte | undefined;
+  listLastFundingAmountLte?: ListLastFundingAmountLte | undefined;
+  listLastFundingType?: ListLastFundingType | undefined;
   listLeadId?: ListLeadId | undefined;
   listLeaseId?: ListLeaseId | undefined;
   listLimit?: ListLimit | undefined;
@@ -1072,10 +1179,14 @@ export type IntegrationSupport = {
   listStatus?: ListStatus | undefined;
   listStudentId?: ListStudentId | undefined;
   listTableId?: ListTableId | undefined;
+  listTags?: ListTags | undefined;
   listTaskId?: ListTaskId | undefined;
   listTeacherId?: ListTeacherId | undefined;
   listTemplateId?: ListTemplateId | undefined;
   listTicketId?: ListTicketId | undefined;
+  listTitle?: ListTitle | undefined;
+  listTotalFundingAmountGte?: ListTotalFundingAmountGte | undefined;
+  listTotalFundingAmountLte?: ListTotalFundingAmountLte | undefined;
   listType?: ListType | undefined;
   listUnitId?: ListUnitId | undefined;
   listUnittypeId?: ListUnittypeId | undefined;
@@ -1117,6 +1228,7 @@ export type IntegrationSupport = {
   rawObjects: Array<string>;
   searchDomain?: SearchDomain | undefined;
   searchEmail?: SearchEmail | undefined;
+  searchId?: SearchId | undefined;
   searchLinkedinurl?: SearchLinkedinurl | undefined;
   searchName?: SearchName | undefined;
   searchTwitter?: SearchTwitter | undefined;
@@ -1207,6 +1319,124 @@ export type IntegrationSupport = {
   virtualWebhookVisitorId?: VirtualWebhookVisitorId | undefined;
   webhookEvents?: PropertyIntegrationSupportWebhookEvents | undefined;
 };
+
+/** @internal */
+export const NativeWebhookSessionId$inboundSchema: z.ZodType<
+  NativeWebhookSessionId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookSessionId)
+);
+
+/** @internal */
+export const NativeWebhookShipmentId$inboundSchema: z.ZodType<
+  NativeWebhookShipmentId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookShipmentId)
+);
+
+/** @internal */
+export const NativeWebhookStudentId$inboundSchema: z.ZodType<
+  NativeWebhookStudentId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookStudentId)
+);
+
+/** @internal */
+export const NativeWebhookTableId$inboundSchema: z.ZodType<
+  NativeWebhookTableId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookTableId)
+);
+
+/** @internal */
+export const NativeWebhookTaskId$inboundSchema: z.ZodType<
+  NativeWebhookTaskId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookTaskId)
+);
+
+/** @internal */
+export const NativeWebhookTemplateId$inboundSchema: z.ZodType<
+  NativeWebhookTemplateId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookTemplateId)
+);
+
+/** @internal */
+export const NativeWebhookType$inboundSchema: z.ZodType<
+  NativeWebhookType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookType)
+);
+
+/** @internal */
+export const NativeWebhookUpdatedGte$inboundSchema: z.ZodType<
+  NativeWebhookUpdatedGte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookUpdatedGte)
+);
+
+/** @internal */
+export const NativeWebhookVisitorId$inboundSchema: z.ZodType<
+  NativeWebhookVisitorId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookVisitorId)
+);
+
+/** @internal */
+export const SearchDomain$inboundSchema: z.ZodType<
+  SearchDomain,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchDomain));
+
+/** @internal */
+export const SearchEmail$inboundSchema: z.ZodType<
+  SearchEmail,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchEmail));
+
+/** @internal */
+export const SearchId$inboundSchema: z.ZodType<
+  SearchId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchId));
+
+/** @internal */
+export const SearchLinkedinurl$inboundSchema: z.ZodType<
+  SearchLinkedinurl,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SearchLinkedinurl)
+);
+
+/** @internal */
+export const SearchName$inboundSchema: z.ZodType<
+  SearchName,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchName));
 
 /** @internal */
 export const SearchTwitter$inboundSchema: z.ZodType<
@@ -2000,9 +2230,11 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_channel_id: ListChannelId$inboundSchema.optional(),
     list_class_id: ListClassId$inboundSchema.optional(),
     list_collection_id: ListCollectionId$inboundSchema.optional(),
+    list_company_domain: ListCompanyDomain$inboundSchema.optional(),
     list_company_id: ListCompanyId$inboundSchema.optional(),
     list_contact_id: ListContactId$inboundSchema.optional(),
     list_content_id: ListContentId$inboundSchema.optional(),
+    list_country: ListCountry$inboundSchema.optional(),
     list_course_id: ListCourseId$inboundSchema.optional(),
     list_customer_id: ListCustomerId$inboundSchema.optional(),
     list_cycle_id: ListCycleId$inboundSchema.optional(),
@@ -2013,6 +2245,8 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_document_id: ListDocumentId$inboundSchema.optional(),
     list_effective_status: ListEffectiveStatus$inboundSchema.optional(),
     list_email: ListEmail$inboundSchema.optional(),
+    list_employees_gte: ListEmployeesGte$inboundSchema.optional(),
+    list_employees_lte: ListEmployeesLte$inboundSchema.optional(),
     list_end_lt: ListEndLt$inboundSchema.optional(),
     list_event_id: ListEventId$inboundSchema.optional(),
     list_expand: ListExpand$inboundSchema.optional(),
@@ -2031,6 +2265,13 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_item_variant_id: ListItemVariantId$inboundSchema.optional(),
     list_job_id: ListJobId$inboundSchema.optional(),
     list_label_id: ListLabelId$inboundSchema.optional(),
+    list_last_funded_gte: ListLastFundedGte$inboundSchema.optional(),
+    list_last_funded_lte: ListLastFundedLte$inboundSchema.optional(),
+    list_last_funding_amount_gte: ListLastFundingAmountGte$inboundSchema
+      .optional(),
+    list_last_funding_amount_lte: ListLastFundingAmountLte$inboundSchema
+      .optional(),
+    list_last_funding_type: ListLastFundingType$inboundSchema.optional(),
     list_lead_id: ListLeadId$inboundSchema.optional(),
     list_lease_id: ListLeaseId$inboundSchema.optional(),
     list_limit: ListLimit$inboundSchema.optional(),
@@ -2088,10 +2329,16 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_status: ListStatus$inboundSchema.optional(),
     list_student_id: ListStudentId$inboundSchema.optional(),
     list_table_id: ListTableId$inboundSchema.optional(),
+    list_tags: ListTags$inboundSchema.optional(),
     list_task_id: ListTaskId$inboundSchema.optional(),
     list_teacher_id: ListTeacherId$inboundSchema.optional(),
     list_template_id: ListTemplateId$inboundSchema.optional(),
     list_ticket_id: ListTicketId$inboundSchema.optional(),
+    list_title: ListTitle$inboundSchema.optional(),
+    list_total_funding_amount_gte: ListTotalFundingAmountGte$inboundSchema
+      .optional(),
+    list_total_funding_amount_lte: ListTotalFundingAmountLte$inboundSchema
+      .optional(),
     list_type: ListType$inboundSchema.optional(),
     list_unit_id: ListUnitId$inboundSchema.optional(),
     list_unittype_id: ListUnittypeId$inboundSchema.optional(),
@@ -2136,6 +2383,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     raw_objects: z.array(z.string()),
     search_domain: SearchDomain$inboundSchema.optional(),
     search_email: SearchEmail$inboundSchema.optional(),
+    search_id: SearchId$inboundSchema.optional(),
     search_linkedinurl: SearchLinkedinurl$inboundSchema.optional(),
     search_name: SearchName$inboundSchema.optional(),
     search_twitter: SearchTwitter$inboundSchema.optional(),
@@ -2291,9 +2539,11 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_channel_id": "listChannelId",
       "list_class_id": "listClassId",
       "list_collection_id": "listCollectionId",
+      "list_company_domain": "listCompanyDomain",
       "list_company_id": "listCompanyId",
       "list_contact_id": "listContactId",
       "list_content_id": "listContentId",
+      "list_country": "listCountry",
       "list_course_id": "listCourseId",
       "list_customer_id": "listCustomerId",
       "list_cycle_id": "listCycleId",
@@ -2304,6 +2554,8 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_document_id": "listDocumentId",
       "list_effective_status": "listEffectiveStatus",
       "list_email": "listEmail",
+      "list_employees_gte": "listEmployeesGte",
+      "list_employees_lte": "listEmployeesLte",
       "list_end_lt": "listEndLt",
       "list_event_id": "listEventId",
       "list_expand": "listExpand",
@@ -2322,6 +2574,11 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_item_variant_id": "listItemVariantId",
       "list_job_id": "listJobId",
       "list_label_id": "listLabelId",
+      "list_last_funded_gte": "listLastFundedGte",
+      "list_last_funded_lte": "listLastFundedLte",
+      "list_last_funding_amount_gte": "listLastFundingAmountGte",
+      "list_last_funding_amount_lte": "listLastFundingAmountLte",
+      "list_last_funding_type": "listLastFundingType",
       "list_lead_id": "listLeadId",
       "list_lease_id": "listLeaseId",
       "list_limit": "listLimit",
@@ -2379,10 +2636,14 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_status": "listStatus",
       "list_student_id": "listStudentId",
       "list_table_id": "listTableId",
+      "list_tags": "listTags",
       "list_task_id": "listTaskId",
       "list_teacher_id": "listTeacherId",
       "list_template_id": "listTemplateId",
       "list_ticket_id": "listTicketId",
+      "list_title": "listTitle",
+      "list_total_funding_amount_gte": "listTotalFundingAmountGte",
+      "list_total_funding_amount_lte": "listTotalFundingAmountLte",
       "list_type": "listType",
       "list_unit_id": "listUnitId",
       "list_unittype_id": "listUnittypeId",
@@ -2420,6 +2681,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "raw_objects": "rawObjects",
       "search_domain": "searchDomain",
       "search_email": "searchEmail",
+      "search_id": "searchId",
       "search_linkedinurl": "searchLinkedinurl",
       "search_name": "searchName",
       "search_twitter": "searchTwitter",

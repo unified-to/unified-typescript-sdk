@@ -154,6 +154,13 @@ export const ListCollectionId = {
 } as const;
 export type ListCollectionId = OpenEnum<typeof ListCollectionId>;
 
+export const ListCompanyDomain = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListCompanyDomain = OpenEnum<typeof ListCompanyDomain>;
+
 export const ListCompanyId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -174,6 +181,13 @@ export const ListContentId = {
   NotSupported: "not-supported",
 } as const;
 export type ListContentId = OpenEnum<typeof ListContentId>;
+
+export const ListCountry = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListCountry = OpenEnum<typeof ListCountry>;
 
 export const ListCourseId = {
   SupportedRequired: "supported-required",
@@ -244,6 +258,20 @@ export const ListEmail = {
   NotSupported: "not-supported",
 } as const;
 export type ListEmail = OpenEnum<typeof ListEmail>;
+
+export const ListEmployeesGte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListEmployeesGte = OpenEnum<typeof ListEmployeesGte>;
+
+export const ListEmployeesLte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListEmployeesLte = OpenEnum<typeof ListEmployeesLte>;
 
 export const ListEndLt = {
   SupportedRequired: "supported-required",
@@ -370,6 +398,45 @@ export const ListLabelId = {
   NotSupported: "not-supported",
 } as const;
 export type ListLabelId = OpenEnum<typeof ListLabelId>;
+
+export const ListLastFundedGte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLastFundedGte = OpenEnum<typeof ListLastFundedGte>;
+
+export const ListLastFundedLte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLastFundedLte = OpenEnum<typeof ListLastFundedLte>;
+
+export const ListLastFundingAmountGte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLastFundingAmountGte = OpenEnum<
+  typeof ListLastFundingAmountGte
+>;
+
+export const ListLastFundingAmountLte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLastFundingAmountLte = OpenEnum<
+  typeof ListLastFundingAmountLte
+>;
+
+export const ListLastFundingType = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListLastFundingType = OpenEnum<typeof ListLastFundingType>;
 
 export const ListLeadId = {
   SupportedRequired: "supported-required",
@@ -770,6 +837,13 @@ export const ListTableId = {
 } as const;
 export type ListTableId = OpenEnum<typeof ListTableId>;
 
+export const ListTags = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListTags = OpenEnum<typeof ListTags>;
+
 export const ListTaskId = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -797,6 +871,31 @@ export const ListTicketId = {
   NotSupported: "not-supported",
 } as const;
 export type ListTicketId = OpenEnum<typeof ListTicketId>;
+
+export const ListTitle = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListTitle = OpenEnum<typeof ListTitle>;
+
+export const ListTotalFundingAmountGte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListTotalFundingAmountGte = OpenEnum<
+  typeof ListTotalFundingAmountGte
+>;
+
+export const ListTotalFundingAmountLte = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type ListTotalFundingAmountLte = OpenEnum<
+  typeof ListTotalFundingAmountLte
+>;
 
 export const ListType = {
   SupportedRequired: "supported-required",
@@ -966,97 +1065,6 @@ export const NativeWebhookPropertyId = {
 } as const;
 export type NativeWebhookPropertyId = OpenEnum<typeof NativeWebhookPropertyId>;
 
-export const NativeWebhookSessionId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookSessionId = OpenEnum<typeof NativeWebhookSessionId>;
-
-export const NativeWebhookShipmentId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookShipmentId = OpenEnum<typeof NativeWebhookShipmentId>;
-
-export const NativeWebhookStudentId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookStudentId = OpenEnum<typeof NativeWebhookStudentId>;
-
-export const NativeWebhookTableId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookTableId = OpenEnum<typeof NativeWebhookTableId>;
-
-export const NativeWebhookTaskId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookTaskId = OpenEnum<typeof NativeWebhookTaskId>;
-
-export const NativeWebhookTemplateId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookTemplateId = OpenEnum<typeof NativeWebhookTemplateId>;
-
-export const NativeWebhookType = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookType = OpenEnum<typeof NativeWebhookType>;
-
-export const NativeWebhookUpdatedGte = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookUpdatedGte = OpenEnum<typeof NativeWebhookUpdatedGte>;
-
-export const NativeWebhookVisitorId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookVisitorId = OpenEnum<typeof NativeWebhookVisitorId>;
-
-export const SearchDomain = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type SearchDomain = OpenEnum<typeof SearchDomain>;
-
-export const SearchEmail = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type SearchEmail = OpenEnum<typeof SearchEmail>;
-
-export const SearchLinkedinurl = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type SearchLinkedinurl = OpenEnum<typeof SearchLinkedinurl>;
-
-export const SearchName = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type SearchName = OpenEnum<typeof SearchName>;
-
 /** @internal */
 export const FromWebhook$inboundSchema: z.ZodType<
   FromWebhook,
@@ -1215,6 +1223,15 @@ export const ListCollectionId$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ListCompanyDomain$inboundSchema: z.ZodType<
+  ListCompanyDomain,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListCompanyDomain)
+);
+
+/** @internal */
 export const ListCompanyId$inboundSchema: z.ZodType<
   ListCompanyId,
   z.ZodTypeDef,
@@ -1234,6 +1251,13 @@ export const ListContentId$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListContentId));
+
+/** @internal */
+export const ListCountry$inboundSchema: z.ZodType<
+  ListCountry,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListCountry));
 
 /** @internal */
 export const ListCourseId$inboundSchema: z.ZodType<
@@ -1308,6 +1332,24 @@ export const ListEmail$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListEmail));
+
+/** @internal */
+export const ListEmployeesGte$inboundSchema: z.ZodType<
+  ListEmployeesGte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListEmployeesGte)
+);
+
+/** @internal */
+export const ListEmployeesLte$inboundSchema: z.ZodType<
+  ListEmployeesLte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListEmployeesLte)
+);
 
 /** @internal */
 export const ListEndLt$inboundSchema: z.ZodType<
@@ -1438,6 +1480,51 @@ export const ListLabelId$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListLabelId));
+
+/** @internal */
+export const ListLastFundedGte$inboundSchema: z.ZodType<
+  ListLastFundedGte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListLastFundedGte)
+);
+
+/** @internal */
+export const ListLastFundedLte$inboundSchema: z.ZodType<
+  ListLastFundedLte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListLastFundedLte)
+);
+
+/** @internal */
+export const ListLastFundingAmountGte$inboundSchema: z.ZodType<
+  ListLastFundingAmountGte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListLastFundingAmountGte)
+);
+
+/** @internal */
+export const ListLastFundingAmountLte$inboundSchema: z.ZodType<
+  ListLastFundingAmountLte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListLastFundingAmountLte)
+);
+
+/** @internal */
+export const ListLastFundingType$inboundSchema: z.ZodType<
+  ListLastFundingType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListLastFundingType)
+);
 
 /** @internal */
 export const ListLeadId$inboundSchema: z.ZodType<
@@ -1851,6 +1938,13 @@ export const ListTableId$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListTableId));
 
 /** @internal */
+export const ListTags$inboundSchema: z.ZodType<
+  ListTags,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListTags));
+
+/** @internal */
 export const ListTaskId$inboundSchema: z.ZodType<
   ListTaskId,
   z.ZodTypeDef,
@@ -1877,6 +1971,31 @@ export const ListTicketId$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListTicketId));
+
+/** @internal */
+export const ListTitle$inboundSchema: z.ZodType<
+  ListTitle,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListTitle));
+
+/** @internal */
+export const ListTotalFundingAmountGte$inboundSchema: z.ZodType<
+  ListTotalFundingAmountGte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListTotalFundingAmountGte)
+);
+
+/** @internal */
+export const ListTotalFundingAmountLte$inboundSchema: z.ZodType<
+  ListTotalFundingAmountLte,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListTotalFundingAmountLte)
+);
 
 /** @internal */
 export const ListType$inboundSchema: z.ZodType<
@@ -2079,114 +2198,3 @@ export const NativeWebhookPropertyId$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(NativeWebhookPropertyId)
 );
-
-/** @internal */
-export const NativeWebhookSessionId$inboundSchema: z.ZodType<
-  NativeWebhookSessionId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookSessionId)
-);
-
-/** @internal */
-export const NativeWebhookShipmentId$inboundSchema: z.ZodType<
-  NativeWebhookShipmentId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookShipmentId)
-);
-
-/** @internal */
-export const NativeWebhookStudentId$inboundSchema: z.ZodType<
-  NativeWebhookStudentId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookStudentId)
-);
-
-/** @internal */
-export const NativeWebhookTableId$inboundSchema: z.ZodType<
-  NativeWebhookTableId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookTableId)
-);
-
-/** @internal */
-export const NativeWebhookTaskId$inboundSchema: z.ZodType<
-  NativeWebhookTaskId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookTaskId)
-);
-
-/** @internal */
-export const NativeWebhookTemplateId$inboundSchema: z.ZodType<
-  NativeWebhookTemplateId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookTemplateId)
-);
-
-/** @internal */
-export const NativeWebhookType$inboundSchema: z.ZodType<
-  NativeWebhookType,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookType)
-);
-
-/** @internal */
-export const NativeWebhookUpdatedGte$inboundSchema: z.ZodType<
-  NativeWebhookUpdatedGte,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookUpdatedGte)
-);
-
-/** @internal */
-export const NativeWebhookVisitorId$inboundSchema: z.ZodType<
-  NativeWebhookVisitorId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookVisitorId)
-);
-
-/** @internal */
-export const SearchDomain$inboundSchema: z.ZodType<
-  SearchDomain,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchDomain));
-
-/** @internal */
-export const SearchEmail$inboundSchema: z.ZodType<
-  SearchEmail,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchEmail));
-
-/** @internal */
-export const SearchLinkedinurl$inboundSchema: z.ZodType<
-  SearchLinkedinurl,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(SearchLinkedinurl)
-);
-
-/** @internal */
-export const SearchName$inboundSchema: z.ZodType<
-  SearchName,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchName));

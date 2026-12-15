@@ -17,6 +17,7 @@ export const GetTicketingNoteQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  IsPrivate: "is_private",
 } as const;
 export type GetTicketingNoteQueryParamFields = ClosedEnum<
   typeof GetTicketingNoteQueryParamFields

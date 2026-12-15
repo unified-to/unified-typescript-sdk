@@ -46,6 +46,44 @@ const enrichListEnrichPeople =
       })).then((module) => module.enrichListEnrichPeople(...args).$inspect()),
     )) as typeof import("../funcs/enrichListEnrichPeople.js").enrichListEnrichPeople;
 
+let companySearchEnrichCompanies$module:
+  | Promise<typeof import("../funcs/companySearchEnrichCompanies.js")>
+  | undefined;
+const companySearchEnrichCompanies =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/companySearchEnrichCompanies.js").companySearchEnrichCompanies
+    >
+  ) =>
+    new APIPromise(
+      (companySearchEnrichCompanies$module ??= import(
+        "../funcs/companySearchEnrichCompanies.js"
+      ).catch((error: unknown) => {
+        companySearchEnrichCompanies$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.companySearchEnrichCompanies(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/companySearchEnrichCompanies.js").companySearchEnrichCompanies;
+
+let enrichSearchEnrichPeople$module:
+  | Promise<typeof import("../funcs/enrichSearchEnrichPeople.js")>
+  | undefined;
+const enrichSearchEnrichPeople =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/enrichSearchEnrichPeople.js").enrichSearchEnrichPeople
+    >
+  ) =>
+    new APIPromise(
+      (enrichSearchEnrichPeople$module ??= import(
+        "../funcs/enrichSearchEnrichPeople.js"
+      ).catch((error: unknown) => {
+        enrichSearchEnrichPeople$module = undefined;
+        throw error;
+      })).then((module) => module.enrichSearchEnrichPeople(...args).$inspect()),
+    )) as typeof import("../funcs/enrichSearchEnrichPeople.js").enrichSearchEnrichPeople;
+
 export class Enrich extends ClientSDK {
   /**
    * Retrieve enrichment information for a company
@@ -69,6 +107,40 @@ export class Enrich extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.EnrichPerson> {
     return unwrapAsync(enrichListEnrichPeople(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for companies
+   *
+   * @remarks
+   * Returns the companies matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its domain for the rest.
+   */
+  async searchEnrichCompanies(
+    request: operations.SearchEnrichCompaniesRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichCompany>> {
+    return unwrapAsync(companySearchEnrichCompanies(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Search for people
+   *
+   * @remarks
+   * Returns the people matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its id for the rest.
+   */
+  async searchEnrichPeople(
+    request: operations.SearchEnrichPeopleRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.EnrichPerson>> {
+    return unwrapAsync(enrichSearchEnrichPeople(
       this,
       request,
       options,
