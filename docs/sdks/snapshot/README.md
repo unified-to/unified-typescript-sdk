@@ -31,13 +31,13 @@ async function run() {
   const result = await unifiedTo.snapshot.createComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "41af5909-3c71-4ca1-9b66-70d1f6e592f8",
+      id: "5d0cb692-9071-4e02-afd1-456b8305db6d",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.790Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.108Z"),
     },
     connectionId: "<id>",
   });
@@ -68,13 +68,13 @@ async function run() {
   const res = await computeCreateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "41af5909-3c71-4ca1-9b66-70d1f6e592f8",
+      id: "5d0cb692-9071-4e02-afd1-456b8305db6d",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.790Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.108Z"),
     },
     connectionId: "<id>",
   });
@@ -189,7 +189,7 @@ run();
 
 ## listComputeSnapshots
 
-Returns a list of ComputeSnapshots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeSnapshots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -284,13 +284,13 @@ async function run() {
   const result = await unifiedTo.snapshot.patchComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "e39b4d61-7d7b-4eea-8ce2-a13a82d06331",
+      id: "d06b062e-2119-4e37-9b53-6b723bac0564",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.792Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.118Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -322,13 +322,13 @@ async function run() {
   const res = await computePatchComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "e39b4d61-7d7b-4eea-8ce2-a13a82d06331",
+      id: "d06b062e-2119-4e37-9b53-6b723bac0564",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.792Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.118Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -462,13 +462,13 @@ async function run() {
   const result = await unifiedTo.snapshot.updateComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "e39b4d61-7d7b-4eea-8ce2-a13a82d06331",
+      id: "d06b062e-2119-4e37-9b53-6b723bac0564",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.792Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.118Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -500,13 +500,13 @@ async function run() {
   const res = await computeUpdateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "e39b4d61-7d7b-4eea-8ce2-a13a82d06331",
+      id: "d06b062e-2119-4e37-9b53-6b723bac0564",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-18T17:23:59.792Z"),
+      updatedAt: new Date("2026-05-19T15:39:23.118Z"),
     },
     connectionId: "<id>",
     id: "<id>",

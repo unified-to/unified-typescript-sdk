@@ -30,9 +30,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.createRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.405Z"),
+      closedAt: new Date("2025-06-03T22:20:44.120Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "8a530e1b-7863-4112-80d2-95a61abc95c3",
+      id: "ddf6b200-c7d0-47b4-9e1c-fc018b263aeb",
       labels: [
         "crudelis",
         "uxor",
@@ -41,7 +41,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.314Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.211Z"),
     },
     connectionId: "<id>",
   });
@@ -71,9 +71,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoCreateRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.405Z"),
+      closedAt: new Date("2025-06-03T22:20:44.120Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "8a530e1b-7863-4112-80d2-95a61abc95c3",
+      id: "ddf6b200-c7d0-47b4-9e1c-fc018b263aeb",
       labels: [
         "crudelis",
         "uxor",
@@ -82,7 +82,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.314Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.211Z"),
     },
     connectionId: "<id>",
   });
@@ -197,7 +197,7 @@ run();
 
 ## listRepoPullrequests
 
-Returns a list of RepoPullrequests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of RepoPullrequests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -291,9 +291,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.patchRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.408Z"),
+      closedAt: new Date("2025-06-03T22:20:44.123Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "02593e39-182c-4bcc-b11c-4e7dfa442733",
+      id: "d2c19eec-9ec2-40b5-b421-8ed259751b2d",
       labels: [
         "crudelis",
         "uxor",
@@ -302,7 +302,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.317Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.215Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -333,9 +333,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoPatchRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.408Z"),
+      closedAt: new Date("2025-06-03T22:20:44.123Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "02593e39-182c-4bcc-b11c-4e7dfa442733",
+      id: "d2c19eec-9ec2-40b5-b421-8ed259751b2d",
       labels: [
         "crudelis",
         "uxor",
@@ -344,7 +344,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.317Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.215Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -477,9 +477,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.updateRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.408Z"),
+      closedAt: new Date("2025-06-03T22:20:44.123Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "02593e39-182c-4bcc-b11c-4e7dfa442733",
+      id: "d2c19eec-9ec2-40b5-b421-8ed259751b2d",
       labels: [
         "crudelis",
         "uxor",
@@ -488,7 +488,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.317Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.215Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -519,9 +519,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoUpdateRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-03T07:25:40.408Z"),
+      closedAt: new Date("2025-06-03T22:20:44.123Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "02593e39-182c-4bcc-b11c-4e7dfa442733",
+      id: "d2c19eec-9ec2-40b5-b421-8ed259751b2d",
       labels: [
         "crudelis",
         "uxor",
@@ -530,7 +530,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-01T18:31:49.317Z"),
+      updatedAt: new Date("2026-03-02T14:20:43.215Z"),
     },
     connectionId: "<id>",
     id: "<id>",

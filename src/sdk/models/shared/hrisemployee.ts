@@ -10,6 +10,12 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  HrisCertification,
+  HrisCertification$inboundSchema,
+  HrisCertification$Outbound,
+  HrisCertification$outboundSchema,
+} from "./hriscertification.js";
+import {
   HrisCompensation,
   HrisCompensation$inboundSchema,
   HrisCompensation$Outbound,
@@ -45,6 +51,12 @@ import {
   HrisMetadata$Outbound,
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
+import {
+  HrisSkill,
+  HrisSkill$inboundSchema,
+  HrisSkill$Outbound,
+  HrisSkill$outboundSchema,
+} from "./hrisskill.js";
 import {
   HrisTelephone,
   HrisTelephone$inboundSchema,
@@ -165,6 +177,10 @@ export type HrisEmployee = {
   address?: PropertyHrisEmployeeAddress | undefined;
   bio?: string | undefined;
   /**
+   * the certifications and professional licenses this employee holds
+   */
+  certifications?: Array<HrisCertification> | undefined;
+  /**
    * (reference to HrisCompany)
    */
   companyId?: string | undefined;
@@ -282,6 +298,10 @@ export type HrisEmployee = {
    * adjusted service date used for benefits eligibility and vesting (YYYY-MM-DD) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   serviceStartedAt?: Date | undefined;
+  /**
+   * the skills this employee has
+   */
+  skills?: Array<HrisSkill> | undefined;
   ssnSin?: string | undefined;
   storageQuotaAllocated?: number | undefined;
   storageQuotaAvailable?: number | undefined;
@@ -433,6 +453,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     __unified_person_ids: z.array(z.string()).optional(),
     address: PropertyHrisEmployeeAddress$inboundSchema.optional(),
     bio: z.string().optional(),
+    certifications: z.array(HrisCertification$inboundSchema).optional(),
     company_id: z.string().optional(),
     compensation: z.array(HrisCompensation$inboundSchema).optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
@@ -491,6 +512,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     service_started_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    skills: z.array(HrisSkill$inboundSchema).optional(),
     ssn_sin: z.string().optional(),
     storage_quota_allocated: z.number().optional(),
     storage_quota_available: z.number().optional(),
@@ -555,6 +577,7 @@ export type HrisEmployee$Outbound = {
   __unified_person_ids?: Array<string> | undefined;
   address?: PropertyHrisEmployeeAddress$Outbound | undefined;
   bio?: string | undefined;
+  certifications?: Array<HrisCertification$Outbound> | undefined;
   company_id?: string | undefined;
   compensation?: Array<HrisCompensation$Outbound> | undefined;
   created_at?: string | undefined;
@@ -595,6 +618,7 @@ export type HrisEmployee$Outbound = {
   salutation?: string | undefined;
   seniority_started_at?: string | undefined;
   service_started_at?: string | undefined;
+  skills?: Array<HrisSkill$Outbound> | undefined;
   ssn_sin?: string | undefined;
   storage_quota_allocated?: number | undefined;
   storage_quota_available?: number | undefined;
@@ -620,6 +644,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     unifiedPersonIds: z.array(z.string()).optional(),
     address: PropertyHrisEmployeeAddress$outboundSchema.optional(),
     bio: z.string().optional(),
+    certifications: z.array(HrisCertification$outboundSchema).optional(),
     companyId: z.string().optional(),
     compensation: z.array(HrisCompensation$outboundSchema).optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
@@ -661,6 +686,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     salutation: z.string().optional(),
     seniorityStartedAt: z.date().transform(v => v.toISOString()).optional(),
     serviceStartedAt: z.date().transform(v => v.toISOString()).optional(),
+    skills: z.array(HrisSkill$outboundSchema).optional(),
     ssnSin: z.string().optional(),
     storageQuotaAllocated: z.number().optional(),
     storageQuotaAvailable: z.number().optional(),

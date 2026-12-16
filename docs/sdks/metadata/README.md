@@ -33,7 +33,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "a5c5303b-36f4-4eee-a342-08ed5306df72",
+      id: "7a20dc3e-9eee-4b9a-b429-9ea6e217d34f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -43,7 +43,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.604Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.519Z"),
     },
     connectionId: "<id>",
   });
@@ -75,7 +75,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "a5c5303b-36f4-4eee-a342-08ed5306df72",
+      id: "7a20dc3e-9eee-4b9a-b429-9ea6e217d34f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -85,7 +85,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.604Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.519Z"),
     },
     connectionId: "<id>",
   });
@@ -277,7 +277,7 @@ run();
 
 ## listMetadataMetadatas
 
-Returns a list of MetadataMetadatas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of MetadataMetadatas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -373,7 +373,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "9756d9b3-65df-4b9a-9a1b-8a79dbbbc719",
+      id: "aea620ce-0ee2-4610-8ff6-c3feb0c0a02f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -383,7 +383,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.606Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.521Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -416,7 +416,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "9756d9b3-65df-4b9a-9a1b-8a79dbbbc719",
+      id: "aea620ce-0ee2-4610-8ff6-c3feb0c0a02f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -426,7 +426,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.606Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.521Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -561,7 +561,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "9756d9b3-65df-4b9a-9a1b-8a79dbbbc719",
+      id: "aea620ce-0ee2-4610-8ff6-c3feb0c0a02f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -571,7 +571,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.606Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.521Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -604,7 +604,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "9756d9b3-65df-4b9a-9a1b-8a79dbbbc719",
+      id: "aea620ce-0ee2-4610-8ff6-c3feb0c0a02f",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -614,7 +614,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-04-30T06:21:08.606Z"),
+      updatedAt: new Date("2025-05-01T00:15:47.521Z"),
     },
     connectionId: "<id>",
     id: "<id>",

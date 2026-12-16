@@ -10,16 +10,28 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  AdsAudiencememberPerson,
+  AdsAudiencememberPerson$inboundSchema,
+  AdsAudiencememberPerson$Outbound,
+  AdsAudiencememberPerson$outboundSchema,
+} from "./adsaudiencememberperson.js";
+import {
   AdsMetadata,
   AdsMetadata$inboundSchema,
   AdsMetadata$Outbound,
   AdsMetadata$outboundSchema,
 } from "./adsmetadata.js";
 
+/**
+ * ADD or REMOVE, for every person in this upload
+ */
 export const Action = {
   Add: "ADD",
   Remove: "REMOVE",
 } as const;
+/**
+ * ADD or REMOVE, for every person in this upload
+ */
 export type Action = OpenEnum<typeof Action>;
 
 /**
@@ -49,6 +61,9 @@ export const AdUserDataConsent = {
 export type AdUserDataConsent = OpenEnum<typeof AdUserDataConsent>;
 
 export type AdsAudiencemember = {
+  /**
+   * ADD or REMOVE, for every person in this upload
+   */
   action?: Action | undefined;
   /**
    * Whether the person agreed to personalized advertising (EU DMA consent); unset = not specified
@@ -87,12 +102,27 @@ export type AdsAudiencemember = {
    */
   externalIdentifiers?: Array<string> | undefined;
   firstName?: string | undefined;
+  /**
+   * The platform's upload / request id for this upload
+   */
   id?: string | undefined;
+  /**
+   * emails and telephones are already normalized and SHA-256 hashed (lowercase hex), so they are sent as given
+   */
+  isHashed?: boolean | undefined;
   /**
    * Job title (LinkedIn contact lists)
    */
   jobTitle?: string | undefined;
   lastName?: string | undefined;
+  /**
+   * Number of people sent to the platform in this upload
+   */
+  memberCount?: number | undefined;
+  /**
+   * The people in this upload
+   */
+  members?: Array<AdsAudiencememberPerson> | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * Device advertising IDs (IDFA / AAID)
@@ -174,8 +204,11 @@ export const AdsAudiencemember$inboundSchema: z.ZodType<
     external_identifiers: z.array(z.string()).optional(),
     first_name: z.string().optional(),
     id: z.string().optional(),
+    is_hashed: z.boolean().optional(),
     job_title: z.string().optional(),
     last_name: z.string().optional(),
+    member_count: z.number().optional(),
+    members: z.array(AdsAudiencememberPerson$inboundSchema).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     mobile_identifiers: z.array(z.string()).optional(),
     organization_id: z.string().optional(),
@@ -195,8 +228,10 @@ export const AdsAudiencemember$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "external_identifiers": "externalIdentifiers",
       "first_name": "firstName",
+      "is_hashed": "isHashed",
       "job_title": "jobTitle",
       "last_name": "lastName",
+      "member_count": "memberCount",
       "mobile_identifiers": "mobileIdentifiers",
       "organization_id": "organizationId",
       "postal_code": "postalCode",
@@ -218,8 +253,11 @@ export type AdsAudiencemember$Outbound = {
   external_identifiers?: Array<string> | undefined;
   first_name?: string | undefined;
   id?: string | undefined;
+  is_hashed?: boolean | undefined;
   job_title?: string | undefined;
   last_name?: string | undefined;
+  member_count?: number | undefined;
+  members?: Array<AdsAudiencememberPerson$Outbound> | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   mobile_identifiers?: Array<string> | undefined;
   organization_id?: string | undefined;
@@ -249,8 +287,11 @@ export const AdsAudiencemember$outboundSchema: z.ZodType<
     externalIdentifiers: z.array(z.string()).optional(),
     firstName: z.string().optional(),
     id: z.string().optional(),
+    isHashed: z.boolean().optional(),
     jobTitle: z.string().optional(),
     lastName: z.string().optional(),
+    memberCount: z.number().optional(),
+    members: z.array(AdsAudiencememberPerson$outboundSchema).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     mobileIdentifiers: z.array(z.string()).optional(),
     organizationId: z.string().optional(),
@@ -268,8 +309,10 @@ export const AdsAudiencemember$outboundSchema: z.ZodType<
       createdAt: "created_at",
       externalIdentifiers: "external_identifiers",
       firstName: "first_name",
+      isHashed: "is_hashed",
       jobTitle: "job_title",
       lastName: "last_name",
+      memberCount: "member_count",
       mobileIdentifiers: "mobile_identifiers",
       organizationId: "organization_id",
       postalCode: "postal_code",

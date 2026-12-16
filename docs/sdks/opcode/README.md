@@ -36,7 +36,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "644063d3-6e86-465e-a874-00dbf0594fc1",
+      id: "c96e067d-2e66-4167-9bcc-410f53cc24f4",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -45,7 +45,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.662Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.325Z"),
     },
     connectionId: "<id>",
   });
@@ -82,7 +82,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "644063d3-6e86-465e-a874-00dbf0594fc1",
+      id: "c96e067d-2e66-4167-9bcc-410f53cc24f4",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -91,7 +91,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.662Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.325Z"),
     },
     connectionId: "<id>",
   });
@@ -206,7 +206,7 @@ run();
 
 ## listDmsOpcodes
 
-Returns a list of DmsOpcodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of DmsOpcodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -307,7 +307,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "5052b8c3-148e-4e74-ae88-ca02df8bb909",
+      id: "6a9c33a2-5f94-4dc8-babf-cce1f13ca0a0",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -316,7 +316,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.664Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.326Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -354,7 +354,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "5052b8c3-148e-4e74-ae88-ca02df8bb909",
+      id: "6a9c33a2-5f94-4dc8-babf-cce1f13ca0a0",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -363,7 +363,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.664Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.326Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -424,7 +424,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "5052b8c3-148e-4e74-ae88-ca02df8bb909",
+      id: "6a9c33a2-5f94-4dc8-babf-cce1f13ca0a0",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -433,7 +433,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.664Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.326Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -471,7 +471,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "5052b8c3-148e-4e74-ae88-ca02df8bb909",
+      id: "6a9c33a2-5f94-4dc8-babf-cce1f13ca0a0",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -480,7 +480,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T02:46:15.664Z"),
+      updatedAt: new Date("2021-11-06T06:12:38.326Z"),
     },
     connectionId: "<id>",
     id: "<id>",

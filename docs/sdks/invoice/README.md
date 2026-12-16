@@ -33,13 +33,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "1cc4c6ef-6aa1-42fe-9138-3e489ce313a7",
+          id: "13544d8a-112d-40be-90b5-68527b1468d6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "60f711da-5927-4c07-8d29-4ab0a915eda4",
+          id: "3bc3d32b-2b8f-4979-9944-9c1cabb8730f",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -51,7 +51,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "df65066c-df35-4d9d-9bc6-8df2d7b789c8",
+      id: "c50e968b-8a22-4cd4-8712-32e2b9cbc400",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -70,7 +70,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.276Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.458Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",
@@ -104,13 +104,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "1cc4c6ef-6aa1-42fe-9138-3e489ce313a7",
+          id: "13544d8a-112d-40be-90b5-68527b1468d6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "60f711da-5927-4c07-8d29-4ab0a915eda4",
+          id: "3bc3d32b-2b8f-4979-9944-9c1cabb8730f",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -122,7 +122,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "df65066c-df35-4d9d-9bc6-8df2d7b789c8",
+      id: "c50e968b-8a22-4cd4-8712-32e2b9cbc400",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -141,7 +141,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.276Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.458Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",
@@ -257,7 +257,7 @@ run();
 
 ## listAccountingInvoices
 
-Returns a list of AccountingInvoices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingInvoices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -354,13 +354,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "c3135667-1240-4c3f-9721-fd22210421c1",
+          id: "3ced96d6-043e-47bd-affe-bd83f74725b6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "38b2b74b-864c-4398-883a-b3fef7afd369",
+          id: "10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -372,7 +372,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "252013a1-ecd6-4d70-b252-2f87da2d57aa",
+      id: "c8c34978-9f5d-4075-8e0c-b269a2dcef93",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -391,7 +391,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.298Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.479Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",
@@ -426,13 +426,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "c3135667-1240-4c3f-9721-fd22210421c1",
+          id: "3ced96d6-043e-47bd-affe-bd83f74725b6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "38b2b74b-864c-4398-883a-b3fef7afd369",
+          id: "10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -444,7 +444,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "252013a1-ecd6-4d70-b252-2f87da2d57aa",
+      id: "c8c34978-9f5d-4075-8e0c-b269a2dcef93",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -463,7 +463,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.298Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.479Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",
@@ -600,13 +600,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "c3135667-1240-4c3f-9721-fd22210421c1",
+          id: "3ced96d6-043e-47bd-affe-bd83f74725b6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "38b2b74b-864c-4398-883a-b3fef7afd369",
+          id: "10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -618,7 +618,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "252013a1-ecd6-4d70-b252-2f87da2d57aa",
+      id: "c8c34978-9f5d-4075-8e0c-b269a2dcef93",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -637,7 +637,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.298Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.479Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",
@@ -672,13 +672,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://simplistic-translation.com",
-          id: "c3135667-1240-4c3f-9721-fd22210421c1",
+          id: "3ced96d6-043e-47bd-affe-bd83f74725b6",
           mimeType: "application/pdf",
           name: "INV-77705.pdf",
         },
         {
           downloadUrl: "https://squiggly-amnesty.name/",
-          id: "38b2b74b-864c-4398-883a-b3fef7afd369",
+          id: "10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9",
           mimeType: "application/pdf",
           name: "INV-77705-1.pdf",
         },
@@ -690,7 +690,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2022-12-07T14:17:29.587Z"),
       extendedNotes: [],
-      id: "252013a1-ecd6-4d70-b252-2f87da2d57aa",
+      id: "c8c34978-9f5d-4075-8e0c-b269a2dcef93",
       invoiceNumber: "INV-77705",
       isInclusiveOfTax: false,
       issuedAt: new Date("2022-11-07T14:17:29.587Z"),
@@ -709,7 +709,7 @@ async function run() {
       term: "NET_25",
       totalAmount: 0,
       type: "INVOICE",
-      updatedAt: new Date("2026-06-10T13:31:08.298Z"),
+      updatedAt: new Date("2026-06-11T11:24:15.479Z"),
       url: "https://helpful-exterior.com/invoices/INV-77705",
     },
     connectionId: "<id>",

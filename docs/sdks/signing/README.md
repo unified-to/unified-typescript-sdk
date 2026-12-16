@@ -41,12 +41,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "0923a7b0-f6e0-4a91-99af-2760ffc68617",
+      id: "cca007a1-b6c4-48fb-9856-7333a119ff59",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.336Z"),
+      sentAt: new Date("2022-07-11T08:22:19.415Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.747Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.157Z"),
     },
     connectionId: "<id>",
   });
@@ -79,12 +79,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "0923a7b0-f6e0-4a91-99af-2760ffc68617",
+      id: "cca007a1-b6c4-48fb-9856-7333a119ff59",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.336Z"),
+      sentAt: new Date("2022-07-11T08:22:19.415Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.747Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.157Z"),
     },
     connectionId: "<id>",
   });
@@ -139,12 +139,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "2274fe55-f045-49f1-a2f8-5048c04f71ac",
+      id: "0295d125-095a-4eee-bf69-b1c6c443f51e",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.880Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.183Z"),
     },
     connectionId: "<id>",
   });
@@ -176,12 +176,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "2274fe55-f045-49f1-a2f8-5048c04f71ac",
+      id: "0295d125-095a-4eee-bf69-b1c6c443f51e",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.880Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.183Z"),
     },
     connectionId: "<id>",
   });
@@ -454,7 +454,7 @@ run();
 
 ## listSigningDocuments
 
-Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -531,7 +531,7 @@ run();
 
 ## listSigningSignatories
 
-Returns a list of SigningSignatories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningSignatories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -608,7 +608,7 @@ run();
 
 ## listSigningTemplates
 
-Returns a list of SigningTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -705,12 +705,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "4d297025-830f-4e85-a0df-2d728159696f",
+      id: "04d3955a-5cf8-4dc3-b061-286deee06917",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.337Z"),
+      sentAt: new Date("2022-07-11T08:22:19.416Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.750Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.161Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -744,12 +744,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "4d297025-830f-4e85-a0df-2d728159696f",
+      id: "04d3955a-5cf8-4dc3-b061-286deee06917",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.337Z"),
+      sentAt: new Date("2022-07-11T08:22:19.416Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.750Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.161Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -805,12 +805,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "0afb9591-3008-47b6-9ccb-df1823cdcf72",
+      id: "97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.881Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.186Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -843,12 +843,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "0afb9591-3008-47b6-9ccb-df1823cdcf72",
+      id: "97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.881Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.186Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1063,12 +1063,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "4d297025-830f-4e85-a0df-2d728159696f",
+      id: "04d3955a-5cf8-4dc3-b061-286deee06917",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.337Z"),
+      sentAt: new Date("2022-07-11T08:22:19.416Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.750Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.161Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1102,12 +1102,12 @@ async function run() {
       createdAt: new Date("2021-05-02T09:35:23.679Z"),
       description: "Unus ventosus caries vito spiritus patria ver.",
       expiresAt: new Date("2021-06-04T01:21:34.949Z"),
-      id: "4d297025-830f-4e85-a0df-2d728159696f",
+      id: "04d3955a-5cf8-4dc3-b061-286deee06917",
       metadata: [],
       name: "Friesen, Casper and Blanda NDA",
-      sentAt: new Date("2022-07-11T03:04:27.337Z"),
+      sentAt: new Date("2022-07-11T08:22:19.416Z"),
       status: "DRAFT",
-      updatedAt: new Date("2025-10-16T11:14:49.750Z"),
+      updatedAt: new Date("2025-10-17T07:05:15.161Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1163,12 +1163,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "0afb9591-3008-47b6-9ccb-df1823cdcf72",
+      id: "97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.881Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.186Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1201,12 +1201,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "0afb9591-3008-47b6-9ccb-df1823cdcf72",
+      id: "97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-12T04:55:14.881Z"),
+      updatedAt: new Date("2024-06-12T16:29:06.186Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -31,12 +31,12 @@ async function run() {
   const result = await unifiedTo.transaction.createAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "108c3f54-fac1-466a-b8f2-b13eb2b9aee1",
+      id: "cc7c80b1-e08c-4ad7-9d72-7f30f77aeedf",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "f7fc7f42-e27b-4674-868c-a8d8b1385674",
+          id: "a8128f50-3f9a-423f-83bf-7772c9d29a5b",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -49,7 +49,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
   });
@@ -80,12 +80,12 @@ async function run() {
   const res = await accountingCreateAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "108c3f54-fac1-466a-b8f2-b13eb2b9aee1",
+      id: "cc7c80b1-e08c-4ad7-9d72-7f30f77aeedf",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "f7fc7f42-e27b-4674-868c-a8d8b1385674",
+          id: "a8128f50-3f9a-423f-83bf-7772c9d29a5b",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -98,7 +98,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
   });
@@ -213,7 +213,7 @@ run();
 
 ## listAccountingTransactions
 
-Returns a list of AccountingTransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingTransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -308,12 +308,12 @@ async function run() {
   const result = await unifiedTo.transaction.patchAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "9ae77985-b55d-4b3e-ad99-b1f0de9077e2",
+      id: "7dfcffcd-98ef-47fe-9903-4338d0c8c415",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "aa9403b0-0430-42d7-8cc7-192301fa7c0d",
+          id: "16c03ed8-afc6-40db-bf17-231eef6e34f9",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -326,7 +326,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -358,12 +358,12 @@ async function run() {
   const res = await accountingPatchAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "9ae77985-b55d-4b3e-ad99-b1f0de9077e2",
+      id: "7dfcffcd-98ef-47fe-9903-4338d0c8c415",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "aa9403b0-0430-42d7-8cc7-192301fa7c0d",
+          id: "16c03ed8-afc6-40db-bf17-231eef6e34f9",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -376,7 +376,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -510,12 +510,12 @@ async function run() {
   const result = await unifiedTo.transaction.updateAccountingTransaction({
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "9ae77985-b55d-4b3e-ad99-b1f0de9077e2",
+      id: "7dfcffcd-98ef-47fe-9903-4338d0c8c415",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "aa9403b0-0430-42d7-8cc7-192301fa7c0d",
+          id: "16c03ed8-afc6-40db-bf17-231eef6e34f9",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -528,7 +528,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -560,12 +560,12 @@ async function run() {
   const res = await accountingUpdateAccountingTransaction(unifiedTo, {
     accountingTransaction: {
       createdAt: new Date("2019-09-25T11:40:42.574Z"),
-      id: "9ae77985-b55d-4b3e-ad99-b1f0de9077e2",
+      id: "7dfcffcd-98ef-47fe-9903-4338d0c8c415",
       lineitems: [
         {
           categoryIds: [],
           description: "The Wilma Car is the latest in a series of beneficial products from Fritsch Group",
-          id: "aa9403b0-0430-42d7-8cc7-192301fa7c0d",
+          id: "16c03ed8-afc6-40db-bf17-231eef6e34f9",
           name: "Table",
           totalAmount: 10184,
           unitAmount: 536,
@@ -578,7 +578,7 @@ async function run() {
       taxAmount: 0,
       totalAmount: 10184,
       transactionAt: new Date("2019-09-25T11:40:42.574Z"),
-      updatedAt: new Date("2019-10-14T15:42:50.823Z"),
+      updatedAt: new Date("2019-10-14T15:53:45.251Z"),
     },
     connectionId: "<id>",
     id: "<id>",

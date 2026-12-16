@@ -37,7 +37,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "606108ee-d868-420d-a78c-ac9ada8cff1f",
+      id: "b2a7c0d9-956a-4850-a5fd-e76f8a1d811b",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -58,7 +58,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.816Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.580Z"),
     },
     connectionId: "<id>",
   });
@@ -95,7 +95,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "606108ee-d868-420d-a78c-ac9ada8cff1f",
+      id: "b2a7c0d9-956a-4850-a5fd-e76f8a1d811b",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -116,7 +116,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.816Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.580Z"),
     },
     connectionId: "<id>",
   });
@@ -231,7 +231,7 @@ run();
 
 ## listTicketingCustomers
 
-Returns a list of TicketingCustomers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TicketingCustomers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -332,7 +332,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c9bef148-0033-4a1c-b9e8-776532c2ba77",
+      id: "b76d499c-9c61-4415-83ca-4179cb8bd550",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -353,7 +353,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.822Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.588Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -391,7 +391,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c9bef148-0033-4a1c-b9e8-776532c2ba77",
+      id: "b76d499c-9c61-4415-83ca-4179cb8bd550",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -412,7 +412,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.822Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.588Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -552,7 +552,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c9bef148-0033-4a1c-b9e8-776532c2ba77",
+      id: "b76d499c-9c61-4415-83ca-4179cb8bd550",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -573,7 +573,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.822Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.588Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -611,7 +611,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c9bef148-0033-4a1c-b9e8-776532c2ba77",
+      id: "b76d499c-9c61-4415-83ca-4179cb8bd550",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -632,7 +632,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-25T05:36:26.822Z"),
+      updatedAt: new Date("2026-07-26T04:55:15.588Z"),
     },
     connectionId: "<id>",
     id: "<id>",

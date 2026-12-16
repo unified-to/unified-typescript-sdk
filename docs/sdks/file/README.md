@@ -36,7 +36,7 @@ async function run() {
       createdAt: new Date("2020-10-22T04:25:39.825Z"),
       dpi: 300,
       height: 5400,
-      id: "6082515e-7846-4db9-99cc-f8c5dfb3653d",
+      id: "f2a6e3a0-6968-4c76-9571-90784e1ba0ae",
       metadata: [],
       mimeType: "image/jpeg",
       name: "blond-ecliptic.jpg",
@@ -78,7 +78,7 @@ async function run() {
       createdAt: new Date("2020-10-22T04:25:39.825Z"),
       dpi: 300,
       height: 5400,
-      id: "6082515e-7846-4db9-99cc-f8c5dfb3653d",
+      id: "f2a6e3a0-6968-4c76-9571-90784e1ba0ae",
       metadata: [],
       mimeType: "image/jpeg",
       name: "blond-ecliptic.jpg",
@@ -144,7 +144,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "b59d0a8e-aaea-4641-8e84-cd8a1f68c480",
+      id: "30712fd7-3ad7-4813-ac69-587a24ba51ac",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -153,7 +153,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.972Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.324Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },
@@ -189,7 +189,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "b59d0a8e-aaea-4641-8e84-cd8a1f68c480",
+      id: "30712fd7-3ad7-4813-ac69-587a24ba51ac",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -198,7 +198,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.972Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.324Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },
@@ -394,7 +394,7 @@ run();
 
 ## listPrintingFiles
 
-Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -471,7 +471,7 @@ run();
 
 ## listStorageFiles
 
-Returns a list of StorageFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of StorageFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -569,7 +569,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "ef10dbbe-6821-4bdd-9183-776911262272",
+      id: "45004da9-213e-4486-aeb0-d504a9b2c84c",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -578,7 +578,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.974Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.327Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },
@@ -615,7 +615,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "ef10dbbe-6821-4bdd-9183-776911262272",
+      id: "45004da9-213e-4486-aeb0-d504a9b2c84c",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -624,7 +624,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.974Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.327Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },
@@ -763,7 +763,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "ef10dbbe-6821-4bdd-9183-776911262272",
+      id: "45004da9-213e-4486-aeb0-d504a9b2c84c",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -772,7 +772,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.974Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.327Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },
@@ -809,7 +809,7 @@ async function run() {
       description: "Debilito cimentarius virgo acidus thymbra.",
       downloadUrl: "https://messy-clamp.net/",
       hash: "9d88dda7bc0acaa8472fdef2307f94a1fc355cef",
-      id: "ef10dbbe-6821-4bdd-9183-776911262272",
+      id: "45004da9-213e-4486-aeb0-d504a9b2c84c",
       metadata: [],
       mimeType: "application/pdf",
       name: "joshingly.pdf",
@@ -818,7 +818,7 @@ async function run() {
         "derelinquo",
       ],
       type: "FOLDER",
-      updatedAt: new Date("2023-02-20T13:54:47.974Z"),
+      updatedAt: new Date("2023-02-20T20:46:01.327Z"),
       version: "1",
       webUrl: "https://likable-widow.org/",
     },

@@ -57,11 +57,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "047960fc-08ea-4db0-baea-07cdaaab2608",
+      id: "77fc55dd-9d79-4df1-8b87-9510113a85c2",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.741Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.799Z"),
     },
     connectionId: "<id>",
   });
@@ -93,11 +93,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "047960fc-08ea-4db0-baea-07cdaaab2608",
+      id: "77fc55dd-9d79-4df1-8b87-9510113a85c2",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.741Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.799Z"),
     },
     connectionId: "<id>",
   });
@@ -158,7 +158,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "cc5345eb-8a16-412d-af06-df5709194d08",
+      id: "02ad9c47-d07b-4557-8951-b4ba2c209be4",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -199,7 +199,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "cc5345eb-8a16-412d-af06-df5709194d08",
+      id: "02ad9c47-d07b-4557-8951-b4ba2c209be4",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -257,7 +257,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "45fe8808-0db1-445b-a6a4-0edbea253fd8",
+      id: "100a2571-eec1-4f62-94f0-8644f0b7307a",
       metadata: [
         {
           extraData: {
@@ -272,7 +272,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.614Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.432Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -305,7 +305,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "45fe8808-0db1-445b-a6a4-0edbea253fd8",
+      id: "100a2571-eec1-4f62-94f0-8644f0b7307a",
       metadata: [
         {
           extraData: {
@@ -320,7 +320,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.614Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.432Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -376,10 +376,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "ace35c32-cdd7-4d05-96e8-f42b72608f54",
+      id: "be1f74ae-fdc7-40fe-8835-dc4a2fbaec23",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.805Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.533Z"),
     },
     connectionId: "<id>",
   });
@@ -411,10 +411,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "ace35c32-cdd7-4d05-96e8-f42b72608f54",
+      id: "be1f74ae-fdc7-40fe-8835-dc4a2fbaec23",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.805Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.533Z"),
     },
     connectionId: "<id>",
   });
@@ -696,10 +696,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.createGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.089Z"),
+      completedAt: new Date("2025-11-16T08:36:55.480Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "b88b3cd0-57ce-4708-a723-d73abbebed51",
+      id: "256b2426-c754-4de9-9f5d-5ac16395606a",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -714,12 +714,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.593Z"),
+      startedAt: new Date("2024-06-23T18:48:17.637Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.727Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.340Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -750,10 +750,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiCreateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.089Z"),
+      completedAt: new Date("2025-11-16T08:36:55.480Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "b88b3cd0-57ce-4708-a723-d73abbebed51",
+      id: "256b2426-c754-4de9-9f5d-5ac16395606a",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -768,12 +768,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.593Z"),
+      startedAt: new Date("2024-06-23T18:48:17.637Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.727Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.340Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -1284,7 +1284,7 @@ run();
 
 ## listGenaiAgents
 
-Returns a list of GenaiAgents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiAgents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1361,7 +1361,7 @@ run();
 
 ## listGenaiMemories
 
-Returns a list of GenaiMemories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiMemories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1438,7 +1438,7 @@ run();
 
 ## listGenaiModels
 
-Returns a list of GenaiModels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiModels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1515,7 +1515,7 @@ run();
 
 ## listGenaiOrganizations
 
-Returns a list of GenaiOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1592,7 +1592,7 @@ run();
 
 ## listGenaiSkills
 
-Returns a list of GenaiSkills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiSkills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1669,7 +1669,7 @@ run();
 
 ## listGenaiTasks
 
-Returns a list of GenaiTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1765,11 +1765,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1802,11 +1802,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1862,7 +1862,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "de2111b5-3bd1-4370-ab23-91559399ec7c",
+      id: "5ec4c719-bf6d-4d9e-b057-4401cf95c4fd",
       metadata: [
         {
           extraData: {
@@ -1877,7 +1877,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.616Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.433Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -1911,7 +1911,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "de2111b5-3bd1-4370-ab23-91559399ec7c",
+      id: "5ec4c719-bf6d-4d9e-b057-4401cf95c4fd",
       metadata: [
         {
           extraData: {
@@ -1926,7 +1926,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.616Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.433Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -1983,10 +1983,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "effeebff-d927-4b77-8752-accc3d5b1e41",
+      id: "c12da732-82bf-445e-843e-4dcf4315fe56",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.806Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.534Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2019,10 +2019,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "effeebff-d927-4b77-8752-accc3d5b1e41",
+      id: "c12da732-82bf-445e-843e-4dcf4315fe56",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.806Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.534Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2076,10 +2076,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.patchGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.096Z"),
+      completedAt: new Date("2025-11-16T08:36:55.485Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bf0cdec8-9557-45e1-9258-11b8b5b58ba0",
+      id: "ef9bf8a7-b8f5-467c-89c2-31c40ee63129",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2094,12 +2094,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.597Z"),
+      startedAt: new Date("2024-06-23T18:48:17.640Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.730Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.343Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2131,10 +2131,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiPatchGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.096Z"),
+      completedAt: new Date("2025-11-16T08:36:55.485Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bf0cdec8-9557-45e1-9258-11b8b5b58ba0",
+      id: "ef9bf8a7-b8f5-467c-89c2-31c40ee63129",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2149,12 +2149,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.597Z"),
+      startedAt: new Date("2024-06-23T18:48:17.640Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.730Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.343Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2606,11 +2606,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2643,11 +2643,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2703,7 +2703,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "de2111b5-3bd1-4370-ab23-91559399ec7c",
+      id: "5ec4c719-bf6d-4d9e-b057-4401cf95c4fd",
       metadata: [
         {
           extraData: {
@@ -2718,7 +2718,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.616Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.433Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2752,7 +2752,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "de2111b5-3bd1-4370-ab23-91559399ec7c",
+      id: "5ec4c719-bf6d-4d9e-b057-4401cf95c4fd",
       metadata: [
         {
           extraData: {
@@ -2767,7 +2767,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-12T10:58:49.616Z"),
+      updatedAt: new Date("2023-05-12T18:31:44.433Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2824,10 +2824,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "effeebff-d927-4b77-8752-accc3d5b1e41",
+      id: "c12da732-82bf-445e-843e-4dcf4315fe56",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.806Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.534Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2860,10 +2860,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "effeebff-d927-4b77-8752-accc3d5b1e41",
+      id: "c12da732-82bf-445e-843e-4dcf4315fe56",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-16T01:33:29.806Z"),
+      updatedAt: new Date("2023-02-16T10:57:24.534Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2917,10 +2917,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.updateGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.096Z"),
+      completedAt: new Date("2025-11-16T08:36:55.485Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bf0cdec8-9557-45e1-9258-11b8b5b58ba0",
+      id: "ef9bf8a7-b8f5-467c-89c2-31c40ee63129",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2935,12 +2935,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.597Z"),
+      startedAt: new Date("2024-06-23T18:48:17.640Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.730Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.343Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2972,10 +2972,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiUpdateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-15T12:00:17.096Z"),
+      completedAt: new Date("2025-11-16T08:36:55.485Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bf0cdec8-9557-45e1-9258-11b8b5b58ba0",
+      id: "ef9bf8a7-b8f5-467c-89c2-31c40ee63129",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2990,12 +2990,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-23T03:53:24.597Z"),
+      startedAt: new Date("2024-06-23T18:48:17.640Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-19T17:26:44.730Z"),
+      updatedAt: new Date("2023-03-20T03:12:37.343Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",

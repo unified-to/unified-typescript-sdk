@@ -30,9 +30,9 @@ async function run() {
   const result = await unifiedTo.audit.createQmsAudit({
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.962Z"),
+      endAt: new Date("2026-04-24T21:09:18.629Z"),
       fileIds: [],
-      id: "bfe40d21-0b5d-46f2-a6bc-a084b4642d77",
+      id: "f2c525c3-a360-44c0-8ea0-4872e1238f4c",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -41,10 +41,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.722Z"),
+      startAt: new Date("2023-02-04T19:04:25.681Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.996Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.449Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",
@@ -76,9 +76,9 @@ async function run() {
   const res = await qmsCreateQmsAudit(unifiedTo, {
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.962Z"),
+      endAt: new Date("2026-04-24T21:09:18.629Z"),
       fileIds: [],
-      id: "bfe40d21-0b5d-46f2-a6bc-a084b4642d77",
+      id: "f2c525c3-a360-44c0-8ea0-4872e1238f4c",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -87,10 +87,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.722Z"),
+      startAt: new Date("2023-02-04T19:04:25.681Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.996Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.449Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",
@@ -206,7 +206,7 @@ run();
 
 ## listQmsAudits
 
-Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -301,9 +301,9 @@ async function run() {
   const result = await unifiedTo.audit.patchQmsAudit({
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.967Z"),
+      endAt: new Date("2026-04-24T21:09:18.636Z"),
       fileIds: [],
-      id: "e6aa88e6-95c9-4f14-8498-1ddc576c3a93",
+      id: "b93289a0-991b-4b21-85bf-34a8330e1efa",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -312,10 +312,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.723Z"),
+      startAt: new Date("2023-02-04T19:04:25.684Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.999Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.453Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",
@@ -348,9 +348,9 @@ async function run() {
   const res = await qmsPatchQmsAudit(unifiedTo, {
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.967Z"),
+      endAt: new Date("2026-04-24T21:09:18.636Z"),
       fileIds: [],
-      id: "e6aa88e6-95c9-4f14-8498-1ddc576c3a93",
+      id: "b93289a0-991b-4b21-85bf-34a8330e1efa",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -359,10 +359,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.723Z"),
+      startAt: new Date("2023-02-04T19:04:25.684Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.999Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.453Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",
@@ -418,9 +418,9 @@ async function run() {
   const result = await unifiedTo.audit.updateQmsAudit({
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.967Z"),
+      endAt: new Date("2026-04-24T21:09:18.636Z"),
       fileIds: [],
-      id: "e6aa88e6-95c9-4f14-8498-1ddc576c3a93",
+      id: "b93289a0-991b-4b21-85bf-34a8330e1efa",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -429,10 +429,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.723Z"),
+      startAt: new Date("2023-02-04T19:04:25.684Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.999Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.453Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",
@@ -465,9 +465,9 @@ async function run() {
   const res = await qmsUpdateQmsAudit(unifiedTo, {
     qmsAudit: {
       createdAt: new Date("2021-02-20T23:02:37.667Z"),
-      endAt: new Date("2026-04-23T22:54:37.967Z"),
+      endAt: new Date("2026-04-24T21:09:18.636Z"),
       fileIds: [],
-      id: "e6aa88e6-95c9-4f14-8498-1ddc576c3a93",
+      id: "b93289a0-991b-4b21-85bf-34a8330e1efa",
       issueIds: [],
       lifecycleState: "In Review",
       metadata: [],
@@ -476,10 +476,10 @@ async function run() {
       scheduledAt: new Date("2021-02-20T23:02:37.667Z"),
       scope: "Calibration",
       standard: "ISO 9001:2015",
-      startAt: new Date("2023-02-04T10:40:02.723Z"),
+      startAt: new Date("2023-02-04T19:04:25.684Z"),
       status: "IN_REVIEW",
       type: "CERTIFICATION",
-      updatedAt: new Date("2024-02-24T14:18:33.999Z"),
+      updatedAt: new Date("2024-02-25T03:15:13.453Z"),
       url: "https://mushy-obesity.name/",
     },
     connectionId: "<id>",

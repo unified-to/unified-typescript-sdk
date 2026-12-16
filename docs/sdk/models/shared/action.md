@@ -1,5 +1,7 @@
 # Action
 
+ADD or REMOVE, for every person in this upload
+
 ## Example Usage
 
 ```typescript

@@ -41,7 +41,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "a2c23714-f737-4d7a-a69b-27aadef7670a",
+      id: "e7851007-4de0-4407-a7cd-d861ddde540e",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -49,7 +49,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.675Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.400Z"),
     },
     connectionId: "<id>",
   });
@@ -90,7 +90,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "a2c23714-f737-4d7a-a69b-27aadef7670a",
+      id: "e7851007-4de0-4407-a7cd-d861ddde540e",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -98,7 +98,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.675Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.400Z"),
     },
     connectionId: "<id>",
   });
@@ -213,7 +213,7 @@ run();
 
 ## listPropertyUnits
 
-Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -318,7 +318,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8e314cb7-c352-4d7c-9d4d-de9cbbe2e546",
+      id: "46065d02-b344-45fb-8297-b61a49855c53",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -326,7 +326,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.681Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.408Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -368,7 +368,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8e314cb7-c352-4d7c-9d4d-de9cbbe2e546",
+      id: "46065d02-b344-45fb-8297-b61a49855c53",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -376,7 +376,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.681Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.408Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -520,7 +520,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8e314cb7-c352-4d7c-9d4d-de9cbbe2e546",
+      id: "46065d02-b344-45fb-8297-b61a49855c53",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -528,7 +528,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.681Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.408Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -570,7 +570,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "8e314cb7-c352-4d7c-9d4d-de9cbbe2e546",
+      id: "46065d02-b344-45fb-8297-b61a49855c53",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -578,7 +578,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-20T01:39:05.681Z"),
+      updatedAt: new Date("2026-04-20T23:03:48.408Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -34,7 +34,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "42deeeca-b38d-41f1-989c-ccf4539a18be",
+      id: "449fd695-a46c-4be9-a698-52674d44a6c7",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -42,7 +42,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.345Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.365Z"),
     },
     connectionId: "<id>",
   });
@@ -76,7 +76,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "42deeeca-b38d-41f1-989c-ccf4539a18be",
+      id: "449fd695-a46c-4be9-a698-52674d44a6c7",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -84,7 +84,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.345Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.365Z"),
     },
     connectionId: "<id>",
   });
@@ -199,7 +199,7 @@ run();
 
 ## listPropertyLeases
 
-Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -297,7 +297,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "59d8baf8-0a04-41a2-857d-5eb4dc652722",
+      id: "0749aaa3-db50-41da-b09b-104fd04e8d52",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -305,7 +305,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.346Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.367Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -340,7 +340,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "59d8baf8-0a04-41a2-857d-5eb4dc652722",
+      id: "0749aaa3-db50-41da-b09b-104fd04e8d52",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -348,7 +348,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.346Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.367Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -485,7 +485,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "59d8baf8-0a04-41a2-857d-5eb4dc652722",
+      id: "0749aaa3-db50-41da-b09b-104fd04e8d52",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -493,7 +493,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.346Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.367Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -528,7 +528,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "59d8baf8-0a04-41a2-857d-5eb4dc652722",
+      id: "0749aaa3-db50-41da-b09b-104fd04e8d52",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -536,7 +536,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-25T22:32:47.346Z"),
+      updatedAt: new Date("2024-01-26T02:53:08.367Z"),
     },
     connectionId: "<id>",
     id: "<id>",

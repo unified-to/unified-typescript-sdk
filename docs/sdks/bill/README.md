@@ -33,13 +33,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "6876f6d7-39a2-4a87-9d72-fd71a34e7170",
+          id: "1d674047-e9a6-4029-ae99-c4b2442e9e1f",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "32658062-3e31-447c-bae1-a09b1fc6d356",
+          id: "edecf695-e548-4f16-b10b-176dfeef1103",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -52,7 +52,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "33301462-3c2c-46bd-a4b9-d485ee60d600",
+      id: "968d0232-7e3a-4b53-98e3-5da862f253a7",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -69,7 +69,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.949Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.966Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",
@@ -103,13 +103,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "6876f6d7-39a2-4a87-9d72-fd71a34e7170",
+          id: "1d674047-e9a6-4029-ae99-c4b2442e9e1f",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "32658062-3e31-447c-bae1-a09b1fc6d356",
+          id: "edecf695-e548-4f16-b10b-176dfeef1103",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -122,7 +122,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "33301462-3c2c-46bd-a4b9-d485ee60d600",
+      id: "968d0232-7e3a-4b53-98e3-5da862f253a7",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -139,7 +139,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.949Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.966Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",
@@ -255,7 +255,7 @@ run();
 
 ## listAccountingBills
 
-Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -352,13 +352,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "f8b06bf2-304c-47de-9fa0-32a254b96552",
+          id: "2336104b-e7cb-44d4-85cf-71792b40f4c4",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "914d419d-6255-4405-86be-ee727e05be45",
+          id: "f2128fbd-f831-4fee-a67f-42c728105581",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -371,7 +371,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0",
+      id: "d14151ea-aba7-44bd-aa89-81bebcd3d8a6",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -388,7 +388,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.951Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.968Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",
@@ -423,13 +423,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "f8b06bf2-304c-47de-9fa0-32a254b96552",
+          id: "2336104b-e7cb-44d4-85cf-71792b40f4c4",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "914d419d-6255-4405-86be-ee727e05be45",
+          id: "f2128fbd-f831-4fee-a67f-42c728105581",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -442,7 +442,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0",
+      id: "d14151ea-aba7-44bd-aa89-81bebcd3d8a6",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -459,7 +459,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.951Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.968Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",
@@ -596,13 +596,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "f8b06bf2-304c-47de-9fa0-32a254b96552",
+          id: "2336104b-e7cb-44d4-85cf-71792b40f4c4",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "914d419d-6255-4405-86be-ee727e05be45",
+          id: "f2128fbd-f831-4fee-a67f-42c728105581",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -615,7 +615,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0",
+      id: "d14151ea-aba7-44bd-aa89-81bebcd3d8a6",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -632,7 +632,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.951Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.968Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",
@@ -667,13 +667,13 @@ async function run() {
       attachments: [
         {
           downloadUrl: "https://mixed-flame.biz",
-          id: "f8b06bf2-304c-47de-9fa0-32a254b96552",
+          id: "2336104b-e7cb-44d4-85cf-71792b40f4c4",
           mimeType: "application/pdf",
           name: "BILL-2466.pdf",
         },
         {
           downloadUrl: "https://minor-testimonial.biz",
-          id: "914d419d-6255-4405-86be-ee727e05be45",
+          id: "f2128fbd-f831-4fee-a67f-42c728105581",
           mimeType: "application/pdf",
           name: "BILL-2466-1.pdf",
         },
@@ -686,7 +686,7 @@ async function run() {
       discountAmount: 0,
       dueAt: new Date("2019-09-07T23:03:14.104Z"),
       extendedNotes: [],
-      id: "ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0",
+      id: "d14151ea-aba7-44bd-aa89-81bebcd3d8a6",
       issuedAt: new Date("2019-08-08T23:03:14.104Z"),
       lineitems: [],
       metadata: [],
@@ -703,7 +703,7 @@ async function run() {
       taxAmount: 0,
       term: "NET_90",
       totalAmount: 0,
-      updatedAt: new Date("2020-06-07T07:40:05.951Z"),
+      updatedAt: new Date("2020-06-07T10:26:17.968Z"),
       url: "https://utilized-partridge.info/bills/BILL-2466",
     },
     connectionId: "<id>",

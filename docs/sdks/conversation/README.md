@@ -29,13 +29,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "7fc07efe-d51c-457c-be0e-faf69e078846",
+      id: "fff33214-bcb4-4169-ad47-574df33c018e",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-22T06:32:37.988Z"),
-          id: "39b8bea1-e352-4480-81fc-1b23e5720751",
+          createdAt: new Date("2025-05-22T22:49:57.293Z"),
+          id: "a261a03e-27fd-4379-a608-7cf14740b540",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -43,8 +43,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-15T10:20:26.006Z"),
-          id: "731e2d6a-1e0b-490a-9416-191b4dc1b2fd",
+          createdAt: new Date("2026-06-16T08:34:06.921Z"),
+          id: "e0786a99-8776-497d-8bd3-22920ad984c2",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -52,7 +52,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-15T10:20:26.006Z"),
+      updatedAt: new Date("2026-06-16T08:34:06.921Z"),
     },
     connectionId: "<id>",
   });
@@ -84,13 +84,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "7fc07efe-d51c-457c-be0e-faf69e078846",
+      id: "fff33214-bcb4-4169-ad47-574df33c018e",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-22T06:32:37.988Z"),
-          id: "39b8bea1-e352-4480-81fc-1b23e5720751",
+          createdAt: new Date("2025-05-22T22:49:57.293Z"),
+          id: "a261a03e-27fd-4379-a608-7cf14740b540",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -98,8 +98,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-15T10:20:26.006Z"),
-          id: "731e2d6a-1e0b-490a-9416-191b4dc1b2fd",
+          createdAt: new Date("2026-06-16T08:34:06.921Z"),
+          id: "e0786a99-8776-497d-8bd3-22920ad984c2",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -107,7 +107,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-15T10:20:26.006Z"),
+      updatedAt: new Date("2026-06-16T08:34:06.921Z"),
     },
     connectionId: "<id>",
   });
@@ -222,7 +222,7 @@ run();
 
 ## listPropertyConversations
 
-Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 

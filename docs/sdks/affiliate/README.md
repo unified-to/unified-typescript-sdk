@@ -43,7 +43,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "d0c6569f-73df-4ccd-9dd7-c839e9f0eb35",
+      id: "a4abd745-5cd3-4cf8-9e93-f93ee888ccb5",
       metadata: [],
       metrics: [
         {
@@ -66,7 +66,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.948Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.936Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -101,7 +101,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "d0c6569f-73df-4ccd-9dd7-c839e9f0eb35",
+      id: "a4abd745-5cd3-4cf8-9e93-f93ee888ccb5",
       metadata: [],
       metrics: [
         {
@@ -124,7 +124,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.948Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.936Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -181,9 +181,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.280Z"),
+      endAt: new Date("2025-03-27T18:29:24.575Z"),
       hasFreeSample: true,
-      id: "213d1d9a-a2e7-44e1-9701-c99bdb8f9eaf",
+      id: "6056eae6-e967-436c-a991-d993ceb92383",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -198,10 +198,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.147Z"),
+      startAt: new Date("2025-03-08T22:02:19.442Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.223Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.388Z"),
     },
     connectionId: "<id>",
   });
@@ -234,9 +234,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.280Z"),
+      endAt: new Date("2025-03-27T18:29:24.575Z"),
       hasFreeSample: true,
-      id: "213d1d9a-a2e7-44e1-9701-c99bdb8f9eaf",
+      id: "6056eae6-e967-436c-a991-d993ceb92383",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -251,10 +251,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.147Z"),
+      startAt: new Date("2025-03-08T22:02:19.442Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.223Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.388Z"),
     },
     connectionId: "<id>",
   });
@@ -527,7 +527,7 @@ run();
 
 ## listAffiliateConversions
 
-Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -604,7 +604,7 @@ run();
 
 ## listAffiliatePartners
 
-Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -681,7 +681,7 @@ run();
 
 ## listAffiliatePrograms
 
-Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -758,7 +758,7 @@ run();
 
 ## listAffiliateReports
 
-Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -856,7 +856,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "e849b272-d76a-4b7c-bff0-e64ccaab97db",
+      id: "af5c711b-ba76-4ee4-a982-cd805c79bcf0",
       metadata: [],
       metrics: [
         {
@@ -879,7 +879,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.951Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.940Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -915,7 +915,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "e849b272-d76a-4b7c-bff0-e64ccaab97db",
+      id: "af5c711b-ba76-4ee4-a982-cd805c79bcf0",
       metadata: [],
       metrics: [
         {
@@ -938,7 +938,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.951Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.940Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -996,9 +996,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.283Z"),
+      endAt: new Date("2025-03-27T18:29:24.581Z"),
       hasFreeSample: true,
-      id: "8e33a9ce-b17a-4477-a933-6e90884ba01b",
+      id: "9c45eb36-f915-48d6-9319-4473ad9df0f2",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1013,10 +1013,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.150Z"),
+      startAt: new Date("2025-03-08T22:02:19.448Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.227Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.397Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1050,9 +1050,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.283Z"),
+      endAt: new Date("2025-03-27T18:29:24.581Z"),
       hasFreeSample: true,
-      id: "8e33a9ce-b17a-4477-a933-6e90884ba01b",
+      id: "9c45eb36-f915-48d6-9319-4473ad9df0f2",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1067,10 +1067,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.150Z"),
+      startAt: new Date("2025-03-08T22:02:19.448Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.227Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.397Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1286,7 +1286,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "e849b272-d76a-4b7c-bff0-e64ccaab97db",
+      id: "af5c711b-ba76-4ee4-a982-cd805c79bcf0",
       metadata: [],
       metrics: [
         {
@@ -1309,7 +1309,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.951Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.940Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1345,7 +1345,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "e849b272-d76a-4b7c-bff0-e64ccaab97db",
+      id: "af5c711b-ba76-4ee4-a982-cd805c79bcf0",
       metadata: [],
       metrics: [
         {
@@ -1368,7 +1368,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-08-30T13:50:44.951Z"),
+      updatedAt: new Date("2024-08-31T06:11:14.940Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1426,9 +1426,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.283Z"),
+      endAt: new Date("2025-03-27T18:29:24.581Z"),
       hasFreeSample: true,
-      id: "8e33a9ce-b17a-4477-a933-6e90884ba01b",
+      id: "9c45eb36-f915-48d6-9319-4473ad9df0f2",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1443,10 +1443,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.150Z"),
+      startAt: new Date("2025-03-08T22:02:19.448Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.227Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.397Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1480,9 +1480,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-27T02:33:17.283Z"),
+      endAt: new Date("2025-03-27T18:29:24.581Z"),
       hasFreeSample: true,
-      id: "8e33a9ce-b17a-4477-a933-6e90884ba01b",
+      id: "9c45eb36-f915-48d6-9319-4473ad9df0f2",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1497,10 +1497,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-08T06:06:12.150Z"),
+      startAt: new Date("2025-03-08T22:02:19.448Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-26T08:29:49.227Z"),
+      updatedAt: new Date("2026-07-27T07:31:22.397Z"),
     },
     connectionId: "<id>",
     id: "<id>",

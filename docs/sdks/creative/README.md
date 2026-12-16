@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.creative.createAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "64e8434f-ab51-4eb3-846d-5159d59430dc",
+      id: "b69683f3-cabb-4043-85c7-663738b3a99d",
       labels: [
         "ventosus",
         "in",
@@ -40,7 +40,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.390Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.705Z"),
     },
     connectionId: "<id>",
   });
@@ -71,7 +71,7 @@ async function run() {
   const res = await adsCreateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "64e8434f-ab51-4eb3-846d-5159d59430dc",
+      id: "b69683f3-cabb-4043-85c7-663738b3a99d",
       labels: [
         "ventosus",
         "in",
@@ -80,7 +80,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.390Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.705Z"),
     },
     connectionId: "<id>",
   });
@@ -195,7 +195,7 @@ run();
 
 ## listAdsCreatives
 
-Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -290,7 +290,7 @@ async function run() {
   const result = await unifiedTo.creative.patchAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "760576a4-457b-4e08-aa97-33faa63dc709",
+      id: "4f6d0e4a-4ab0-4196-8684-f0edbb03849d",
       labels: [
         "ventosus",
         "in",
@@ -299,7 +299,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.393Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.714Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -331,7 +331,7 @@ async function run() {
   const res = await adsPatchAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "760576a4-457b-4e08-aa97-33faa63dc709",
+      id: "4f6d0e4a-4ab0-4196-8684-f0edbb03849d",
       labels: [
         "ventosus",
         "in",
@@ -340,7 +340,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.393Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.714Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -474,7 +474,7 @@ async function run() {
   const result = await unifiedTo.creative.updateAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "760576a4-457b-4e08-aa97-33faa63dc709",
+      id: "4f6d0e4a-4ab0-4196-8684-f0edbb03849d",
       labels: [
         "ventosus",
         "in",
@@ -483,7 +483,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.393Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.714Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -515,7 +515,7 @@ async function run() {
   const res = await adsUpdateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "760576a4-457b-4e08-aa97-33faa63dc709",
+      id: "4f6d0e4a-4ab0-4196-8684-f0edbb03849d",
       labels: [
         "ventosus",
         "in",
@@ -524,7 +524,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-08T22:27:41.393Z"),
+      updatedAt: new Date("2021-07-09T03:33:14.714Z"),
     },
     connectionId: "<id>",
     id: "<id>",

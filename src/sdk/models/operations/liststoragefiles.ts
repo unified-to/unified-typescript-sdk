@@ -39,7 +39,7 @@ export type ListStorageFilesRequest = {
    */
   connectionId: string;
   /**
-   * Whether to flatten grouped or recurring items into individual entries.
+   * With `parent_id`, also return (or, with `query` / `fulltext`, search) every level below the folder; direct children only by default. Where the integration cannot do this in one call, `expand` is ignored and named in the `X-Unified-Ignored-Filters` response header (see `list_expand` for listing and `list_fulltext_type` for search in the integration support).
    */
   expand?: boolean | undefined;
   /**
@@ -47,14 +47,14 @@ export type ListStorageFilesRequest = {
    */
   fields?: Array<ListStorageFilesQueryParamFields> | undefined;
   /**
-   * The fulltext to filter by
+   * Full-text search of file names and contents. With `parent_id`, searches its direct children (every level below with `expand=true`).
    */
   fulltext?: string | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
   order?: string | undefined;
   /**
-   * The parent ID to filter by
+   * The folder (or drive) ID to list. Returns its direct children; add `expand=true` for every level below it.
    */
   parentId?: string | undefined;
   /**

@@ -34,14 +34,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "656de225-5c8c-4eb1-b2d4-10bcb337e5a6",
+      id: "a4cc2981-eb25-4a6b-9835-a80c9b4843f2",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.329Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.186Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -75,14 +75,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "656de225-5c8c-4eb1-b2d4-10bcb337e5a6",
+      id: "a4cc2981-eb25-4a6b-9835-a80c9b4843f2",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.329Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.186Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -277,7 +277,7 @@ run();
 
 ## listPlmChanges
 
-Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -354,7 +354,7 @@ run();
 
 ## listTaskChanges
 
-Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -451,14 +451,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "ee68ecbd-fd64-4b42-84f0-05d42f7670ea",
+      id: "d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.335Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.193Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -493,14 +493,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "ee68ecbd-fd64-4b42-84f0-05d42f7670ea",
+      id: "d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.335Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.193Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -558,14 +558,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "ee68ecbd-fd64-4b42-84f0-05d42f7670ea",
+      id: "d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.335Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.193Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -600,14 +600,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "ee68ecbd-fd64-4b42-84f0-05d42f7670ea",
+      id: "d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-27T12:50:14.335Z"),
+      updatedAt: new Date("2026-10-28T13:13:59.193Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",

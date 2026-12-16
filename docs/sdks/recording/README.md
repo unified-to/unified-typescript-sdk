@@ -33,36 +33,36 @@ async function run() {
   const result = await unifiedTo.recording.createUcRecording({
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "e55425f9-1d61-41ca-8585-a58c762c0e84",
+      conversationIdentifier: "f2f4dd4e-f17a-4355-b720-e816800f6c6a",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.739Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.678Z"),
-      id: "e55425f9-1d61-41ca-8585-a58c762c0e84",
+      endAt: new Date("2024-05-27T06:32:36.118Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.582Z"),
+      id: "f2f4dd4e-f17a-4355-b720-e816800f6c6a",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.113Z"),
+          endAt: new Date("2024-04-22T20:24:26.922Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.625Z"),
+          startAt: new Date("2026-07-04T10:15:26.609Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.828Z"),
-              startAt: new Date("2024-06-25T03:37:49.813Z"),
+              endAt: new Date("2026-04-12T12:13:15.149Z"),
+              startAt: new Date("2024-06-25T14:03:59.993Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.013Z"),
-              startAt: new Date("2026-09-23T20:30:21.373Z"),
+              endAt: new Date("2024-11-09T20:02:20.888Z"),
+              startAt: new Date("2026-09-24T20:11:37.734Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.548Z"),
+      startAt: new Date("2023-05-06T01:25:15.953Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.355Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.864Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },
@@ -95,36 +95,36 @@ async function run() {
   const res = await recordingCreateUcRecording(unifiedTo, {
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "e55425f9-1d61-41ca-8585-a58c762c0e84",
+      conversationIdentifier: "f2f4dd4e-f17a-4355-b720-e816800f6c6a",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.739Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.678Z"),
-      id: "e55425f9-1d61-41ca-8585-a58c762c0e84",
+      endAt: new Date("2024-05-27T06:32:36.118Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.582Z"),
+      id: "f2f4dd4e-f17a-4355-b720-e816800f6c6a",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.113Z"),
+          endAt: new Date("2024-04-22T20:24:26.922Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.625Z"),
+          startAt: new Date("2026-07-04T10:15:26.609Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.828Z"),
-              startAt: new Date("2024-06-25T03:37:49.813Z"),
+              endAt: new Date("2026-04-12T12:13:15.149Z"),
+              startAt: new Date("2024-06-25T14:03:59.993Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.013Z"),
-              startAt: new Date("2026-09-23T20:30:21.373Z"),
+              endAt: new Date("2024-11-09T20:02:20.888Z"),
+              startAt: new Date("2026-09-24T20:11:37.734Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.548Z"),
+      startAt: new Date("2023-05-06T01:25:15.953Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.355Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.864Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },
@@ -320,7 +320,7 @@ run();
 
 ## listCalendarRecordings
 
-Returns a list of CalendarRecordings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CalendarRecordings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -397,7 +397,7 @@ run();
 
 ## listUcRecordings
 
-Returns a list of UcRecordings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of UcRecordings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -492,36 +492,36 @@ async function run() {
   const result = await unifiedTo.recording.patchUcRecording({
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      conversationIdentifier: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.743Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.687Z"),
-      id: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      endAt: new Date("2024-05-27T06:32:36.136Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.623Z"),
+      id: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.117Z"),
+          endAt: new Date("2024-04-22T20:24:26.940Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.634Z"),
+          startAt: new Date("2026-07-04T10:15:26.651Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.836Z"),
-              startAt: new Date("2024-06-25T03:37:49.817Z"),
+              endAt: new Date("2026-04-12T12:13:15.188Z"),
+              startAt: new Date("2024-06-25T14:04:00.012Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.018Z"),
-              startAt: new Date("2026-09-23T20:30:21.382Z"),
+              endAt: new Date("2024-11-09T20:02:20.912Z"),
+              startAt: new Date("2026-09-24T20:11:37.778Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.549Z"),
+      startAt: new Date("2023-05-06T01:25:15.960Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.361Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.893Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },
@@ -555,36 +555,36 @@ async function run() {
   const res = await recordingPatchUcRecording(unifiedTo, {
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      conversationIdentifier: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.743Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.687Z"),
-      id: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      endAt: new Date("2024-05-27T06:32:36.136Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.623Z"),
+      id: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.117Z"),
+          endAt: new Date("2024-04-22T20:24:26.940Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.634Z"),
+          startAt: new Date("2026-07-04T10:15:26.651Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.836Z"),
-              startAt: new Date("2024-06-25T03:37:49.817Z"),
+              endAt: new Date("2026-04-12T12:13:15.188Z"),
+              startAt: new Date("2024-06-25T14:04:00.012Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.018Z"),
-              startAt: new Date("2026-09-23T20:30:21.382Z"),
+              endAt: new Date("2024-11-09T20:02:20.912Z"),
+              startAt: new Date("2026-09-24T20:11:37.778Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.549Z"),
+      startAt: new Date("2023-05-06T01:25:15.960Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.361Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.893Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },
@@ -720,36 +720,36 @@ async function run() {
   const result = await unifiedTo.recording.updateUcRecording({
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      conversationIdentifier: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.743Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.687Z"),
-      id: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      endAt: new Date("2024-05-27T06:32:36.136Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.623Z"),
+      id: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.117Z"),
+          endAt: new Date("2024-04-22T20:24:26.940Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.634Z"),
+          startAt: new Date("2026-07-04T10:15:26.651Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.836Z"),
-              startAt: new Date("2024-06-25T03:37:49.817Z"),
+              endAt: new Date("2026-04-12T12:13:15.188Z"),
+              startAt: new Date("2024-06-25T14:04:00.012Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.018Z"),
-              startAt: new Date("2026-09-23T20:30:21.382Z"),
+              endAt: new Date("2024-11-09T20:02:20.912Z"),
+              startAt: new Date("2026-09-24T20:11:37.778Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.549Z"),
+      startAt: new Date("2023-05-06T01:25:15.960Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.361Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.893Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },
@@ -783,36 +783,36 @@ async function run() {
   const res = await recordingUpdateUcRecording(unifiedTo, {
     ucRecording: {
       contacts: [],
-      conversationIdentifier: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      conversationIdentifier: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       createdAt: new Date("2022-09-17T19:41:46.956Z"),
-      endAt: new Date("2024-05-26T20:34:48.743Z"),
-      expiresAt: new Date("2026-06-14T03:22:37.687Z"),
-      id: "c383823c-8851-404d-83e5-cd3bb2b1a902",
+      endAt: new Date("2024-05-27T06:32:36.136Z"),
+      expiresAt: new Date("2026-06-15T01:25:21.623Z"),
+      id: "c21dcbfd-0d4e-4320-8cab-9834dd7123fa",
       media: [
         {
-          endAt: new Date("2024-04-22T10:59:59.117Z"),
+          endAt: new Date("2024-04-22T20:24:26.940Z"),
           language: "en",
           recordingDownloadUrl: "https://parched-wasabi.com/",
-          startAt: new Date("2026-07-03T11:53:57.634Z"),
+          startAt: new Date("2026-07-04T10:15:26.651Z"),
           transcriptDownloadUrl: "https://colossal-cuckoo.name",
           transcripts: [
             {
-              endAt: new Date("2026-04-11T15:12:02.836Z"),
-              startAt: new Date("2024-06-25T03:37:49.817Z"),
+              endAt: new Date("2026-04-12T12:13:15.188Z"),
+              startAt: new Date("2024-06-25T14:04:00.012Z"),
               text: "Turpis maiores ducimus tero speculum.",
             },
             {
-              endAt: new Date("2024-11-09T07:23:18.018Z"),
-              startAt: new Date("2026-09-23T20:30:21.382Z"),
+              endAt: new Date("2024-11-09T20:02:20.912Z"),
+              startAt: new Date("2026-09-24T20:11:37.778Z"),
               text: "Magnam consuasor uxor tergiversatio subseco.",
             },
           ],
         },
       ],
       metadata: [],
-      startAt: new Date("2023-05-05T21:42:21.549Z"),
+      startAt: new Date("2023-05-06T01:25:15.960Z"),
       type: "OUTBOUND",
-      updatedAt: new Date("2025-04-18T21:52:29.361Z"),
+      updatedAt: new Date("2025-04-19T13:07:07.893Z"),
       userPhone: "(327) 242-9509",
       webUrl: "https://ignorant-tuba.biz",
     },

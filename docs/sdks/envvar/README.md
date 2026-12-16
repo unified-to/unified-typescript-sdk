@@ -34,11 +34,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "7af21041-2f1a-4bc7-ba38-9dd0c1bdfb8d",
+      id: "189d6695-96c3-4470-aee5-5ae43022646c",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.571Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.765Z"),
     },
     connectionId: "<id>",
   });
@@ -72,11 +72,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "7af21041-2f1a-4bc7-ba38-9dd0c1bdfb8d",
+      id: "189d6695-96c3-4470-aee5-5ae43022646c",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.571Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.765Z"),
     },
     connectionId: "<id>",
   });
@@ -191,7 +191,7 @@ run();
 
 ## listComputeEnvvars
 
-Returns a list of ComputeEnvvars. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeEnvvars. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -289,11 +289,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "85b8b439-8d19-4710-a049-b0452548b7bd",
+      id: "dbc886b1-d975-40db-8b64-a5e03aafac05",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.576Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.768Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -328,11 +328,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "85b8b439-8d19-4710-a049-b0452548b7bd",
+      id: "dbc886b1-d975-40db-8b64-a5e03aafac05",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.576Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.768Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -469,11 +469,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "85b8b439-8d19-4710-a049-b0452548b7bd",
+      id: "dbc886b1-d975-40db-8b64-a5e03aafac05",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.576Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.768Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -508,11 +508,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "85b8b439-8d19-4710-a049-b0452548b7bd",
+      id: "dbc886b1-d975-40db-8b64-a5e03aafac05",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-13T17:10:36.576Z"),
+      updatedAt: new Date("2025-08-14T11:54:59.768Z"),
     },
     connectionId: "<id>",
     id: "<id>",

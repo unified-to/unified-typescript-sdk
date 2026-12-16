@@ -96,6 +96,8 @@ import {
   ListFormId$inboundSchema,
   ListFulltext,
   ListFulltext$inboundSchema,
+  ListFulltextType,
+  ListFulltextType$inboundSchema,
   ListGoal,
   ListGoal$inboundSchema,
   ListGroupId,
@@ -308,13 +310,18 @@ import {
   NativeWebhookParentId$inboundSchema,
   NativeWebhookProjectId,
   NativeWebhookProjectId$inboundSchema,
-  NativeWebhookPropertyId,
-  NativeWebhookPropertyId$inboundSchema,
-} from "./nativewebhookpropertyid.js";
+} from "./nativewebhookprojectid.js";
 import {
   PropertyIntegrationSupportWebhookEvents,
   PropertyIntegrationSupportWebhookEvents$inboundSchema,
 } from "./propertyintegrationsupportwebhookevents.js";
+
+export const NativeWebhookPropertyId = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type NativeWebhookPropertyId = OpenEnum<typeof NativeWebhookPropertyId>;
 
 export const NativeWebhookSessionId = {
   SupportedRequired: "supported-required",
@@ -1104,6 +1111,10 @@ export type IntegrationSupport = {
   listExpand?: ListExpand | undefined;
   listFormId?: ListFormId | undefined;
   listFulltext?: ListFulltext | undefined;
+  /**
+   * How deep query and fulltext search with parent_id: children = direct children only (expand is ignored), subtree = every level below, both = direct children unless expand=true
+   */
+  listFulltextType?: ListFulltextType | undefined;
   listGoal?: ListGoal | undefined;
   listGroupId?: ListGroupId | undefined;
   listGuestId?: ListGuestId | undefined;
@@ -1319,6 +1330,15 @@ export type IntegrationSupport = {
   virtualWebhookVisitorId?: VirtualWebhookVisitorId | undefined;
   webhookEvents?: PropertyIntegrationSupportWebhookEvents | undefined;
 };
+
+/** @internal */
+export const NativeWebhookPropertyId$inboundSchema: z.ZodType<
+  NativeWebhookPropertyId,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NativeWebhookPropertyId)
+);
 
 /** @internal */
 export const NativeWebhookSessionId$inboundSchema: z.ZodType<
@@ -2252,6 +2272,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     list_expand: ListExpand$inboundSchema.optional(),
     list_form_id: ListFormId$inboundSchema.optional(),
     list_fulltext: ListFulltext$inboundSchema.optional(),
+    list_fulltext_type: ListFulltextType$inboundSchema.optional(),
     list_goal: ListGoal$inboundSchema.optional(),
     list_group_id: ListGroupId$inboundSchema.optional(),
     list_guest_id: ListGuestId$inboundSchema.optional(),
@@ -2561,6 +2582,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "list_expand": "listExpand",
       "list_form_id": "listFormId",
       "list_fulltext": "listFulltext",
+      "list_fulltext_type": "listFulltextType",
       "list_goal": "listGoal",
       "list_group_id": "listGroupId",
       "list_guest_id": "listGuestId",

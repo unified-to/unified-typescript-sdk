@@ -32,11 +32,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "047960fc-08ea-4db0-baea-07cdaaab2608",
+      id: "77fc55dd-9d79-4df1-8b87-9510113a85c2",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.741Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.799Z"),
     },
     connectionId: "<id>",
   });
@@ -68,11 +68,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "047960fc-08ea-4db0-baea-07cdaaab2608",
+      id: "77fc55dd-9d79-4df1-8b87-9510113a85c2",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.741Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.799Z"),
     },
     connectionId: "<id>",
   });
@@ -187,7 +187,7 @@ run();
 
 ## listGenaiAgents
 
-Returns a list of GenaiAgents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiAgents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -283,11 +283,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -320,11 +320,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -459,11 +459,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -496,11 +496,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "a86d70bd-59ea-4a26-9abc-5dd25b722d69",
+      id: "4b07eaff-c3c0-439a-8679-4a7c8a8593f3",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-11-29T19:05:36.743Z"),
+      updatedAt: new Date("2025-11-30T15:45:37.801Z"),
     },
     connectionId: "<id>",
     id: "<id>",

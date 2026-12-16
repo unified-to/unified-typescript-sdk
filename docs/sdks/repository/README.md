@@ -32,11 +32,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "a3af6f29-aace-4e91-8df1-c45c93dab8f3",
+      id: "207372ad-f4f7-4f41-83e7-f16d7119fbb7",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.252Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",
@@ -69,11 +69,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "a3af6f29-aace-4e91-8df1-c45c93dab8f3",
+      id: "207372ad-f4f7-4f41-83e7-f16d7119fbb7",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.252Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",
@@ -189,7 +189,7 @@ run();
 
 ## listRepoRepositories
 
-Returns a list of RepoRepositories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of RepoRepositories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -285,11 +285,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "7ae10bba-1e91-4b7c-9d2d-af2922a731af",
+      id: "b938fe7a-c432-43de-846a-1aef95136c1b",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.254Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",
@@ -323,11 +323,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "7ae10bba-1e91-4b7c-9d2d-af2922a731af",
+      id: "b938fe7a-c432-43de-846a-1aef95136c1b",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.254Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",
@@ -463,11 +463,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "7ae10bba-1e91-4b7c-9d2d-af2922a731af",
+      id: "b938fe7a-c432-43de-846a-1aef95136c1b",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.254Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",
@@ -501,11 +501,11 @@ async function run() {
     repoRepository: {
       createdAt: new Date("2023-06-12T09:42:00.080Z"),
       description: "Armarium suus depono apostolus.",
-      id: "7ae10bba-1e91-4b7c-9d2d-af2922a731af",
+      id: "b938fe7a-c432-43de-846a-1aef95136c1b",
       isPrivate: false,
       metadata: [],
       name: "intently-book",
-      updatedAt: new Date("2024-03-12T20:09:19.544Z"),
+      updatedAt: new Date("2024-03-13T01:30:43.254Z"),
       webUrl: "https://evil-pantyhose.name",
     },
     connectionId: "<id>",

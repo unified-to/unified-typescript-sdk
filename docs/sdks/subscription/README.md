@@ -36,7 +36,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "7812a290-ac2e-44ed-a08c-6df0dc9d189a",
+      id: "632c220f-0b42-440a-9f9d-5593535c7cc1",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -45,7 +45,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.141Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.037Z"),
     },
     connectionId: "<id>",
   });
@@ -81,7 +81,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "7812a290-ac2e-44ed-a08c-6df0dc9d189a",
+      id: "632c220f-0b42-440a-9f9d-5593535c7cc1",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -90,7 +90,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.141Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.037Z"),
     },
     connectionId: "<id>",
   });
@@ -205,7 +205,7 @@ run();
 
 ## listPaymentSubscriptions
 
-Returns a list of PaymentSubscriptions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PaymentSubscriptions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "9db06e85-1ad8-42dd-912e-ca7b13b20170",
+      id: "59a98516-76c5-467d-ba9d-655a55084489",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -314,7 +314,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.142Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.038Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -351,7 +351,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "9db06e85-1ad8-42dd-912e-ca7b13b20170",
+      id: "59a98516-76c5-467d-ba9d-655a55084489",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -360,7 +360,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.142Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.038Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -499,7 +499,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "9db06e85-1ad8-42dd-912e-ca7b13b20170",
+      id: "59a98516-76c5-467d-ba9d-655a55084489",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -508,7 +508,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.142Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.038Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -545,7 +545,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "9db06e85-1ad8-42dd-912e-ca7b13b20170",
+      id: "59a98516-76c5-467d-ba9d-655a55084489",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -554,7 +554,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T00:33:35.142Z"),
+      updatedAt: new Date("2023-10-11T03:30:58.038Z"),
     },
     connectionId: "<id>",
     id: "<id>",

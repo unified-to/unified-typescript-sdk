@@ -63,6 +63,8 @@ export const PatchHrisEmployeeQueryParamFields = {
   I9VerifiedAt: "i9_verified_at",
   Visas: "visas",
   JobLevel: "job_level",
+  Skills: "skills",
+  Certifications: "certifications",
   Raw: "raw",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;

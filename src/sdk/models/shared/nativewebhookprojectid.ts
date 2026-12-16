@@ -308,6 +308,19 @@ export const ListFulltext = {
 } as const;
 export type ListFulltext = OpenEnum<typeof ListFulltext>;
 
+/**
+ * How deep query and fulltext search with parent_id: children = direct children only (expand is ignored), subtree = every level below, both = direct children unless expand=true
+ */
+export const ListFulltextType = {
+  Children: "children",
+  Subtree: "subtree",
+  Both: "both",
+} as const;
+/**
+ * How deep query and fulltext search with parent_id: children = direct children only (expand is ignored), subtree = every level below, both = direct children unless expand=true
+ */
+export type ListFulltextType = OpenEnum<typeof ListFulltextType>;
+
 export const ListGoal = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -1058,13 +1071,6 @@ export const NativeWebhookProjectId = {
 } as const;
 export type NativeWebhookProjectId = OpenEnum<typeof NativeWebhookProjectId>;
 
-export const NativeWebhookPropertyId = {
-  SupportedRequired: "supported-required",
-  Supported: "supported",
-  NotSupported: "not-supported",
-} as const;
-export type NativeWebhookPropertyId = OpenEnum<typeof NativeWebhookPropertyId>;
-
 /** @internal */
 export const FromWebhook$inboundSchema: z.ZodType<
   FromWebhook,
@@ -1385,6 +1391,15 @@ export const ListFulltext$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ListFulltext));
+
+/** @internal */
+export const ListFulltextType$inboundSchema: z.ZodType<
+  ListFulltextType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListFulltextType)
+);
 
 /** @internal */
 export const ListGoal$inboundSchema: z.ZodType<
@@ -2188,13 +2203,4 @@ export const NativeWebhookProjectId$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(NativeWebhookProjectId)
-);
-
-/** @internal */
-export const NativeWebhookPropertyId$inboundSchema: z.ZodType<
-  NativeWebhookPropertyId,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(NativeWebhookPropertyId)
 );
