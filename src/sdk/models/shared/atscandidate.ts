@@ -57,6 +57,10 @@ export const Origin = {
 export type Origin = OpenEnum<typeof Origin>;
 
 export type AtsCandidate = {
+  /**
+   * Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
+   */
+  unifiedPersonIds?: Array<string> | undefined;
   address?: PropertyAtsCandidateAddress | undefined;
   /**
    * (reference to AtsCompany)
@@ -143,6 +147,7 @@ export const AtsCandidate$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    __unified_person_ids: z.array(z.string()).optional(),
     address: PropertyAtsCandidateAddress$inboundSchema.optional(),
     company_id: z.string().optional(),
     company_name: z.string().optional(),
@@ -182,6 +187,7 @@ export const AtsCandidate$inboundSchema: z.ZodType<
     web_url: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "__unified_person_ids": "unifiedPersonIds",
       "company_id": "companyId",
       "company_name": "companyName",
       "created_at": "createdAt",
@@ -203,6 +209,7 @@ export const AtsCandidate$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type AtsCandidate$Outbound = {
+  __unified_person_ids?: Array<string> | undefined;
   address?: PropertyAtsCandidateAddress$Outbound | undefined;
   company_id?: string | undefined;
   company_name?: string | undefined;
@@ -243,6 +250,7 @@ export const AtsCandidate$outboundSchema: z.ZodType<
   AtsCandidate
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    unifiedPersonIds: z.array(z.string()).optional(),
     address: PropertyAtsCandidateAddress$outboundSchema.optional(),
     companyId: z.string().optional(),
     companyName: z.string().optional(),
@@ -276,6 +284,7 @@ export const AtsCandidate$outboundSchema: z.ZodType<
     webUrl: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      unifiedPersonIds: "__unified_person_ids",
       companyId: "company_id",
       companyName: "company_name",
       createdAt: "created_at",

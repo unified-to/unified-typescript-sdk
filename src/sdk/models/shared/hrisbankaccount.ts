@@ -63,6 +63,10 @@ export type HrisBankaccount = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   /**
+   * name of the person or entity the bank account belongs to, as registered with the bank
+   */
+  holderName?: string | undefined;
+  /**
    * International Bank Account Number (non-US accounts)
    */
   iban?: string | undefined;
@@ -151,6 +155,7 @@ export const HrisBankaccount$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     currency: z.string().optional(),
+    holder_name: z.string().optional(),
     iban: z.string().optional(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),
@@ -174,6 +179,7 @@ export const HrisBankaccount$inboundSchema: z.ZodType<
       "company_id": "companyId",
       "country_code": "countryCode",
       "created_at": "createdAt",
+      "holder_name": "holderName",
       "is_primary": "isPrimary",
       "routing_number": "routingNumber",
       "split_amount": "splitAmount",
@@ -194,6 +200,7 @@ export type HrisBankaccount$Outbound = {
   country_code?: string | undefined;
   created_at?: string | undefined;
   currency?: string | undefined;
+  holder_name?: string | undefined;
   iban?: string | undefined;
   id?: string | undefined;
   is_primary?: boolean | undefined;
@@ -224,6 +231,7 @@ export const HrisBankaccount$outboundSchema: z.ZodType<
     countryCode: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     currency: z.string().optional(),
+    holderName: z.string().optional(),
     iban: z.string().optional(),
     id: z.string().optional(),
     isPrimary: z.boolean().optional(),
@@ -245,6 +253,7 @@ export const HrisBankaccount$outboundSchema: z.ZodType<
       companyId: "company_id",
       countryCode: "country_code",
       createdAt: "created_at",
+      holderName: "holder_name",
       isPrimary: "is_primary",
       routingNumber: "routing_number",
       splitAmount: "split_amount",

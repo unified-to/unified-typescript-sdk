@@ -29,6 +29,7 @@ export const PatchCrmCompanyQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Domains: "domains",
+  LogoUrl: "logo_url",
   Raw: "raw",
 } as const;
 export type PatchCrmCompanyQueryParamFields = ClosedEnum<

@@ -19,6 +19,7 @@ export const ListAtsCompaniesQueryParamFields = {
   RecruiterIds: "recruiter_ids",
   Metadata: "metadata",
   Fees: "fees",
+  LogoUrl: "logo_url",
   Raw: "raw",
 } as const;
 export type ListAtsCompaniesQueryParamFields = ClosedEnum<

@@ -40,6 +40,7 @@ export const PatchAtsCandidateQueryParamFields = {
   IsPrivate: "is_private",
   HasDoNotContact: "has_do_not_contact",
   Raw: "raw",
+  UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type PatchAtsCandidateQueryParamFields = ClosedEnum<
   typeof PatchAtsCandidateQueryParamFields

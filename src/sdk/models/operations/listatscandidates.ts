@@ -39,6 +39,7 @@ export const ListAtsCandidatesQueryParamFields = {
   IsPrivate: "is_private",
   HasDoNotContact: "has_do_not_contact",
   Raw: "raw",
+  UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type ListAtsCandidatesQueryParamFields = ClosedEnum<
   typeof ListAtsCandidatesQueryParamFields

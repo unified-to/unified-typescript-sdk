@@ -210,6 +210,10 @@ export type HrisEmployee = {
   employmentStatusReason?: EmploymentStatusReason | undefined;
   employmentType?: HrisEmployeeEmploymentType | undefined;
   /**
+   * the employee's race or ethnicity, as the integration names it (eg. a US EEO-1 category or a South African population group)
+   */
+  ethnicity?: string | undefined;
+  /**
    * The employee's first (given) name
    */
   firstName?: string | undefined;
@@ -470,6 +474,7 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     employment_status: EmploymentStatus$inboundSchema.optional(),
     employment_status_reason: EmploymentStatusReason$inboundSchema.optional(),
     employment_type: HrisEmployeeEmploymentType$inboundSchema.optional(),
+    ethnicity: z.string().optional(),
     first_name: z.string().optional(),
     flsa_status: FlsaStatus$inboundSchema.optional(),
     gender: HrisEmployeeGender$inboundSchema.optional(),
@@ -589,6 +594,7 @@ export type HrisEmployee$Outbound = {
   employment_status?: string | undefined;
   employment_status_reason?: string | undefined;
   employment_type?: string | undefined;
+  ethnicity?: string | undefined;
   first_name?: string | undefined;
   flsa_status?: string | undefined;
   gender?: string | undefined;
@@ -657,6 +663,7 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     employmentStatus: EmploymentStatus$outboundSchema.optional(),
     employmentStatusReason: EmploymentStatusReason$outboundSchema.optional(),
     employmentType: HrisEmployeeEmploymentType$outboundSchema.optional(),
+    ethnicity: z.string().optional(),
     firstName: z.string().optional(),
     flsaStatus: FlsaStatus$outboundSchema.optional(),
     gender: HrisEmployeeGender$outboundSchema.optional(),

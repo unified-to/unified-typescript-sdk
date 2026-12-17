@@ -101,12 +101,20 @@ export type AdsCreative = {
    */
   groupId?: string | undefined;
   /**
+   * Carousel: the platform adds a closing card after the last one (Meta multi_share_end_card)
+   */
+  hasEndCard?: boolean | undefined;
+  /**
    * Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
    */
   headlines?: Array<AdsAdText> | undefined;
   height?: number | undefined;
   hostingSource?: HostingSource | undefined;
   id?: string | undefined;
+  /**
+   * Carousel: the platform picks and orders the cards by performance instead of the order given (Meta multi_share_optimized)
+   */
+  isCardOrderOptimized?: boolean | undefined;
   /**
    * references Commerce Item ID (reference to CommerceItem)
    */
@@ -212,10 +220,12 @@ export const AdsCreative$inboundSchema: z.ZodType<
     external_creative_reference: z.string().optional(),
     external_placement_reference: z.string().optional(),
     group_id: z.string().optional(),
+    has_end_card: z.boolean().optional(),
     headlines: z.array(AdsAdText$inboundSchema).optional(),
     height: z.number().optional(),
     hosting_source: HostingSource$inboundSchema.optional(),
     id: z.string().optional(),
+    is_card_order_optimized: z.boolean().optional(),
     item_id: z.string().optional(),
     labels: z.array(z.string()).optional(),
     link_url: z.string().optional(),
@@ -245,7 +255,9 @@ export const AdsCreative$inboundSchema: z.ZodType<
       "external_creative_reference": "externalCreativeReference",
       "external_placement_reference": "externalPlacementReference",
       "group_id": "groupId",
+      "has_end_card": "hasEndCard",
       "hosting_source": "hostingSource",
+      "is_card_order_optimized": "isCardOrderOptimized",
       "item_id": "itemId",
       "link_url": "linkUrl",
       "organization_id": "organizationId",
@@ -271,10 +283,12 @@ export type AdsCreative$Outbound = {
   external_creative_reference?: string | undefined;
   external_placement_reference?: string | undefined;
   group_id?: string | undefined;
+  has_end_card?: boolean | undefined;
   headlines?: Array<AdsAdText$Outbound> | undefined;
   height?: number | undefined;
   hosting_source?: string | undefined;
   id?: string | undefined;
+  is_card_order_optimized?: boolean | undefined;
   item_id?: string | undefined;
   labels?: Array<string> | undefined;
   link_url?: string | undefined;
@@ -314,10 +328,12 @@ export const AdsCreative$outboundSchema: z.ZodType<
     externalCreativeReference: z.string().optional(),
     externalPlacementReference: z.string().optional(),
     groupId: z.string().optional(),
+    hasEndCard: z.boolean().optional(),
     headlines: z.array(AdsAdText$outboundSchema).optional(),
     height: z.number().optional(),
     hostingSource: HostingSource$outboundSchema.optional(),
     id: z.string().optional(),
+    isCardOrderOptimized: z.boolean().optional(),
     itemId: z.string().optional(),
     labels: z.array(z.string()).optional(),
     linkUrl: z.string().optional(),
@@ -345,7 +361,9 @@ export const AdsCreative$outboundSchema: z.ZodType<
       externalCreativeReference: "external_creative_reference",
       externalPlacementReference: "external_placement_reference",
       groupId: "group_id",
+      hasEndCard: "has_end_card",
       hostingSource: "hosting_source",
+      isCardOrderOptimized: "is_card_order_optimized",
       itemId: "item_id",
       linkUrl: "link_url",
       organizationId: "organization_id",

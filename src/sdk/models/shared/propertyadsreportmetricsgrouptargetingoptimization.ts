@@ -31,6 +31,14 @@ export type PropertyAdsReportMetricsGroupTargetingOptimization = {
   advantageAudience?: boolean | undefined;
   advantagePlacements?: boolean | undefined;
   /**
+   * Platform may deliver beyond the custom audiences (Meta targeting_relaxation_types.custom_audience)
+   */
+  hasCustomAudienceExpansion?: boolean | undefined;
+  /**
+   * Platform may deliver beyond the lookalike audiences (Meta targeting_relaxation_types.lookalike)
+   */
+  hasLookalikeExpansion?: boolean | undefined;
+  /**
    * Google: bid_only falsetrue
    */
   mode?: PropertyAdsReportMetricsGroupTargetingOptimizationMode | undefined;
@@ -59,6 +67,8 @@ export const PropertyAdsReportMetricsGroupTargetingOptimization$inboundSchema:
     z.object({
       advantage_audience: z.boolean().optional(),
       advantage_placements: z.boolean().optional(),
+      has_custom_audience_expansion: z.boolean().optional(),
+      has_lookalike_expansion: z.boolean().optional(),
       mode: PropertyAdsReportMetricsGroupTargetingOptimizationMode$inboundSchema
         .optional(),
       targeting_optimization_expansion_all: z.boolean().optional(),
@@ -66,6 +76,8 @@ export const PropertyAdsReportMetricsGroupTargetingOptimization$inboundSchema:
       return remap$(v, {
         "advantage_audience": "advantageAudience",
         "advantage_placements": "advantagePlacements",
+        "has_custom_audience_expansion": "hasCustomAudienceExpansion",
+        "has_lookalike_expansion": "hasLookalikeExpansion",
         "targeting_optimization_expansion_all":
           "targetingOptimizationExpansionAll",
       });

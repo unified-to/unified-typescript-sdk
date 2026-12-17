@@ -42,6 +42,8 @@ export const ListAdsCreativesQueryParamFields = {
   Raw: "raw",
   Headlines: "headlines",
   Descriptions: "descriptions",
+  HasEndCard: "has_end_card",
+  IsCardOrderOptimized: "is_card_order_optimized",
 } as const;
 export type ListAdsCreativesQueryParamFields = ClosedEnum<
   typeof ListAdsCreativesQueryParamFields

@@ -9,7 +9,31 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { ClubsEmail, ClubsEmail$inboundSchema } from "./clubsemail.js";
 import { ClubsMetadata, ClubsMetadata$inboundSchema } from "./clubsmetadata.js";
+import {
+  ClubsTelephone,
+  ClubsTelephone$inboundSchema,
+} from "./clubstelephone.js";
+import {
+  PropertyClubsMemberAddress,
+  PropertyClubsMemberAddress$inboundSchema,
+} from "./propertyclubsmemberaddress.js";
+
+/**
+ * The member's gender
+ */
+export const ClubsMemberGender = {
+  Male: "MALE",
+  Female: "FEMALE",
+  Intersex: "INTERSEX",
+  Trans: "TRANS",
+  NonBinary: "NON_BINARY",
+} as const;
+/**
+ * The member's gender
+ */
+export type ClubsMemberGender = OpenEnum<typeof ClubsMemberGender>;
 
 /**
  * The member's membership status
@@ -31,13 +55,29 @@ export type ClubsMemberMembershipStatus = OpenEnum<
  */
 export type ClubsMember = {
   /**
+   * The member's home address
+   */
+  address?: PropertyClubsMemberAddress | undefined;
+  /**
    * The date that this member was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   createdAt?: Date | undefined;
   /**
+   * YYYY-MM-DD
+   */
+  dateOfBirth?: Date | undefined;
+  /**
+   * The member's email addresses
+   */
+  emails?: Array<ClubsEmail> | undefined;
+  /**
    * The member's first name
    */
   firstName?: string | undefined;
+  /**
+   * The member's gender
+   */
+  gender?: ClubsMemberGender | undefined;
   /**
    * The group this member belongs to (reference to HrisGroup)
    */
@@ -72,10 +112,23 @@ export type ClubsMember = {
    */
   raw?: { [k: string]: any } | undefined;
   /**
+   * The member's telephone numbers
+   */
+  telephones?: Array<ClubsTelephone> | undefined;
+  /**
    * The last date that this member was updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const ClubsMemberGender$inboundSchema: z.ZodType<
+  ClubsMemberGender,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ClubsMemberGender)
+);
 
 /** @internal */
 export const ClubsMemberMembershipStatus$inboundSchema: z.ZodType<
@@ -93,10 +146,16 @@ export const ClubsMember$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    address: PropertyClubsMemberAddress$inboundSchema.optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    date_of_birth: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    emails: z.array(ClubsEmail$inboundSchema).optional(),
     first_name: z.string().optional(),
+    gender: ClubsMemberGender$inboundSchema.optional(),
     group_id: z.string().optional(),
     id: z.string().optional(),
     is_admin: z.boolean().optional(),
@@ -106,12 +165,14 @@ export const ClubsMember$inboundSchema: z.ZodType<
     metadata: z.array(ClubsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
+    telephones: z.array(ClubsTelephone$inboundSchema).optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
+      "date_of_birth": "dateOfBirth",
       "first_name": "firstName",
       "group_id": "groupId",
       "is_admin": "isAdmin",

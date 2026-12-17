@@ -37,6 +37,10 @@ export type AtsCompany = {
    */
   fees?: Array<AtsFee> | undefined;
   id?: string | undefined;
+  /**
+   * The URL of the company's logo
+   */
+  logoUrl?: string | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   /**
    * The company's name
@@ -66,6 +70,7 @@ export const AtsCompany$inboundSchema: z.ZodType<
     ).optional(),
     fees: z.array(AtsFee$inboundSchema).optional(),
     id: z.string().optional(),
+    logo_url: z.string().optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -79,6 +84,7 @@ export const AtsCompany$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
+      "logo_url": "logoUrl",
       "parent_id": "parentId",
       "recruiter_ids": "recruiterIds",
       "updated_at": "updatedAt",
@@ -92,6 +98,7 @@ export type AtsCompany$Outbound = {
   created_at?: string | undefined;
   fees?: Array<AtsFee$Outbound> | undefined;
   id?: string | undefined;
+  logo_url?: string | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -113,6 +120,7 @@ export const AtsCompany$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     fees: z.array(AtsFee$outboundSchema).optional(),
     id: z.string().optional(),
+    logoUrl: z.string().optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),
@@ -124,6 +132,7 @@ export const AtsCompany$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       createdAt: "created_at",
+      logoUrl: "logo_url",
       parentId: "parent_id",
       recruiterIds: "recruiter_ids",
       updatedAt: "updated_at",

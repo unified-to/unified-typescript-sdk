@@ -29,16 +29,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.createUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.349Z"),
+      answerAt: new Date("2025-06-16T04:07:04.916Z"),
       contacts: [],
-      conversationIdentifier: "7b7bd01f-8dab-45b4-8d10-c42e2aec4cc5",
+      conversationIdentifier: "a18357ed-158a-4a3d-9c7a-d3dec33aaaa9",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.193Z"),
-      id: "7b7bd01f-8dab-45b4-8d10-c42e2aec4cc5",
+      endAt: new Date("2024-06-17T01:14:33.055Z"),
+      id: "a18357ed-158a-4a3d-9c7a-d3dec33aaaa9",
       isPrivate: false,
       metadata: [
         {
@@ -46,7 +46,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "b68bf73c-c9cc-4fa4-96a7-595fba43f3df",
+          id: "7f8cebd8-8b9c-45b5-ba7e-4a533d48e296",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -54,7 +54,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.004Z"),
+      startAt: new Date("2023-12-28T01:26:47.151Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -64,7 +64,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.074Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.350Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -95,16 +95,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucCreateUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.349Z"),
+      answerAt: new Date("2025-06-16T04:07:04.916Z"),
       contacts: [],
-      conversationIdentifier: "7b7bd01f-8dab-45b4-8d10-c42e2aec4cc5",
+      conversationIdentifier: "a18357ed-158a-4a3d-9c7a-d3dec33aaaa9",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.193Z"),
-      id: "7b7bd01f-8dab-45b4-8d10-c42e2aec4cc5",
+      endAt: new Date("2024-06-17T01:14:33.055Z"),
+      id: "a18357ed-158a-4a3d-9c7a-d3dec33aaaa9",
       isPrivate: false,
       metadata: [
         {
@@ -112,7 +112,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "b68bf73c-c9cc-4fa4-96a7-595fba43f3df",
+          id: "7f8cebd8-8b9c-45b5-ba7e-4a533d48e296",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -120,7 +120,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.004Z"),
+      startAt: new Date("2023-12-28T01:26:47.151Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -130,7 +130,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.074Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.350Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -340,16 +340,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.patchUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.360Z"),
+      answerAt: new Date("2025-06-16T04:07:04.924Z"),
       contacts: [],
-      conversationIdentifier: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      conversationIdentifier: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.199Z"),
-      id: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      endAt: new Date("2024-06-17T01:14:33.059Z"),
+      id: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       isPrivate: false,
       metadata: [
         {
@@ -357,7 +357,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "8f3d8c32-ae12-4fcc-b42d-b8206285cc3a",
+          id: "8cad42f5-8fb6-4a9a-9f61-c43ba8e12214",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -365,7 +365,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.007Z"),
+      startAt: new Date("2023-12-28T01:26:47.154Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -375,7 +375,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.075Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.352Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -407,16 +407,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucPatchUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.360Z"),
+      answerAt: new Date("2025-06-16T04:07:04.924Z"),
       contacts: [],
-      conversationIdentifier: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      conversationIdentifier: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.199Z"),
-      id: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      endAt: new Date("2024-06-17T01:14:33.059Z"),
+      id: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       isPrivate: false,
       metadata: [
         {
@@ -424,7 +424,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "8f3d8c32-ae12-4fcc-b42d-b8206285cc3a",
+          id: "8cad42f5-8fb6-4a9a-9f61-c43ba8e12214",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -432,7 +432,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.007Z"),
+      startAt: new Date("2023-12-28T01:26:47.154Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -442,7 +442,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.075Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.352Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -497,16 +497,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.call.updateUcCall({
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.360Z"),
+      answerAt: new Date("2025-06-16T04:07:04.924Z"),
       contacts: [],
-      conversationIdentifier: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      conversationIdentifier: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.199Z"),
-      id: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      endAt: new Date("2024-06-17T01:14:33.059Z"),
+      id: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       isPrivate: false,
       metadata: [
         {
@@ -514,7 +514,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "8f3d8c32-ae12-4fcc-b42d-b8206285cc3a",
+          id: "8cad42f5-8fb6-4a9a-9f61-c43ba8e12214",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -522,7 +522,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.007Z"),
+      startAt: new Date("2023-12-28T01:26:47.154Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -532,7 +532,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.075Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.352Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",
@@ -564,16 +564,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await ucUpdateUcCall(unifiedTo, {
     ucCall: {
-      answerAt: new Date("2025-06-15T13:24:48.360Z"),
+      answerAt: new Date("2025-06-16T04:07:04.924Z"),
       contacts: [],
-      conversationIdentifier: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      conversationIdentifier: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       costAmount: 2.7016,
       createdAt: new Date("2023-04-22T19:05:34.882Z"),
       currency: "USD",
       disposition: "CALLBACK",
       durationSeconds: 2132,
-      endAt: new Date("2024-06-16T17:21:19.199Z"),
-      id: "40b26b3d-78ea-46a7-8e86-2cdea0dbf86a",
+      endAt: new Date("2024-06-17T01:14:33.059Z"),
+      id: "07330b25-b06c-4c5b-8a49-4b2bb7c19c48",
       isPrivate: false,
       metadata: [
         {
@@ -581,7 +581,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "8f3d8c32-ae12-4fcc-b42d-b8206285cc3a",
+          id: "8cad42f5-8fb6-4a9a-9f61-c43ba8e12214",
           namespace: "custom",
           slug: "custom_field",
           value: "curo",
@@ -589,7 +589,7 @@ async function run() {
       ],
       notes: "Torrens est arbor audentia laboriosam.",
       queueIdentifier: "YvIYeD8s",
-      startAt: new Date("2023-12-27T20:46:46.007Z"),
+      startAt: new Date("2023-12-28T01:26:47.154Z"),
       status: "IN_PROGRESS",
       tags: [
         "ratione",
@@ -599,7 +599,7 @@ async function run() {
         type: "MOBILE",
       },
       type: "INBOUND",
-      updatedAt: new Date("2023-08-07T20:21:13.075Z"),
+      updatedAt: new Date("2023-08-07T22:21:34.352Z"),
       userPhone: "1-894-431-7163 x39343",
     },
     connectionId: "<id>",

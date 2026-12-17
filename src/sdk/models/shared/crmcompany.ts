@@ -63,6 +63,10 @@ export type CrmCompany = {
    * Additional URLs associated with the contact e.g., LinkedIn, website, etc
    */
   linkUrls?: Array<string> | undefined;
+  /**
+   * The URL of the company's logo
+   */
+  logoUrl?: string | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   /**
    * The name of the company
@@ -107,6 +111,7 @@ export const CrmCompany$inboundSchema: z.ZodType<
     industry: z.string().optional(),
     is_active: z.boolean().optional(),
     link_urls: z.array(z.string()).optional(),
+    logo_url: z.string().optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -125,6 +130,7 @@ export const CrmCompany$inboundSchema: z.ZodType<
       "deal_ids": "dealIds",
       "is_active": "isActive",
       "link_urls": "linkUrls",
+      "logo_url": "logoUrl",
       "updated_at": "updatedAt",
       "user_id": "userId",
     });
@@ -144,6 +150,7 @@ export type CrmCompany$Outbound = {
   industry?: string | undefined;
   is_active?: boolean | undefined;
   link_urls?: Array<string> | undefined;
+  logo_url?: string | undefined;
   metadata?: Array<CrmMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -174,6 +181,7 @@ export const CrmCompany$outboundSchema: z.ZodType<
     industry: z.string().optional(),
     isActive: z.boolean().optional(),
     linkUrls: z.array(z.string()).optional(),
+    logoUrl: z.string().optional(),
     metadata: z.array(CrmMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -190,6 +198,7 @@ export const CrmCompany$outboundSchema: z.ZodType<
       dealIds: "deal_ids",
       isActive: "is_active",
       linkUrls: "link_urls",
+      logoUrl: "logo_url",
       updatedAt: "updated_at",
       userId: "user_id",
     });

@@ -90,12 +90,20 @@ export type PropertyAdsReportMetricsCreative = {
    */
   groupId?: string | undefined;
   /**
+   * Carousel: the platform adds a closing card after the last one (Meta multi_share_end_card)
+   */
+  hasEndCard?: boolean | undefined;
+  /**
    * Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
    */
   headlines?: Array<AdsAdText> | undefined;
   height?: number | undefined;
   hostingSource?: PropertyAdsReportMetricsCreativeHostingSource | undefined;
   id?: string | undefined;
+  /**
+   * Carousel: the platform picks and orders the cards by performance instead of the order given (Meta multi_share_optimized)
+   */
+  isCardOrderOptimized?: boolean | undefined;
   /**
    * references Commerce Item ID (reference to CommerceItem)
    */
@@ -188,11 +196,13 @@ export const PropertyAdsReportMetricsCreative$inboundSchema: z.ZodType<
     external_creative_reference: z.string().optional(),
     external_placement_reference: z.string().optional(),
     group_id: z.string().optional(),
+    has_end_card: z.boolean().optional(),
     headlines: z.array(AdsAdText$inboundSchema).optional(),
     height: z.number().optional(),
     hosting_source: PropertyAdsReportMetricsCreativeHostingSource$inboundSchema
       .optional(),
     id: z.string().optional(),
+    is_card_order_optimized: z.boolean().optional(),
     item_id: z.string().optional(),
     labels: z.array(z.string()).optional(),
     link_url: z.string().optional(),
@@ -222,7 +232,9 @@ export const PropertyAdsReportMetricsCreative$inboundSchema: z.ZodType<
       "external_creative_reference": "externalCreativeReference",
       "external_placement_reference": "externalPlacementReference",
       "group_id": "groupId",
+      "has_end_card": "hasEndCard",
       "hosting_source": "hostingSource",
+      "is_card_order_optimized": "isCardOrderOptimized",
       "item_id": "itemId",
       "link_url": "linkUrl",
       "organization_id": "organizationId",

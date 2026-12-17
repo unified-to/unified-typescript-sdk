@@ -20,6 +20,11 @@ export const ListClubsMembersQueryParamFields = {
   MembershipStatus: "membership_status",
   Metadata: "metadata",
   Raw: "raw",
+  Emails: "emails",
+  Telephones: "telephones",
+  Address: "address",
+  DateOfBirth: "date_of_birth",
+  Gender: "gender",
 } as const;
 export type ListClubsMembersQueryParamFields = ClosedEnum<
   typeof ListClubsMembersQueryParamFields

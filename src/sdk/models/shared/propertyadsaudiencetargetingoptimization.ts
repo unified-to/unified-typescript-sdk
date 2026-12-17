@@ -31,6 +31,14 @@ export type PropertyAdsAudienceTargetingOptimization = {
   advantageAudience?: boolean | undefined;
   advantagePlacements?: boolean | undefined;
   /**
+   * Platform may deliver beyond the custom audiences (Meta targeting_relaxation_types.custom_audience)
+   */
+  hasCustomAudienceExpansion?: boolean | undefined;
+  /**
+   * Platform may deliver beyond the lookalike audiences (Meta targeting_relaxation_types.lookalike)
+   */
+  hasLookalikeExpansion?: boolean | undefined;
+  /**
    * Google: bid_only falsetrue
    */
   mode?: PropertyAdsAudienceTargetingOptimizationMode | undefined;
@@ -65,12 +73,16 @@ export const PropertyAdsAudienceTargetingOptimization$inboundSchema: z.ZodType<
   z.object({
     advantage_audience: z.boolean().optional(),
     advantage_placements: z.boolean().optional(),
+    has_custom_audience_expansion: z.boolean().optional(),
+    has_lookalike_expansion: z.boolean().optional(),
     mode: PropertyAdsAudienceTargetingOptimizationMode$inboundSchema.optional(),
     targeting_optimization_expansion_all: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "advantage_audience": "advantageAudience",
       "advantage_placements": "advantagePlacements",
+      "has_custom_audience_expansion": "hasCustomAudienceExpansion",
+      "has_lookalike_expansion": "hasLookalikeExpansion",
       "targeting_optimization_expansion_all":
         "targetingOptimizationExpansionAll",
     });
@@ -80,6 +92,8 @@ export const PropertyAdsAudienceTargetingOptimization$inboundSchema: z.ZodType<
 export type PropertyAdsAudienceTargetingOptimization$Outbound = {
   advantage_audience?: boolean | undefined;
   advantage_placements?: boolean | undefined;
+  has_custom_audience_expansion?: boolean | undefined;
+  has_lookalike_expansion?: boolean | undefined;
   mode?: string | undefined;
   targeting_optimization_expansion_all?: boolean | undefined;
 };
@@ -93,6 +107,8 @@ export const PropertyAdsAudienceTargetingOptimization$outboundSchema: z.ZodType<
   z.object({
     advantageAudience: z.boolean().optional(),
     advantagePlacements: z.boolean().optional(),
+    hasCustomAudienceExpansion: z.boolean().optional(),
+    hasLookalikeExpansion: z.boolean().optional(),
     mode: PropertyAdsAudienceTargetingOptimizationMode$outboundSchema
       .optional(),
     targetingOptimizationExpansionAll: z.boolean().optional(),
@@ -100,6 +116,8 @@ export const PropertyAdsAudienceTargetingOptimization$outboundSchema: z.ZodType<
     return remap$(v, {
       advantageAudience: "advantage_audience",
       advantagePlacements: "advantage_placements",
+      hasCustomAudienceExpansion: "has_custom_audience_expansion",
+      hasLookalikeExpansion: "has_lookalike_expansion",
       targetingOptimizationExpansionAll: "targeting_optimization_expansion_all",
     });
   })
