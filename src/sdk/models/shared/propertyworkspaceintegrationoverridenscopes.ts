@@ -245,6 +245,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   dmsVehiclesaleRead?: string | undefined;
   dmsVehiclesaleWrite?: string | undefined;
   enrichCompanyRead?: string | undefined;
+  enrichLocationRead?: string | undefined;
   enrichPersonRead?: string | undefined;
   formsFormRead?: string | undefined;
   formsFormWrite?: string | undefined;
@@ -252,6 +253,8 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   formsSubmissionWrite?: string | undefined;
   genaiAgentRead?: string | undefined;
   genaiAgentWrite?: string | undefined;
+  genaiDecisionRead?: string | undefined;
+  genaiDecisionWrite?: string | undefined;
   genaiEmbeddingRead?: string | undefined;
   genaiEmbeddingWrite?: string | undefined;
   genaiMemoryRead?: string | undefined;
@@ -771,6 +774,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       dms_vehiclesale_read: z.string().optional(),
       dms_vehiclesale_write: z.string().optional(),
       enrich_company_read: z.string().optional(),
+      enrich_location_read: z.string().optional(),
       enrich_person_read: z.string().optional(),
       forms_form_read: z.string().optional(),
       forms_form_write: z.string().optional(),
@@ -778,6 +782,8 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       forms_submission_write: z.string().optional(),
       genai_agent_read: z.string().optional(),
       genai_agent_write: z.string().optional(),
+      genai_decision_read: z.string().optional(),
+      genai_decision_write: z.string().optional(),
       genai_embedding_read: z.string().optional(),
       genai_embedding_write: z.string().optional(),
       genai_memory_read: z.string().optional(),
@@ -1291,6 +1297,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "dms_vehiclesale_read": "dmsVehiclesaleRead",
         "dms_vehiclesale_write": "dmsVehiclesaleWrite",
         "enrich_company_read": "enrichCompanyRead",
+        "enrich_location_read": "enrichLocationRead",
         "enrich_person_read": "enrichPersonRead",
         "forms_form_read": "formsFormRead",
         "forms_form_write": "formsFormWrite",
@@ -1298,6 +1305,8 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "forms_submission_write": "formsSubmissionWrite",
         "genai_agent_read": "genaiAgentRead",
         "genai_agent_write": "genaiAgentWrite",
+        "genai_decision_read": "genaiDecisionRead",
+        "genai_decision_write": "genaiDecisionWrite",
         "genai_embedding_read": "genaiEmbeddingRead",
         "genai_embedding_write": "genaiEmbeddingWrite",
         "genai_memory_read": "genaiMemoryRead",
@@ -1811,6 +1820,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   dms_vehiclesale_read?: string | undefined;
   dms_vehiclesale_write?: string | undefined;
   enrich_company_read?: string | undefined;
+  enrich_location_read?: string | undefined;
   enrich_person_read?: string | undefined;
   forms_form_read?: string | undefined;
   forms_form_write?: string | undefined;
@@ -1818,6 +1828,8 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   forms_submission_write?: string | undefined;
   genai_agent_read?: string | undefined;
   genai_agent_write?: string | undefined;
+  genai_decision_read?: string | undefined;
+  genai_decision_write?: string | undefined;
   genai_embedding_read?: string | undefined;
   genai_embedding_write?: string | undefined;
   genai_memory_read?: string | undefined;
@@ -2337,6 +2349,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       dmsVehiclesaleRead: z.string().optional(),
       dmsVehiclesaleWrite: z.string().optional(),
       enrichCompanyRead: z.string().optional(),
+      enrichLocationRead: z.string().optional(),
       enrichPersonRead: z.string().optional(),
       formsFormRead: z.string().optional(),
       formsFormWrite: z.string().optional(),
@@ -2344,6 +2357,8 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       formsSubmissionWrite: z.string().optional(),
       genaiAgentRead: z.string().optional(),
       genaiAgentWrite: z.string().optional(),
+      genaiDecisionRead: z.string().optional(),
+      genaiDecisionWrite: z.string().optional(),
       genaiEmbeddingRead: z.string().optional(),
       genaiEmbeddingWrite: z.string().optional(),
       genaiMemoryRead: z.string().optional(),
@@ -2857,6 +2872,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         dmsVehiclesaleRead: "dms_vehiclesale_read",
         dmsVehiclesaleWrite: "dms_vehiclesale_write",
         enrichCompanyRead: "enrich_company_read",
+        enrichLocationRead: "enrich_location_read",
         enrichPersonRead: "enrich_person_read",
         formsFormRead: "forms_form_read",
         formsFormWrite: "forms_form_write",
@@ -2864,6 +2880,8 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         formsSubmissionWrite: "forms_submission_write",
         genaiAgentRead: "genai_agent_read",
         genaiAgentWrite: "genai_agent_write",
+        genaiDecisionRead: "genai_decision_read",
+        genaiDecisionWrite: "genai_decision_write",
         genaiEmbeddingRead: "genai_embedding_read",
         genaiEmbeddingWrite: "genai_embedding_write",
         genaiMemoryRead: "genai_memory_read",

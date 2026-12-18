@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+      id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+      updatedAt: new Date("2023-08-21T15:18:15.146Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+      id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+      updatedAt: new Date("2023-08-21T15:18:15.146Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+      id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+      updatedAt: new Date("2023-08-21T15:18:15.146Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+        id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+        updatedAt: new Date("2023-08-21T15:18:15.146Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+      id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+      updatedAt: new Date("2023-08-21T15:18:15.146Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "da0e21ad-8aad-4d11-bbe0-914c084e848d",
+      id: "6a4c8653-1782-4abb-9cc4-b9d8ff3556db",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-21T09:12:01.217Z"),
+      updatedAt: new Date("2023-08-21T15:18:15.146Z"),
     },
     connectionId: "<id>",
   });
@@ -1964,6 +1964,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`formsUpdateFormsForm`](docs/sdks/forms/README.md#updateformsform) - Update a form
 - [`genaiCreateGenaiAgent`](docs/sdks/agent/README.md#creategenaiagent) - Create an agent
 - [`genaiCreateGenaiAgent`](docs/sdks/genai/README.md#creategenaiagent) - Create an agent
+- [`genaiCreateGenaiDecision`](docs/sdks/decision/README.md#creategenaidecision) - Create a decision
+- [`genaiCreateGenaiDecision`](docs/sdks/genai/README.md#creategenaidecision) - Create a decision
 - [`genaiCreateGenaiEmbedding`](docs/sdks/embedding/README.md#creategenaiembedding) - Create an embedding
 - [`genaiCreateGenaiEmbedding`](docs/sdks/genai/README.md#creategenaiembedding) - Create an embedding
 - [`genaiCreateGenaiMemory`](docs/sdks/genai/README.md#creategenaimemory) - Create a memory
@@ -2394,6 +2396,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`locationListClubsLocations`](docs/sdks/location/README.md#listclubslocations) - List all locations
 - [`locationListCommerceLocations`](docs/sdks/commerce/README.md#listcommercelocations) - List all locations
 - [`locationListCommerceLocations`](docs/sdks/location/README.md#listcommercelocations) - List all locations
+- [`locationListEnrichLocations`](docs/sdks/enrich/README.md#listenrichlocations) - Retrieve geocoding information for a location
+- [`locationListEnrichLocations`](docs/sdks/location/README.md#listenrichlocations) - Retrieve geocoding information for a location
 - [`locationListFhirLocations`](docs/sdks/fhir/README.md#listfhirlocations) - Search Location resources
 - [`locationListFhirLocations`](docs/sdks/location/README.md#listfhirlocations) - Search Location resources
 - [`locationListHealthcareLocations`](docs/sdks/healthcare/README.md#listhealthcarelocations) - List all locations

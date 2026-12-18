@@ -144,9 +144,11 @@ export const WebhookObjectType = {
   UcScorecardtemplate: "uc_scorecardtemplate",
   EnrichPerson: "enrich_person",
   EnrichCompany: "enrich_company",
+  EnrichLocation: "enrich_location",
   StorageFile: "storage_file",
   GenaiModel: "genai_model",
   GenaiPrompt: "genai_prompt",
+  GenaiDecision: "genai_decision",
   GenaiEmbedding: "genai_embedding",
   GenaiTask: "genai_task",
   GenaiAgent: "genai_agent",
@@ -370,7 +372,7 @@ export type Webhook = {
   id?: string | undefined;
   integrationType?: string | undefined;
   /**
-   * Virtual webhooks only. How often (in minutes) Unified.to checks for new or updated records. Minimum 1 on paid plans, 60 on free. Ignored for native webhooks.
+   * Virtual webhooks only. How often (in minutes) Unified.to checks for new or updated records. Minimum 60 on the free/trial plan and 1 on paid plans; a lower value is raised to the minimum, and the returned interval is the one actually used. Ignored for native webhooks.
    */
   interval?: number | undefined;
   isBeta?: boolean | undefined;

@@ -78,6 +78,7 @@ import { Cycle } from "./cycle.lazy.js";
 import { Database } from "./database.lazy.js";
 import { Datastore } from "./datastore.lazy.js";
 import { Deal } from "./deal.lazy.js";
+import { Decision } from "./decision.lazy.js";
 import { Deduction } from "./deduction.lazy.js";
 import { Deployment } from "./deployment.lazy.js";
 import { Destination } from "./destination.lazy.js";
@@ -990,6 +991,11 @@ export class UnifiedTo extends ClientSDK {
   private _agent?: Agent;
   get agent(): Agent {
     return (this._agent ??= new Agent(this._options));
+  }
+
+  private _decision?: Decision;
+  get decision(): Decision {
+    return (this._decision ??= new Decision(this._options));
   }
 
   private _embedding?: Embedding;

@@ -25,27 +25,8 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.prompt.createGenaiPrompt({
     genaiPrompt: {
-      answers: [
-        {
-          confidence: 0.5384309098590165,
-          id: "DiYHdUlr",
-          probabilities: [
-            {
-              option: "ulterius",
-              probability: 0.05683182482607663,
-            },
-            {
-              option: "spiculum",
-              probability: 0.1404057613108307,
-            },
-          ],
-          score: 0.05974147981032729,
-          type: "CHOICE",
-          value: "vilicus",
-        },
-      ],
-      hasThread: false,
-      id: "lGiOgAB6MLc1sMVUZnBJtXQG",
+      hasThread: true,
+      id: "9SIZCOoV6IURtvsgsUyLAAaM",
       maxTokens: 0.4677782787475735,
       mcpAuthorizationToken: "45c837a2-ed2d-458f-b4bc-782f4a6b065b",
       mcpDeferredTools: [],
@@ -60,38 +41,6 @@ async function run() {
           content: "Circumvenio una demitto ventito chirographum culpo vos cohibeo complectus speciosus.",
           images: [],
           role: "SYSTEM",
-        },
-      ],
-      questions: [
-        {
-          id: "9SIZCOoV",
-          instructions: "Supellex verbera universe.",
-          options: [
-            "dens",
-            "doloribus",
-            "degusto",
-          ],
-          type: "BOOLEAN",
-        },
-        {
-          id: "gsUyLAAa",
-          instructions: "Amplexus abundans caelestis patrocinor vulgivagus condico adduco tego apostolus.",
-          options: [
-            "decretum",
-            "vesica",
-            "amet",
-          ],
-          type: "CHOICE",
-        },
-        {
-          id: "Dwh6TeZp",
-          instructions: "Capio somnus pauper summisse veniam comes.",
-          options: [
-            "depulso",
-            "deficio",
-            "sustineo",
-          ],
-          type: "BOOLEAN",
         },
       ],
       responses: [
@@ -128,27 +77,8 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiCreateGenaiPrompt(unifiedTo, {
     genaiPrompt: {
-      answers: [
-        {
-          confidence: 0.5384309098590165,
-          id: "DiYHdUlr",
-          probabilities: [
-            {
-              option: "ulterius",
-              probability: 0.05683182482607663,
-            },
-            {
-              option: "spiculum",
-              probability: 0.1404057613108307,
-            },
-          ],
-          score: 0.05974147981032729,
-          type: "CHOICE",
-          value: "vilicus",
-        },
-      ],
-      hasThread: false,
-      id: "lGiOgAB6MLc1sMVUZnBJtXQG",
+      hasThread: true,
+      id: "9SIZCOoV6IURtvsgsUyLAAaM",
       maxTokens: 0.4677782787475735,
       mcpAuthorizationToken: "45c837a2-ed2d-458f-b4bc-782f4a6b065b",
       mcpDeferredTools: [],
@@ -163,38 +93,6 @@ async function run() {
           content: "Circumvenio una demitto ventito chirographum culpo vos cohibeo complectus speciosus.",
           images: [],
           role: "SYSTEM",
-        },
-      ],
-      questions: [
-        {
-          id: "9SIZCOoV",
-          instructions: "Supellex verbera universe.",
-          options: [
-            "dens",
-            "doloribus",
-            "degusto",
-          ],
-          type: "BOOLEAN",
-        },
-        {
-          id: "gsUyLAAa",
-          instructions: "Amplexus abundans caelestis patrocinor vulgivagus condico adduco tego apostolus.",
-          options: [
-            "decretum",
-            "vesica",
-            "amet",
-          ],
-          type: "CHOICE",
-        },
-        {
-          id: "Dwh6TeZp",
-          instructions: "Capio somnus pauper summisse veniam comes.",
-          options: [
-            "depulso",
-            "deficio",
-            "sustineo",
-          ],
-          type: "BOOLEAN",
         },
       ],
       responses: [

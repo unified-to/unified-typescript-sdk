@@ -26,6 +26,24 @@ const genaiCreateGenaiAgent =
       })).then((module) => module.genaiCreateGenaiAgent(...args).$inspect()),
     )) as typeof import("../funcs/genaiCreateGenaiAgent.js").genaiCreateGenaiAgent;
 
+let genaiCreateGenaiDecision$module:
+  | Promise<typeof import("../funcs/genaiCreateGenaiDecision.js")>
+  | undefined;
+const genaiCreateGenaiDecision =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/genaiCreateGenaiDecision.js").genaiCreateGenaiDecision
+    >
+  ) =>
+    new APIPromise(
+      (genaiCreateGenaiDecision$module ??= import(
+        "../funcs/genaiCreateGenaiDecision.js"
+      ).catch((error: unknown) => {
+        genaiCreateGenaiDecision$module = undefined;
+        throw error;
+      })).then((module) => module.genaiCreateGenaiDecision(...args).$inspect()),
+    )) as typeof import("../funcs/genaiCreateGenaiDecision.js").genaiCreateGenaiDecision;
+
 let genaiCreateGenaiEmbedding$module:
   | Promise<typeof import("../funcs/genaiCreateGenaiEmbedding.js")>
   | undefined;
@@ -585,6 +603,23 @@ export class Genai extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.GenaiAgent> {
     return unwrapAsync(genaiCreateGenaiAgent(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a decision
+   *
+   * @remarks
+   * Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+   */
+  async createGenaiDecision(
+    request: operations.CreateGenaiDecisionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.GenaiDecision> {
+    return unwrapAsync(genaiCreateGenaiDecision(
       this,
       request,
       options,

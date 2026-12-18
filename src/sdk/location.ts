@@ -13,6 +13,7 @@ import { locationGetHealthcareLocation } from "../funcs/locationGetHealthcareLoc
 import { locationGetHrisLocation } from "../funcs/locationGetHrisLocation.js";
 import { locationListClubsLocations } from "../funcs/locationListClubsLocations.js";
 import { locationListCommerceLocations } from "../funcs/locationListCommerceLocations.js";
+import { locationListEnrichLocations } from "../funcs/locationListEnrichLocations.js";
 import { locationListFhirLocations } from "../funcs/locationListFhirLocations.js";
 import { locationListHealthcareLocations } from "../funcs/locationListHealthcareLocations.js";
 import { locationListHrisLocations } from "../funcs/locationListHrisLocations.js";
@@ -209,6 +210,23 @@ export class Location extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.CommerceLocation>> {
     return unwrapAsync(locationListCommerceLocations(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve geocoding information for a location
+   *
+   * @remarks
+   * Forward geocoding: give an address as one line of text, or its parts. Reverse geocoding: give a latitude and longitude. Returns the best match.
+   */
+  async listEnrichLocations(
+    request: operations.ListEnrichLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.EnrichLocation> {
+    return unwrapAsync(locationListEnrichLocations(
       this,
       request,
       options,

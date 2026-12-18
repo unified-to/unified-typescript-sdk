@@ -78,6 +78,7 @@ import { Cycle } from "./cycle.js";
 import { Database } from "./database.js";
 import { Datastore } from "./datastore.js";
 import { Deal } from "./deal.js";
+import { Decision } from "./decision.js";
 import { Deduction } from "./deduction.js";
 import { Deployment } from "./deployment.js";
 import { Destination } from "./destination.js";
@@ -990,6 +991,11 @@ export class UnifiedTo extends ClientSDK {
   private _agent?: Agent;
   get agent(): Agent {
     return (this._agent ??= new Agent(this._options));
+  }
+
+  private _decision?: Decision;
+  get decision(): Decision {
+    return (this._decision ??= new Decision(this._options));
   }
 
   private _embedding?: Embedding;

@@ -8,29 +8,13 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
-  GenaiAnswer,
-  GenaiAnswer$inboundSchema,
-  GenaiAnswer$Outbound,
-  GenaiAnswer$outboundSchema,
-} from "./genaianswer.js";
-import {
   GenaiContent,
   GenaiContent$inboundSchema,
   GenaiContent$Outbound,
   GenaiContent$outboundSchema,
 } from "./genaicontent.js";
-import {
-  GenaiQuestion,
-  GenaiQuestion$inboundSchema,
-  GenaiQuestion$Outbound,
-  GenaiQuestion$outboundSchema,
-} from "./genaiquestion.js";
 
 export type GenaiPrompt = {
-  /**
-   * One answer per question, matched by id.
-   */
-  answers?: Array<GenaiAnswer> | undefined;
   /**
    * Ask the LLM API to keep this conversation so that a later prompt can continue it with parent_id (eg. Anthropic message threads, which are kept for about 5 minutes).
    */
@@ -64,10 +48,6 @@ export type GenaiPrompt = {
    * The id of the previous prompt (genai_prompt) that this prompt continues. When set, messages holds only the new messages; the LLM API keeps the earlier ones (eg. Anthropic message threads, OpenAI previous_response_id). If the LLM API no longer has that prompt, send the full conversation again without parent_id.
    */
   parentId?: string | undefined;
-  /**
-   * Typed questions to evaluate against the messages (for decision models such as TypeSafe Jev).
-   */
-  questions?: Array<GenaiQuestion> | undefined;
   raw?: { [k: string]: any } | undefined;
   responses?: Array<string> | undefined;
   /**
@@ -88,7 +68,6 @@ export const GenaiPrompt$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    answers: z.array(GenaiAnswer$inboundSchema).optional(),
     has_thread: z.boolean().optional(),
     id: z.string().optional(),
     max_tokens: z.number().optional(),
@@ -98,7 +77,6 @@ export const GenaiPrompt$inboundSchema: z.ZodType<
     messages: z.array(GenaiContent$inboundSchema).optional(),
     model_id: z.string().optional(),
     parent_id: z.string().optional(),
-    questions: z.array(GenaiQuestion$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     responses: z.array(z.string()).optional(),
     skill_ids: z.array(z.string()).optional(),
@@ -120,7 +98,6 @@ export const GenaiPrompt$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type GenaiPrompt$Outbound = {
-  answers?: Array<GenaiAnswer$Outbound> | undefined;
   has_thread?: boolean | undefined;
   id?: string | undefined;
   max_tokens?: number | undefined;
@@ -130,7 +107,6 @@ export type GenaiPrompt$Outbound = {
   messages?: Array<GenaiContent$Outbound> | undefined;
   model_id?: string | undefined;
   parent_id?: string | undefined;
-  questions?: Array<GenaiQuestion$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   responses?: Array<string> | undefined;
   skill_ids?: Array<string> | undefined;
@@ -145,7 +121,6 @@ export const GenaiPrompt$outboundSchema: z.ZodType<
   GenaiPrompt
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    answers: z.array(GenaiAnswer$outboundSchema).optional(),
     hasThread: z.boolean().optional(),
     id: z.string().optional(),
     maxTokens: z.number().optional(),
@@ -155,7 +130,6 @@ export const GenaiPrompt$outboundSchema: z.ZodType<
     messages: z.array(GenaiContent$outboundSchema).optional(),
     modelId: z.string().optional(),
     parentId: z.string().optional(),
-    questions: z.array(GenaiQuestion$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     responses: z.array(z.string()).optional(),
     skillIds: z.array(z.string()).optional(),

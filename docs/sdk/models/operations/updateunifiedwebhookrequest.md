@@ -9,7 +9,7 @@ let value: UpdateUnifiedWebhookRequest = {
   webhook: {
     connectionId: "<id>",
     event: "updated",
-    objectType: "cdp_activation",
+    objectType: "cdp_destination",
   },
   id: "<id>",
 };

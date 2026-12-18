@@ -28,6 +28,26 @@ const companyListEnrichCompanies =
       ),
     )) as typeof import("../funcs/companyListEnrichCompanies.js").companyListEnrichCompanies;
 
+let locationListEnrichLocations$module:
+  | Promise<typeof import("../funcs/locationListEnrichLocations.js")>
+  | undefined;
+const locationListEnrichLocations =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/locationListEnrichLocations.js").locationListEnrichLocations
+    >
+  ) =>
+    new APIPromise(
+      (locationListEnrichLocations$module ??= import(
+        "../funcs/locationListEnrichLocations.js"
+      ).catch((error: unknown) => {
+        locationListEnrichLocations$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.locationListEnrichLocations(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/locationListEnrichLocations.js").locationListEnrichLocations;
+
 let enrichListEnrichPeople$module:
   | Promise<typeof import("../funcs/enrichListEnrichPeople.js")>
   | undefined;
@@ -93,6 +113,23 @@ export class Enrich extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.EnrichCompany> {
     return unwrapAsync(companyListEnrichCompanies(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve geocoding information for a location
+   *
+   * @remarks
+   * Forward geocoding: give an address as one line of text, or its parts. Reverse geocoding: give a latitude and longitude. Returns the best match.
+   */
+  async listEnrichLocations(
+    request: operations.ListEnrichLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.EnrichLocation> {
+    return unwrapAsync(locationListEnrichLocations(
       this,
       request,
       options,

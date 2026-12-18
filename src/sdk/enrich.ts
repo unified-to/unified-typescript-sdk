@@ -6,6 +6,7 @@ import { companyListEnrichCompanies } from "../funcs/companyListEnrichCompanies.
 import { companySearchEnrichCompanies } from "../funcs/companySearchEnrichCompanies.js";
 import { enrichListEnrichPeople } from "../funcs/enrichListEnrichPeople.js";
 import { enrichSearchEnrichPeople } from "../funcs/enrichSearchEnrichPeople.js";
+import { locationListEnrichLocations } from "../funcs/locationListEnrichLocations.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "./models/operations/index.js";
 import * as shared from "./models/shared/index.js";
@@ -20,6 +21,23 @@ export class Enrich extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.EnrichCompany> {
     return unwrapAsync(companyListEnrichCompanies(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve geocoding information for a location
+   *
+   * @remarks
+   * Forward geocoding: give an address as one line of text, or its parts. Reverse geocoding: give a latitude and longitude. Returns the best match.
+   */
+  async listEnrichLocations(
+    request: operations.ListEnrichLocationsRequest,
+    options?: RequestOptions,
+  ): Promise<shared.EnrichLocation> {
+    return unwrapAsync(locationListEnrichLocations(
       this,
       request,
       options,

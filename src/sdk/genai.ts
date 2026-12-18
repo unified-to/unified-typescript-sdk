@@ -3,6 +3,7 @@
  */
 
 import { genaiCreateGenaiAgent } from "../funcs/genaiCreateGenaiAgent.js";
+import { genaiCreateGenaiDecision } from "../funcs/genaiCreateGenaiDecision.js";
 import { genaiCreateGenaiEmbedding } from "../funcs/genaiCreateGenaiEmbedding.js";
 import { genaiCreateGenaiMemory } from "../funcs/genaiCreateGenaiMemory.js";
 import { genaiCreateGenaiPrompt } from "../funcs/genaiCreateGenaiPrompt.js";
@@ -50,6 +51,23 @@ export class Genai extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.GenaiAgent> {
     return unwrapAsync(genaiCreateGenaiAgent(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a decision
+   *
+   * @remarks
+   * Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+   */
+  async createGenaiDecision(
+    request: operations.CreateGenaiDecisionRequest,
+    options?: RequestOptions,
+  ): Promise<shared.GenaiDecision> {
+    return unwrapAsync(genaiCreateGenaiDecision(
       this,
       request,
       options,
