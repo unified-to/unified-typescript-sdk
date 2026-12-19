@@ -18,7 +18,7 @@ export class Bankaccount extends ClientSDK {
    * Create a bankaccount
    *
    * @remarks
-   * Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+   * Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
    */
   async createHrisBankaccount(
     request: operations.CreateHrisBankaccountRequest,
@@ -69,7 +69,7 @@ export class Bankaccount extends ClientSDK {
    * Update a bankaccount
    *
    * @remarks
-   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisBankaccount(
     request: operations.PatchHrisBankaccountRequest,
@@ -103,7 +103,7 @@ export class Bankaccount extends ClientSDK {
    * Update a bankaccount
    *
    * @remarks
-   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisBankaccount(
     request: operations.UpdateHrisBankaccountRequest,

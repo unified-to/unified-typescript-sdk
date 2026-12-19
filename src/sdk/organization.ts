@@ -32,7 +32,7 @@ export class Organization extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Returns the created AdsOrganization.
+   * Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsOrganization.
    */
   async createAdsOrganization(
     request: operations.CreateAdsOrganizationRequest,
@@ -49,7 +49,7 @@ export class Organization extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Returns the created GenaiOrganization.
+   * Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiOrganization.
    */
   async createGenaiOrganization(
     request: operations.CreateGenaiOrganizationRequest,
@@ -66,7 +66,7 @@ export class Organization extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+   * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
    */
   async createRepoOrganization(
     request: operations.CreateRepoOrganizationRequest,
@@ -219,7 +219,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsOrganization(
     request: operations.PatchAdsOrganizationRequest,
@@ -236,7 +236,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiOrganization(
     request: operations.PatchGenaiOrganizationRequest,
@@ -253,7 +253,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoOrganization(
     request: operations.PatchRepoOrganizationRequest,
@@ -321,7 +321,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsOrganization(
     request: operations.UpdateAdsOrganizationRequest,
@@ -338,7 +338,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiOrganization(
     request: operations.UpdateGenaiOrganizationRequest,
@@ -355,7 +355,7 @@ export class Organization extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoOrganization(
     request: operations.UpdateRepoOrganizationRequest,

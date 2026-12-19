@@ -120,7 +120,7 @@ export class Matter extends ClientSDK {
    * Create a matter
    *
    * @remarks
-   * Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Returns the created LegalMatter.
+   * Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalMatter.
    */
   async createLegalMatter(
     request: operations.CreateLegalMatterRequest,
@@ -171,7 +171,7 @@ export class Matter extends ClientSDK {
    * Update a matter
    *
    * @remarks
-   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLegalMatter(
     request: operations.PatchLegalMatterRequest,
@@ -205,7 +205,7 @@ export class Matter extends ClientSDK {
    * Update a matter
    *
    * @remarks
-   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLegalMatter(
     request: operations.UpdateLegalMatterRequest,

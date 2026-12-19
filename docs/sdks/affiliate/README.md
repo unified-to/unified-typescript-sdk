@@ -22,7 +22,7 @@
 
 ## createAffiliatePartner
 
-Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Returns the created AffiliatePartner.
+Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliatePartner.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "f25e14e7-1a38-4e45-b0b9-80440d04bc05",
+      id: "127e5422-55c8-487e-8bc7-dc480ac2cd57",
       metadata: [],
       metrics: [
         {
@@ -66,7 +66,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.809Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.943Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -101,7 +101,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "f25e14e7-1a38-4e45-b0b9-80440d04bc05",
+      id: "127e5422-55c8-487e-8bc7-dc480ac2cd57",
       metadata: [],
       metrics: [
         {
@@ -124,7 +124,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.809Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.943Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -161,7 +161,7 @@ run();
 
 ## createAffiliateProgram
 
-Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
 
 ### Example Usage
 
@@ -181,9 +181,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.478Z"),
+      endAt: new Date("2025-03-29T17:09:41.647Z"),
       hasFreeSample: true,
-      id: "a01757e4-6464-4b60-bd3c-c9a72a5871a5",
+      id: "14b837e0-83a2-400e-b390-de5ddc62ee20",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -198,10 +198,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.345Z"),
+      startAt: new Date("2025-03-10T20:42:36.514Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.630Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.515Z"),
     },
     connectionId: "<id>",
   });
@@ -234,9 +234,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.478Z"),
+      endAt: new Date("2025-03-29T17:09:41.647Z"),
       hasFreeSample: true,
-      id: "a01757e4-6464-4b60-bd3c-c9a72a5871a5",
+      id: "14b837e0-83a2-400e-b390-de5ddc62ee20",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -251,10 +251,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.345Z"),
+      startAt: new Date("2025-03-10T20:42:36.514Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.630Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.515Z"),
     },
     connectionId: "<id>",
   });
@@ -835,7 +835,7 @@ run();
 
 ## patchAffiliatePartner
 
-Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -856,7 +856,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "9bcbae1d-d68b-40f0-a951-af1954b0c257",
+      id: "51d16c21-7cdb-44df-bb2b-442985581d2a",
       metadata: [],
       metrics: [
         {
@@ -879,7 +879,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.814Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.947Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -915,7 +915,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "9bcbae1d-d68b-40f0-a951-af1954b0c257",
+      id: "51d16c21-7cdb-44df-bb2b-442985581d2a",
       metadata: [],
       metrics: [
         {
@@ -938,7 +938,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.814Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.947Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -976,7 +976,7 @@ run();
 
 ## patchAffiliateProgram
 
-Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -996,9 +996,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.486Z"),
+      endAt: new Date("2025-03-29T17:09:41.651Z"),
       hasFreeSample: true,
-      id: "1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed",
+      id: "6806471b-5a3f-4df7-b312-7ec50c7254c9",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1013,10 +1013,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.353Z"),
+      startAt: new Date("2025-03-10T20:42:36.518Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.641Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.522Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1050,9 +1050,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.486Z"),
+      endAt: new Date("2025-03-29T17:09:41.651Z"),
       hasFreeSample: true,
-      id: "1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed",
+      id: "6806471b-5a3f-4df7-b312-7ec50c7254c9",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1067,10 +1067,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.353Z"),
+      startAt: new Date("2025-03-10T20:42:36.518Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.641Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.522Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1265,7 +1265,7 @@ run();
 
 ## updateAffiliatePartner
 
-Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1286,7 +1286,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "9bcbae1d-d68b-40f0-a951-af1954b0c257",
+      id: "51d16c21-7cdb-44df-bb2b-442985581d2a",
       metadata: [],
       metrics: [
         {
@@ -1309,7 +1309,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.814Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.947Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1345,7 +1345,7 @@ async function run() {
       createdAt: new Date("2020-05-07T10:20:02.883Z"),
       description: "Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi.",
       hasCollaborated: false,
-      id: "9bcbae1d-d68b-40f0-a951-af1954b0c257",
+      id: "51d16c21-7cdb-44df-bb2b-442985581d2a",
       metadata: [],
       metrics: [
         {
@@ -1368,7 +1368,7 @@ async function run() {
       ],
       name: "Harry Schumm",
       region: "VN",
-      updatedAt: new Date("2024-09-01T14:11:44.814Z"),
+      updatedAt: new Date("2024-09-02T06:02:55.947Z"),
       username: "harry.grant",
     },
     connectionId: "<id>",
@@ -1406,7 +1406,7 @@ run();
 
 ## updateAffiliateProgram
 
-Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1426,9 +1426,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.486Z"),
+      endAt: new Date("2025-03-29T17:09:41.651Z"),
       hasFreeSample: true,
-      id: "1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed",
+      id: "6806471b-5a3f-4df7-b312-7ec50c7254c9",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1443,10 +1443,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.353Z"),
+      startAt: new Date("2025-03-10T20:42:36.518Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.641Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.522Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1480,9 +1480,9 @@ async function run() {
       commissionRate: 23.1,
       createdAt: new Date("2022-01-28T02:01:16.336Z"),
       description: "Summopere acervus triumphus est necessitatibus.",
-      endAt: new Date("2025-03-29T01:42:09.486Z"),
+      endAt: new Date("2025-03-29T17:09:41.651Z"),
       hasFreeSample: true,
-      id: "1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed",
+      id: "6806471b-5a3f-4df7-b312-7ec50c7254c9",
       itemIds: [],
       metadata: [],
       metrics: [
@@ -1497,10 +1497,10 @@ async function run() {
       ],
       name: "Handcrafted Baby collaboration",
       partnerIds: [],
-      startAt: new Date("2025-03-10T05:15:04.353Z"),
+      startAt: new Date("2025-03-10T20:42:36.518Z"),
       status: "ACTIVE",
       type: "OTHER",
-      updatedAt: new Date("2026-07-29T04:37:24.641Z"),
+      updatedAt: new Date("2026-07-30T02:57:39.522Z"),
     },
     connectionId: "<id>",
     id: "<id>",

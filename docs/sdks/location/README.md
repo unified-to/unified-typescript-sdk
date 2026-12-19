@@ -28,7 +28,7 @@
 
 ## createCommerceLocation
 
-Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
 
 ### Example Usage
 
@@ -57,7 +57,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "3a177dff-36fa-4216-a821-47c0dde50aba",
+      id: "fb6e8a15-28e1-4e5d-9fee-2523a5bbc197",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -68,10 +68,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "cb67d9cb-4154-465c-a118-851b6ade2393",
+          id: "631f301a-d8aa-4406-9404-8c4d7ed41f64",
           metadata: [
             {
-              id: "2a10ca21-13e3-446a-a51f-65e582f10667",
+              id: "eb890206-d7f2-40f1-ae4b-fc3d9f4f0256",
               slug: "taedium",
               value: "censura",
             },
@@ -97,7 +97,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.785Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.035Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -140,7 +140,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "3a177dff-36fa-4216-a821-47c0dde50aba",
+      id: "fb6e8a15-28e1-4e5d-9fee-2523a5bbc197",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -151,10 +151,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "cb67d9cb-4154-465c-a118-851b6ade2393",
+          id: "631f301a-d8aa-4406-9404-8c4d7ed41f64",
           metadata: [
             {
-              id: "2a10ca21-13e3-446a-a51f-65e582f10667",
+              id: "eb890206-d7f2-40f1-ae4b-fc3d9f4f0256",
               slug: "taedium",
               value: "censura",
             },
@@ -180,7 +180,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.785Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.035Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -217,7 +217,7 @@ run();
 
 ## createHrisLocation
 
-Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
 
 ### Example Usage
 
@@ -246,7 +246,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "152a1955-c77c-43d7-9c18-fea7317eb3c5",
+      id: "77a30c04-b87c-4858-ab2a-9f3cb276c966",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -267,7 +267,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.533Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.298Z"),
     },
     connectionId: "<id>",
   });
@@ -309,7 +309,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "152a1955-c77c-43d7-9c18-fea7317eb3c5",
+      id: "77a30c04-b87c-4858-ab2a-9f3cb276c966",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -330,7 +330,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.533Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.298Z"),
     },
     connectionId: "<id>",
   });
@@ -1379,7 +1379,7 @@ run();
 
 ## patchCommerceLocation
 
-Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1408,7 +1408,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "5fafb233-1043-4e28-ae63-a02ab9a79b6c",
+      id: "e040e1f0-82bc-4fd6-b663-1719c2ad6793",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1419,10 +1419,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d6eddc1b-56a4-475d-9fa0-d9a83a759c69",
+          id: "8c688a31-5e91-4a6e-88df-a1bd440a22fe",
           metadata: [
             {
-              id: "8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd",
+              id: "c939aa0a-86cd-43e5-8022-b7efa768cbcb",
               slug: "taedium",
               value: "censura",
             },
@@ -1448,7 +1448,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.791Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.040Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1492,7 +1492,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "5fafb233-1043-4e28-ae63-a02ab9a79b6c",
+      id: "e040e1f0-82bc-4fd6-b663-1719c2ad6793",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1503,10 +1503,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d6eddc1b-56a4-475d-9fa0-d9a83a759c69",
+          id: "8c688a31-5e91-4a6e-88df-a1bd440a22fe",
           metadata: [
             {
-              id: "8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd",
+              id: "c939aa0a-86cd-43e5-8022-b7efa768cbcb",
               slug: "taedium",
               value: "censura",
             },
@@ -1532,7 +1532,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.791Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.040Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1570,7 +1570,7 @@ run();
 
 ## patchHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1599,7 +1599,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1620,7 +1620,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1663,7 +1663,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1684,7 +1684,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1879,7 +1879,7 @@ run();
 
 ## updateCommerceLocation
 
-Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1908,7 +1908,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "5fafb233-1043-4e28-ae63-a02ab9a79b6c",
+      id: "e040e1f0-82bc-4fd6-b663-1719c2ad6793",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -1919,10 +1919,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d6eddc1b-56a4-475d-9fa0-d9a83a759c69",
+          id: "8c688a31-5e91-4a6e-88df-a1bd440a22fe",
           metadata: [
             {
-              id: "8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd",
+              id: "c939aa0a-86cd-43e5-8022-b7efa768cbcb",
               slug: "taedium",
               value: "censura",
             },
@@ -1948,7 +1948,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.791Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.040Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -1992,7 +1992,7 @@ async function run() {
       createdAt: new Date("2022-12-29T04:15:21.195Z"),
       currency: "WST",
       description: "Vulgaris cruciamentum hic numquam tutamen.",
-      id: "5fafb233-1043-4e28-ae63-a02ab9a79b6c",
+      id: "e040e1f0-82bc-4fd6-b663-1719c2ad6793",
       imageUrl: "https://picsum.photos/seed/3ZlSMHUYq/1895/67",
       isActive: false,
       languageLocale: "cibus",
@@ -2003,10 +2003,10 @@ async function run() {
         {
           alt: "Amoveo cinis demulceo tutamen.",
           height: 283,
-          id: "d6eddc1b-56a4-475d-9fa0-d9a83a759c69",
+          id: "8c688a31-5e91-4a6e-88df-a1bd440a22fe",
           metadata: [
             {
-              id: "8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd",
+              id: "c939aa0a-86cd-43e5-8022-b7efa768cbcb",
               slug: "taedium",
               value: "censura",
             },
@@ -2032,7 +2032,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2024-05-10T16:16:46.791Z"),
+      updatedAt: new Date("2024-05-11T00:37:23.040Z"),
       webUrl: "https://formal-declaration.info/",
     },
     connectionId: "<id>",
@@ -2070,7 +2070,7 @@ run();
 
 ## updateHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2099,7 +2099,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -2120,7 +2120,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2163,7 +2163,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -2184,7 +2184,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",

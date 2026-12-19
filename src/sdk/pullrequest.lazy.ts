@@ -127,7 +127,7 @@ export class Pullrequest extends ClientSDK {
    * Create a pullrequest
    *
    * @remarks
-   * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+   * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
    */
   async createRepoPullrequest(
     request: operations.CreateRepoPullrequestRequest,
@@ -178,7 +178,7 @@ export class Pullrequest extends ClientSDK {
    * Update a pullrequest
    *
    * @remarks
-   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoPullrequest(
     request: operations.PatchRepoPullrequestRequest,
@@ -212,7 +212,7 @@ export class Pullrequest extends ClientSDK {
    * Update a pullrequest
    *
    * @remarks
-   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoPullrequest(
     request: operations.UpdateRepoPullrequestRequest,

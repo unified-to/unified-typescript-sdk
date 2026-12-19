@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a source
  *
  * @remarks
- * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+ * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function cdpUpdateCdpSource(
   client: UnifiedToCore,

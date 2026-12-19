@@ -21,7 +21,7 @@
 
 ## createMessagingChannel
 
-Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Returns the created MessagingChannel.
+Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingChannel.
 
 ### Example Usage
 
@@ -41,13 +41,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "14f7b76d-af17-45e5-91f0-4ec41680cb76",
+      id: "11d52c5e-ad29-42bb-82c5-3449897bf3f1",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.701Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.993Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -81,13 +81,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "14f7b76d-af17-45e5-91f0-4ec41680cb76",
+      id: "11d52c5e-ad29-42bb-82c5-3449897bf3f1",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.701Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.993Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -124,7 +124,7 @@ run();
 
 ## createMessagingMessage
 
-Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Returns the created MessagingMessage.
+Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingMessage.
 
 ### Example Usage
 
@@ -143,17 +143,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "84590226-0721-46b1-98e5-9cac018b5384",
+          contentIdentifier: "edebd314-4e7f-465d-9a86-d8774152a24d",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "827291dd-e2a7-4d58-8cc8-c44e726c2632",
+          messageId: "4804bf37-54c7-4b3c-8fcd-9b4bee60139f",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "fca03cce-ce9b-4918-8984-506f1a871e78",
+          id: "59e7e766-2cf7-4fd1-ae0d-7545ba7f4e06",
           text: "comparo",
         },
       ],
@@ -161,7 +161,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "827291dd-e2a7-4d58-8cc8-c44e726c2632",
+      id: "4804bf37-54c7-4b3c-8fcd-9b4bee60139f",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -170,7 +170,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.812Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.551Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",
@@ -203,17 +203,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "84590226-0721-46b1-98e5-9cac018b5384",
+          contentIdentifier: "edebd314-4e7f-465d-9a86-d8774152a24d",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "827291dd-e2a7-4d58-8cc8-c44e726c2632",
+          messageId: "4804bf37-54c7-4b3c-8fcd-9b4bee60139f",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "fca03cce-ce9b-4918-8984-506f1a871e78",
+          id: "59e7e766-2cf7-4fd1-ae0d-7545ba7f4e06",
           text: "comparo",
         },
       ],
@@ -221,7 +221,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "827291dd-e2a7-4d58-8cc8-c44e726c2632",
+      id: "4804bf37-54c7-4b3c-8fcd-9b4bee60139f",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -230,7 +230,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.812Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.551Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",
@@ -579,7 +579,7 @@ run();
 
 ## patchMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -599,13 +599,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "23d159fa-c5f8-4226-8530-b84933a3f3e5",
+      id: "8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.710Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.997Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -640,13 +640,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "23d159fa-c5f8-4226-8530-b84933a3f3e5",
+      id: "8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.710Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.997Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -684,7 +684,7 @@ run();
 
 ## patchMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -706,7 +706,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -745,7 +745,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -785,7 +785,7 @@ run();
 
 ## patchMessagingMessage
 
-Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -804,17 +804,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "27c6016b-b50a-494c-b39f-174f0f8ac80e",
+          contentIdentifier: "dbd2d1dd-d924-4607-bd42-79ea740976ba",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+          messageId: "cf835d62-2f9a-4426-859e-58aa01db28b2",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "64d089ae-3360-48af-8595-401eb9482366",
+          id: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
           text: "comparo",
         },
       ],
@@ -822,7 +822,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+      id: "cf835d62-2f9a-4426-859e-58aa01db28b2",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -831,7 +831,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.821Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.555Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",
@@ -865,17 +865,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "27c6016b-b50a-494c-b39f-174f0f8ac80e",
+          contentIdentifier: "dbd2d1dd-d924-4607-bd42-79ea740976ba",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+          messageId: "cf835d62-2f9a-4426-859e-58aa01db28b2",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "64d089ae-3360-48af-8595-401eb9482366",
+          id: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
           text: "comparo",
         },
       ],
@@ -883,7 +883,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+      id: "cf835d62-2f9a-4426-859e-58aa01db28b2",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -892,7 +892,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.821Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.555Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",
@@ -1088,7 +1088,7 @@ run();
 
 ## updateMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1108,13 +1108,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "23d159fa-c5f8-4226-8530-b84933a3f3e5",
+      id: "8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.710Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.997Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -1149,13 +1149,13 @@ async function run() {
       createdAt: new Date("2023-10-05T02:09:22.795Z"),
       description: "Triduana tenuis.",
       hasSubchannels: true,
-      id: "23d159fa-c5f8-4226-8530-b84933a3f3e5",
+      id: "8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4",
       isActive: false,
       isPrivate: true,
       members: [],
       metadata: [],
       name: "tutis",
-      updatedAt: new Date("2026-07-10T14:19:48.710Z"),
+      updatedAt: new Date("2026-07-11T11:16:08.997Z"),
       webUrl: "https://blue-intent.biz",
     },
     connectionId: "<id>",
@@ -1193,7 +1193,7 @@ run();
 
 ## updateMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1215,7 +1215,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -1254,7 +1254,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -1294,7 +1294,7 @@ run();
 
 ## updateMessagingMessage
 
-Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1313,17 +1313,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "27c6016b-b50a-494c-b39f-174f0f8ac80e",
+          contentIdentifier: "dbd2d1dd-d924-4607-bd42-79ea740976ba",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+          messageId: "cf835d62-2f9a-4426-859e-58aa01db28b2",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "64d089ae-3360-48af-8595-401eb9482366",
+          id: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
           text: "comparo",
         },
       ],
@@ -1331,7 +1331,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+      id: "cf835d62-2f9a-4426-859e-58aa01db28b2",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -1340,7 +1340,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.821Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.555Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",
@@ -1374,17 +1374,17 @@ async function run() {
     messagingMessage: {
       attachments: [
         {
-          contentIdentifier: "27c6016b-b50a-494c-b39f-174f0f8ac80e",
+          contentIdentifier: "dbd2d1dd-d924-4607-bd42-79ea740976ba",
           contentType: "coaegresco",
           downloadUrl: "https://rotating-advertisement.org",
           filename: "super",
-          messageId: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+          messageId: "cf835d62-2f9a-4426-859e-58aa01db28b2",
           size: 327,
         },
       ],
       buttons: [
         {
-          id: "64d089ae-3360-48af-8595-401eb9482366",
+          id: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
           text: "comparo",
         },
       ],
@@ -1392,7 +1392,7 @@ async function run() {
       destinationMembers: [],
       hasChildren: true,
       hiddenMembers: [],
-      id: "823ce4e1-9deb-417f-85f6-02aa36fa62c3",
+      id: "cf835d62-2f9a-4426-859e-58aa01db28b2",
       isUnread: false,
       mentionedMembers: [],
       message: "Sum utique aliquid.",
@@ -1401,7 +1401,7 @@ async function run() {
       metadata: [],
       reactions: [],
       subject: "Summisse in.",
-      updatedAt: new Date("2023-08-05T20:52:17.821Z"),
+      updatedAt: new Date("2023-08-06T04:58:52.555Z"),
       webUrl: "https://grumpy-kit.net",
     },
     connectionId: "<id>",

@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a transaction
  *
  * @remarks
- * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingTransaction.
+ * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTransaction.
  */
 export function accountingCreateAccountingTransaction(
   client: UnifiedToCore,

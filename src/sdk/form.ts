@@ -18,7 +18,7 @@ export class Form extends ClientSDK {
    * Create a form
    *
    * @remarks
-   * Creates a FormsForm. Provide the unified FormsForm fields in the request body; they are mapped to the provider's API. Returns the created FormsForm.
+   * Creates a FormsForm. Provide the unified FormsForm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created FormsForm.
    */
   async createFormsForm(
     request: operations.CreateFormsFormRequest,
@@ -69,7 +69,7 @@ export class Form extends ClientSDK {
    * Update a form
    *
    * @remarks
-   * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body.
+   * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchFormsForm(
     request: operations.PatchFormsFormRequest,
@@ -103,7 +103,7 @@ export class Form extends ClientSDK {
    * Update a form
    *
    * @remarks
-   * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body.
+   * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateFormsForm(
     request: operations.UpdateFormsFormRequest,

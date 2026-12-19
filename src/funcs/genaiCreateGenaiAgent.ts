@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an agent
  *
  * @remarks
- * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+ * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
  */
 export function genaiCreateGenaiAgent(
   client: UnifiedToCore,

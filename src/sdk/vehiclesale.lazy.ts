@@ -103,7 +103,7 @@ export class Vehiclesale extends ClientSDK {
    * Create a vehiclesale
    *
    * @remarks
-   * Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Returns the created DmsVehiclesale.
+   * Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehiclesale.
    */
   async createDmsVehiclesale(
     request: operations.CreateDmsVehiclesaleRequest,
@@ -154,7 +154,7 @@ export class Vehiclesale extends ClientSDK {
    * Update a vehiclesale
    *
    * @remarks
-   * Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+   * Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsVehiclesale(
     request: operations.PatchDmsVehiclesaleRequest,
@@ -171,7 +171,7 @@ export class Vehiclesale extends ClientSDK {
    * Update a vehiclesale
    *
    * @remarks
-   * Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+   * Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsVehiclesale(
     request: operations.UpdateDmsVehiclesaleRequest,

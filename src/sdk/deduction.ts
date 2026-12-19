@@ -18,7 +18,7 @@ export class Deduction extends ClientSDK {
    * Create a deduction
    *
    * @remarks
-   * Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+   * Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
    */
   async createHrisDeduction(
     request: operations.CreateHrisDeductionRequest,
@@ -69,7 +69,7 @@ export class Deduction extends ClientSDK {
    * Update a deduction
    *
    * @remarks
-   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDeduction(
     request: operations.PatchHrisDeductionRequest,
@@ -103,7 +103,7 @@ export class Deduction extends ClientSDK {
    * Update a deduction
    *
    * @remarks
-   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDeduction(
     request: operations.UpdateHrisDeductionRequest,

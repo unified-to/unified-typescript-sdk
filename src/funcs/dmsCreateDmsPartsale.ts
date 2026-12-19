@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a partsale
  *
  * @remarks
- * Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Returns the created DmsPartsale.
+ * Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPartsale.
  */
 export function dmsCreateDmsPartsale(
   client: UnifiedToCore,

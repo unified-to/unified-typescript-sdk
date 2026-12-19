@@ -13,7 +13,7 @@
 
 ## createComputeInstance
 
-Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 
 ### Example Usage
 
@@ -48,7 +48,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "c1a70ae6-9660-49b3-ac5e-1197368c38f9",
+      id: "41170d8f-cd94-4800-803d-f8d5f41944b4",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -63,11 +63,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.288Z"),
+      startedAt: new Date("2025-04-28T21:43:19.077Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.716Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.917Z"),
     },
     connectionId: "<id>",
   });
@@ -115,7 +115,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "c1a70ae6-9660-49b3-ac5e-1197368c38f9",
+      id: "41170d8f-cd94-4800-803d-f8d5f41944b4",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -130,11 +130,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.288Z"),
+      startedAt: new Date("2025-04-28T21:43:19.077Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.716Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.917Z"),
     },
     connectionId: "<id>",
   });
@@ -326,7 +326,7 @@ run();
 
 ## patchComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -361,7 +361,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -376,11 +376,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -429,7 +429,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -444,11 +444,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -564,7 +564,7 @@ run();
 
 ## updateComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -599,7 +599,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -614,11 +614,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -667,7 +667,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -682,11 +682,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",

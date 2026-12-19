@@ -18,7 +18,7 @@ export class Memory extends ClientSDK {
    * Create a memory
    *
    * @remarks
-   * Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Returns the created GenaiMemory.
+   * Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiMemory.
    */
   async createGenaiMemory(
     request: operations.CreateGenaiMemoryRequest,
@@ -69,7 +69,7 @@ export class Memory extends ClientSDK {
    * Update a memory
    *
    * @remarks
-   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiMemory(
     request: operations.PatchGenaiMemoryRequest,
@@ -103,7 +103,7 @@ export class Memory extends ClientSDK {
    * Update a memory
    *
    * @remarks
-   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiMemory(
     request: operations.UpdateGenaiMemoryRequest,

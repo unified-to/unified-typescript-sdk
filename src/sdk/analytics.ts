@@ -30,7 +30,7 @@ export class Analytics extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+   * Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
    */
   async createAnalyticsEvent(
     request: operations.CreateAnalyticsEventRequest,
@@ -47,7 +47,7 @@ export class Analytics extends ClientSDK {
    * Create a property
    *
    * @remarks
-   * Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+   * Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
    */
   async createAnalyticsProperty(
     request: operations.CreateAnalyticsPropertyRequest,
@@ -64,7 +64,7 @@ export class Analytics extends ClientSDK {
    * Create a visitor
    *
    * @remarks
-   * Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsVisitor.
+   * Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsVisitor.
    */
   async createAnalyticsVisitor(
     request: operations.CreateAnalyticsVisitorRequest,
@@ -234,7 +234,7 @@ export class Analytics extends ClientSDK {
    * Update a property
    *
    * @remarks
-   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAnalyticsProperty(
     request: operations.PatchAnalyticsPropertyRequest,
@@ -251,7 +251,7 @@ export class Analytics extends ClientSDK {
    * Update a visitor
    *
    * @remarks
-   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAnalyticsVisitor(
     request: operations.PatchAnalyticsVisitorRequest,
@@ -302,7 +302,7 @@ export class Analytics extends ClientSDK {
    * Update a property
    *
    * @remarks
-   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAnalyticsProperty(
     request: operations.UpdateAnalyticsPropertyRequest,
@@ -319,7 +319,7 @@ export class Analytics extends ClientSDK {
    * Update a visitor
    *
    * @remarks
-   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAnalyticsVisitor(
     request: operations.UpdateAnalyticsVisitorRequest,

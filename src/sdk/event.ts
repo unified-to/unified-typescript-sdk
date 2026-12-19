@@ -37,7 +37,7 @@ export class Event extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+   * Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
    */
   async createAnalyticsEvent(
     request: operations.CreateAnalyticsEventRequest,
@@ -54,7 +54,7 @@ export class Event extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+   * Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
    */
   async createCalendarEvent(
     request: operations.CreateCalendarEventRequest,
@@ -71,7 +71,7 @@ export class Event extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+   * Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
    */
   async createCdpEvent(
     request: operations.CreateCdpEventRequest,
@@ -88,7 +88,7 @@ export class Event extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+   * Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
    */
   async createCrmEvent(
     request: operations.CreateCrmEventRequest,
@@ -275,7 +275,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarEvent(
     request: operations.PatchCalendarEventRequest,
@@ -292,7 +292,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpEvent(
     request: operations.PatchCdpEventRequest,
@@ -309,7 +309,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmEvent(
     request: operations.PatchCrmEventRequest,
@@ -326,7 +326,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+   * Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMessagingEvent(
     request: operations.PatchMessagingEventRequest,
@@ -394,7 +394,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarEvent(
     request: operations.UpdateCalendarEventRequest,
@@ -411,7 +411,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpEvent(
     request: operations.UpdateCdpEventRequest,
@@ -428,7 +428,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmEvent(
     request: operations.UpdateCrmEventRequest,
@@ -445,7 +445,7 @@ export class Event extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+   * Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMessagingEvent(
     request: operations.UpdateMessagingEventRequest,

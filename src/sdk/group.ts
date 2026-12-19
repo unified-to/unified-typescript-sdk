@@ -32,7 +32,7 @@ export class Group extends ClientSDK {
    * Create a group
    *
    * @remarks
-   * Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+   * Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
    */
   async createAdsGroup(
     request: operations.CreateAdsGroupRequest,
@@ -49,7 +49,7 @@ export class Group extends ClientSDK {
    * Create a group
    *
    * @remarks
-   * Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+   * Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
    */
   async createHrisGroup(
     request: operations.CreateHrisGroupRequest,
@@ -210,7 +210,7 @@ export class Group extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsGroup(
     request: operations.PatchAdsGroupRequest,
@@ -227,7 +227,7 @@ export class Group extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisGroup(
     request: operations.PatchHrisGroupRequest,
@@ -306,7 +306,7 @@ export class Group extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsGroup(
     request: operations.UpdateAdsGroupRequest,
@@ -323,7 +323,7 @@ export class Group extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisGroup(
     request: operations.UpdateHrisGroupRequest,

@@ -364,7 +364,7 @@ export class Qms extends ClientSDK {
    * Create an action
    *
    * @remarks
-   * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+   * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
    */
   async createQmsAction(
     request: operations.CreateQmsActionRequest,
@@ -381,7 +381,7 @@ export class Qms extends ClientSDK {
    * Create an audit
    *
    * @remarks
-   * Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Returns the created QmsAudit.
+   * Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAudit.
    */
   async createQmsAudit(
     request: operations.CreateQmsAuditRequest,
@@ -398,7 +398,7 @@ export class Qms extends ClientSDK {
    * Create an inspection
    *
    * @remarks
-   * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+   * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
    */
   async createQmsInspection(
     request: operations.CreateQmsInspectionRequest,
@@ -415,7 +415,7 @@ export class Qms extends ClientSDK {
    * Create an issue
    *
    * @remarks
-   * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+   * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
    */
   async createQmsIssue(
     request: operations.CreateQmsIssueRequest,
@@ -568,7 +568,7 @@ export class Qms extends ClientSDK {
    * Update an action
    *
    * @remarks
-   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsAction(
     request: operations.PatchQmsActionRequest,
@@ -585,7 +585,7 @@ export class Qms extends ClientSDK {
    * Update an audit
    *
    * @remarks
-   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsAudit(
     request: operations.PatchQmsAuditRequest,
@@ -602,7 +602,7 @@ export class Qms extends ClientSDK {
    * Update an inspection
    *
    * @remarks
-   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsInspection(
     request: operations.PatchQmsInspectionRequest,
@@ -619,7 +619,7 @@ export class Qms extends ClientSDK {
    * Update an issue
    *
    * @remarks
-   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsIssue(
     request: operations.PatchQmsIssueRequest,
@@ -636,7 +636,7 @@ export class Qms extends ClientSDK {
    * Update an action
    *
    * @remarks
-   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsAction(
     request: operations.UpdateQmsActionRequest,
@@ -653,7 +653,7 @@ export class Qms extends ClientSDK {
    * Update an audit
    *
    * @remarks
-   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsAudit(
     request: operations.UpdateQmsAuditRequest,
@@ -670,7 +670,7 @@ export class Qms extends ClientSDK {
    * Update an inspection
    *
    * @remarks
-   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsInspection(
     request: operations.UpdateQmsInspectionRequest,
@@ -687,7 +687,7 @@ export class Qms extends ClientSDK {
    * Update an issue
    *
    * @remarks
-   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsIssue(
     request: operations.UpdateQmsIssueRequest,

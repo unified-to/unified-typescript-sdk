@@ -16,7 +16,7 @@ export class Fax extends ClientSDK {
    * Create a fax
    *
    * @remarks
-   * Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+   * Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
    */
   async createUcFax(
     request: operations.CreateUcFaxRequest,

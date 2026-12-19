@@ -145,7 +145,7 @@ export class Bankfeedtransaction extends ClientSDK {
    * Create a bankfeedtransaction
    *
    * @remarks
-   * Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedtransaction.
+   * Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedtransaction.
    */
   async createAccountingBankfeedtransaction(
     request: operations.CreateAccountingBankfeedtransactionRequest,
@@ -196,7 +196,7 @@ export class Bankfeedtransaction extends ClientSDK {
    * Update a bankfeedtransaction
    *
    * @remarks
-   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBankfeedtransaction(
     request: operations.PatchAccountingBankfeedtransactionRequest,
@@ -232,7 +232,7 @@ export class Bankfeedtransaction extends ClientSDK {
    * Update a bankfeedtransaction
    *
    * @remarks
-   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBankfeedtransaction(
     request: operations.UpdateAccountingBankfeedtransactionRequest,

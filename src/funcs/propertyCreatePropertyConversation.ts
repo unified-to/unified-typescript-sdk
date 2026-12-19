@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a conversation
  *
  * @remarks
- * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+ * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
  */
 export function propertyCreatePropertyConversation(
   client: UnifiedToCore,

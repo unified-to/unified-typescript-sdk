@@ -33,7 +33,7 @@
 
 ## createGenaiTask
 
-Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
 
 ### Example Usage
 
@@ -50,10 +50,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.task.createGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.880Z"),
+      completedAt: new Date("2025-11-18T20:58:49.067Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "85e63283-899b-44ef-baa5-592bf622f79a",
+      id: "38efeb32-5869-424c-8b34-e1a083350b90",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -68,12 +68,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.210Z"),
+      startedAt: new Date("2024-06-25T14:29:14.792Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.768Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.947Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -104,10 +104,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiCreateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.880Z"),
+      completedAt: new Date("2025-11-18T20:58:49.067Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "85e63283-899b-44ef-baa5-592bf622f79a",
+      id: "38efeb32-5869-424c-8b34-e1a083350b90",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -122,12 +122,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.210Z"),
+      startedAt: new Date("2024-06-25T14:29:14.792Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.768Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.947Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -164,7 +164,7 @@ run();
 
 ## createTaskComment
 
-Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 
 ### Example Usage
 
@@ -183,10 +183,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "a992511a-c854-437a-998c-d982d96e52cb",
+      id: "890d184e-45c6-4e9e-b802-6a4b49f9b4dc",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.247Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.505Z"),
     },
     connectionId: "<id>",
   });
@@ -218,10 +218,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "a992511a-c854-437a-998c-d982d96e52cb",
+      id: "890d184e-45c6-4e9e-b802-6a4b49f9b4dc",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.247Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.505Z"),
     },
     connectionId: "<id>",
   });
@@ -257,7 +257,7 @@ run();
 
 ## createTaskProject
 
-Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
 
 ### Example Usage
 
@@ -278,14 +278,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b6404704-8142-45a9-b9bc-02180b9102b5",
+      id: "84a98265-4dad-4bcc-abcc-c9902bf5eafc",
       metadata: [
         {
           extraData: {
 
           },
           format: "TEXT",
-          id: "305060c2-746a-4b3f-b6c8-eaa20f1deb1c",
+          id: "f42ffa3b-5501-4c21-a323-060c7df6089b",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -295,14 +295,14 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "9bf7e224-2ede-4670-9c53-1a594be8f950",
+          id: "0eb81916-8b05-41b4-b568-bdfc9eb8b4f1",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.488Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.669Z"),
     },
     connectionId: "<id>",
   });
@@ -336,14 +336,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b6404704-8142-45a9-b9bc-02180b9102b5",
+      id: "84a98265-4dad-4bcc-abcc-c9902bf5eafc",
       metadata: [
         {
           extraData: {
   
           },
           format: "TEXT",
-          id: "305060c2-746a-4b3f-b6c8-eaa20f1deb1c",
+          id: "f42ffa3b-5501-4c21-a323-060c7df6089b",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -353,14 +353,14 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "9bf7e224-2ede-4670-9c53-1a594be8f950",
+          id: "0eb81916-8b05-41b4-b568-bdfc9eb8b4f1",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.488Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.669Z"),
     },
     connectionId: "<id>",
   });
@@ -396,7 +396,7 @@ run();
 
 ## createTaskTask
 
-Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Returns the created TaskTask.
+Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskTask.
 
 ### Example Usage
 
@@ -415,16 +415,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.966Z"),
+      dueAt: new Date("2025-10-31T16:20:09.835Z"),
       hasChildren: true,
-      id: "a41d48a2-b1f7-40ed-a6d9-148b380aeb4e",
+      id: "1e8ff570-d796-412e-bd1c-dc89e9e99583",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.004Z"),
+      startAt: new Date("2025-10-03T06:28:40.873Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -434,7 +434,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.437Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.449Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",
@@ -467,16 +467,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.966Z"),
+      dueAt: new Date("2025-10-31T16:20:09.835Z"),
       hasChildren: true,
-      id: "a41d48a2-b1f7-40ed-a6d9-148b380aeb4e",
+      id: "1e8ff570-d796-412e-bd1c-dc89e9e99583",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.004Z"),
+      startAt: new Date("2025-10-03T06:28:40.873Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -486,7 +486,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.437Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.449Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",
@@ -1303,7 +1303,7 @@ run();
 
 ## patchGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1320,10 +1320,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.task.patchGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.887Z"),
+      completedAt: new Date("2025-11-18T20:58:49.072Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "9f713339-88bf-46a0-b3dc-a1548bbaa72e",
+      id: "b3123ea0-95cf-423b-953c-89149129124e",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -1338,12 +1338,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.215Z"),
+      startedAt: new Date("2024-06-25T14:29:14.796Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.771Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.949Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -1375,10 +1375,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiPatchGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.887Z"),
+      completedAt: new Date("2025-11-18T20:58:49.072Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "9f713339-88bf-46a0-b3dc-a1548bbaa72e",
+      id: "b3123ea0-95cf-423b-953c-89149129124e",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -1393,12 +1393,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.215Z"),
+      startedAt: new Date("2024-06-25T14:29:14.796Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.771Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.949Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -1436,7 +1436,7 @@ run();
 
 ## patchTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1455,10 +1455,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1491,10 +1491,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1531,7 +1531,7 @@ run();
 
 ## patchTaskProject
 
-Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1552,14 +1552,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b498e2e3-e71b-4513-b0ec-792635584db3",
+      id: "4c105604-7e20-4e8f-a6ea-2497b13a4f61",
       metadata: [
         {
           extraData: {
 
           },
           format: "TEXT",
-          id: "c1cbf66e-9d3c-4b75-a9be-b72320437044",
+          id: "f690d1f4-f4e3-4fea-ac1a-6274cf327cea",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -1569,14 +1569,14 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "af759eeb-a721-4183-937e-fcacbc14cf33",
+          id: "81f9c9c8-3786-4cd5-8815-199504575d25",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.489Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.672Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1611,14 +1611,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b498e2e3-e71b-4513-b0ec-792635584db3",
+      id: "4c105604-7e20-4e8f-a6ea-2497b13a4f61",
       metadata: [
         {
           extraData: {
   
           },
           format: "TEXT",
-          id: "c1cbf66e-9d3c-4b75-a9be-b72320437044",
+          id: "f690d1f4-f4e3-4fea-ac1a-6274cf327cea",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -1628,14 +1628,14 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "af759eeb-a721-4183-937e-fcacbc14cf33",
+          id: "81f9c9c8-3786-4cd5-8815-199504575d25",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.489Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.672Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1672,7 +1672,7 @@ run();
 
 ## patchTaskTask
 
-Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1691,16 +1691,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.974Z"),
+      dueAt: new Date("2025-10-31T16:20:09.841Z"),
       hasChildren: true,
-      id: "6274550a-439f-4477-bb1e-6594b194f36b",
+      id: "6cff3813-c610-4b91-b1fc-e9f394897bfc",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.012Z"),
+      startAt: new Date("2025-10-03T06:28:40.879Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -1710,7 +1710,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.441Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.452Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",
@@ -1744,16 +1744,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.974Z"),
+      dueAt: new Date("2025-10-31T16:20:09.841Z"),
       hasChildren: true,
-      id: "6274550a-439f-4477-bb1e-6594b194f36b",
+      id: "6cff3813-c610-4b91-b1fc-e9f394897bfc",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.012Z"),
+      startAt: new Date("2025-10-03T06:28:40.879Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -1763,7 +1763,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.441Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.452Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",
@@ -2117,7 +2117,7 @@ run();
 
 ## updateGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2134,10 +2134,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.task.updateGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.887Z"),
+      completedAt: new Date("2025-11-18T20:58:49.072Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "9f713339-88bf-46a0-b3dc-a1548bbaa72e",
+      id: "b3123ea0-95cf-423b-953c-89149129124e",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2152,12 +2152,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.215Z"),
+      startedAt: new Date("2024-06-25T14:29:14.796Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.771Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.949Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2189,10 +2189,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiUpdateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-18T00:59:07.887Z"),
+      completedAt: new Date("2025-11-18T20:58:49.072Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "9f713339-88bf-46a0-b3dc-a1548bbaa72e",
+      id: "b3123ea0-95cf-423b-953c-89149129124e",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2207,12 +2207,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-25T00:01:06.215Z"),
+      startedAt: new Date("2024-06-25T14:29:14.796Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-20T22:20:10.771Z"),
+      updatedAt: new Date("2023-03-21T07:48:32.949Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2250,7 +2250,7 @@ run();
 
 ## updateTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2269,10 +2269,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2305,10 +2305,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2345,7 +2345,7 @@ run();
 
 ## updateTaskProject
 
-Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2366,14 +2366,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b498e2e3-e71b-4513-b0ec-792635584db3",
+      id: "4c105604-7e20-4e8f-a6ea-2497b13a4f61",
       metadata: [
         {
           extraData: {
 
           },
           format: "TEXT",
-          id: "c1cbf66e-9d3c-4b75-a9be-b72320437044",
+          id: "f690d1f4-f4e3-4fea-ac1a-6274cf327cea",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -2383,14 +2383,14 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "af759eeb-a721-4183-937e-fcacbc14cf33",
+          id: "81f9c9c8-3786-4cd5-8815-199504575d25",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.489Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.672Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2425,14 +2425,14 @@ async function run() {
       description: "Curiositas.",
       hasChildren: false,
       hasTasks: false,
-      id: "b498e2e3-e71b-4513-b0ec-792635584db3",
+      id: "4c105604-7e20-4e8f-a6ea-2497b13a4f61",
       metadata: [
         {
           extraData: {
   
           },
           format: "TEXT",
-          id: "c1cbf66e-9d3c-4b75-a9be-b72320437044",
+          id: "f690d1f4-f4e3-4fea-ac1a-6274cf327cea",
           namespace: "custom",
           slug: "vox",
           value: "decens",
@@ -2442,14 +2442,14 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "af759eeb-a721-4183-937e-fcacbc14cf33",
+          id: "81f9c9c8-3786-4cd5-8815-199504575d25",
           namespace: "custom",
           slug: "uterque",
           value: "benevolentia",
         },
       ],
       name: "Baby",
-      updatedAt: new Date("2023-10-16T20:19:15.489Z"),
+      updatedAt: new Date("2023-10-16T22:30:55.672Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2486,7 +2486,7 @@ run();
 
 ## updateTaskTask
 
-Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2505,16 +2505,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.974Z"),
+      dueAt: new Date("2025-10-31T16:20:09.841Z"),
       hasChildren: true,
-      id: "6274550a-439f-4477-bb1e-6594b194f36b",
+      id: "6cff3813-c610-4b91-b1fc-e9f394897bfc",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.012Z"),
+      startAt: new Date("2025-10-03T06:28:40.879Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -2524,7 +2524,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.441Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.452Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",
@@ -2558,16 +2558,16 @@ async function run() {
     taskTask: {
       attachmentIds: [],
       createdAt: new Date("2019-01-31T08:34:55.626Z"),
-      dueAt: new Date("2025-10-30T19:47:39.974Z"),
+      dueAt: new Date("2025-10-31T16:20:09.841Z"),
       hasChildren: true,
-      id: "6274550a-439f-4477-bb1e-6594b194f36b",
+      id: "6cff3813-c610-4b91-b1fc-e9f394897bfc",
       metadata: [],
       name: "We need to connect the bluetooth IP sensor!",
       notes: "Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput.",
       originalStatus: "To Do",
       priority: "MEDIUM",
       progress: 33,
-      startAt: new Date("2025-10-02T09:56:11.012Z"),
+      startAt: new Date("2025-10-03T06:28:40.879Z"),
       status: "OPENED",
       storyPoints: 0,
       tags: [
@@ -2577,7 +2577,7 @@ async function run() {
       timeSpent: 5359,
       timeSpentUnit: "SECONDS",
       type: "antiquus",
-      updatedAt: new Date("2022-04-30T23:21:45.441Z"),
+      updatedAt: new Date("2022-05-01T09:21:36.452Z"),
       url: "https://knotty-heroine.info",
     },
     connectionId: "<id>",

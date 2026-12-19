@@ -158,7 +158,7 @@ export class Scorecard extends ClientSDK {
    * Create a scorecard
    *
    * @remarks
-   * Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Returns the created AtsScorecard.
+   * Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsScorecard.
    */
   async createAtsScorecard(
     request: operations.CreateAtsScorecardRequest,
@@ -243,7 +243,7 @@ export class Scorecard extends ClientSDK {
    * Update a scorecard
    *
    * @remarks
-   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsScorecard(
     request: operations.PatchAtsScorecardRequest,
@@ -277,7 +277,7 @@ export class Scorecard extends ClientSDK {
    * Update a scorecard
    *
    * @remarks
-   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsScorecard(
     request: operations.UpdateAtsScorecardRequest,

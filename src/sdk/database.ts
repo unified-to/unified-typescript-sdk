@@ -18,7 +18,7 @@ export class Database extends ClientSDK {
    * Create a database
    *
    * @remarks
-   * Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Returns the created DatastoreDatabase.
+   * Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreDatabase.
    */
   async createDatastoreDatabase(
     request: operations.CreateDatastoreDatabaseRequest,
@@ -69,7 +69,7 @@ export class Database extends ClientSDK {
    * Update a database
    *
    * @remarks
-   * Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body.
+   * Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDatastoreDatabase(
     request: operations.PatchDatastoreDatabaseRequest,
@@ -103,7 +103,7 @@ export class Database extends ClientSDK {
    * Update a database
    *
    * @remarks
-   * Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body.
+   * Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDatastoreDatabase(
     request: operations.UpdateDatastoreDatabaseRequest,

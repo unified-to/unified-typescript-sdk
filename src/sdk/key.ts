@@ -18,7 +18,7 @@ export class Key extends ClientSDK {
    * Create a key
    *
    * @remarks
-   * Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+   * Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
    */
   async createComputeKey(
     request: operations.CreateComputeKeyRequest,
@@ -69,7 +69,7 @@ export class Key extends ClientSDK {
    * Update a key
    *
    * @remarks
-   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeKey(
     request: operations.PatchComputeKeyRequest,
@@ -103,7 +103,7 @@ export class Key extends ClientSDK {
    * Update a key
    *
    * @remarks
-   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeKey(
     request: operations.UpdateComputeKeyRequest,

@@ -121,7 +121,7 @@ export class Repository extends ClientSDK {
    * Create a repository
    *
    * @remarks
-   * Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Returns the created RepoRepository.
+   * Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoRepository.
    */
   async createRepoRepository(
     request: operations.CreateRepoRepositoryRequest,
@@ -172,7 +172,7 @@ export class Repository extends ClientSDK {
    * Update a repository
    *
    * @remarks
-   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoRepository(
     request: operations.PatchRepoRepositoryRequest,
@@ -206,7 +206,7 @@ export class Repository extends ClientSDK {
    * Update a repository
    *
    * @remarks
-   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoRepository(
     request: operations.UpdateRepoRepositoryRequest,

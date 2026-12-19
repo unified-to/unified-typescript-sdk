@@ -13,7 +13,7 @@
 
 ## createHrisEmployee
 
-Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
 
 ### Example Usage
 
@@ -68,7 +68,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "8b7e6e30-47cb-49b5-af19-d4fc740082b3",
+      id: "0cf3d9e3-96a6-408e-a471-882d5d0afd9c",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -82,7 +82,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "03f038d2-64bb-4302-939e-8b3689e7ce49",
+          id: "2e6e1127-f39b-42bb-a01e-b9a81d619d7e",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -119,7 +119,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.846Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.166Z"),
     },
     connectionId: "<id>",
   });
@@ -187,7 +187,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "8b7e6e30-47cb-49b5-af19-d4fc740082b3",
+      id: "0cf3d9e3-96a6-408e-a471-882d5d0afd9c",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -201,7 +201,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "03f038d2-64bb-4302-939e-8b3689e7ce49",
+          id: "2e6e1127-f39b-42bb-a01e-b9a81d619d7e",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -238,7 +238,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.846Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.166Z"),
     },
     connectionId: "<id>",
   });
@@ -430,7 +430,7 @@ run();
 
 ## patchHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -485,7 +485,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -499,7 +499,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -536,7 +536,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -605,7 +605,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -619,7 +619,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -656,7 +656,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -772,7 +772,7 @@ run();
 
 ## updateHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -827,7 +827,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -841,7 +841,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -878,7 +878,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -947,7 +947,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -961,7 +961,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -998,7 +998,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -31,7 +31,7 @@
 
 ## createTicketingCategory
 
-Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Returns the created TicketingCategory.
+Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCategory.
 
 ### Example Usage
 
@@ -50,11 +50,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "a2087f59-c254-4600-950a-fb857f9f62e3",
+      id: "f37be81a-b9f3-4261-b8c5-15ee623b3239",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.546Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.045Z"),
     },
     connectionId: "<id>",
   });
@@ -86,11 +86,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "a2087f59-c254-4600-950a-fb857f9f62e3",
+      id: "f37be81a-b9f3-4261-b8c5-15ee623b3239",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.546Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.045Z"),
     },
     connectionId: "<id>",
   });
@@ -126,7 +126,7 @@ run();
 
 ## createTicketingCustomer
 
-Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
 
 ### Example Usage
 
@@ -150,7 +150,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "ea74961b-d21c-42a7-a831-39fc2153afa9",
+      id: "e62939c5-e177-42e5-94b4-d498c430a3fd",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -171,7 +171,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.303Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.952Z"),
     },
     connectionId: "<id>",
   });
@@ -208,7 +208,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "ea74961b-d21c-42a7-a831-39fc2153afa9",
+      id: "e62939c5-e177-42e5-94b4-d498c430a3fd",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -229,7 +229,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.303Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.952Z"),
     },
     connectionId: "<id>",
   });
@@ -265,7 +265,7 @@ run();
 
 ## createTicketingNote
 
-Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Returns the created TicketingNote.
+Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingNote.
 
 ### Example Usage
 
@@ -284,10 +284,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "6fd462ee-72da-40b4-ae00-e364be02906d",
+      id: "a86ab87e-cdc8-4602-a2ba-08c2cd38b3f1",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.110Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.762Z"),
     },
     connectionId: "<id>",
   });
@@ -319,10 +319,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "6fd462ee-72da-40b4-ae00-e364be02906d",
+      id: "a86ab87e-cdc8-4602-a2ba-08c2cd38b3f1",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.110Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.762Z"),
     },
     connectionId: "<id>",
   });
@@ -358,7 +358,7 @@ run();
 
 ## createTicketingTicket
 
-Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Returns the created TicketingTicket.
+Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingTicket.
 
 ### Example Usage
 
@@ -379,7 +379,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "b8603dd6-f06d-4444-b162-ba6aa936edd9",
+      id: "91877b3a-e126-427b-b6cc-94461de52669",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -389,7 +389,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",
@@ -424,7 +424,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "b8603dd6-f06d-4444-b162-ba6aa936edd9",
+      id: "91877b3a-e126-427b-b6cc-94461de52669",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -434,7 +434,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",
@@ -1095,7 +1095,7 @@ run();
 
 ## patchTicketingCategory
 
-Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1114,11 +1114,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "7c13cb6c-3aa9-4f10-bddd-13572b1c6b26",
+      id: "ebbef4e9-f50f-429b-a161-1c8ed2b14d02",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.551Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1151,11 +1151,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "7c13cb6c-3aa9-4f10-bddd-13572b1c6b26",
+      id: "ebbef4e9-f50f-429b-a161-1c8ed2b14d02",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.551Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1192,7 +1192,7 @@ run();
 
 ## patchTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1216,7 +1216,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c4a50871-49ba-4f6a-849d-da5d89532bf9",
+      id: "36ca2195-e5f4-4997-a787-85817fa27a34",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -1237,7 +1237,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.314Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.962Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1275,7 +1275,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c4a50871-49ba-4f6a-849d-da5d89532bf9",
+      id: "36ca2195-e5f4-4997-a787-85817fa27a34",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -1296,7 +1296,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.314Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.962Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1333,7 +1333,7 @@ run();
 
 ## patchTicketingNote
 
-Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1352,10 +1352,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "3fd024bb-eb9e-4478-a049-3de81048745d",
+      id: "0904d41c-c0b7-431e-b5ab-6d6bb10d13b8",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.114Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.765Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1388,10 +1388,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "3fd024bb-eb9e-4478-a049-3de81048745d",
+      id: "0904d41c-c0b7-431e-b5ab-6d6bb10d13b8",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.114Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.765Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1428,7 +1428,7 @@ run();
 
 ## patchTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1449,7 +1449,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "5c71482c-42fc-473b-b141-f03c1060e904",
+      id: "b9235cb8-ed12-4869-94ae-45c5b2dba255",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -1459,7 +1459,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",
@@ -1495,7 +1495,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "5c71482c-42fc-473b-b141-f03c1060e904",
+      id: "b9235cb8-ed12-4869-94ae-45c5b2dba255",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -1505,7 +1505,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",
@@ -1859,7 +1859,7 @@ run();
 
 ## updateTicketingCategory
 
-Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1878,11 +1878,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "7c13cb6c-3aa9-4f10-bddd-13572b1c6b26",
+      id: "ebbef4e9-f50f-429b-a161-1c8ed2b14d02",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.551Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1915,11 +1915,11 @@ async function run() {
     ticketingCategory: {
       createdAt: new Date("2019-10-19T22:02:51.067Z"),
       description: "Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho.",
-      id: "7c13cb6c-3aa9-4f10-bddd-13572b1c6b26",
+      id: "ebbef4e9-f50f-429b-a161-1c8ed2b14d02",
       isActive: true,
       metadata: [],
       name: "tempus",
-      updatedAt: new Date("2026-03-06T15:26:09.551Z"),
+      updatedAt: new Date("2026-03-07T13:02:43.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1956,7 +1956,7 @@ run();
 
 ## updateTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1980,7 +1980,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c4a50871-49ba-4f6a-849d-da5d89532bf9",
+      id: "36ca2195-e5f4-4997-a787-85817fa27a34",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -2001,7 +2001,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.314Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.962Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2039,7 +2039,7 @@ async function run() {
           type: "HOME",
         },
       ],
-      id: "c4a50871-49ba-4f6a-849d-da5d89532bf9",
+      id: "36ca2195-e5f4-4997-a787-85817fa27a34",
       metadata: [],
       name: "Veronica Waters",
       tags: [
@@ -2060,7 +2060,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-07-28T02:35:07.314Z"),
+      updatedAt: new Date("2026-07-29T01:12:08.962Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2097,7 +2097,7 @@ run();
 
 ## updateTicketingNote
 
-Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2116,10 +2116,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "3fd024bb-eb9e-4478-a049-3de81048745d",
+      id: "0904d41c-c0b7-431e-b5ab-6d6bb10d13b8",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.114Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.765Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2152,10 +2152,10 @@ async function run() {
     ticketingNote: {
       createdAt: new Date("2019-07-23T15:05:03.241Z"),
       description: "Vitiosus recusandae tristis.",
-      id: "3fd024bb-eb9e-4478-a049-3de81048745d",
+      id: "0904d41c-c0b7-431e-b5ab-6d6bb10d13b8",
       isPrivate: true,
       metadata: [],
-      updatedAt: new Date("2024-11-09T18:41:17.114Z"),
+      updatedAt: new Date("2024-11-10T12:03:37.765Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2192,7 +2192,7 @@ run();
 
 ## updateTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2213,7 +2213,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "5c71482c-42fc-473b-b141-f03c1060e904",
+      id: "b9235cb8-ed12-4869-94ae-45c5b2dba255",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -2223,7 +2223,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",
@@ -2259,7 +2259,7 @@ async function run() {
       createdAt: new Date("2021-06-25T19:19:31.279Z"),
       description: "Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot.",
       dueAt: new Date("2021-07-07T17:39:49.813Z"),
-      id: "5c71482c-42fc-473b-b141-f03c1060e904",
+      id: "b9235cb8-ed12-4869-94ae-45c5b2dba255",
       metadata: [],
       originalStatus: "Pending",
       priority: "MEDIUM",
@@ -2269,7 +2269,7 @@ async function run() {
       tags: [
         "cotidie",
       ],
-      updatedAt: new Date("2021-07-04T00:11:04.062Z"),
+      updatedAt: new Date("2021-07-04T00:17:02.115Z"),
       url: "https://royal-flu.com",
     },
     connectionId: "<id>",

@@ -120,7 +120,7 @@ export class Interview extends ClientSDK {
    * Create an interview
    *
    * @remarks
-   * Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Returns the created AtsInterview.
+   * Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsInterview.
    */
   async createAtsInterview(
     request: operations.CreateAtsInterviewRequest,
@@ -171,7 +171,7 @@ export class Interview extends ClientSDK {
    * Update an interview
    *
    * @remarks
-   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsInterview(
     request: operations.PatchAtsInterviewRequest,
@@ -205,7 +205,7 @@ export class Interview extends ClientSDK {
    * Update an interview
    *
    * @remarks
-   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsInterview(
     request: operations.UpdateAtsInterviewRequest,

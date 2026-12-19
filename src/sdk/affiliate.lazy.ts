@@ -313,7 +313,7 @@ export class Affiliate extends ClientSDK {
    * Create a partner
    *
    * @remarks
-   * Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Returns the created AffiliatePartner.
+   * Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliatePartner.
    */
   async createAffiliatePartner(
     request: operations.CreateAffiliatePartnerRequest,
@@ -330,7 +330,7 @@ export class Affiliate extends ClientSDK {
    * Create a program
    *
    * @remarks
-   * Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+   * Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
    */
   async createAffiliateProgram(
     request: operations.CreateAffiliateProgramRequest,
@@ -466,7 +466,7 @@ export class Affiliate extends ClientSDK {
    * Update a partner
    *
    * @remarks
-   * Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+   * Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAffiliatePartner(
     request: operations.PatchAffiliatePartnerRequest,
@@ -483,7 +483,7 @@ export class Affiliate extends ClientSDK {
    * Update a program
    *
    * @remarks
-   * Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+   * Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAffiliateProgram(
     request: operations.PatchAffiliateProgramRequest,
@@ -534,7 +534,7 @@ export class Affiliate extends ClientSDK {
    * Update a partner
    *
    * @remarks
-   * Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+   * Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAffiliatePartner(
     request: operations.UpdateAffiliatePartnerRequest,
@@ -551,7 +551,7 @@ export class Affiliate extends ClientSDK {
    * Update a program
    *
    * @remarks
-   * Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+   * Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAffiliateProgram(
     request: operations.UpdateAffiliateProgramRequest,

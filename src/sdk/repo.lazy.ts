@@ -566,7 +566,7 @@ export class Repo extends ClientSDK {
    * Create a branch
    *
    * @remarks
-   * Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+   * Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
    */
   async createRepoBranch(
     request: operations.CreateRepoBranchRequest,
@@ -583,7 +583,7 @@ export class Repo extends ClientSDK {
    * Create a commit
    *
    * @remarks
-   * Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Returns the created RepoCommit.
+   * Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoCommit.
    */
   async createRepoCommit(
     request: operations.CreateRepoCommitRequest,
@@ -600,7 +600,7 @@ export class Repo extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+   * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
    */
   async createRepoOrganization(
     request: operations.CreateRepoOrganizationRequest,
@@ -617,7 +617,7 @@ export class Repo extends ClientSDK {
    * Create a pullrequest
    *
    * @remarks
-   * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+   * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
    */
   async createRepoPullrequest(
     request: operations.CreateRepoPullrequestRequest,
@@ -634,7 +634,7 @@ export class Repo extends ClientSDK {
    * Create a repository
    *
    * @remarks
-   * Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Returns the created RepoRepository.
+   * Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoRepository.
    */
   async createRepoRepository(
     request: operations.CreateRepoRepositoryRequest,
@@ -821,7 +821,7 @@ export class Repo extends ClientSDK {
    * Update a branch
    *
    * @remarks
-   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoBranch(
     request: operations.PatchRepoBranchRequest,
@@ -838,7 +838,7 @@ export class Repo extends ClientSDK {
    * Update a commit
    *
    * @remarks
-   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoCommit(
     request: operations.PatchRepoCommitRequest,
@@ -855,7 +855,7 @@ export class Repo extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoOrganization(
     request: operations.PatchRepoOrganizationRequest,
@@ -872,7 +872,7 @@ export class Repo extends ClientSDK {
    * Update a pullrequest
    *
    * @remarks
-   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoPullrequest(
     request: operations.PatchRepoPullrequestRequest,
@@ -889,7 +889,7 @@ export class Repo extends ClientSDK {
    * Update a repository
    *
    * @remarks
-   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoRepository(
     request: operations.PatchRepoRepositoryRequest,
@@ -991,7 +991,7 @@ export class Repo extends ClientSDK {
    * Update a branch
    *
    * @remarks
-   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoBranch(
     request: operations.UpdateRepoBranchRequest,
@@ -1008,7 +1008,7 @@ export class Repo extends ClientSDK {
    * Update a commit
    *
    * @remarks
-   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoCommit(
     request: operations.UpdateRepoCommitRequest,
@@ -1025,7 +1025,7 @@ export class Repo extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+   * Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoOrganization(
     request: operations.UpdateRepoOrganizationRequest,
@@ -1042,7 +1042,7 @@ export class Repo extends ClientSDK {
    * Update a pullrequest
    *
    * @remarks
-   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+   * Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoPullrequest(
     request: operations.UpdateRepoPullrequestRequest,
@@ -1059,7 +1059,7 @@ export class Repo extends ClientSDK {
    * Update a repository
    *
    * @remarks
-   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+   * Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoRepository(
     request: operations.UpdateRepoRepositoryRequest,

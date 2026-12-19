@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a part
  *
  * @remarks
- * Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Returns the created DmsPart.
+ * Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPart.
  */
 export function dmsCreateDmsPart(
   client: UnifiedToCore,

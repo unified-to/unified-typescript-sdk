@@ -12,7 +12,7 @@
 
 ## createQmsInspection
 
-Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
 
 ### Example Usage
 
@@ -60,8 +60,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "f925aa57-d9c7-4d03-991e-caa46ada4075",
-      inspectedAt: new Date("2021-02-11T13:00:39.555Z"),
+      id: "962e18bc-e74e-49e9-b7e2-bb7343e2b185",
+      inspectedAt: new Date("2021-02-11T15:59:17.423Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -76,7 +76,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.091Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.198Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",
@@ -138,8 +138,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "f925aa57-d9c7-4d03-991e-caa46ada4075",
-      inspectedAt: new Date("2021-02-11T13:00:39.555Z"),
+      id: "962e18bc-e74e-49e9-b7e2-bb7343e2b185",
+      inspectedAt: new Date("2021-02-11T15:59:17.423Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -154,7 +154,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.091Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.198Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",
@@ -347,7 +347,7 @@ run();
 
 ## patchQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -395,8 +395,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "1f6d70b7-7dde-4100-81f1-bc96fe2a3471",
-      inspectedAt: new Date("2021-02-11T13:00:39.556Z"),
+      id: "c2a03d98-2bee-41aa-8b68-633d4966e944",
+      inspectedAt: new Date("2021-02-11T15:59:17.424Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -411,7 +411,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.102Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.206Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",
@@ -474,8 +474,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "1f6d70b7-7dde-4100-81f1-bc96fe2a3471",
-      inspectedAt: new Date("2021-02-11T13:00:39.556Z"),
+      id: "c2a03d98-2bee-41aa-8b68-633d4966e944",
+      inspectedAt: new Date("2021-02-11T15:59:17.424Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -490,7 +490,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.102Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.206Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",
@@ -528,7 +528,7 @@ run();
 
 ## updateQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -576,8 +576,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "1f6d70b7-7dde-4100-81f1-bc96fe2a3471",
-      inspectedAt: new Date("2021-02-11T13:00:39.556Z"),
+      id: "c2a03d98-2bee-41aa-8b68-633d4966e944",
+      inspectedAt: new Date("2021-02-11T15:59:17.424Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -592,7 +592,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.102Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.206Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",
@@ -655,8 +655,8 @@ async function run() {
       ],
       createdAt: new Date("2020-04-18T21:23:54.000Z"),
       fileIds: [],
-      id: "1f6d70b7-7dde-4100-81f1-bc96fe2a3471",
-      inspectedAt: new Date("2021-02-11T13:00:39.556Z"),
+      id: "c2a03d98-2bee-41aa-8b68-633d4966e944",
+      inspectedAt: new Date("2021-02-11T15:59:17.424Z"),
       issueIds: [],
       lifecycleState: "Complete",
       metadata: [],
@@ -671,7 +671,7 @@ async function run() {
       status: "CLOSED",
       supplierName: "Lehner Inc",
       type: "SOURCE",
-      updatedAt: new Date("2026-06-08T22:43:11.102Z"),
+      updatedAt: new Date("2026-06-09T21:04:13.206Z"),
       url: "https://willing-petal.name/",
     },
     connectionId: "<id>",

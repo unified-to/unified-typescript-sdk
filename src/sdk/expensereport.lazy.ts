@@ -139,7 +139,7 @@ export class Expensereport extends ClientSDK {
    * Create an expensereport
    *
    * @remarks
-   * Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpensereport.
+   * Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpensereport.
    */
   async createAccountingExpensereport(
     request: operations.CreateAccountingExpensereportRequest,
@@ -190,7 +190,7 @@ export class Expensereport extends ClientSDK {
    * Update an expensereport
    *
    * @remarks
-   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingExpensereport(
     request: operations.PatchAccountingExpensereportRequest,
@@ -224,7 +224,7 @@ export class Expensereport extends ClientSDK {
    * Update an expensereport
    *
    * @remarks
-   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingExpensereport(
     request: operations.UpdateAccountingExpensereportRequest,

@@ -30,7 +30,7 @@ export class Contact extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Returns the created AccountingContact.
+   * Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingContact.
    */
   async createAccountingContact(
     request: operations.CreateAccountingContactRequest,
@@ -47,7 +47,7 @@ export class Contact extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Returns the created CrmContact.
+   * Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmContact.
    */
   async createCrmContact(
     request: operations.CreateCrmContactRequest,
@@ -64,7 +64,7 @@ export class Contact extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+   * Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
    */
   async createUcContact(
     request: operations.CreateUcContactRequest,
@@ -183,7 +183,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingContact(
     request: operations.PatchAccountingContactRequest,
@@ -200,7 +200,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmContact(
     request: operations.PatchCrmContactRequest,
@@ -217,7 +217,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcContact(
     request: operations.PatchUcContactRequest,
@@ -285,7 +285,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingContact(
     request: operations.UpdateAccountingContactRequest,
@@ -302,7 +302,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmContact(
     request: operations.UpdateCrmContactRequest,
@@ -319,7 +319,7 @@ export class Contact extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcContact(
     request: operations.UpdateUcContactRequest,

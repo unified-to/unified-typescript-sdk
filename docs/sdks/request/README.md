@@ -13,7 +13,7 @@
 
 ## createVerificationRequest
 
-Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Returns the created VerificationRequest.
+Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created VerificationRequest.
 
 ### Example Usage
 
@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.request.createVerificationRequest({
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "dbe1964c-f892-4e40-8b35-eebf72a2ce4f",
+      id: "f585dfc6-9cf7-466f-8326-7e908b77427c",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -41,7 +41,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.886Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
   });
@@ -72,7 +72,7 @@ async function run() {
   const res = await verificationCreateVerificationRequest(unifiedTo, {
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "dbe1964c-f892-4e40-8b35-eebf72a2ce4f",
+      id: "f585dfc6-9cf7-466f-8326-7e908b77427c",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -82,7 +82,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.886Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
   });
@@ -274,7 +274,7 @@ run();
 
 ## patchVerificationRequest
 
-Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -292,7 +292,7 @@ async function run() {
   const result = await unifiedTo.request.patchVerificationRequest({
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61",
+      id: "41429484-64c9-4833-9775-a4ea27e7c3bd",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -302,7 +302,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.887Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -334,7 +334,7 @@ async function run() {
   const res = await verificationPatchVerificationRequest(unifiedTo, {
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61",
+      id: "41429484-64c9-4833-9775-a4ea27e7c3bd",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -344,7 +344,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.887Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -460,7 +460,7 @@ run();
 
 ## updateVerificationRequest
 
-Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -478,7 +478,7 @@ async function run() {
   const result = await unifiedTo.request.updateVerificationRequest({
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61",
+      id: "41429484-64c9-4833-9775-a4ea27e7c3bd",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -488,7 +488,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.887Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -520,7 +520,7 @@ async function run() {
   const res = await verificationUpdateVerificationRequest(unifiedTo, {
     verificationRequest: {
       createdAt: new Date("2023-11-20T08:17:29.950Z"),
-      id: "ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61",
+      id: "41429484-64c9-4833-9775-a4ea27e7c3bd",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -530,7 +530,7 @@ async function run() {
       responseDownloadUrls: [],
       responseSource: "Centralized value-added infrastructure",
       responseStatus: "PENDING",
-      updatedAt: new Date("2023-12-29T07:15:01.887Z"),
+      updatedAt: new Date("2023-12-29T08:05:30.533Z"),
     },
     connectionId: "<id>",
     id: "<id>",

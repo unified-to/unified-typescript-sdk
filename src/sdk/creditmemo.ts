@@ -18,7 +18,7 @@ export class Creditmemo extends ClientSDK {
    * Create a creditmemo
    *
    * @remarks
-   * Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Returns the created AccountingCreditmemo.
+   * Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCreditmemo.
    */
   async createAccountingCreditmemo(
     request: operations.CreateAccountingCreditmemoRequest,
@@ -69,7 +69,7 @@ export class Creditmemo extends ClientSDK {
    * Update a creditmemo
    *
    * @remarks
-   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingCreditmemo(
     request: operations.PatchAccountingCreditmemoRequest,
@@ -103,7 +103,7 @@ export class Creditmemo extends ClientSDK {
    * Update a creditmemo
    *
    * @remarks
-   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingCreditmemo(
     request: operations.UpdateAccountingCreditmemoRequest,

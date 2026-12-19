@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a record
  *
  * @remarks
- * Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Returns the created DatastoreRecord.
+ * Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreRecord.
  */
 export function datastoreCreateDatastoreRecord(
   client: UnifiedToCore,

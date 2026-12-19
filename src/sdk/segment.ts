@@ -18,7 +18,7 @@ export class Segment extends ClientSDK {
    * Create a segment
    *
    * @remarks
-   * Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Returns the created CdpSegment.
+   * Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSegment.
    */
   async createCdpSegment(
     request: operations.CreateCdpSegmentRequest,
@@ -69,7 +69,7 @@ export class Segment extends ClientSDK {
    * Update a segment
    *
    * @remarks
-   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpSegment(
     request: operations.PatchCdpSegmentRequest,
@@ -103,7 +103,7 @@ export class Segment extends ClientSDK {
    * Update a segment
    *
    * @remarks
-   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpSegment(
     request: operations.UpdateCdpSegmentRequest,

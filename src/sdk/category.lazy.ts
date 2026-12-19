@@ -291,7 +291,7 @@ export class Category extends ClientSDK {
    * Create a category
    *
    * @remarks
-   * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Returns the created AccountingCategory.
+   * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCategory.
    */
   async createAccountingCategory(
     request: operations.CreateAccountingCategoryRequest,
@@ -308,7 +308,7 @@ export class Category extends ClientSDK {
    * Create a category
    *
    * @remarks
-   * Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Returns the created TicketingCategory.
+   * Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCategory.
    */
   async createTicketingCategory(
     request: operations.CreateTicketingCategoryRequest,
@@ -427,7 +427,7 @@ export class Category extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingCategory(
     request: operations.PatchAccountingCategoryRequest,
@@ -444,7 +444,7 @@ export class Category extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingCategory(
     request: operations.PatchTicketingCategoryRequest,
@@ -495,7 +495,7 @@ export class Category extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingCategory(
     request: operations.UpdateAccountingCategoryRequest,
@@ -512,7 +512,7 @@ export class Category extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingCategory(
     request: operations.UpdateTicketingCategoryRequest,

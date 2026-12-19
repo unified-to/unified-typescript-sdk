@@ -131,7 +131,7 @@ export class Guest extends ClientSDK {
    * Create a guest
    *
    * @remarks
-   * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+   * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
    */
   async createPropertyGuest(
     request: operations.CreatePropertyGuestRequest,
@@ -182,7 +182,7 @@ export class Guest extends ClientSDK {
    * Update a guest
    *
    * @remarks
-   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyGuest(
     request: operations.PatchPropertyGuestRequest,
@@ -216,7 +216,7 @@ export class Guest extends ClientSDK {
    * Update a guest
    *
    * @remarks
-   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyGuest(
     request: operations.UpdatePropertyGuestRequest,

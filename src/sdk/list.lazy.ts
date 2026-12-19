@@ -121,7 +121,7 @@ export class List extends ClientSDK {
    * Create a list
    *
    * @remarks
-   * Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+   * Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
    */
   async createMartechList(
     request: operations.CreateMartechListRequest,
@@ -172,7 +172,7 @@ export class List extends ClientSDK {
    * Update a list
    *
    * @remarks
-   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechList(
     request: operations.PatchMartechListRequest,
@@ -206,7 +206,7 @@ export class List extends ClientSDK {
    * Update a list
    *
    * @remarks
-   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechList(
     request: operations.UpdateMartechListRequest,

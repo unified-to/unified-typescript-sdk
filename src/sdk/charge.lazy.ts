@@ -133,7 +133,7 @@ export class Charge extends ClientSDK {
    * Create a charge
    *
    * @remarks
-   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
    */
   async createPropertyCharge(
     request: operations.CreatePropertyChargeRequest,
@@ -184,7 +184,7 @@ export class Charge extends ClientSDK {
    * Update a charge
    *
    * @remarks
-   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyCharge(
     request: operations.PatchPropertyChargeRequest,
@@ -218,7 +218,7 @@ export class Charge extends ClientSDK {
    * Update a charge
    *
    * @remarks
-   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyCharge(
     request: operations.UpdatePropertyChargeRequest,

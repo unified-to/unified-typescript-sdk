@@ -20,7 +20,7 @@ export class Table extends ClientSDK {
    * Create a table
    *
    * @remarks
-   * Creates a DatastoreTable. Provide the unified DatastoreTable fields in the request body; they are mapped to the provider's API. Returns the created DatastoreTable.
+   * Creates a DatastoreTable. Provide the unified DatastoreTable fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreTable.
    */
   async createDatastoreTable(
     request: operations.CreateDatastoreTableRequest,
@@ -105,7 +105,7 @@ export class Table extends ClientSDK {
    * Update a table
    *
    * @remarks
-   * Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body.
+   * Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDatastoreTable(
     request: operations.PatchDatastoreTableRequest,
@@ -139,7 +139,7 @@ export class Table extends ClientSDK {
    * Update a table
    *
    * @remarks
-   * Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body.
+   * Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDatastoreTable(
     request: operations.UpdateDatastoreTableRequest,

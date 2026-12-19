@@ -1167,7 +1167,7 @@ export class Compute extends ClientSDK {
    * Create a deployment
    *
    * @remarks
-   * Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+   * Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
    */
   async createComputeDeployment(
     request: operations.CreateComputeDeploymentRequest,
@@ -1184,7 +1184,7 @@ export class Compute extends ClientSDK {
    * Create a domain
    *
    * @remarks
-   * Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+   * Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
    */
   async createComputeDomain(
     request: operations.CreateComputeDomainRequest,
@@ -1201,7 +1201,7 @@ export class Compute extends ClientSDK {
    * Create an envvar
    *
    * @remarks
-   * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+   * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
    */
   async createComputeEnvvar(
     request: operations.CreateComputeEnvvarRequest,
@@ -1218,7 +1218,7 @@ export class Compute extends ClientSDK {
    * Create an instance
    *
    * @remarks
-   * Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+   * Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
    */
   async createComputeInstance(
     request: operations.CreateComputeInstanceRequest,
@@ -1235,7 +1235,7 @@ export class Compute extends ClientSDK {
    * Create a key
    *
    * @remarks
-   * Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+   * Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
    */
   async createComputeKey(
     request: operations.CreateComputeKeyRequest,
@@ -1252,7 +1252,7 @@ export class Compute extends ClientSDK {
    * Create a service
    *
    * @remarks
-   * Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Returns the created ComputeService.
+   * Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeService.
    */
   async createComputeService(
     request: operations.CreateComputeServiceRequest,
@@ -1269,7 +1269,7 @@ export class Compute extends ClientSDK {
    * Create a snapshot
    *
    * @remarks
-   * Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+   * Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
    */
   async createComputeSnapshot(
     request: operations.CreateComputeSnapshotRequest,
@@ -1286,7 +1286,7 @@ export class Compute extends ClientSDK {
    * Create a template
    *
    * @remarks
-   * Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+   * Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
    */
   async createComputeTemplate(
     request: operations.CreateComputeTemplateRequest,
@@ -1303,7 +1303,7 @@ export class Compute extends ClientSDK {
    * Create a volume
    *
    * @remarks
-   * Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+   * Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
    */
   async createComputeVolume(
     request: operations.CreateComputeVolumeRequest,
@@ -1711,7 +1711,7 @@ export class Compute extends ClientSDK {
    * Update a deployment
    *
    * @remarks
-   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeDeployment(
     request: operations.PatchComputeDeploymentRequest,
@@ -1728,7 +1728,7 @@ export class Compute extends ClientSDK {
    * Update a domain
    *
    * @remarks
-   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeDomain(
     request: operations.PatchComputeDomainRequest,
@@ -1745,7 +1745,7 @@ export class Compute extends ClientSDK {
    * Update an envvar
    *
    * @remarks
-   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeEnvvar(
     request: operations.PatchComputeEnvvarRequest,
@@ -1762,7 +1762,7 @@ export class Compute extends ClientSDK {
    * Update an instance
    *
    * @remarks
-   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeInstance(
     request: operations.PatchComputeInstanceRequest,
@@ -1779,7 +1779,7 @@ export class Compute extends ClientSDK {
    * Update a key
    *
    * @remarks
-   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeKey(
     request: operations.PatchComputeKeyRequest,
@@ -1796,7 +1796,7 @@ export class Compute extends ClientSDK {
    * Update a service
    *
    * @remarks
-   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeService(
     request: operations.PatchComputeServiceRequest,
@@ -1813,7 +1813,7 @@ export class Compute extends ClientSDK {
    * Update a snapshot
    *
    * @remarks
-   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeSnapshot(
     request: operations.PatchComputeSnapshotRequest,
@@ -1830,7 +1830,7 @@ export class Compute extends ClientSDK {
    * Update a template
    *
    * @remarks
-   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeTemplate(
     request: operations.PatchComputeTemplateRequest,
@@ -1847,7 +1847,7 @@ export class Compute extends ClientSDK {
    * Update a volume
    *
    * @remarks
-   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeVolume(
     request: operations.PatchComputeVolumeRequest,
@@ -2017,7 +2017,7 @@ export class Compute extends ClientSDK {
    * Update a deployment
    *
    * @remarks
-   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeDeployment(
     request: operations.UpdateComputeDeploymentRequest,
@@ -2034,7 +2034,7 @@ export class Compute extends ClientSDK {
    * Update a domain
    *
    * @remarks
-   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeDomain(
     request: operations.UpdateComputeDomainRequest,
@@ -2051,7 +2051,7 @@ export class Compute extends ClientSDK {
    * Update an envvar
    *
    * @remarks
-   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeEnvvar(
     request: operations.UpdateComputeEnvvarRequest,
@@ -2068,7 +2068,7 @@ export class Compute extends ClientSDK {
    * Update an instance
    *
    * @remarks
-   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeInstance(
     request: operations.UpdateComputeInstanceRequest,
@@ -2085,7 +2085,7 @@ export class Compute extends ClientSDK {
    * Update a key
    *
    * @remarks
-   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+   * Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeKey(
     request: operations.UpdateComputeKeyRequest,
@@ -2102,7 +2102,7 @@ export class Compute extends ClientSDK {
    * Update a service
    *
    * @remarks
-   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeService(
     request: operations.UpdateComputeServiceRequest,
@@ -2119,7 +2119,7 @@ export class Compute extends ClientSDK {
    * Update a snapshot
    *
    * @remarks
-   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeSnapshot(
     request: operations.UpdateComputeSnapshotRequest,
@@ -2136,7 +2136,7 @@ export class Compute extends ClientSDK {
    * Update a template
    *
    * @remarks
-   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeTemplate(
     request: operations.UpdateComputeTemplateRequest,
@@ -2153,7 +2153,7 @@ export class Compute extends ClientSDK {
    * Update a volume
    *
    * @remarks
-   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeVolume(
     request: operations.UpdateComputeVolumeRequest,

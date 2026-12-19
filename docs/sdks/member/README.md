@@ -15,7 +15,7 @@
 
 ## createMartechMember
 
-Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Returns the created MarketingMember.
+Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingMember.
 
 ### Example Usage
 
@@ -41,7 +41,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "720e3ec0-739b-49ad-87ff-8df0733ab38f",
+      id: "20e9157a-c129-408e-a5cb-a58713d45ded",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -50,7 +50,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.965Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.757Z"),
     },
     connectionId: "<id>",
   });
@@ -89,7 +89,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "720e3ec0-739b-49ad-87ff-8df0733ab38f",
+      id: "20e9157a-c129-408e-a5cb-a58713d45ded",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -98,7 +98,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.965Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.757Z"),
     },
     connectionId: "<id>",
   });
@@ -446,7 +446,7 @@ run();
 
 ## patchMartechMember
 
-Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -472,7 +472,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "c489ce30-7a9c-47af-ba11-4c0d38919a8a",
+      id: "62f5d558-de6a-42ef-87b1-eeeea97cca7d",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -481,7 +481,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.971Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.762Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -521,7 +521,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "c489ce30-7a9c-47af-ba11-4c0d38919a8a",
+      id: "62f5d558-de6a-42ef-87b1-eeeea97cca7d",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -530,7 +530,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.971Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.762Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -646,7 +646,7 @@ run();
 
 ## updateMartechMember
 
-Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -672,7 +672,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "c489ce30-7a9c-47af-ba11-4c0d38919a8a",
+      id: "62f5d558-de6a-42ef-87b1-eeeea97cca7d",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -681,7 +681,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.971Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.762Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -721,7 +721,7 @@ async function run() {
         },
       ],
       firstName: "Jeremy",
-      id: "c489ce30-7a9c-47af-ba11-4c0d38919a8a",
+      id: "62f5d558-de6a-42ef-87b1-eeeea97cca7d",
       lastName: "Franecki",
       metadata: [],
       name: "Jeremy Franecki",
@@ -730,7 +730,7 @@ async function run() {
         "deleniti",
         "subvenio",
       ],
-      updatedAt: new Date("2025-08-19T07:17:04.971Z"),
+      updatedAt: new Date("2025-08-20T00:38:50.762Z"),
     },
     connectionId: "<id>",
     id: "<id>",

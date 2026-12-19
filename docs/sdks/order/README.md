@@ -23,7 +23,7 @@
 
 ## ~~createAccountingOrder~~
 
-Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Returns the created AccountingOrder.
+Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingOrder.
 
 > :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
@@ -52,7 +52,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "dbea37c3-6129-4ec5-95de-60c4f00b0fc8",
+      id: "453471f3-815b-468c-b9c1-cee5ac3279e1",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -67,7 +67,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.879Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.365Z"),
     },
     connectionId: "<id>",
   });
@@ -107,7 +107,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "dbea37c3-6129-4ec5-95de-60c4f00b0fc8",
+      id: "453471f3-815b-468c-b9c1-cee5ac3279e1",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -122,7 +122,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.879Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.365Z"),
     },
     connectionId: "<id>",
   });
@@ -158,7 +158,7 @@ run();
 
 ## createAssessmentOrder
 
-Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Returns the created AssessmentOrder.
+Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AssessmentOrder.
 
 ### Example Usage
 
@@ -177,7 +177,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "9e73f681-eb7a-4f24-94bf-887d20072fad",
+      id: "c82740e8-d138-445f-9ded-a0f410b7dc6c",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -204,7 +204,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.821Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.012Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -237,7 +237,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "9e73f681-eb7a-4f24-94bf-887d20072fad",
+      id: "c82740e8-d138-445f-9ded-a0f410b7dc6c",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -264,7 +264,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.821Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.012Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -301,7 +301,7 @@ run();
 
 ## createPrintingOrder
 
-Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
 
 ### Example Usage
 
@@ -321,7 +321,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "39498565-0415-4759-897f-a1b72189d85a",
+      id: "79574080-a8b4-43df-809e-a3375cc12541",
       lineitems: [
         {
           files: [
@@ -371,7 +371,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.257Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.103Z"),
     },
     connectionId: "<id>",
   });
@@ -404,7 +404,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "39498565-0415-4759-897f-a1b72189d85a",
+      id: "79574080-a8b4-43df-809e-a3375cc12541",
       lineitems: [
         {
           files: [
@@ -454,7 +454,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.257Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.103Z"),
     },
     connectionId: "<id>",
   });
@@ -885,7 +885,7 @@ run();
 
 ## ~~patchAccountingOrder~~
 
-Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 > :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
@@ -914,7 +914,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "80993b8d-6bf9-4788-9757-cdebd1752722",
+      id: "d4d060dc-0084-4625-a7b7-4601f9721788",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -929,7 +929,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.884Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -970,7 +970,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "80993b8d-6bf9-4788-9757-cdebd1752722",
+      id: "d4d060dc-0084-4625-a7b7-4601f9721788",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -985,7 +985,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.884Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1022,7 +1022,7 @@ run();
 
 ## patchAssessmentOrder
 
-Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1041,7 +1041,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "0d609789-b0a4-420f-89c7-e2a2cb0102ad",
+      id: "e47c15e7-c3bf-4611-aefb-c46c5763102d",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -1068,7 +1068,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.827Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.019Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -1102,7 +1102,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "0d609789-b0a4-420f-89c7-e2a2cb0102ad",
+      id: "e47c15e7-c3bf-4611-aefb-c46c5763102d",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -1129,7 +1129,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.827Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.019Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -1167,7 +1167,7 @@ run();
 
 ## patchPrintingOrder
 
-Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1187,7 +1187,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "156dc492-cb44-4bea-8dde-0b7dc050720b",
+      id: "11f33510-031f-48d5-8cf9-1117f6fd2cb9",
       lineitems: [
         {
           files: [
@@ -1237,7 +1237,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.268Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.111Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1271,7 +1271,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "156dc492-cb44-4bea-8dde-0b7dc050720b",
+      id: "11f33510-031f-48d5-8cf9-1117f6fd2cb9",
       lineitems: [
         {
           files: [
@@ -1321,7 +1321,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.268Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.111Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1518,7 +1518,7 @@ run();
 
 ## ~~updateAccountingOrder~~
 
-Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 > :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
@@ -1547,7 +1547,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "80993b8d-6bf9-4788-9757-cdebd1752722",
+      id: "d4d060dc-0084-4625-a7b7-4601f9721788",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -1562,7 +1562,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.884Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1603,7 +1603,7 @@ async function run() {
       },
       createdAt: new Date("2020-11-20T03:46:49.837Z"),
       currency: "GBP",
-      id: "80993b8d-6bf9-4788-9757-cdebd1752722",
+      id: "d4d060dc-0084-4625-a7b7-4601f9721788",
       lineitems: [],
       metadata: [],
       postedAt: new Date("2020-11-20T03:46:49.837Z"),
@@ -1618,7 +1618,7 @@ async function run() {
       status: "AUTHORIZED",
       totalAmount: 0,
       type: "SALES",
-      updatedAt: new Date("2022-02-20T05:53:42.884Z"),
+      updatedAt: new Date("2022-02-20T10:53:38.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1655,7 +1655,7 @@ run();
 
 ## updateAssessmentOrder
 
-Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1674,7 +1674,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "0d609789-b0a4-420f-89c7-e2a2cb0102ad",
+      id: "e47c15e7-c3bf-4611-aefb-c46c5763102d",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -1701,7 +1701,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.827Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.019Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -1735,7 +1735,7 @@ async function run() {
     assessmentOrder: {
       connectionId: "",
       createdAt: new Date("2021-09-18T10:33:57.803Z"),
-      id: "0d609789-b0a4-420f-89c7-e2a2cb0102ad",
+      id: "e47c15e7-c3bf-4611-aefb-c46c5763102d",
       metadata: [],
       parameters: [],
       profileAddresses: [],
@@ -1762,7 +1762,7 @@ async function run() {
       responseUrl: "https://nervous-daughter.info/",
       status: "REJECTED",
       targetUrl: "https://idolized-suv.info",
-      updatedAt: new Date("2023-02-10T06:38:57.827Z"),
+      updatedAt: new Date("2023-02-10T13:06:16.019Z"),
       workspaceId: "<id>",
     },
     connectionId: "<id>",
@@ -1800,7 +1800,7 @@ run();
 
 ## updatePrintingOrder
 
-Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1820,7 +1820,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "156dc492-cb44-4bea-8dde-0b7dc050720b",
+      id: "11f33510-031f-48d5-8cf9-1117f6fd2cb9",
       lineitems: [
         {
           files: [
@@ -1870,7 +1870,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.268Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.111Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1904,7 +1904,7 @@ async function run() {
       createdAt: new Date("2022-03-14T11:16:15.147Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "156dc492-cb44-4bea-8dde-0b7dc050720b",
+      id: "11f33510-031f-48d5-8cf9-1117f6fd2cb9",
       lineitems: [
         {
           files: [
@@ -1954,7 +1954,7 @@ async function run() {
       subtotalAmount: 62.78,
       taxAmount: 5.02,
       totalAmount: 72.49,
-      updatedAt: new Date("2025-02-05T10:00:40.268Z"),
+      updatedAt: new Date("2025-02-06T00:46:58.111Z"),
     },
     connectionId: "<id>",
     id: "<id>",

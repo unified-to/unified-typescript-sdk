@@ -38,7 +38,7 @@ export class Task extends ClientSDK {
    * Create a task
    *
    * @remarks
-   * Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+   * Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
    */
   async createGenaiTask(
     request: operations.CreateGenaiTaskRequest,
@@ -55,7 +55,7 @@ export class Task extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+   * Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
    */
   async createTaskComment(
     request: operations.CreateTaskCommentRequest,
@@ -72,7 +72,7 @@ export class Task extends ClientSDK {
    * Create a project
    *
    * @remarks
-   * Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+   * Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
    */
   async createTaskProject(
     request: operations.CreateTaskProjectRequest,
@@ -89,7 +89,7 @@ export class Task extends ClientSDK {
    * Create a task
    *
    * @remarks
-   * Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Returns the created TaskTask.
+   * Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskTask.
    */
   async createTaskTask(
     request: operations.CreateTaskTaskRequest,
@@ -276,7 +276,7 @@ export class Task extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiTask(
     request: operations.PatchGenaiTaskRequest,
@@ -293,7 +293,7 @@ export class Task extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTaskComment(
     request: operations.PatchTaskCommentRequest,
@@ -310,7 +310,7 @@ export class Task extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTaskProject(
     request: operations.PatchTaskProjectRequest,
@@ -327,7 +327,7 @@ export class Task extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+   * Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTaskTask(
     request: operations.PatchTaskTaskRequest,
@@ -412,7 +412,7 @@ export class Task extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiTask(
     request: operations.UpdateGenaiTaskRequest,
@@ -429,7 +429,7 @@ export class Task extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTaskComment(
     request: operations.UpdateTaskCommentRequest,
@@ -446,7 +446,7 @@ export class Task extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTaskProject(
     request: operations.UpdateTaskProjectRequest,
@@ -463,7 +463,7 @@ export class Task extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+   * Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTaskTask(
     request: operations.UpdateTaskTaskRequest,

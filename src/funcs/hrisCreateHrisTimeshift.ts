@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a timeshift
  *
  * @remarks
- * Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+ * Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
  */
 export function hrisCreateHrisTimeshift(
   client: UnifiedToCore,

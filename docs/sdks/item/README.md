@@ -13,7 +13,7 @@
 
 ## createCommerceItem
 
-Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Returns the created CommerceItem.
+Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItem.
 
 ### Example Usage
 
@@ -35,7 +35,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "51606d59-7283-4e11-84c4-d12dcb991357",
+      id: "b9e02c83-3123-4e15-b315-974f3106d621",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -44,10 +44,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "bdf1e7c6-4f38-4219-8a59-7a7bdca247e1",
+          id: "ef023fb2-28bc-4d2b-8a4f-42a31d9e42a1",
           metadata: [
             {
-              id: "6aaf2c46-bd77-4727-aebe-30050c1cc164",
+              id: "01c961c8-ba08-4193-a31c-d7f6be887db2",
               slug: "candidus",
               value: "doloremque",
             },
@@ -60,10 +60,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "71c55c0d-38ed-42d1-aacf-c957595970e0",
+          id: "87713d84-ec7a-45af-b92f-d56f711bf732",
           metadata: [
             {
-              id: "e86955c5-46a1-492a-b7b1-4813f5e1c3c8",
+              id: "f0b3b016-d96e-4673-bf6a-46403288f808",
               slug: "bis",
               value: "somniculosus",
             },
@@ -80,7 +80,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d9bda2d1-8f90-4379-9e52-7cfae530b73c",
+          id: "ff22763c-c22c-4659-bcc4-a5743b47022e",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -103,7 +103,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.404Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.710Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",
@@ -141,7 +141,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "51606d59-7283-4e11-84c4-d12dcb991357",
+      id: "b9e02c83-3123-4e15-b315-974f3106d621",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -150,10 +150,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "bdf1e7c6-4f38-4219-8a59-7a7bdca247e1",
+          id: "ef023fb2-28bc-4d2b-8a4f-42a31d9e42a1",
           metadata: [
             {
-              id: "6aaf2c46-bd77-4727-aebe-30050c1cc164",
+              id: "01c961c8-ba08-4193-a31c-d7f6be887db2",
               slug: "candidus",
               value: "doloremque",
             },
@@ -166,10 +166,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "71c55c0d-38ed-42d1-aacf-c957595970e0",
+          id: "87713d84-ec7a-45af-b92f-d56f711bf732",
           metadata: [
             {
-              id: "e86955c5-46a1-492a-b7b1-4813f5e1c3c8",
+              id: "f0b3b016-d96e-4673-bf6a-46403288f808",
               slug: "bis",
               value: "somniculosus",
             },
@@ -186,7 +186,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d9bda2d1-8f90-4379-9e52-7cfae530b73c",
+          id: "ff22763c-c22c-4659-bcc4-a5743b47022e",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -209,7 +209,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.404Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.710Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",
@@ -404,7 +404,7 @@ run();
 
 ## patchCommerceItem
 
-Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -426,7 +426,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "9f653327-502b-45cd-aeb8-2acbf57237d2",
+      id: "d2da04a8-93e7-42a4-9825-64cbcd9e4099",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -435,10 +435,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6",
+          id: "169e1bfe-ef2c-4b9e-bd9b-d7046a39f702",
           metadata: [
             {
-              id: "febb809f-d4cf-48a0-b950-0a90631ad5bb",
+              id: "4e9f7f2d-8945-40c1-b773-c6c87cd78dbf",
               slug: "candidus",
               value: "doloremque",
             },
@@ -451,10 +451,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "193514d7-e61a-43b4-8a67-9cc770408b08",
+          id: "c2256c97-a226-4bed-a769-34a736213107",
           metadata: [
             {
-              id: "0cb8ca17-5868-474d-b982-c7d810df3cda",
+              id: "86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e",
               slug: "bis",
               value: "somniculosus",
             },
@@ -471,7 +471,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "6cfee55e-7a9e-476d-a606-a2d43d194465",
+          id: "2bf177b1-83ec-4c64-affa-479fcca8beff",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -494,7 +494,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.410Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.715Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",
@@ -533,7 +533,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "9f653327-502b-45cd-aeb8-2acbf57237d2",
+      id: "d2da04a8-93e7-42a4-9825-64cbcd9e4099",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -542,10 +542,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6",
+          id: "169e1bfe-ef2c-4b9e-bd9b-d7046a39f702",
           metadata: [
             {
-              id: "febb809f-d4cf-48a0-b950-0a90631ad5bb",
+              id: "4e9f7f2d-8945-40c1-b773-c6c87cd78dbf",
               slug: "candidus",
               value: "doloremque",
             },
@@ -558,10 +558,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "193514d7-e61a-43b4-8a67-9cc770408b08",
+          id: "c2256c97-a226-4bed-a769-34a736213107",
           metadata: [
             {
-              id: "0cb8ca17-5868-474d-b982-c7d810df3cda",
+              id: "86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e",
               slug: "bis",
               value: "somniculosus",
             },
@@ -578,7 +578,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "6cfee55e-7a9e-476d-a606-a2d43d194465",
+          id: "2bf177b1-83ec-4c64-affa-479fcca8beff",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -601,7 +601,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.410Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.715Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",
@@ -720,7 +720,7 @@ run();
 
 ## updateCommerceItem
 
-Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -742,7 +742,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "9f653327-502b-45cd-aeb8-2acbf57237d2",
+      id: "d2da04a8-93e7-42a4-9825-64cbcd9e4099",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -751,10 +751,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6",
+          id: "169e1bfe-ef2c-4b9e-bd9b-d7046a39f702",
           metadata: [
             {
-              id: "febb809f-d4cf-48a0-b950-0a90631ad5bb",
+              id: "4e9f7f2d-8945-40c1-b773-c6c87cd78dbf",
               slug: "candidus",
               value: "doloremque",
             },
@@ -767,10 +767,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "193514d7-e61a-43b4-8a67-9cc770408b08",
+          id: "c2256c97-a226-4bed-a769-34a736213107",
           metadata: [
             {
-              id: "0cb8ca17-5868-474d-b982-c7d810df3cda",
+              id: "86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e",
               slug: "bis",
               value: "somniculosus",
             },
@@ -787,7 +787,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "6cfee55e-7a9e-476d-a606-a2d43d194465",
+          id: "2bf177b1-83ec-4c64-affa-479fcca8beff",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -810,7 +810,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.410Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.715Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",
@@ -849,7 +849,7 @@ async function run() {
       description: "Abeo surculus custodia ventus solio.",
       duration: 104,
       globalCode: "978-0-85270-680-0",
-      id: "9f653327-502b-45cd-aeb8-2acbf57237d2",
+      id: "d2da04a8-93e7-42a4-9825-64cbcd9e4099",
       isActive: false,
       isFeatured: false,
       isTaxable: true,
@@ -858,10 +858,10 @@ async function run() {
         {
           alt: "Eveniet acies.",
           height: 876,
-          id: "b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6",
+          id: "169e1bfe-ef2c-4b9e-bd9b-d7046a39f702",
           metadata: [
             {
-              id: "febb809f-d4cf-48a0-b950-0a90631ad5bb",
+              id: "4e9f7f2d-8945-40c1-b773-c6c87cd78dbf",
               slug: "candidus",
               value: "doloremque",
             },
@@ -874,10 +874,10 @@ async function run() {
         {
           alt: "Comedo.",
           height: 651,
-          id: "193514d7-e61a-43b4-8a67-9cc770408b08",
+          id: "c2256c97-a226-4bed-a769-34a736213107",
           metadata: [
             {
-              id: "0cb8ca17-5868-474d-b982-c7d810df3cda",
+              id: "86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e",
               slug: "bis",
               value: "somniculosus",
             },
@@ -894,7 +894,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "6cfee55e-7a9e-476d-a606-a2d43d194465",
+          id: "2bf177b1-83ec-4c64-affa-479fcca8beff",
           namespace: "custom",
           slug: "custom_property",
           value: "abstergo",
@@ -917,7 +917,7 @@ async function run() {
       ],
       totalStock: 682,
       type: "SERVICE",
-      updatedAt: new Date("2022-05-11T20:25:19.410Z"),
+      updatedAt: new Date("2022-05-12T05:46:41.715Z"),
       vendorName: "Rohan - Pouros",
       weight: 37,
       weightUnit: "oz",

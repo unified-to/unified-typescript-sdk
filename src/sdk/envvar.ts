@@ -18,7 +18,7 @@ export class Envvar extends ClientSDK {
    * Create an envvar
    *
    * @remarks
-   * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+   * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
    */
   async createComputeEnvvar(
     request: operations.CreateComputeEnvvarRequest,
@@ -69,7 +69,7 @@ export class Envvar extends ClientSDK {
    * Update an envvar
    *
    * @remarks
-   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeEnvvar(
     request: operations.PatchComputeEnvvarRequest,
@@ -103,7 +103,7 @@ export class Envvar extends ClientSDK {
    * Update an envvar
    *
    * @remarks
-   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+   * Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeEnvvar(
     request: operations.UpdateComputeEnvvarRequest,

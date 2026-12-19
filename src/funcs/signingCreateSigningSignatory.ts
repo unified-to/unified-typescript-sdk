@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a signatory
  *
  * @remarks
- * Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Returns the created SigningSignatory.
+ * Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningSignatory.
  */
 export function signingCreateSigningSignatory(
   client: UnifiedToCore,

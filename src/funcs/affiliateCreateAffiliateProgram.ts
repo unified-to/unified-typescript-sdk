@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a program
  *
  * @remarks
- * Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+ * Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
  */
 export function affiliateCreateAffiliateProgram(
   client: UnifiedToCore,

@@ -133,7 +133,7 @@ export class Taxrate extends ClientSDK {
    * Create a taxrate
    *
    * @remarks
-   * Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Returns the created AccountingTaxrate.
+   * Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTaxrate.
    */
   async createAccountingTaxrate(
     request: operations.CreateAccountingTaxrateRequest,
@@ -184,7 +184,7 @@ export class Taxrate extends ClientSDK {
    * Update a taxrate
    *
    * @remarks
-   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingTaxrate(
     request: operations.PatchAccountingTaxrateRequest,
@@ -218,7 +218,7 @@ export class Taxrate extends ClientSDK {
    * Update a taxrate
    *
    * @remarks
-   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingTaxrate(
     request: operations.UpdateAccountingTaxrateRequest,

@@ -12,7 +12,7 @@
 
 ## createDmsOpcode
 
-Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Returns the created DmsOpcode.
+Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsOpcode.
 
 ### Example Usage
 
@@ -36,7 +36,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "ac09728b-9327-44e9-810c-395cbb9ff69e",
+      id: "4270a98b-e460-4d00-be8c-8679479e5069",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -45,7 +45,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.157Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.616Z"),
     },
     connectionId: "<id>",
   });
@@ -82,7 +82,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "ac09728b-9327-44e9-810c-395cbb9ff69e",
+      id: "4270a98b-e460-4d00-be8c-8679479e5069",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -91,7 +91,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.157Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.616Z"),
     },
     connectionId: "<id>",
   });
@@ -283,7 +283,7 @@ run();
 
 ## patchDmsOpcode
 
-Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -307,7 +307,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "d6df43e2-10e3-4b27-bc97-e034522ffa67",
+      id: "5e20f17a-1434-40be-9187-cd02f63dbbd5",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -316,7 +316,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.158Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.617Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -354,7 +354,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "d6df43e2-10e3-4b27-bc97-e034522ffa67",
+      id: "5e20f17a-1434-40be-9187-cd02f63dbbd5",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -363,7 +363,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.158Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.617Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -400,7 +400,7 @@ run();
 
 ## updateDmsOpcode
 
-Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -424,7 +424,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "d6df43e2-10e3-4b27-bc97-e034522ffa67",
+      id: "5e20f17a-1434-40be-9187-cd02f63dbbd5",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -433,7 +433,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.158Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.617Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -471,7 +471,7 @@ async function run() {
       description: "Oil and filter change",
       estimatedHours: 3.2,
       flatRateHours: 3.5,
-      id: "d6df43e2-10e3-4b27-bc97-e034522ffa67",
+      id: "5e20f17a-1434-40be-9187-cd02f63dbbd5",
       isActive: true,
       laborRateAmount: 216,
       metadata: [],
@@ -480,7 +480,7 @@ async function run() {
       payType: "CUSTOMER",
       skillCode: "A",
       type: "LABOR",
-      updatedAt: new Date("2021-11-06T12:56:52.158Z"),
+      updatedAt: new Date("2021-11-06T16:17:04.617Z"),
     },
     connectionId: "<id>",
     id: "<id>",

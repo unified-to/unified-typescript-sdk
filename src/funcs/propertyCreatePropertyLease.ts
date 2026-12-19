@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a lease
  *
  * @remarks
- * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+ * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
  */
 export function propertyCreatePropertyLease(
   client: UnifiedToCore,

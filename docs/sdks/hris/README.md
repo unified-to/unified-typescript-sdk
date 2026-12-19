@@ -109,7 +109,7 @@
 
 ## createHrisAttendance
 
-Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
 
 ### Example Usage
 
@@ -134,32 +134,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.833Z"),
-          id: "dedf0c9e-e287-47ea-832a-a0afee739028",
+          endAt: new Date("2024-03-14T01:56:27.090Z"),
+          id: "3d8c2d8c-da4f-4d66-8551-55e2acb3bc14",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.960Z"),
+          startAt: new Date("2023-11-24T03:27:17.206Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.194Z"),
+      endAt: new Date("2024-05-23T23:47:06.024Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "60f0f110-f30a-4498-80f8-9beb70a7e233",
+      id: "9a93865c-ee7d-4be4-9d3d-ab0c557db47d",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.078Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.490Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.260Z"),
     },
     connectionId: "<id>",
   });
@@ -197,32 +197,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.833Z"),
-          id: "dedf0c9e-e287-47ea-832a-a0afee739028",
+          endAt: new Date("2024-03-14T01:56:27.090Z"),
+          id: "3d8c2d8c-da4f-4d66-8551-55e2acb3bc14",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.960Z"),
+          startAt: new Date("2023-11-24T03:27:17.206Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.194Z"),
+      endAt: new Date("2024-05-23T23:47:06.024Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "60f0f110-f30a-4498-80f8-9beb70a7e233",
+      id: "9a93865c-ee7d-4be4-9d3d-ab0c557db47d",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.078Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.490Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.260Z"),
     },
     connectionId: "<id>",
   });
@@ -258,7 +258,7 @@ run();
 
 ## createHrisBankaccount
 
-Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
 
 ### Example Usage
 
@@ -283,7 +283,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "1864ba1d-3611-4f91-b3f3-e13052c3fefb",
+      id: "bd2753e2-7c11-448c-952f-32e5b0fdce52",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -291,7 +291,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.828Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.446Z"),
     },
     connectionId: "<id>",
   });
@@ -329,7 +329,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "1864ba1d-3611-4f91-b3f3-e13052c3fefb",
+      id: "bd2753e2-7c11-448c-952f-32e5b0fdce52",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -337,7 +337,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.828Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.446Z"),
     },
     connectionId: "<id>",
   });
@@ -373,7 +373,7 @@ run();
 
 ## createHrisBenefit
 
-Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
 
 ### Example Usage
 
@@ -399,13 +399,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "338f0113-c262-4f3b-9689-6e717a847c53",
+      id: "bfe7c8b2-10fc-437d-8ff5-01c1e71169c1",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.324Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.496Z"),
     },
     connectionId: "<id>",
   });
@@ -444,13 +444,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "338f0113-c262-4f3b-9689-6e717a847c53",
+      id: "bfe7c8b2-10fc-437d-8ff5-01c1e71169c1",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.324Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.496Z"),
     },
     connectionId: "<id>",
   });
@@ -486,7 +486,7 @@ run();
 
 ## createHrisCompany
 
-Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 
 ### Example Usage
 
@@ -512,11 +512,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "14e1ebbd-0b11-429c-bc8c-9a27841947b1",
+      id: "689f9f3d-0143-4cb1-bdbf-7389e7dca6dc",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.575Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.070Z"),
     },
     connectionId: "<id>",
   });
@@ -555,11 +555,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "14e1ebbd-0b11-429c-bc8c-9a27841947b1",
+      id: "689f9f3d-0143-4cb1-bdbf-7389e7dca6dc",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.575Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.070Z"),
     },
     connectionId: "<id>",
   });
@@ -595,7 +595,7 @@ run();
 
 ## createHrisDeduction
 
-Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
 
 ### Example Usage
 
@@ -619,15 +619,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "1125001c-df42-4c0f-8d44-e43703df019a",
+      id: "1bdf3773-9d31-44fa-aacb-f9c2baa18b1c",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.426Z"),
+      startAt: new Date("2025-04-29T05:17:00.235Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.346Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.363Z"),
     },
     connectionId: "<id>",
   });
@@ -664,15 +664,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "1125001c-df42-4c0f-8d44-e43703df019a",
+      id: "1bdf3773-9d31-44fa-aacb-f9c2baa18b1c",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.426Z"),
+      startAt: new Date("2025-04-29T05:17:00.235Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.346Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.363Z"),
     },
     connectionId: "<id>",
   });
@@ -708,7 +708,7 @@ run();
 
 ## createHrisDevice
 
-Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
 
 ### Example Usage
 
@@ -733,7 +733,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "e33a164d-0f1e-45bd-8d96-91241d7740c9",
+      id: "0079be99-1e1f-421b-b4f5-39ba75dfea74",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -741,7 +741,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.168Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.190Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -780,7 +780,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "e33a164d-0f1e-45bd-8d96-91241d7740c9",
+      id: "0079be99-1e1f-421b-b4f5-39ba75dfea74",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -788,7 +788,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.168Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.190Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -825,7 +825,7 @@ run();
 
 ## createHrisDocument
 
-Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
 
 ### Example Usage
 
@@ -845,10 +845,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "c75fda68-6a5d-48ca-aec5-cf8a6aa8e391",
+      id: "2e33258f-2f69-4bf9-a61e-3cebf81871ae",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.181Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.224Z"),
     },
     connectionId: "<id>",
   });
@@ -881,10 +881,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "c75fda68-6a5d-48ca-aec5-cf8a6aa8e391",
+      id: "2e33258f-2f69-4bf9-a61e-3cebf81871ae",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.181Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.224Z"),
     },
     connectionId: "<id>",
   });
@@ -920,7 +920,7 @@ run();
 
 ## createHrisEarning
 
-Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
 
 ### Example Usage
 
@@ -941,12 +941,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "b875b177-d291-4036-abde-7e33bf45a67e",
+      id: "8f6f59a0-0fd2-4e46-83dd-fe8b50d76c4a",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.819Z"),
+      startAt: new Date("2022-08-21T03:13:07.211Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.392Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.070Z"),
     },
     connectionId: "<id>",
   });
@@ -980,12 +980,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "b875b177-d291-4036-abde-7e33bf45a67e",
+      id: "8f6f59a0-0fd2-4e46-83dd-fe8b50d76c4a",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.819Z"),
+      startAt: new Date("2022-08-21T03:13:07.211Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.392Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.070Z"),
     },
     connectionId: "<id>",
   });
@@ -1021,7 +1021,7 @@ run();
 
 ## createHrisEmployee
 
-Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
 
 ### Example Usage
 
@@ -1076,7 +1076,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "8b7e6e30-47cb-49b5-af19-d4fc740082b3",
+      id: "0cf3d9e3-96a6-408e-a471-882d5d0afd9c",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -1090,7 +1090,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "03f038d2-64bb-4302-939e-8b3689e7ce49",
+          id: "2e6e1127-f39b-42bb-a01e-b9a81d619d7e",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -1127,7 +1127,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.846Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.166Z"),
     },
     connectionId: "<id>",
   });
@@ -1195,7 +1195,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "8b7e6e30-47cb-49b5-af19-d4fc740082b3",
+      id: "0cf3d9e3-96a6-408e-a471-882d5d0afd9c",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -1209,7 +1209,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "03f038d2-64bb-4302-939e-8b3689e7ce49",
+          id: "2e6e1127-f39b-42bb-a01e-b9a81d619d7e",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -1246,7 +1246,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.846Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.166Z"),
     },
     connectionId: "<id>",
   });
@@ -1282,7 +1282,7 @@ run();
 
 ## createHrisGroup
 
-Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 
 ### Example Usage
 
@@ -1301,12 +1301,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "d0b5ff03-ffbc-4720-bd3c-83a986a72de6",
+      id: "2ad1f055-a9ac-4161-8923-166332cff1a1",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.589Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.619Z"),
     },
     connectionId: "<id>",
   });
@@ -1338,12 +1338,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "d0b5ff03-ffbc-4720-bd3c-83a986a72de6",
+      id: "2ad1f055-a9ac-4161-8923-166332cff1a1",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.589Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.619Z"),
     },
     connectionId: "<id>",
   });
@@ -1379,7 +1379,7 @@ run();
 
 ## createHrisJob
 
-Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
 
 ### Example Usage
 
@@ -1400,11 +1400,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "4977de8d-47dd-4f31-b508-0f06c4f1c7e6",
+      id: "40b0fb32-2cd9-4f96-ad04-8baf6191cbf9",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.785Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.182Z"),
     },
     connectionId: "<id>",
   });
@@ -1438,11 +1438,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "4977de8d-47dd-4f31-b508-0f06c4f1c7e6",
+      id: "40b0fb32-2cd9-4f96-ad04-8baf6191cbf9",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.785Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.182Z"),
     },
     connectionId: "<id>",
   });
@@ -1478,7 +1478,7 @@ run();
 
 ## createHrisLocation
 
-Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
 
 ### Example Usage
 
@@ -1507,7 +1507,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "152a1955-c77c-43d7-9c18-fea7317eb3c5",
+      id: "77a30c04-b87c-4858-ab2a-9f3cb276c966",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1528,7 +1528,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.533Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.298Z"),
     },
     connectionId: "<id>",
   });
@@ -1570,7 +1570,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "152a1955-c77c-43d7-9c18-fea7317eb3c5",
+      id: "77a30c04-b87c-4858-ab2a-9f3cb276c966",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -1591,7 +1591,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.533Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.298Z"),
     },
     connectionId: "<id>",
   });
@@ -1627,7 +1627,7 @@ run();
 
 ## createHrisTaxonomy
 
-Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
 
 ### Example Usage
 
@@ -1651,13 +1651,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "b56d1d56-31ee-43d9-a3f2-373165f298ab",
+      id: "610ce0f1-c8d3-4e4f-882e-96d5b5cd67f2",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.784Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.817Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -1695,13 +1695,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "b56d1d56-31ee-43d9-a3f2-373165f298ab",
+      id: "610ce0f1-c8d3-4e4f-882e-96d5b5cd67f2",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.784Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.817Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -1738,7 +1738,7 @@ run();
 
 ## createHrisTaxwithholding
 
-Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
 
 ### Example Usage
 
@@ -1762,7 +1762,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "47a67444-34f9-48c4-a442-5f68f05ee4f0",
+      id: "577420f9-59f8-4f9c-b01e-e8900e243cb1",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -1770,7 +1770,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.647Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.783Z"),
     },
     connectionId: "<id>",
   });
@@ -1807,7 +1807,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "47a67444-34f9-48c4-a442-5f68f05ee4f0",
+      id: "577420f9-59f8-4f9c-b01e-e8900e243cb1",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -1815,7 +1815,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.647Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.783Z"),
     },
     connectionId: "<id>",
   });
@@ -1851,7 +1851,7 @@ run();
 
 ## createHrisTimeoff
 
-Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
 
 ### Example Usage
 
@@ -1868,7 +1868,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.createHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.961Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.053Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -1882,16 +1882,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.103Z"),
-      id: "8b7c315e-db1d-4ef3-933b-f0a83a171662",
+      endAt: new Date("2025-02-04T12:05:13.323Z"),
+      id: "00588d04-62fc-49a2-b25f-da7f0d303f2b",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.313Z"),
+      startAt: new Date("2023-09-27T04:18:14.241Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.332Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.453Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -1922,7 +1922,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisCreateHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.961Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.053Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -1936,16 +1936,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.103Z"),
-      id: "8b7c315e-db1d-4ef3-933b-f0a83a171662",
+      endAt: new Date("2025-02-04T12:05:13.323Z"),
+      id: "00588d04-62fc-49a2-b25f-da7f0d303f2b",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.313Z"),
+      startAt: new Date("2023-09-27T04:18:14.241Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.332Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.453Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -1982,7 +1982,7 @@ run();
 
 ## createHrisTimeshift
 
-Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 
 ### Example Usage
 
@@ -1999,7 +1999,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.createHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.387Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.420Z"),
       compensation: [
         {
           amount: 76761,
@@ -2011,13 +2011,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.955Z"),
+      endAt: new Date("2026-11-24T12:08:06.144Z"),
       hours: 6,
-      id: "050531ba-a45a-484c-86fe-24c0654b1ae5",
+      id: "e8a010e3-7bce-4a24-896f-b7d1e28d9099",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.248Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.140Z"),
+      startAt: new Date("2023-08-14T13:25:35.327Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.314Z"),
     },
     connectionId: "<id>",
   });
@@ -2047,7 +2047,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisCreateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.387Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.420Z"),
       compensation: [
         {
           amount: 76761,
@@ -2059,13 +2059,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.955Z"),
+      endAt: new Date("2026-11-24T12:08:06.144Z"),
       hours: 6,
-      id: "050531ba-a45a-484c-86fe-24c0654b1ae5",
+      id: "e8a010e3-7bce-4a24-896f-b7d1e28d9099",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.248Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.140Z"),
+      startAt: new Date("2023-08-14T13:25:35.327Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.314Z"),
     },
     connectionId: "<id>",
   });
@@ -5065,7 +5065,7 @@ run();
 
 ## patchHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5090,32 +5090,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.841Z"),
-          id: "7fc0cf68-e06a-48e7-bb8a-7931f08f0e95",
+          endAt: new Date("2024-03-14T01:56:27.095Z"),
+          id: "90753278-6630-4382-8843-170009a1bf33",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.967Z"),
+          startAt: new Date("2023-11-24T03:27:17.210Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.202Z"),
+      endAt: new Date("2024-05-23T23:47:06.029Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "e134c1fb-8d0d-482b-a1ce-50e6e3ee556b",
+      id: "a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.079Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.491Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.261Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5154,32 +5154,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.841Z"),
-          id: "7fc0cf68-e06a-48e7-bb8a-7931f08f0e95",
+          endAt: new Date("2024-03-14T01:56:27.095Z"),
+          id: "90753278-6630-4382-8843-170009a1bf33",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.967Z"),
+          startAt: new Date("2023-11-24T03:27:17.210Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.202Z"),
+      endAt: new Date("2024-05-23T23:47:06.029Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "e134c1fb-8d0d-482b-a1ce-50e6e3ee556b",
+      id: "a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.079Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.491Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.261Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5216,7 +5216,7 @@ run();
 
 ## patchHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5241,7 +5241,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "17b2efd7-6a83-488a-b1ef-5ac95406ec8d",
+      id: "9ae07963-4561-4448-9ca6-6a3b1b87171a",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -5249,7 +5249,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.836Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.452Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5288,7 +5288,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "17b2efd7-6a83-488a-b1ef-5ac95406ec8d",
+      id: "9ae07963-4561-4448-9ca6-6a3b1b87171a",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -5296,7 +5296,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.836Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.452Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5333,7 +5333,7 @@ run();
 
 ## patchHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5359,13 +5359,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5405,13 +5405,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5448,7 +5448,7 @@ run();
 
 ## patchHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5474,11 +5474,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5518,11 +5518,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5559,7 +5559,7 @@ run();
 
 ## patchHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5583,15 +5583,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc",
+      id: "21ecb9e5-968b-48f1-8a7d-b120dae09511",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.432Z"),
+      startAt: new Date("2025-04-29T05:17:00.241Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.351Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5629,15 +5629,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc",
+      id: "21ecb9e5-968b-48f1-8a7d-b120dae09511",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.432Z"),
+      startAt: new Date("2025-04-29T05:17:00.241Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.351Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5674,7 +5674,7 @@ run();
 
 ## patchHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5699,7 +5699,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2",
+      id: "da81da7a-db4b-4a2d-b561-9b43fc261d12",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -5707,7 +5707,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.174Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.193Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -5747,7 +5747,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2",
+      id: "da81da7a-db4b-4a2d-b561-9b43fc261d12",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -5755,7 +5755,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.174Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.193Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -5793,7 +5793,7 @@ run();
 
 ## patchHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5813,10 +5813,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "7d1671e2-9858-47b7-b639-60eff64176d2",
+      id: "cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.185Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.230Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5850,10 +5850,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "7d1671e2-9858-47b7-b639-60eff64176d2",
+      id: "cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.185Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.230Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5890,7 +5890,7 @@ run();
 
 ## patchHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5911,12 +5911,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "23e62679-4b0d-4f1d-9f98-93df8fbf4a0e",
+      id: "4c22e959-efed-4a0d-b06b-ae36e032e64c",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.824Z"),
+      startAt: new Date("2022-08-21T03:13:07.214Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.394Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.071Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5951,12 +5951,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "23e62679-4b0d-4f1d-9f98-93df8fbf4a0e",
+      id: "4c22e959-efed-4a0d-b06b-ae36e032e64c",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.824Z"),
+      startAt: new Date("2022-08-21T03:13:07.214Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.394Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.071Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5993,7 +5993,7 @@ run();
 
 ## patchHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6048,7 +6048,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -6062,7 +6062,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -6099,7 +6099,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6168,7 +6168,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -6182,7 +6182,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -6219,7 +6219,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6256,7 +6256,7 @@ run();
 
 ## patchHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6275,12 +6275,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6313,12 +6313,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6355,7 +6355,7 @@ run();
 
 ## patchHrisJob
 
-Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6376,11 +6376,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "207e6cdf-832d-497a-8bdb-0ba4d78f72a7",
+      id: "83c73224-148f-41e9-b20b-86c06db8bc3e",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.813Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.205Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6415,11 +6415,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "207e6cdf-832d-497a-8bdb-0ba4d78f72a7",
+      id: "83c73224-148f-41e9-b20b-86c06db8bc3e",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.813Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.205Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6456,7 +6456,7 @@ run();
 
 ## patchHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6485,7 +6485,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -6506,7 +6506,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6549,7 +6549,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -6570,7 +6570,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6607,7 +6607,7 @@ run();
 
 ## patchHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6631,13 +6631,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -6676,13 +6676,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -6720,7 +6720,7 @@ run();
 
 ## patchHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6744,7 +6744,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "0069798f-59ea-44a3-a3e7-34e21776686d",
+      id: "6db1b33a-eaec-451c-aec0-fa9e383cbdc4",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -6752,7 +6752,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.658Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.792Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6790,7 +6790,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "0069798f-59ea-44a3-a3e7-34e21776686d",
+      id: "6db1b33a-eaec-451c-aec0-fa9e383cbdc4",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -6798,7 +6798,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.658Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.792Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6835,7 +6835,7 @@ run();
 
 ## patchHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6852,7 +6852,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.patchHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.962Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.054Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -6866,16 +6866,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.108Z"),
-      id: "b3652438-4bfd-42db-b964-ddedfbfad79e",
+      endAt: new Date("2025-02-04T12:05:13.327Z"),
+      id: "f53e6e79-5d61-4e02-b631-aa58f143c43e",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.316Z"),
+      startAt: new Date("2023-09-27T04:18:14.243Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.333Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.454Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -6907,7 +6907,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisPatchHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.962Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.054Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -6921,16 +6921,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.108Z"),
-      id: "b3652438-4bfd-42db-b964-ddedfbfad79e",
+      endAt: new Date("2025-02-04T12:05:13.327Z"),
+      id: "f53e6e79-5d61-4e02-b631-aa58f143c43e",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.316Z"),
+      startAt: new Date("2023-09-27T04:18:14.243Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.333Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.454Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -6968,7 +6968,7 @@ run();
 
 ## patchHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6985,7 +6985,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.patchHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -6997,13 +6997,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7034,7 +7034,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisPatchHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -7046,13 +7046,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8353,7 +8353,7 @@ run();
 
 ## updateHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8378,32 +8378,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.841Z"),
-          id: "7fc0cf68-e06a-48e7-bb8a-7931f08f0e95",
+          endAt: new Date("2024-03-14T01:56:27.095Z"),
+          id: "90753278-6630-4382-8843-170009a1bf33",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.967Z"),
+          startAt: new Date("2023-11-24T03:27:17.210Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.202Z"),
+      endAt: new Date("2024-05-23T23:47:06.029Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "e134c1fb-8d0d-482b-a1ce-50e6e3ee556b",
+      id: "a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.079Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.491Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.261Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8442,32 +8442,32 @@ async function run() {
         region: "Vermont",
         regionCode: "MI",
       },
-      approvedAt: new Date("2021-09-20T19:16:02.778Z"),
+      approvedAt: new Date("2021-09-20T19:46:33.780Z"),
       breaks: [
         {
           durationMinutes: 51,
-          endAt: new Date("2024-03-13T14:12:10.841Z"),
-          id: "7fc0cf68-e06a-48e7-bb8a-7931f08f0e95",
+          endAt: new Date("2024-03-14T01:56:27.095Z"),
+          id: "90753278-6630-4382-8843-170009a1bf33",
           isPaid: false,
           name: "Lunch",
-          startAt: new Date("2023-11-23T17:05:34.967Z"),
+          startAt: new Date("2023-11-24T03:27:17.210Z"),
         },
       ],
       createdAt: new Date("2021-08-10T19:43:18.452Z"),
       currency: "EUR",
       declaredTipsAmount: 54,
       employeeUserId: "<id>",
-      endAt: new Date("2024-05-23T11:10:03.202Z"),
+      endAt: new Date("2024-05-23T23:47:06.029Z"),
       hourlyRate: 16,
       hours: 10,
-      id: "e134c1fb-8d0d-482b-a1ce-50e6e3ee556b",
+      id: "a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0",
       jobName: "Human Accountability Administrator",
       metadata: [],
       nonCashTipsAmount: 167,
-      startAt: new Date("2021-11-13T20:33:11.079Z"),
+      startAt: new Date("2021-11-13T21:43:57.151Z"),
       status: "OPEN",
       timezone: "Africa/Ouagadougou",
-      updatedAt: new Date("2022-01-24T19:54:21.491Z"),
+      updatedAt: new Date("2022-01-24T21:58:43.261Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8504,7 +8504,7 @@ run();
 
 ## updateHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8529,7 +8529,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "17b2efd7-6a83-488a-b1ef-5ac95406ec8d",
+      id: "9ae07963-4561-4448-9ca6-6a3b1b87171a",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -8537,7 +8537,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.836Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.452Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8576,7 +8576,7 @@ async function run() {
       createdAt: new Date("2019-11-16T16:43:45.976Z"),
       currency: "USD",
       holderName: "Rafaela Romaguera",
-      id: "17b2efd7-6a83-488a-b1ef-5ac95406ec8d",
+      id: "9ae07963-4561-4448-9ca6-6a3b1b87171a",
       isPrimary: true,
       metadata: [],
       name: "Rafaela Romaguera - Checking",
@@ -8584,7 +8584,7 @@ async function run() {
       routingNumber: "021172195",
       splitAmount: 98,
       splitType: "PERCENTAGE",
-      updatedAt: new Date("2025-08-17T07:22:38.836Z"),
+      updatedAt: new Date("2025-08-18T03:04:14.452Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8621,7 +8621,7 @@ run();
 
 ## updateHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8647,13 +8647,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8693,13 +8693,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8736,7 +8736,7 @@ run();
 
 ## updateHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8762,11 +8762,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8806,11 +8806,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8847,7 +8847,7 @@ run();
 
 ## updateHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8871,15 +8871,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc",
+      id: "21ecb9e5-968b-48f1-8a7d-b120dae09511",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.432Z"),
+      startAt: new Date("2025-04-29T05:17:00.241Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.351Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8917,15 +8917,15 @@ async function run() {
       employerType: "PERCENTAGE",
       frequency: "ONE_TIME",
       garnishmentType: "CHILD_SUPPORT",
-      id: "e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc",
+      id: "21ecb9e5-968b-48f1-8a7d-b120dae09511",
       isActive: true,
       loanIdentifier: "9M6VMN15",
       maxAmount: 21794,
       metadata: [],
       notes: "Tepidus colligo.",
-      startAt: new Date("2025-04-28T10:48:33.432Z"),
+      startAt: new Date("2025-04-29T05:17:00.241Z"),
       type: "FIXED",
-      updatedAt: new Date("2024-04-26T22:49:30.351Z"),
+      updatedAt: new Date("2024-04-27T13:45:11.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8962,7 +8962,7 @@ run();
 
 ## updateHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8987,7 +8987,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2",
+      id: "da81da7a-db4b-4a2d-b561-9b43fc261d12",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -8995,7 +8995,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.174Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.193Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -9035,7 +9035,7 @@ async function run() {
       hasHdEncrypted: true,
       hasPasswordManager: true,
       hasScreenlock: false,
-      id: "93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2",
+      id: "da81da7a-db4b-4a2d-b561-9b43fc261d12",
       isMissing: false,
       manufacturer: "Erdman - Huels",
       metadata: [],
@@ -9043,7 +9043,7 @@ async function run() {
       name: "nedra-laptop",
       os: "program",
       osVersion: "4.14.16",
-      updatedAt: new Date("2023-07-10T09:19:46.174Z"),
+      updatedAt: new Date("2023-07-10T22:45:36.193Z"),
       version: "2.15.16",
     },
     connectionId: "<id>",
@@ -9081,7 +9081,7 @@ run();
 
 ## updateHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9101,10 +9101,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "7d1671e2-9858-47b7-b639-60eff64176d2",
+      id: "cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.185Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.230Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9138,10 +9138,10 @@ async function run() {
       createdAt: new Date("2022-10-27T11:47:26.086Z"),
       documentUrl: "https://important-puppet.biz/",
       filename: "soupy_traditionalism.map",
-      id: "7d1671e2-9858-47b7-b639-60eff64176d2",
+      id: "cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751",
       metadata: [],
       type: "POLICY",
-      updatedAt: new Date("2025-11-23T15:08:00.185Z"),
+      updatedAt: new Date("2025-11-24T09:09:08.230Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9178,7 +9178,7 @@ run();
 
 ## updateHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9199,12 +9199,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "23e62679-4b0d-4f1d-9f98-93df8fbf4a0e",
+      id: "4c22e959-efed-4a0d-b06b-ae36e032e64c",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.824Z"),
+      startAt: new Date("2022-08-21T03:13:07.214Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.394Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.071Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9239,12 +9239,12 @@ async function run() {
       createdAt: new Date("2019-01-26T12:44:52.326Z"),
       currency: "USD",
       frequency: "SEMIMONTHLY",
-      id: "23e62679-4b0d-4f1d-9f98-93df8fbf4a0e",
+      id: "4c22e959-efed-4a0d-b06b-ae36e032e64c",
       metadata: [],
       notes: "Beatae degusto decipio volo sum.",
-      startAt: new Date("2022-08-20T16:15:24.824Z"),
+      startAt: new Date("2022-08-21T03:13:07.214Z"),
       status: "ENDED",
-      updatedAt: new Date("2020-02-16T14:52:57.394Z"),
+      updatedAt: new Date("2020-02-16T18:07:58.071Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9281,7 +9281,7 @@ run();
 
 ## updateHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9336,7 +9336,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -9350,7 +9350,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -9387,7 +9387,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9456,7 +9456,7 @@ async function run() {
       gender: "TRANS",
       hasMfa: false,
       hiredAt: new Date("2019-09-16T15:08:53.262Z"),
-      id: "ec82d50d-4fed-483e-a8e4-419a042bd980",
+      id: "ab52ad38-a8a3-4161-a630-37fb347e86f1",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg",
       isI9Verified: false,
       jobLevel: "Intermediate",
@@ -9470,7 +9470,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84",
+          id: "ea93c0c2-1bc0-4282-a354-b00e9778b461",
           namespace: "custom",
           slug: "custom_property",
           value: "abundans",
@@ -9507,7 +9507,7 @@ async function run() {
       timeoffDaysUsed: 11,
       timezone: "America/Nome",
       title: "Corporate Functionality Executive",
-      updatedAt: new Date("2023-12-01T05:03:48.875Z"),
+      updatedAt: new Date("2023-12-01T19:08:13.191Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9544,7 +9544,7 @@ run();
 
 ## updateHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9563,12 +9563,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9601,12 +9601,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9643,7 +9643,7 @@ run();
 
 ## updateHrisJob
 
-Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9664,11 +9664,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "207e6cdf-832d-497a-8bdb-0ba4d78f72a7",
+      id: "83c73224-148f-41e9-b20b-86c06db8bc3e",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.813Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.205Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9703,11 +9703,11 @@ async function run() {
       createdAt: new Date("2020-10-28T01:13:19.491Z"),
       description: "Bonus vobis creator tabella callide cavus triumphus caveo abbas patria.",
       employmentType: "FREELANCE",
-      id: "207e6cdf-832d-497a-8bdb-0ba4d78f72a7",
+      id: "83c73224-148f-41e9-b20b-86c06db8bc3e",
       isActive: false,
       metadata: [],
       name: "Customer Security Assistant",
-      updatedAt: new Date("2023-02-21T02:17:19.813Z"),
+      updatedAt: new Date("2023-02-21T11:26:45.205Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9744,7 +9744,7 @@ run();
 
 ## updateHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9773,7 +9773,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -9794,7 +9794,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9837,7 +9837,7 @@ async function run() {
       createdAt: new Date("2021-07-18T10:32:01.414Z"),
       currency: "ALL",
       description: "Accendo sophismata verus.",
-      id: "d21656a5-4a4c-4112-87cf-f959a4fece9e",
+      id: "32599b6a-4890-48ef-b955-0cf473e6c361",
       isActive: false,
       isHq: true,
       languageLocale: "it",
@@ -9858,7 +9858,7 @@ async function run() {
         },
       ],
       timezone: "America/Toronto",
-      updatedAt: new Date("2023-07-12T07:25:20.537Z"),
+      updatedAt: new Date("2023-07-12T16:18:00.301Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -9895,7 +9895,7 @@ run();
 
 ## updateHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -9919,13 +9919,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -9964,13 +9964,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -10008,7 +10008,7 @@ run();
 
 ## updateHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -10032,7 +10032,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "0069798f-59ea-44a3-a3e7-34e21776686d",
+      id: "6db1b33a-eaec-451c-aec0-fa9e383cbdc4",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -10040,7 +10040,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.658Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.792Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -10078,7 +10078,7 @@ async function run() {
       extraWithholdingAmount: 10,
       filingStatus: "QUALIFYING_SURVIVOR",
       form: "STATE_FORM",
-      id: "0069798f-59ea-44a3-a3e7-34e21776686d",
+      id: "6db1b33a-eaec-451c-aec0-fa9e383cbdc4",
       isExempt: false,
       isResident: true,
       jurisdiction: "MI",
@@ -10086,7 +10086,7 @@ async function run() {
       metadata: [],
       overrideAmount: 19,
       overrideType: "FIXED_AMOUNT",
-      updatedAt: new Date("2026-10-28T08:04:45.658Z"),
+      updatedAt: new Date("2026-10-29T07:34:12.792Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -10123,7 +10123,7 @@ run();
 
 ## updateHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -10140,7 +10140,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.updateHrisTimeoff({
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.962Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.054Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -10154,16 +10154,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.108Z"),
-      id: "b3652438-4bfd-42db-b964-ddedfbfad79e",
+      endAt: new Date("2025-02-04T12:05:13.327Z"),
+      id: "f53e6e79-5d61-4e02-b631-aa58f143c43e",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.316Z"),
+      startAt: new Date("2023-09-27T04:18:14.243Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.333Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.454Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -10195,7 +10195,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisUpdateHrisTimeoff(unifiedTo, {
     hrisTimeoff: {
-      approvedAt: new Date("2022-02-27T18:41:49.962Z"),
+      approvedAt: new Date("2022-02-27T20:32:18.054Z"),
       attachments: [
         {
           contentType: "application/pdf",
@@ -10209,16 +10209,16 @@ async function run() {
       createdAt: new Date("2021-10-06T18:00:20.615Z"),
       duration: 4,
       durationType: "DAY",
-      endAt: new Date("2025-02-03T20:32:29.108Z"),
-      id: "b3652438-4bfd-42db-b964-ddedfbfad79e",
+      endAt: new Date("2025-02-04T12:05:13.327Z"),
+      id: "f53e6e79-5d61-4e02-b631-aa58f143c43e",
       isPaid: true,
       metadata: [],
       originalType: "blandior ventus",
       reason: "tam",
-      startAt: new Date("2023-09-26T19:05:58.316Z"),
+      startAt: new Date("2023-09-27T04:18:14.243Z"),
       status: "DENIED",
       type: "IN_LIEU",
-      updatedAt: new Date("2022-07-21T14:39:43.333Z"),
+      updatedAt: new Date("2022-07-21T18:20:30.454Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -10256,7 +10256,7 @@ run();
 
 ## updateHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -10273,7 +10273,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.hris.updateHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -10285,13 +10285,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -10322,7 +10322,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisUpdateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -10334,13 +10334,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -277,7 +277,7 @@ export class Printing extends ClientSDK {
    * Create a file
    *
    * @remarks
-   * Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Returns the created PrintingFile.
+   * Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingFile.
    */
   async createPrintingFile(
     request: operations.CreatePrintingFileRequest,
@@ -294,7 +294,7 @@ export class Printing extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+   * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
    */
   async createPrintingOrder(
     request: operations.CreatePrintingOrderRequest,
@@ -311,7 +311,7 @@ export class Printing extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Returns the created PrintingQuote.
+   * Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingQuote.
    */
   async createPrintingQuote(
     request: operations.CreatePrintingQuoteRequest,
@@ -464,7 +464,7 @@ export class Printing extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPrintingOrder(
     request: operations.PatchPrintingOrderRequest,
@@ -498,7 +498,7 @@ export class Printing extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePrintingOrder(
     request: operations.UpdatePrintingOrderRequest,

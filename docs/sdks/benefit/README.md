@@ -13,7 +13,7 @@
 
 ## createHrisBenefit
 
-Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
 
 ### Example Usage
 
@@ -39,13 +39,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "338f0113-c262-4f3b-9689-6e717a847c53",
+      id: "bfe7c8b2-10fc-437d-8ff5-01c1e71169c1",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.324Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.496Z"),
     },
     connectionId: "<id>",
   });
@@ -84,13 +84,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "338f0113-c262-4f3b-9689-6e717a847c53",
+      id: "bfe7c8b2-10fc-437d-8ff5-01c1e71169c1",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.324Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.496Z"),
     },
     connectionId: "<id>",
   });
@@ -282,7 +282,7 @@ run();
 
 ## patchHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -308,13 +308,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -354,13 +354,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -476,7 +476,7 @@ run();
 
 ## updateHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -502,13 +502,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -548,13 +548,13 @@ async function run() {
       employerContributionMaxAmount: 179093,
       employerContributionType: "PERCENTAGE",
       frequency: "MONTH",
-      id: "b261174a-8220-44b8-b39d-9d900b746aa8",
+      id: "d08b0686-8c29-4f18-8bec-337e2c8d798f",
       isActive: false,
       metadata: [],
       name: "Unbranded Wooden Keyboard",
       tax: "PRE_TAX",
       type: "EMPLOYER_TAX_CONTRIBUTION",
-      updatedAt: new Date("2025-08-09T11:35:47.332Z"),
+      updatedAt: new Date("2025-08-10T06:48:42.504Z"),
     },
     connectionId: "<id>",
     id: "<id>",

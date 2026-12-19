@@ -131,7 +131,7 @@ export class Insertionorder extends ClientSDK {
    * Create an insertionorder
    *
    * @remarks
-   * Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Returns the created AdsInsertionorder.
+   * Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsInsertionorder.
    */
   async createAdsInsertionorder(
     request: operations.CreateAdsInsertionorderRequest,
@@ -182,7 +182,7 @@ export class Insertionorder extends ClientSDK {
    * Update an insertionorder
    *
    * @remarks
-   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsInsertionorder(
     request: operations.PatchAdsInsertionorderRequest,
@@ -216,7 +216,7 @@ export class Insertionorder extends ClientSDK {
    * Update an insertionorder
    *
    * @remarks
-   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsInsertionorder(
     request: operations.UpdateAdsInsertionorderRequest,

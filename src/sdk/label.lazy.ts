@@ -131,7 +131,7 @@ export class Label extends ClientSDK {
    * Create a label
    *
    * @remarks
-   * Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Returns the created ShippingLabel.
+   * Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingLabel.
    */
   async createShippingLabel(
     request: operations.CreateShippingLabelRequest,
@@ -182,7 +182,7 @@ export class Label extends ClientSDK {
    * Update a label
    *
    * @remarks
-   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchShippingLabel(
     request: operations.PatchShippingLabelRequest,
@@ -216,7 +216,7 @@ export class Label extends ClientSDK {
    * Update a label
    *
    * @remarks
-   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateShippingLabel(
     request: operations.UpdateShippingLabelRequest,

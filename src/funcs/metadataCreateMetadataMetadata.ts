@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a metadata
  *
  * @remarks
- * Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Returns the created MetadataMetadata.
+ * Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MetadataMetadata.
  */
 export function metadataCreateMetadataMetadata(
   client: UnifiedToCore,

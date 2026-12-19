@@ -92,7 +92,7 @@
 
 ## createAnalyticsProperty
 
-Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
 
 ### Example Usage
 
@@ -111,10 +111,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "a29e3a93-3b97-45ce-912d-5e9f2e35aab7",
+      id: "735c2063-c98c-4970-8534-712c1550cbb5",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
   });
@@ -146,10 +146,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "a29e3a93-3b97-45ce-912d-5e9f2e35aab7",
+      id: "735c2063-c98c-4970-8534-712c1550cbb5",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
   });
@@ -185,7 +185,7 @@ run();
 
 ## createPropertyBuilding
 
-Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
 
 ### Example Usage
 
@@ -219,7 +219,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "d721418d-c778-4655-a8f6-b495505fbb63",
+      id: "39c88194-6598-47d2-9f56-14f8c9ac031a",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -237,7 +237,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.305Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.807Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -285,7 +285,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "d721418d-c778-4655-a8f6-b495505fbb63",
+      id: "39c88194-6598-47d2-9f56-14f8c9ac031a",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -303,7 +303,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.305Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.807Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -340,7 +340,7 @@ run();
 
 ## createPropertyCharge
 
-Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
 
 ### Example Usage
 
@@ -361,14 +361,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "27159435-ec8d-4cbf-bebc-2508f0aaa83e",
+      id: "fb41ed11-1a8a-43b5-8017-acbbf492be99",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.405Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.426Z"),
     },
     connectionId: "<id>",
   });
@@ -402,14 +402,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "27159435-ec8d-4cbf-bebc-2508f0aaa83e",
+      id: "fb41ed11-1a8a-43b5-8017-acbbf492be99",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.405Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.426Z"),
     },
     connectionId: "<id>",
   });
@@ -445,7 +445,7 @@ run();
 
 ## createPropertyConversation
 
-Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
 
 ### Example Usage
 
@@ -464,13 +464,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "82059d15-84d7-436c-a86b-6c38c4d51453",
+      id: "a836e1f8-7cf9-4e30-9a38-0be381fd83be",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-24T06:44:13.819Z"),
-          id: "e8eff439-fd71-4413-af67-d383ee3fbebe",
+          createdAt: new Date("2025-05-24T22:32:20.172Z"),
+          id: "6aa4f459-3129-4fb5-a542-14dc0ade3cc8",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -478,8 +478,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-18T04:06:23.503Z"),
-          id: "27248702-c486-4adb-8a0e-d3554dbee254",
+          createdAt: new Date("2026-06-19T01:40:12.288Z"),
+          id: "8e692320-397a-4684-83a6-8eaa0d8a325a",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -487,7 +487,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-18T04:06:23.503Z"),
+      updatedAt: new Date("2026-06-19T01:40:12.288Z"),
     },
     connectionId: "<id>",
   });
@@ -519,13 +519,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "82059d15-84d7-436c-a86b-6c38c4d51453",
+      id: "a836e1f8-7cf9-4e30-9a38-0be381fd83be",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-24T06:44:13.819Z"),
-          id: "e8eff439-fd71-4413-af67-d383ee3fbebe",
+          createdAt: new Date("2025-05-24T22:32:20.172Z"),
+          id: "6aa4f459-3129-4fb5-a542-14dc0ade3cc8",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -533,8 +533,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-18T04:06:23.503Z"),
-          id: "27248702-c486-4adb-8a0e-d3554dbee254",
+          createdAt: new Date("2026-06-19T01:40:12.288Z"),
+          id: "8e692320-397a-4684-83a6-8eaa0d8a325a",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -542,7 +542,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-18T04:06:23.503Z"),
+      updatedAt: new Date("2026-06-19T01:40:12.288Z"),
     },
     connectionId: "<id>",
   });
@@ -578,7 +578,7 @@ run();
 
 ## createPropertyGuest
 
-Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
 
 ### Example Usage
 
@@ -612,7 +612,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "8a88679a-322a-456d-baed-5b9f4524841d",
+      id: "b1119402-82ab-45a6-8684-2896f4a74dbd",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -626,7 +626,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.010Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.041Z"),
     },
     connectionId: "<id>",
   });
@@ -673,7 +673,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "8a88679a-322a-456d-baed-5b9f4524841d",
+      id: "b1119402-82ab-45a6-8684-2896f4a74dbd",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -687,7 +687,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.010Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.041Z"),
     },
     connectionId: "<id>",
   });
@@ -723,7 +723,7 @@ run();
 
 ## createPropertyLease
 
-Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
 
 ### Example Usage
 
@@ -744,7 +744,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "b363925d-72a5-4258-9e64-1912716369c1",
+      id: "b2365acc-5ab7-445e-902a-0c1de14b50a5",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -752,7 +752,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.181Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.221Z"),
     },
     connectionId: "<id>",
   });
@@ -786,7 +786,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "b363925d-72a5-4258-9e64-1912716369c1",
+      id: "b2365acc-5ab7-445e-902a-0c1de14b50a5",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -794,7 +794,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.181Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.221Z"),
     },
     connectionId: "<id>",
   });
@@ -830,7 +830,7 @@ run();
 
 ## createPropertyListing
 
-Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
 
 ### Example Usage
 
@@ -878,7 +878,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "605ae016-c3a3-4fa2-8cf5-c871977598f6",
+      id: "fe81d423-144f-42f8-94a3-7c6afcb3dc37",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -895,7 +895,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.610Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.145Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -957,7 +957,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "605ae016-c3a3-4fa2-8cf5-c871977598f6",
+      id: "fe81d423-144f-42f8-94a3-7c6afcb3dc37",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -974,7 +974,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.610Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.145Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -1011,7 +1011,7 @@ run();
 
 ## createPropertyPayment
 
-Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
 
 ### Example Usage
 
@@ -1030,14 +1030,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "d2378f55-4b3a-4699-b9bd-0b741f6c14e1",
+      id: "cc8418d9-2437-4360-ad7e-fe2935707ea1",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.447Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
   });
@@ -1069,14 +1069,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "d2378f55-4b3a-4699-b9bd-0b741f6c14e1",
+      id: "cc8418d9-2437-4360-ad7e-fe2935707ea1",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.447Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
   });
@@ -1112,7 +1112,7 @@ run();
 
 ## createPropertyProspect
 
-Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 
 ### Example Usage
 
@@ -1139,7 +1139,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "8ab312aa-d246-4ed3-a00a-5084859a51e4",
+      id: "049b34bd-27cb-4346-b4e9-643ea2ca6b70",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -1152,7 +1152,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.058Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.574Z"),
     },
     connectionId: "<id>",
   });
@@ -1192,7 +1192,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "8ab312aa-d246-4ed3-a00a-5084859a51e4",
+      id: "049b34bd-27cb-4346-b4e9-643ea2ca6b70",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -1205,7 +1205,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.058Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.574Z"),
     },
     connectionId: "<id>",
   });
@@ -1241,7 +1241,7 @@ run();
 
 ## createPropertyQuote
 
-Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
 
 ### Example Usage
 
@@ -1263,9 +1263,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2027-01-01"),
+      endAt: new Date("2027-01-02"),
       guests: 2,
-      id: "9bd87c6f-ebca-41fe-83b4-6dac8ae80a5f",
+      id: "e39358a2-1c0c-4921-bdaf-407401265ac3",
       lineItems: [
         {
           amount: 1665,
@@ -1287,7 +1287,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-23"),
+      startAt: new Date("2026-12-24"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",
@@ -1323,9 +1323,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2027-01-01"),
+      endAt: new Date("2027-01-02"),
       guests: 2,
-      id: "9bd87c6f-ebca-41fe-83b4-6dac8ae80a5f",
+      id: "e39358a2-1c0c-4921-bdaf-407401265ac3",
       lineItems: [
         {
           amount: 1665,
@@ -1347,7 +1347,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-23"),
+      startAt: new Date("2026-12-24"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",
@@ -1384,7 +1384,7 @@ run();
 
 ## createPropertyReservation
 
-Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
 
 ### Example Usage
 
@@ -1412,7 +1412,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "910bd203-5d4e-49da-955e-95dfbfdb2a85",
+      id: "9507cb24-b636-409e-aef0-1901fc34e972",
       lineItems: [
         {
           amount: 1980,
@@ -1449,7 +1449,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.155Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.662Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -1491,7 +1491,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "910bd203-5d4e-49da-955e-95dfbfdb2a85",
+      id: "9507cb24-b636-409e-aef0-1901fc34e972",
       lineItems: [
         {
           amount: 1980,
@@ -1528,7 +1528,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.155Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.662Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -1565,7 +1565,7 @@ run();
 
 ## createPropertyResident
 
-Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
 
 ### Example Usage
 
@@ -1592,7 +1592,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "72934e24-94a0-4083-9c8b-30243e60cd5e",
+      id: "d601c741-0575-4f98-b0aa-7bb740d03abb",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -1606,7 +1606,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.274Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.418Z"),
     },
     connectionId: "<id>",
   });
@@ -1646,7 +1646,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "72934e24-94a0-4083-9c8b-30243e60cd5e",
+      id: "d601c741-0575-4f98-b0aa-7bb740d03abb",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -1660,7 +1660,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.274Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.418Z"),
     },
     connectionId: "<id>",
   });
@@ -1696,7 +1696,7 @@ run();
 
 ## createPropertyUnit
 
-Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 
 ### Example Usage
 
@@ -1724,7 +1724,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "08e94d97-83c9-4261-a00d-7e38d103fc8c",
+      id: "e00836f0-2399-456a-8a56-d96b138aa30a",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -1732,7 +1732,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.964Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.368Z"),
     },
     connectionId: "<id>",
   });
@@ -1773,7 +1773,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "08e94d97-83c9-4261-a00d-7e38d103fc8c",
+      id: "e00836f0-2399-456a-8a56-d96b138aa30a",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -1781,7 +1781,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.964Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.368Z"),
     },
     connectionId: "<id>",
   });
@@ -1817,7 +1817,7 @@ run();
 
 ## createPropertyWorkorder
 
-Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 
 ### Example Usage
 
@@ -1835,20 +1835,20 @@ async function run() {
   const result = await unifiedTo.property.createPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.391Z"),
+      completedAt: new Date("2021-12-15T06:20:52.557Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "9698bf8e-834e-4af7-8898-70bbed9f1b6e",
+      id: "2ebafa37-6e70-42bb-82d7-f6a86512874d",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.877Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
   });
@@ -1879,20 +1879,20 @@ async function run() {
   const res = await propertyCreatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.391Z"),
+      completedAt: new Date("2021-12-15T06:20:52.557Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "9698bf8e-834e-4af7-8898-70bbed9f1b6e",
+      id: "2ebafa37-6e70-42bb-82d7-f6a86512874d",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.877Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
   });
@@ -4501,7 +4501,7 @@ run();
 
 ## patchAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4520,10 +4520,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "2dfc38c0-da96-44d9-8ac5-ec4d6e963473",
+      id: "04b8e555-1778-4475-b8bb-66398c3b6b71",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4556,10 +4556,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "2dfc38c0-da96-44d9-8ac5-ec4d6e963473",
+      id: "04b8e555-1778-4475-b8bb-66398c3b6b71",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4596,7 +4596,7 @@ run();
 
 ## patchPropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4630,7 +4630,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -4648,7 +4648,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -4697,7 +4697,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -4715,7 +4715,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -4753,7 +4753,7 @@ run();
 
 ## patchPropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4774,14 +4774,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4816,14 +4816,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4860,7 +4860,7 @@ run();
 
 ## patchPropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4894,7 +4894,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -4908,7 +4908,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4956,7 +4956,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -4970,7 +4970,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5007,7 +5007,7 @@ run();
 
 ## patchPropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5028,7 +5028,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "31401b09-d7bb-444d-aa58-ae4e776e8f73",
+      id: "080e1667-c165-43eb-85c8-1b1d682928ca",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -5036,7 +5036,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.183Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.223Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5071,7 +5071,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "31401b09-d7bb-444d-aa58-ae4e776e8f73",
+      id: "080e1667-c165-43eb-85c8-1b1d682928ca",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -5079,7 +5079,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.183Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.223Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5116,7 +5116,7 @@ run();
 
 ## patchPropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5164,7 +5164,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "6a0216b3-4344-4b26-899b-0071c81e3bfe",
+      id: "04dc2688-09ad-4305-a505-920a9d785f4e",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5181,7 +5181,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.626Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.168Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -5244,7 +5244,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "6a0216b3-4344-4b26-899b-0071c81e3bfe",
+      id: "04dc2688-09ad-4305-a505-920a9d785f4e",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5261,7 +5261,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.626Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.168Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -5299,7 +5299,7 @@ run();
 
 ## patchPropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5318,14 +5318,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "660d953b-db7c-4bd9-9799-89a5dbfe00bd",
+      id: "926ade1a-e9e4-4b8c-a754-90463177733d",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.448Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5358,14 +5358,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "660d953b-db7c-4bd9-9799-89a5dbfe00bd",
+      id: "926ade1a-e9e4-4b8c-a754-90463177733d",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.448Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5402,7 +5402,7 @@ run();
 
 ## patchPropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5429,7 +5429,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -5442,7 +5442,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5483,7 +5483,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -5496,7 +5496,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5533,7 +5533,7 @@ run();
 
 ## patchPropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5561,7 +5561,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "9889a11a-6301-43c4-9f65-985e43fdb21b",
+      id: "cc9441f9-3f62-4d55-ba5e-b4e243031936",
       lineItems: [
         {
           amount: 1980,
@@ -5598,7 +5598,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.157Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.664Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -5641,7 +5641,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "9889a11a-6301-43c4-9f65-985e43fdb21b",
+      id: "cc9441f9-3f62-4d55-ba5e-b4e243031936",
       lineItems: [
         {
           amount: 1980,
@@ -5678,7 +5678,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.157Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.664Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -5716,7 +5716,7 @@ run();
 
 ## patchPropertyResident
 
-Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5743,7 +5743,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7ec14b44-0816-4233-9e8b-2ae14abfc544",
+      id: "2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -5757,7 +5757,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.277Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.421Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5798,7 +5798,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7ec14b44-0816-4233-9e8b-2ae14abfc544",
+      id: "2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -5812,7 +5812,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.277Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.421Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5849,7 +5849,7 @@ run();
 
 ## patchPropertyReview
 
-Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5898,13 +5898,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "9fae6051-8f70-4262-8ece-6fe4e956d83b",
+      id: "0547f01e-13de-4cf8-b2c3-b0b8079daea3",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-30T21:56:01.606Z"),
+      updatedAt: new Date("2026-03-31T18:01:19.959Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5967,13 +5967,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "9fae6051-8f70-4262-8ece-6fe4e956d83b",
+      id: "0547f01e-13de-4cf8-b2c3-b0b8079daea3",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-30T21:56:01.606Z"),
+      updatedAt: new Date("2026-03-31T18:01:19.959Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6010,7 +6010,7 @@ run();
 
 ## patchPropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6038,7 +6038,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -6046,7 +6046,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6088,7 +6088,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -6096,7 +6096,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6133,7 +6133,7 @@ run();
 
 ## patchPropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6151,20 +6151,20 @@ async function run() {
   const result = await unifiedTo.property.patchPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -6196,20 +6196,20 @@ async function run() {
   const res = await propertyPatchPropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7194,7 +7194,7 @@ run();
 
 ## updateAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7213,10 +7213,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "2dfc38c0-da96-44d9-8ac5-ec4d6e963473",
+      id: "04b8e555-1778-4475-b8bb-66398c3b6b71",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7249,10 +7249,10 @@ async function run() {
     analyticsProperty: {
       createdAt: new Date("2021-09-05T19:04:58.430Z"),
       currency: "USD",
-      id: "2dfc38c0-da96-44d9-8ac5-ec4d6e963473",
+      id: "04b8e555-1778-4475-b8bb-66398c3b6b71",
       name: "Graham - Glover",
       timezone: "UTC",
-      updatedAt: new Date("2021-09-15T03:10:16.880Z"),
+      updatedAt: new Date("2021-09-15T03:17:19.664Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7289,7 +7289,7 @@ run();
 
 ## updatePropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7323,7 +7323,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -7341,7 +7341,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -7390,7 +7390,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -7408,7 +7408,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -7446,7 +7446,7 @@ run();
 
 ## updatePropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7467,14 +7467,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7509,14 +7509,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7553,7 +7553,7 @@ run();
 
 ## updatePropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7587,7 +7587,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -7601,7 +7601,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7649,7 +7649,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -7663,7 +7663,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7700,7 +7700,7 @@ run();
 
 ## updatePropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7721,7 +7721,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "31401b09-d7bb-444d-aa58-ae4e776e8f73",
+      id: "080e1667-c165-43eb-85c8-1b1d682928ca",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -7729,7 +7729,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.183Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.223Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7764,7 +7764,7 @@ async function run() {
       createdAt: new Date("2023-06-18T17:26:45.443Z"),
       currency: "USD",
       endAt: new Date("2023-10-11T17:49:50.467Z"),
-      id: "31401b09-d7bb-444d-aa58-ae4e776e8f73",
+      id: "080e1667-c165-43eb-85c8-1b1d682928ca",
       isMonthToMonth: true,
       metadata: [],
       moveInAt: new Date("2022-10-11T17:49:50.467Z"),
@@ -7772,7 +7772,7 @@ async function run() {
       rentAmount: 974,
       startAt: new Date("2022-10-11T17:49:50.467Z"),
       status: "ACTIVE",
-      updatedAt: new Date("2024-01-26T11:23:05.183Z"),
+      updatedAt: new Date("2024-01-26T15:35:39.223Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7809,7 +7809,7 @@ run();
 
 ## updatePropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7857,7 +7857,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "6a0216b3-4344-4b26-899b-0071c81e3bfe",
+      id: "04dc2688-09ad-4305-a505-920a9d785f4e",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -7874,7 +7874,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.626Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.168Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -7937,7 +7937,7 @@ async function run() {
       currency: "USD",
       description: "Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum.",
       houseRules: "No smoking. No parties or events.",
-      id: "6a0216b3-4344-4b26-899b-0071c81e3bfe",
+      id: "04dc2688-09ad-4305-a505-920a9d785f4e",
       imageUrls: [
         "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
         "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -7954,7 +7954,7 @@ async function run() {
       startPriceAmount: 470,
       timezone: "America/Los_Angeles",
       type: "ROOM",
-      updatedAt: new Date("2026-10-24T14:25:58.626Z"),
+      updatedAt: new Date("2026-10-25T14:05:23.168Z"),
       webUrl: "https://oval-junior.info",
     },
     connectionId: "<id>",
@@ -7992,7 +7992,7 @@ run();
 
 ## updatePropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8011,14 +8011,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "660d953b-db7c-4bd9-9799-89a5dbfe00bd",
+      id: "926ade1a-e9e4-4b8c-a754-90463177733d",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.448Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8051,14 +8051,14 @@ async function run() {
     propertyPayment: {
       createdAt: new Date("2021-04-12T17:20:54.352Z"),
       currency: "USD",
-      id: "660d953b-db7c-4bd9-9799-89a5dbfe00bd",
+      id: "926ade1a-e9e4-4b8c-a754-90463177733d",
       metadata: [],
       method: "DEBIT_CARD",
       notes: "Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum.",
       paidAt: new Date("2023-12-18T07:11:07.579Z"),
       status: "OTHER",
       totalAmount: 4484,
-      updatedAt: new Date("2021-12-23T11:28:26.448Z"),
+      updatedAt: new Date("2021-12-23T14:27:09.880Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8095,7 +8095,7 @@ run();
 
 ## updatePropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8122,7 +8122,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -8135,7 +8135,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8176,7 +8176,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -8189,7 +8189,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8226,7 +8226,7 @@ run();
 
 ## updatePropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8254,7 +8254,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "9889a11a-6301-43c4-9f65-985e43fdb21b",
+      id: "cc9441f9-3f62-4d55-ba5e-b4e243031936",
       lineItems: [
         {
           amount: 1980,
@@ -8291,7 +8291,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.157Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.664Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -8334,7 +8334,7 @@ async function run() {
       guestEmail: "mariam.metz@hotmail.com",
       guestName: "Mariam Metz",
       guests: 6,
-      id: "9889a11a-6301-43c4-9f65-985e43fdb21b",
+      id: "cc9441f9-3f62-4d55-ba5e-b4e243031936",
       lineItems: [
         {
           amount: 1980,
@@ -8371,7 +8371,7 @@ async function run() {
       startAt: new Date("2022-09-25T17:17:08.838Z"),
       status: "PENDING",
       totalAmount: 2181.6,
-      updatedAt: new Date("2022-11-21T12:10:17.157Z"),
+      updatedAt: new Date("2022-11-21T14:40:44.664Z"),
       webUrl: "https://winged-lox.name/",
     },
     connectionId: "<id>",
@@ -8409,7 +8409,7 @@ run();
 
 ## updatePropertyResident
 
-Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8436,7 +8436,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7ec14b44-0816-4233-9e8b-2ae14abfc544",
+      id: "2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -8450,7 +8450,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.277Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.421Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8491,7 +8491,7 @@ async function run() {
         },
       ],
       firstName: "Sallie",
-      id: "7ec14b44-0816-4233-9e8b-2ae14abfc544",
+      id: "2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd",
       lastName: "Daniel",
       metadata: [],
       moveInAt: new Date("2022-12-15T17:17:10.101Z"),
@@ -8505,7 +8505,7 @@ async function run() {
         },
       ],
       type: "CO_RESIDENT",
-      updatedAt: new Date("2021-12-31T12:29:37.277Z"),
+      updatedAt: new Date("2021-12-31T18:03:59.421Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8542,7 +8542,7 @@ run();
 
 ## updatePropertyReview
 
-Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8591,13 +8591,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "9fae6051-8f70-4262-8ece-6fe4e956d83b",
+      id: "0547f01e-13de-4cf8-b2c3-b0b8079daea3",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-30T21:56:01.606Z"),
+      updatedAt: new Date("2026-03-31T18:01:19.959Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8660,13 +8660,13 @@ async function run() {
       ],
       content: "Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto.",
       createdAt: new Date("2022-10-17T11:17:07.682Z"),
-      id: "9fae6051-8f70-4262-8ece-6fe4e956d83b",
+      id: "0547f01e-13de-4cf8-b2c3-b0b8079daea3",
       isPublic: true,
       metadata: [],
       privateFeedback: "Patria stella magni.",
       rating: 3,
       source: "Airbnb",
-      updatedAt: new Date("2026-03-30T21:56:01.606Z"),
+      updatedAt: new Date("2026-03-31T18:01:19.959Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8703,7 +8703,7 @@ run();
 
 ## updatePropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8731,7 +8731,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -8739,7 +8739,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8781,7 +8781,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -8789,7 +8789,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8826,7 +8826,7 @@ run();
 
 ## updatePropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8844,20 +8844,20 @@ async function run() {
   const result = await unifiedTo.property.updatePropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -8889,20 +8889,20 @@ async function run() {
   const res = await propertyUpdatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",

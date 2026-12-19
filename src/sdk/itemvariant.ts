@@ -18,7 +18,7 @@ export class Itemvariant extends ClientSDK {
    * Create an itemvariant
    *
    * @remarks
-   * Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Returns the created CommerceItemvariant.
+   * Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItemvariant.
    */
   async createCommerceItemvariant(
     request: operations.CreateCommerceItemvariantRequest,
@@ -69,7 +69,7 @@ export class Itemvariant extends ClientSDK {
    * Update an itemvariant
    *
    * @remarks
-   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceItemvariant(
     request: operations.PatchCommerceItemvariantRequest,
@@ -103,7 +103,7 @@ export class Itemvariant extends ClientSDK {
    * Update an itemvariant
    *
    * @remarks
-   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceItemvariant(
     request: operations.UpdateCommerceItemvariantRequest,

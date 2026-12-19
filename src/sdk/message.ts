@@ -18,7 +18,7 @@ export class Message extends ClientSDK {
    * Create a message
    *
    * @remarks
-   * Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Returns the created MessagingMessage.
+   * Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingMessage.
    */
   async createMessagingMessage(
     request: operations.CreateMessagingMessageRequest,
@@ -69,7 +69,7 @@ export class Message extends ClientSDK {
    * Update a message
    *
    * @remarks
-   * Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+   * Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMessagingMessage(
     request: operations.PatchMessagingMessageRequest,
@@ -103,7 +103,7 @@ export class Message extends ClientSDK {
    * Update a message
    *
    * @remarks
-   * Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+   * Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMessagingMessage(
     request: operations.UpdateMessagingMessageRequest,

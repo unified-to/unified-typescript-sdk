@@ -13,7 +13,7 @@
 
 ## createPropertyGuest
 
-Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "8a88679a-322a-456d-baed-5b9f4524841d",
+      id: "b1119402-82ab-45a6-8684-2896f4a74dbd",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -61,7 +61,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.010Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.041Z"),
     },
     connectionId: "<id>",
   });
@@ -108,7 +108,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "8a88679a-322a-456d-baed-5b9f4524841d",
+      id: "b1119402-82ab-45a6-8684-2896f4a74dbd",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -122,7 +122,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.010Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.041Z"),
     },
     connectionId: "<id>",
   });
@@ -314,7 +314,7 @@ run();
 
 ## patchPropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -348,7 +348,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -362,7 +362,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -410,7 +410,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -424,7 +424,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -540,7 +540,7 @@ run();
 
 ## updatePropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -574,7 +574,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -588,7 +588,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -636,7 +636,7 @@ async function run() {
         },
       ],
       firstName: "Ed",
-      id: "f4b8bc25-8d9e-4410-8f18-196d32128b07",
+      id: "37aab846-a60c-4996-8f87-f7f6e3682d47",
       imageUrl: "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg",
       language: "es",
       lastName: "Pacocha",
@@ -650,7 +650,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2025-08-08T15:16:50.019Z"),
+      updatedAt: new Date("2025-08-09T09:09:56.048Z"),
     },
     connectionId: "<id>",
     id: "<id>",

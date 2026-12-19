@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a call
  *
  * @remarks
- * Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Returns the created UcCall.
+ * Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcCall.
  */
 export function ucCreateUcCall(
   client: UnifiedToCore,

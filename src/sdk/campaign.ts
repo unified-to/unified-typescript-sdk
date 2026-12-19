@@ -24,7 +24,7 @@ export class Campaign extends ClientSDK {
    * Create a campaign
    *
    * @remarks
-   * Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
+   * Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCampaign.
    */
   async createAdsCampaign(
     request: operations.CreateAdsCampaignRequest,
@@ -41,7 +41,7 @@ export class Campaign extends ClientSDK {
    * Create a campaign
    *
    * @remarks
-   * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+   * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
    */
   async createMartechCampaign(
     request: operations.CreateMartechCampaignRequest,
@@ -126,7 +126,7 @@ export class Campaign extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsCampaign(
     request: operations.PatchAdsCampaignRequest,
@@ -143,7 +143,7 @@ export class Campaign extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechCampaign(
     request: operations.PatchMartechCampaignRequest,
@@ -194,7 +194,7 @@ export class Campaign extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsCampaign(
     request: operations.UpdateAdsCampaignRequest,
@@ -211,7 +211,7 @@ export class Campaign extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechCampaign(
     request: operations.UpdateMartechCampaignRequest,

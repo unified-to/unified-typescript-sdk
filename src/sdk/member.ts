@@ -20,7 +20,7 @@ export class Member extends ClientSDK {
    * Create a member
    *
    * @remarks
-   * Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Returns the created MarketingMember.
+   * Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingMember.
    */
   async createMartechMember(
     request: operations.CreateMartechMemberRequest,
@@ -105,7 +105,7 @@ export class Member extends ClientSDK {
    * Update a member
    *
    * @remarks
-   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechMember(
     request: operations.PatchMartechMemberRequest,
@@ -139,7 +139,7 @@ export class Member extends ClientSDK {
    * Update a member
    *
    * @remarks
-   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechMember(
     request: operations.UpdateMartechMemberRequest,

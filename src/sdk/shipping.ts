@@ -29,7 +29,7 @@ export class Shipping extends ClientSDK {
    * Create a label
    *
    * @remarks
-   * Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Returns the created ShippingLabel.
+   * Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingLabel.
    */
   async createShippingLabel(
     request: operations.CreateShippingLabelRequest,
@@ -46,7 +46,7 @@ export class Shipping extends ClientSDK {
    * Create a rate
    *
    * @remarks
-   * Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Returns the created ShippingRate.
+   * Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingRate.
    */
   async createShippingRate(
     request: operations.CreateShippingRateRequest,
@@ -63,7 +63,7 @@ export class Shipping extends ClientSDK {
    * Create a shipment
    *
    * @remarks
-   * Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Returns the created ShippingShipment.
+   * Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingShipment.
    */
   async createShippingShipment(
     request: operations.CreateShippingShipmentRequest,
@@ -216,7 +216,7 @@ export class Shipping extends ClientSDK {
    * Update a label
    *
    * @remarks
-   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchShippingLabel(
     request: operations.PatchShippingLabelRequest,
@@ -233,7 +233,7 @@ export class Shipping extends ClientSDK {
    * Update a shipment
    *
    * @remarks
-   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchShippingShipment(
     request: operations.PatchShippingShipmentRequest,
@@ -284,7 +284,7 @@ export class Shipping extends ClientSDK {
    * Update a label
    *
    * @remarks
-   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+   * Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateShippingLabel(
     request: operations.UpdateShippingLabelRequest,
@@ -301,7 +301,7 @@ export class Shipping extends ClientSDK {
    * Update a shipment
    *
    * @remarks
-   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateShippingShipment(
     request: operations.UpdateShippingShipmentRequest,

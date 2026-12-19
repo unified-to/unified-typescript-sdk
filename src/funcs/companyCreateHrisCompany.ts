@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a company
  *
  * @remarks
- * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+ * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
  */
 export function companyCreateHrisCompany(
   client: UnifiedToCore,

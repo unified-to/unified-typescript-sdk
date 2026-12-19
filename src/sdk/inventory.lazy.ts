@@ -168,7 +168,7 @@ export class Inventory extends ClientSDK {
    * Create an inventory
    *
    * @remarks
-   * Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+   * Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
    */
   async createCommerceInventory(
     request: operations.CreateCommerceInventoryRequest,
@@ -253,7 +253,7 @@ export class Inventory extends ClientSDK {
    * Update an inventory
    *
    * @remarks
-   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceInventory(
     request: operations.PatchCommerceInventoryRequest,
@@ -287,7 +287,7 @@ export class Inventory extends ClientSDK {
    * Update an inventory
    *
    * @remarks
-   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceInventory(
     request: operations.UpdateCommerceInventoryRequest,

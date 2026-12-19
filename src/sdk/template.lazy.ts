@@ -213,7 +213,7 @@ export class Template extends ClientSDK {
    * Create a template
    *
    * @remarks
-   * Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+   * Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
    */
   async createComputeTemplate(
     request: operations.CreateComputeTemplateRequest,
@@ -332,7 +332,7 @@ export class Template extends ClientSDK {
    * Update a template
    *
    * @remarks
-   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeTemplate(
     request: operations.PatchComputeTemplateRequest,
@@ -366,7 +366,7 @@ export class Template extends ClientSDK {
    * Update a template
    *
    * @remarks
-   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+   * Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeTemplate(
     request: operations.UpdateComputeTemplateRequest,

@@ -18,7 +18,7 @@ export class Customer extends ClientSDK {
    * Create a customer
    *
    * @remarks
-   * Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+   * Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
    */
   async createTicketingCustomer(
     request: operations.CreateTicketingCustomerRequest,
@@ -69,7 +69,7 @@ export class Customer extends ClientSDK {
    * Update a customer
    *
    * @remarks
-   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingCustomer(
     request: operations.PatchTicketingCustomerRequest,
@@ -103,7 +103,7 @@ export class Customer extends ClientSDK {
    * Update a customer
    *
    * @remarks
-   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingCustomer(
     request: operations.UpdateTicketingCustomerRequest,

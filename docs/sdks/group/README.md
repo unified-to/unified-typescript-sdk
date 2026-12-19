@@ -27,7 +27,7 @@
 
 ## createAdsGroup
 
-Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
 
 ### Example Usage
 
@@ -51,16 +51,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.137Z"),
+      endAt: new Date("2026-08-20T08:59:45.441Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "91e2de79-adb4-4d17-a2a8-f9be59ea0d9e",
+      id: "a946ccf9-85c8-42e1-9499-9a2b33b3fa95",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.301Z"),
+      startAt: new Date("2026-03-02T19:45:50.019Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.307Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.111Z"),
     },
     connectionId: "<id>",
   });
@@ -97,16 +97,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.137Z"),
+      endAt: new Date("2026-08-20T08:59:45.441Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "91e2de79-adb4-4d17-a2a8-f9be59ea0d9e",
+      id: "a946ccf9-85c8-42e1-9499-9a2b33b3fa95",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.301Z"),
+      startAt: new Date("2026-03-02T19:45:50.019Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.307Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.111Z"),
     },
     connectionId: "<id>",
   });
@@ -142,7 +142,7 @@ run();
 
 ## createHrisGroup
 
-Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 
 ### Example Usage
 
@@ -161,12 +161,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "d0b5ff03-ffbc-4720-bd3c-83a986a72de6",
+      id: "2ad1f055-a9ac-4161-8923-166332cff1a1",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.589Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.619Z"),
     },
     connectionId: "<id>",
   });
@@ -198,12 +198,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "d0b5ff03-ffbc-4720-bd3c-83a986a72de6",
+      id: "2ad1f055-a9ac-4161-8923-166332cff1a1",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.589Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.619Z"),
     },
     connectionId: "<id>",
   });
@@ -946,7 +946,7 @@ run();
 
 ## patchAdsGroup
 
-Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -970,16 +970,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.232Z"),
+      endAt: new Date("2026-08-20T08:59:45.519Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "ab3182b8-f54a-4e53-8750-0ba05c83eabc",
+      id: "518ff0b0-e9b7-4164-9390-de93cfc7ada0",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.390Z"),
+      startAt: new Date("2026-03-02T19:45:50.092Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.340Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.138Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1017,16 +1017,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.232Z"),
+      endAt: new Date("2026-08-20T08:59:45.519Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "ab3182b8-f54a-4e53-8750-0ba05c83eabc",
+      id: "518ff0b0-e9b7-4164-9390-de93cfc7ada0",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.390Z"),
+      startAt: new Date("2026-03-02T19:45:50.092Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.340Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.138Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1063,7 +1063,7 @@ run();
 
 ## patchHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1082,12 +1082,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1120,12 +1120,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1484,7 +1484,7 @@ run();
 
 ## updateAdsGroup
 
-Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1508,16 +1508,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.232Z"),
+      endAt: new Date("2026-08-20T08:59:45.519Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "ab3182b8-f54a-4e53-8750-0ba05c83eabc",
+      id: "518ff0b0-e9b7-4164-9390-de93cfc7ada0",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.390Z"),
+      startAt: new Date("2026-03-02T19:45:50.092Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.340Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.138Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1555,16 +1555,16 @@ async function run() {
       createdAt: new Date("2019-08-29T17:59:41.045Z"),
       currency: "USD",
       effectiveStatus: "PAUSED",
-      endAt: new Date("2026-08-19T09:49:40.232Z"),
+      endAt: new Date("2026-08-20T08:59:45.519Z"),
       finalUrl: "https://extra-large-fort.info",
-      id: "ab3182b8-f54a-4e53-8750-0ba05c83eabc",
+      id: "518ff0b0-e9b7-4164-9390-de93cfc7ada0",
       languageLocale: "fr-FR",
       metadata: [],
       name: "Shanahan, Schumm and Emard",
-      startAt: new Date("2026-03-01T22:08:48.390Z"),
+      startAt: new Date("2026-03-02T19:45:50.092Z"),
       status: "PROCESSING",
       targeting: {},
-      updatedAt: new Date("2022-02-01T22:58:09.340Z"),
+      updatedAt: new Date("2022-02-02T07:02:26.138Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1601,7 +1601,7 @@ run();
 
 ## updateHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1620,12 +1620,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1658,12 +1658,12 @@ async function run() {
     hrisGroup: {
       createdAt: new Date("2023-11-01T13:13:40.714Z"),
       description: "Umbra comptus temporibus.",
-      id: "a422a3bf-d8a5-4394-913c-c27757981d5d",
+      id: "65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0",
       isActive: false,
       metadata: [],
       name: "Computers",
       type: "BRANCH",
-      updatedAt: new Date("2026-07-10T19:34:51.595Z"),
+      updatedAt: new Date("2026-07-11T16:26:40.624Z"),
     },
     connectionId: "<id>",
     id: "<id>",

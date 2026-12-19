@@ -48,7 +48,7 @@ export class Cdp extends ClientSDK {
    * Create an activation
    *
    * @remarks
-   * Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Returns the created CdpActivation.
+   * Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpActivation.
    */
   async createCdpActivation(
     request: operations.CreateCdpActivationRequest,
@@ -65,7 +65,7 @@ export class Cdp extends ClientSDK {
    * Create a destination
    *
    * @remarks
-   * Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Returns the created CdpDestination.
+   * Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpDestination.
    */
   async createCdpDestination(
     request: operations.CreateCdpDestinationRequest,
@@ -82,7 +82,7 @@ export class Cdp extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+   * Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
    */
   async createCdpEvent(
     request: operations.CreateCdpEventRequest,
@@ -99,7 +99,7 @@ export class Cdp extends ClientSDK {
    * Create a profile
    *
    * @remarks
-   * Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+   * Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
    */
   async createCdpProfile(
     request: operations.CreateCdpProfileRequest,
@@ -116,7 +116,7 @@ export class Cdp extends ClientSDK {
    * Create a segment
    *
    * @remarks
-   * Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Returns the created CdpSegment.
+   * Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSegment.
    */
   async createCdpSegment(
     request: operations.CreateCdpSegmentRequest,
@@ -133,7 +133,7 @@ export class Cdp extends ClientSDK {
    * Create a source
    *
    * @remarks
-   * Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Returns the created CdpSource.
+   * Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSource.
    */
   async createCdpSource(
     request: operations.CreateCdpSourceRequest,
@@ -354,7 +354,7 @@ export class Cdp extends ClientSDK {
    * Update an activation
    *
    * @remarks
-   * Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+   * Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpActivation(
     request: operations.PatchCdpActivationRequest,
@@ -371,7 +371,7 @@ export class Cdp extends ClientSDK {
    * Update a destination
    *
    * @remarks
-   * Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+   * Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpDestination(
     request: operations.PatchCdpDestinationRequest,
@@ -388,7 +388,7 @@ export class Cdp extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpEvent(
     request: operations.PatchCdpEventRequest,
@@ -405,7 +405,7 @@ export class Cdp extends ClientSDK {
    * Update a profile
    *
    * @remarks
-   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpProfile(
     request: operations.PatchCdpProfileRequest,
@@ -422,7 +422,7 @@ export class Cdp extends ClientSDK {
    * Update a segment
    *
    * @remarks
-   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpSegment(
     request: operations.PatchCdpSegmentRequest,
@@ -439,7 +439,7 @@ export class Cdp extends ClientSDK {
    * Update a source
    *
    * @remarks
-   * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+   * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpSource(
     request: operations.PatchCdpSourceRequest,
@@ -558,7 +558,7 @@ export class Cdp extends ClientSDK {
    * Update an activation
    *
    * @remarks
-   * Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+   * Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpActivation(
     request: operations.UpdateCdpActivationRequest,
@@ -575,7 +575,7 @@ export class Cdp extends ClientSDK {
    * Update a destination
    *
    * @remarks
-   * Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+   * Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpDestination(
     request: operations.UpdateCdpDestinationRequest,
@@ -592,7 +592,7 @@ export class Cdp extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+   * Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpEvent(
     request: operations.UpdateCdpEventRequest,
@@ -609,7 +609,7 @@ export class Cdp extends ClientSDK {
    * Update a profile
    *
    * @remarks
-   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpProfile(
     request: operations.UpdateCdpProfileRequest,
@@ -626,7 +626,7 @@ export class Cdp extends ClientSDK {
    * Update a segment
    *
    * @remarks
-   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+   * Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpSegment(
     request: operations.UpdateCdpSegmentRequest,
@@ -643,7 +643,7 @@ export class Cdp extends ClientSDK {
    * Update a source
    *
    * @remarks
-   * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+   * Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpSource(
     request: operations.UpdateCdpSourceRequest,

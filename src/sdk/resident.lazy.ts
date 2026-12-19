@@ -133,7 +133,7 @@ export class Resident extends ClientSDK {
    * Create a resident
    *
    * @remarks
-   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
    */
   async createPropertyResident(
     request: operations.CreatePropertyResidentRequest,
@@ -184,7 +184,7 @@ export class Resident extends ClientSDK {
    * Update a resident
    *
    * @remarks
-   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyResident(
     request: operations.PatchPropertyResidentRequest,
@@ -218,7 +218,7 @@ export class Resident extends ClientSDK {
    * Update a resident
    *
    * @remarks
-   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyResident(
     request: operations.UpdatePropertyResidentRequest,

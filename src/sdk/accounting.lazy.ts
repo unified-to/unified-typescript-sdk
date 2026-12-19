@@ -2811,7 +2811,7 @@ export class Accounting extends ClientSDK {
    * Create an account
    *
    * @remarks
-   * Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingAccount.
+   * Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingAccount.
    */
   async createAccountingAccount(
     request: operations.CreateAccountingAccountRequest,
@@ -2828,7 +2828,7 @@ export class Accounting extends ClientSDK {
    * Create a bankfeedaccount
    *
    * @remarks
-   * Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedaccount.
+   * Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedaccount.
    */
   async createAccountingBankfeedaccount(
     request: operations.CreateAccountingBankfeedaccountRequest,
@@ -2845,7 +2845,7 @@ export class Accounting extends ClientSDK {
    * Create a bankfeedtransaction
    *
    * @remarks
-   * Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedtransaction.
+   * Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedtransaction.
    */
   async createAccountingBankfeedtransaction(
     request: operations.CreateAccountingBankfeedtransactionRequest,
@@ -2862,7 +2862,7 @@ export class Accounting extends ClientSDK {
    * Create a bill
    *
    * @remarks
-   * Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Returns the created AccountingBill.
+   * Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBill.
    */
   async createAccountingBill(
     request: operations.CreateAccountingBillRequest,
@@ -2879,7 +2879,7 @@ export class Accounting extends ClientSDK {
    * Create a category
    *
    * @remarks
-   * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Returns the created AccountingCategory.
+   * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCategory.
    */
   async createAccountingCategory(
     request: operations.CreateAccountingCategoryRequest,
@@ -2896,7 +2896,7 @@ export class Accounting extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Returns the created AccountingContact.
+   * Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingContact.
    */
   async createAccountingContact(
     request: operations.CreateAccountingContactRequest,
@@ -2913,7 +2913,7 @@ export class Accounting extends ClientSDK {
    * Create a creditmemo
    *
    * @remarks
-   * Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Returns the created AccountingCreditmemo.
+   * Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCreditmemo.
    */
   async createAccountingCreditmemo(
     request: operations.CreateAccountingCreditmemoRequest,
@@ -2930,7 +2930,7 @@ export class Accounting extends ClientSDK {
    * Create an expense
    *
    * @remarks
-   * Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpense.
+   * Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpense.
    */
   async createAccountingExpense(
     request: operations.CreateAccountingExpenseRequest,
@@ -2947,7 +2947,7 @@ export class Accounting extends ClientSDK {
    * Create an expensereport
    *
    * @remarks
-   * Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpensereport.
+   * Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpensereport.
    */
   async createAccountingExpensereport(
     request: operations.CreateAccountingExpensereportRequest,
@@ -2964,7 +2964,7 @@ export class Accounting extends ClientSDK {
    * Create an invoice
    *
    * @remarks
-   * Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Returns the created AccountingInvoice.
+   * Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingInvoice.
    */
   async createAccountingInvoice(
     request: operations.CreateAccountingInvoiceRequest,
@@ -2981,7 +2981,7 @@ export class Accounting extends ClientSDK {
    * Create a journal
    *
    * @remarks
-   * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Returns the created AccountingJournal.
+   * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingJournal.
    */
   async createAccountingJournal(
     request: operations.CreateAccountingJournalRequest,
@@ -2998,7 +2998,7 @@ export class Accounting extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Returns the created AccountingOrder.
+   * Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingOrder.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -3017,7 +3017,7 @@ export class Accounting extends ClientSDK {
    * Create a paymentterm
    *
    * @remarks
-   * Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Returns the created AccountingPaymentterm.
+   * Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPaymentterm.
    */
   async createAccountingPaymentterm(
     request: operations.CreateAccountingPaymenttermRequest,
@@ -3034,7 +3034,7 @@ export class Accounting extends ClientSDK {
    * Create a project
    *
    * @remarks
-   * Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Returns the created AccountingProject.
+   * Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingProject.
    */
   async createAccountingProject(
     request: operations.CreateAccountingProjectRequest,
@@ -3051,7 +3051,7 @@ export class Accounting extends ClientSDK {
    * Create a purchaseorder
    *
    * @remarks
-   * Creates a AccountingPurchaseorder. Provide the unified AccountingPurchaseorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingPurchaseorder.
+   * Creates a AccountingPurchaseorder. Provide the unified AccountingPurchaseorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPurchaseorder.
    */
   async createAccountingPurchaseorder(
     request: operations.CreateAccountingPurchaseorderRequest,
@@ -3068,7 +3068,7 @@ export class Accounting extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Returns the created AccountingQuote.
+   * Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingQuote.
    */
   async createAccountingQuote(
     request: operations.CreateAccountingQuoteRequest,
@@ -3085,7 +3085,7 @@ export class Accounting extends ClientSDK {
    * Create a salesorder
    *
    * @remarks
-   * Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingSalesorder.
+   * Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingSalesorder.
    */
   async createAccountingSalesorder(
     request: operations.CreateAccountingSalesorderRequest,
@@ -3102,7 +3102,7 @@ export class Accounting extends ClientSDK {
    * Create a taxrate
    *
    * @remarks
-   * Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Returns the created AccountingTaxrate.
+   * Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTaxrate.
    */
   async createAccountingTaxrate(
     request: operations.CreateAccountingTaxrateRequest,
@@ -3119,7 +3119,7 @@ export class Accounting extends ClientSDK {
    * Create a transaction
    *
    * @remarks
-   * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingTransaction.
+   * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTransaction.
    */
   async createAccountingTransaction(
     request: operations.CreateAccountingTransactionRequest,
@@ -3136,7 +3136,7 @@ export class Accounting extends ClientSDK {
    * Create a vendorcredit
    *
    * @remarks
-   * Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Returns the created AccountingVendorcredit.
+   * Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingVendorcredit.
    */
   async createAccountingVendorcredit(
     request: operations.CreateAccountingVendorcreditRequest,
@@ -4143,7 +4143,7 @@ export class Accounting extends ClientSDK {
    * Update an account
    *
    * @remarks
-   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingAccount(
     request: operations.PatchAccountingAccountRequest,
@@ -4160,7 +4160,7 @@ export class Accounting extends ClientSDK {
    * Update a bankfeedaccount
    *
    * @remarks
-   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBankfeedaccount(
     request: operations.PatchAccountingBankfeedaccountRequest,
@@ -4177,7 +4177,7 @@ export class Accounting extends ClientSDK {
    * Update a bankfeedtransaction
    *
    * @remarks
-   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBankfeedtransaction(
     request: operations.PatchAccountingBankfeedtransactionRequest,
@@ -4194,7 +4194,7 @@ export class Accounting extends ClientSDK {
    * Update a bill
    *
    * @remarks
-   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBill(
     request: operations.PatchAccountingBillRequest,
@@ -4211,7 +4211,7 @@ export class Accounting extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingCategory(
     request: operations.PatchAccountingCategoryRequest,
@@ -4228,7 +4228,7 @@ export class Accounting extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingContact(
     request: operations.PatchAccountingContactRequest,
@@ -4245,7 +4245,7 @@ export class Accounting extends ClientSDK {
    * Update a creditmemo
    *
    * @remarks
-   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingCreditmemo(
     request: operations.PatchAccountingCreditmemoRequest,
@@ -4262,7 +4262,7 @@ export class Accounting extends ClientSDK {
    * Update an expense
    *
    * @remarks
-   * Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+   * Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingExpense(
     request: operations.PatchAccountingExpenseRequest,
@@ -4279,7 +4279,7 @@ export class Accounting extends ClientSDK {
    * Update an expensereport
    *
    * @remarks
-   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingExpensereport(
     request: operations.PatchAccountingExpensereportRequest,
@@ -4296,7 +4296,7 @@ export class Accounting extends ClientSDK {
    * Update an invoice
    *
    * @remarks
-   * Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+   * Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingInvoice(
     request: operations.PatchAccountingInvoiceRequest,
@@ -4313,7 +4313,7 @@ export class Accounting extends ClientSDK {
    * Update a journal
    *
    * @remarks
-   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingJournal(
     request: operations.PatchAccountingJournalRequest,
@@ -4330,7 +4330,7 @@ export class Accounting extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -4349,7 +4349,7 @@ export class Accounting extends ClientSDK {
    * Update a paymentterm
    *
    * @remarks
-   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingPaymentterm(
     request: operations.PatchAccountingPaymenttermRequest,
@@ -4366,7 +4366,7 @@ export class Accounting extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingProject(
     request: operations.PatchAccountingProjectRequest,
@@ -4383,7 +4383,7 @@ export class Accounting extends ClientSDK {
    * Update a purchaseorder
    *
    * @remarks
-   * Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body.
+   * Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingPurchaseorder(
     request: operations.PatchAccountingPurchaseorderRequest,
@@ -4400,7 +4400,7 @@ export class Accounting extends ClientSDK {
    * Update a quote
    *
    * @remarks
-   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingQuote(
     request: operations.PatchAccountingQuoteRequest,
@@ -4417,7 +4417,7 @@ export class Accounting extends ClientSDK {
    * Update a salesorder
    *
    * @remarks
-   * Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+   * Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingSalesorder(
     request: operations.PatchAccountingSalesorderRequest,
@@ -4434,7 +4434,7 @@ export class Accounting extends ClientSDK {
    * Update a taxrate
    *
    * @remarks
-   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingTaxrate(
     request: operations.PatchAccountingTaxrateRequest,
@@ -4451,7 +4451,7 @@ export class Accounting extends ClientSDK {
    * Update a transaction
    *
    * @remarks
-   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingTransaction(
     request: operations.PatchAccountingTransactionRequest,
@@ -4468,7 +4468,7 @@ export class Accounting extends ClientSDK {
    * Update a vendorcredit
    *
    * @remarks
-   * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+   * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingVendorcredit(
     request: operations.PatchAccountingVendorcreditRequest,
@@ -4829,7 +4829,7 @@ export class Accounting extends ClientSDK {
    * Update an account
    *
    * @remarks
-   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingAccount(
     request: operations.UpdateAccountingAccountRequest,
@@ -4846,7 +4846,7 @@ export class Accounting extends ClientSDK {
    * Update a bankfeedaccount
    *
    * @remarks
-   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBankfeedaccount(
     request: operations.UpdateAccountingBankfeedaccountRequest,
@@ -4863,7 +4863,7 @@ export class Accounting extends ClientSDK {
    * Update a bankfeedtransaction
    *
    * @remarks
-   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+   * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBankfeedtransaction(
     request: operations.UpdateAccountingBankfeedtransactionRequest,
@@ -4880,7 +4880,7 @@ export class Accounting extends ClientSDK {
    * Update a bill
    *
    * @remarks
-   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBill(
     request: operations.UpdateAccountingBillRequest,
@@ -4897,7 +4897,7 @@ export class Accounting extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+   * Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingCategory(
     request: operations.UpdateAccountingCategoryRequest,
@@ -4914,7 +4914,7 @@ export class Accounting extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+   * Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingContact(
     request: operations.UpdateAccountingContactRequest,
@@ -4931,7 +4931,7 @@ export class Accounting extends ClientSDK {
    * Update a creditmemo
    *
    * @remarks
-   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+   * Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingCreditmemo(
     request: operations.UpdateAccountingCreditmemoRequest,
@@ -4948,7 +4948,7 @@ export class Accounting extends ClientSDK {
    * Update an expense
    *
    * @remarks
-   * Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+   * Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingExpense(
     request: operations.UpdateAccountingExpenseRequest,
@@ -4965,7 +4965,7 @@ export class Accounting extends ClientSDK {
    * Update an expensereport
    *
    * @remarks
-   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+   * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingExpensereport(
     request: operations.UpdateAccountingExpensereportRequest,
@@ -4982,7 +4982,7 @@ export class Accounting extends ClientSDK {
    * Update an invoice
    *
    * @remarks
-   * Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+   * Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingInvoice(
     request: operations.UpdateAccountingInvoiceRequest,
@@ -4999,7 +4999,7 @@ export class Accounting extends ClientSDK {
    * Update a journal
    *
    * @remarks
-   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingJournal(
     request: operations.UpdateAccountingJournalRequest,
@@ -5016,7 +5016,7 @@ export class Accounting extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -5035,7 +5035,7 @@ export class Accounting extends ClientSDK {
    * Update a paymentterm
    *
    * @remarks
-   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingPaymentterm(
     request: operations.UpdateAccountingPaymenttermRequest,
@@ -5052,7 +5052,7 @@ export class Accounting extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingProject(
     request: operations.UpdateAccountingProjectRequest,
@@ -5069,7 +5069,7 @@ export class Accounting extends ClientSDK {
    * Update a purchaseorder
    *
    * @remarks
-   * Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body.
+   * Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingPurchaseorder(
     request: operations.UpdateAccountingPurchaseorderRequest,
@@ -5086,7 +5086,7 @@ export class Accounting extends ClientSDK {
    * Update a quote
    *
    * @remarks
-   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingQuote(
     request: operations.UpdateAccountingQuoteRequest,
@@ -5103,7 +5103,7 @@ export class Accounting extends ClientSDK {
    * Update a salesorder
    *
    * @remarks
-   * Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+   * Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingSalesorder(
     request: operations.UpdateAccountingSalesorderRequest,
@@ -5120,7 +5120,7 @@ export class Accounting extends ClientSDK {
    * Update a taxrate
    *
    * @remarks
-   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+   * Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingTaxrate(
     request: operations.UpdateAccountingTaxrateRequest,
@@ -5137,7 +5137,7 @@ export class Accounting extends ClientSDK {
    * Update a transaction
    *
    * @remarks
-   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingTransaction(
     request: operations.UpdateAccountingTransactionRequest,
@@ -5154,7 +5154,7 @@ export class Accounting extends ClientSDK {
    * Update a vendorcredit
    *
    * @remarks
-   * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+   * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingVendorcredit(
     request: operations.UpdateAccountingVendorcreditRequest,

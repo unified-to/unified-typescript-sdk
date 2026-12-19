@@ -19,7 +19,7 @@ export class Change extends ClientSDK {
    * Create a change
    *
    * @remarks
-   * Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+   * Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
    */
   async createPlmChange(
     request: operations.CreatePlmChangeRequest,
@@ -104,7 +104,7 @@ export class Change extends ClientSDK {
    * Update a change
    *
    * @remarks
-   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmChange(
     request: operations.PatchPlmChangeRequest,
@@ -121,7 +121,7 @@ export class Change extends ClientSDK {
    * Update a change
    *
    * @remarks
-   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmChange(
     request: operations.UpdatePlmChangeRequest,

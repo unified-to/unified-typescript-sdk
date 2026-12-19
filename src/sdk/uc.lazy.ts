@@ -577,7 +577,7 @@ export class Uc extends ClientSDK {
    * Create a call
    *
    * @remarks
-   * Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Returns the created UcCall.
+   * Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcCall.
    */
   async createUcCall(
     request: operations.CreateUcCallRequest,
@@ -594,7 +594,7 @@ export class Uc extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+   * Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
    */
   async createUcComment(
     request: operations.CreateUcCommentRequest,
@@ -611,7 +611,7 @@ export class Uc extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+   * Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
    */
   async createUcContact(
     request: operations.CreateUcContactRequest,
@@ -628,7 +628,7 @@ export class Uc extends ClientSDK {
    * Create a fax
    *
    * @remarks
-   * Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+   * Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
    */
   async createUcFax(
     request: operations.CreateUcFaxRequest,
@@ -645,7 +645,7 @@ export class Uc extends ClientSDK {
    * Create a recording
    *
    * @remarks
-   * Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Returns the created UcRecording.
+   * Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcRecording.
    */
   async createUcRecording(
     request: operations.CreateUcRecordingRequest,
@@ -900,7 +900,7 @@ export class Uc extends ClientSDK {
    * Update a call
    *
    * @remarks
-   * Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+   * Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcCall(
     request: operations.PatchUcCallRequest,
@@ -917,7 +917,7 @@ export class Uc extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcComment(
     request: operations.PatchUcCommentRequest,
@@ -934,7 +934,7 @@ export class Uc extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcContact(
     request: operations.PatchUcContactRequest,
@@ -951,7 +951,7 @@ export class Uc extends ClientSDK {
    * Update a recording
    *
    * @remarks
-   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcRecording(
     request: operations.PatchUcRecordingRequest,
@@ -1036,7 +1036,7 @@ export class Uc extends ClientSDK {
    * Update a call
    *
    * @remarks
-   * Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+   * Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcCall(
     request: operations.UpdateUcCallRequest,
@@ -1053,7 +1053,7 @@ export class Uc extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcComment(
     request: operations.UpdateUcCommentRequest,
@@ -1070,7 +1070,7 @@ export class Uc extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+   * Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcContact(
     request: operations.UpdateUcContactRequest,
@@ -1087,7 +1087,7 @@ export class Uc extends ClientSDK {
    * Update a recording
    *
    * @remarks
-   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcRecording(
     request: operations.UpdateUcRecordingRequest,

@@ -18,7 +18,7 @@ export class Page extends ClientSDK {
    * Create a page
    *
    * @remarks
-   * Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Returns the created KmsPage.
+   * Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsPage.
    */
   async createKmsPage(
     request: operations.CreateKmsPageRequest,
@@ -69,7 +69,7 @@ export class Page extends ClientSDK {
    * Update a page
    *
    * @remarks
-   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsPage(
     request: operations.PatchKmsPageRequest,
@@ -103,7 +103,7 @@ export class Page extends ClientSDK {
    * Update a page
    *
    * @remarks
-   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsPage(
     request: operations.UpdateKmsPageRequest,

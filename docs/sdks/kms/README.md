@@ -25,7 +25,7 @@
 
 ## createKmsComment
 
-Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
 
 ### Example Usage
 
@@ -45,10 +45,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "667cdfae-731a-4798-a38a-92027f0f4925",
+      id: "7c30f828-adcf-4c02-8441-ba93beb1f914",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.668Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.981Z"),
     },
     connectionId: "<id>",
   });
@@ -81,10 +81,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "667cdfae-731a-4798-a38a-92027f0f4925",
+      id: "7c30f828-adcf-4c02-8441-ba93beb1f914",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.668Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.981Z"),
     },
     connectionId: "<id>",
   });
@@ -120,7 +120,7 @@ run();
 
 ## createKmsPage
 
-Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Returns the created KmsPage.
+Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsPage.
 
 ### Example Usage
 
@@ -140,12 +140,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "2800d46c-bcc6-4b3a-8b77-0ae96a510317",
+      id: "86d816ff-f77f-4570-b6d9-dc1d410348a9",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.027Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.551Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -179,12 +179,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "2800d46c-bcc6-4b3a-8b77-0ae96a510317",
+      id: "86d816ff-f77f-4570-b6d9-dc1d410348a9",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.027Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.551Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -221,7 +221,7 @@ run();
 
 ## createKmsSpace
 
-Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Returns the created KmsSpace.
+Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsSpace.
 
 ### Example Usage
 
@@ -240,11 +240,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "acf5f36d-27cf-4f02-9c91-abb3d0b89f7c",
+      id: "83b58a90-ed26-4f23-88f4-50bf4b47e214",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.757Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.751Z"),
     },
     connectionId: "<id>",
   });
@@ -276,11 +276,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "acf5f36d-27cf-4f02-9c91-abb3d0b89f7c",
+      id: "83b58a90-ed26-4f23-88f4-50bf4b47e214",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.757Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.751Z"),
     },
     connectionId: "<id>",
   });
@@ -784,7 +784,7 @@ run();
 
 ## patchKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -804,10 +804,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -841,10 +841,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -881,7 +881,7 @@ run();
 
 ## patchKmsPage
 
-Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -901,12 +901,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "9571a19c-a34c-4f81-9fd6-c4566401cbaf",
+      id: "26fb7322-d827-46fd-951b-61bbe63ba245",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.032Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.559Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -941,12 +941,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "9571a19c-a34c-4f81-9fd6-c4566401cbaf",
+      id: "26fb7322-d827-46fd-951b-61bbe63ba245",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.032Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.559Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -984,7 +984,7 @@ run();
 
 ## patchKmsSpace
 
-Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1003,11 +1003,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "2650bcc7-2634-4773-a8a4-bc97e081f8c3",
+      id: "d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.763Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.757Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1040,11 +1040,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "2650bcc7-2634-4773-a8a4-bc97e081f8c3",
+      id: "d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.763Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.757Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1318,7 +1318,7 @@ run();
 
 ## updateKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1338,10 +1338,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1375,10 +1375,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1415,7 +1415,7 @@ run();
 
 ## updateKmsPage
 
-Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1435,12 +1435,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "9571a19c-a34c-4f81-9fd6-c4566401cbaf",
+      id: "26fb7322-d827-46fd-951b-61bbe63ba245",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.032Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.559Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -1475,12 +1475,12 @@ async function run() {
       createdAt: new Date("2019-05-20T18:06:50.749Z"),
       downloadUrl: "https://rusty-amnesty.name/",
       hasChildren: true,
-      id: "9571a19c-a34c-4f81-9fd6-c4566401cbaf",
+      id: "26fb7322-d827-46fd-951b-61bbe63ba245",
       isActive: true,
       metadata: [],
       title: "unbearably phooey validity",
       type: "HTML",
-      updatedAt: new Date("2025-11-28T02:05:09.032Z"),
+      updatedAt: new Date("2025-11-28T22:58:37.559Z"),
       webUrl: "https://spiffy-bend.org/",
     },
     connectionId: "<id>",
@@ -1518,7 +1518,7 @@ run();
 
 ## updateKmsSpace
 
-Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1537,11 +1537,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "2650bcc7-2634-4773-a8a4-bc97e081f8c3",
+      id: "d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.763Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.757Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1574,11 +1574,11 @@ async function run() {
     kmsSpace: {
       createdAt: new Date("2022-10-31T00:56:54.246Z"),
       description: "Ante statua defluo virga autem.",
-      id: "2650bcc7-2634-4773-a8a4-bc97e081f8c3",
+      id: "d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f",
       isActive: false,
       metadata: [],
       name: "remark",
-      updatedAt: new Date("2026-02-14T03:07:28.763Z"),
+      updatedAt: new Date("2026-02-14T22:27:19.757Z"),
     },
     connectionId: "<id>",
     id: "<id>",

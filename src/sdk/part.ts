@@ -23,7 +23,7 @@ export class Part extends ClientSDK {
    * Create a part
    *
    * @remarks
-   * Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Returns the created DmsPart.
+   * Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPart.
    */
   async createDmsPart(
     request: operations.CreateDmsPartRequest,
@@ -40,7 +40,7 @@ export class Part extends ClientSDK {
    * Create a part
    *
    * @remarks
-   * Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+   * Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
    */
   async createPlmPart(
     request: operations.CreatePlmPartRequest,
@@ -125,7 +125,7 @@ export class Part extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+   * Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsPart(
     request: operations.PatchDmsPartRequest,
@@ -142,7 +142,7 @@ export class Part extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmPart(
     request: operations.PatchPlmPartRequest,
@@ -176,7 +176,7 @@ export class Part extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+   * Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsPart(
     request: operations.UpdateDmsPartRequest,
@@ -193,7 +193,7 @@ export class Part extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmPart(
     request: operations.UpdatePlmPartRequest,

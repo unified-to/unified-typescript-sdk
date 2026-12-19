@@ -15,7 +15,7 @@ export class Conversation extends ClientSDK {
    * Create a conversation
    *
    * @remarks
-   * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+   * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
    */
   async createPropertyConversation(
     request: operations.CreatePropertyConversationRequest,

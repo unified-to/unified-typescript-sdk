@@ -22,7 +22,7 @@ export class Goal extends ClientSDK {
    * Create a goal
    *
    * @remarks
-   * Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Returns the created PerformanceGoal.
+   * Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceGoal.
    */
   async createPerformanceGoal(
     request: operations.CreatePerformanceGoalRequest,
@@ -141,7 +141,7 @@ export class Goal extends ClientSDK {
    * Update a goal
    *
    * @remarks
-   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPerformanceGoal(
     request: operations.PatchPerformanceGoalRequest,
@@ -175,7 +175,7 @@ export class Goal extends ClientSDK {
    * Update a goal
    *
    * @remarks
-   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePerformanceGoal(
     request: operations.UpdatePerformanceGoalRequest,

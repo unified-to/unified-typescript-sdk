@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a conversion
  *
  * @remarks
- * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+ * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function adsUpdateAdsConversion(
   client: UnifiedToCore,

@@ -19,7 +19,7 @@
 
 ## createAdsCampaign
 
-Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
+Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCampaign.
 
 ### Example Usage
 
@@ -42,18 +42,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.194Z"),
-      id: "94e191e3-6c86-47d7-8955-962e4af42eff",
+      endAt: new Date("2025-07-11T10:10:02.593Z"),
+      id: "3d43eba4-8394-43e4-9d29-5e40fdf7ff95",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.518Z"),
+      startAt: new Date("2022-07-23T16:25:03.217Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.410Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.696Z"),
     },
     connectionId: "<id>",
   });
@@ -89,18 +89,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.194Z"),
-      id: "94e191e3-6c86-47d7-8955-962e4af42eff",
+      endAt: new Date("2025-07-11T10:10:02.593Z"),
+      id: "3d43eba4-8394-43e4-9d29-5e40fdf7ff95",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.518Z"),
+      startAt: new Date("2022-07-23T16:25:03.217Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.410Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.696Z"),
     },
     connectionId: "<id>",
   });
@@ -136,7 +136,7 @@ run();
 
 ## createMartechCampaign
 
-Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
 
 ### Example Usage
 
@@ -156,7 +156,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "76f0c5db-6fb3-43e5-9543-32ce9db7bc57",
+      id: "fad858b1-f574-4aa6-95bc-7cb4cae2da64",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -165,7 +165,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.218Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.767Z"),
     },
     connectionId: "<id>",
   });
@@ -198,7 +198,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "76f0c5db-6fb3-43e5-9543-32ce9db7bc57",
+      id: "fad858b1-f574-4aa6-95bc-7cb4cae2da64",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -207,7 +207,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.218Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.767Z"),
     },
     connectionId: "<id>",
   });
@@ -555,7 +555,7 @@ run();
 
 ## patchAdsCampaign
 
-Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -578,18 +578,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.255Z"),
-      id: "f6be6923-3cf5-41d9-98c8-8eef6f4f6009",
+      endAt: new Date("2025-07-11T10:10:02.646Z"),
+      id: "07c6c9d0-60da-47d1-8790-bbfe8dd76e43",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.522Z"),
+      startAt: new Date("2022-07-23T16:25:03.220Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.482Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.758Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -626,18 +626,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.255Z"),
-      id: "f6be6923-3cf5-41d9-98c8-8eef6f4f6009",
+      endAt: new Date("2025-07-11T10:10:02.646Z"),
+      id: "07c6c9d0-60da-47d1-8790-bbfe8dd76e43",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.522Z"),
+      startAt: new Date("2022-07-23T16:25:03.220Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.482Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.758Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -674,7 +674,7 @@ run();
 
 ## patchMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -694,7 +694,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "b19a725d-1df1-439d-8cbd-ccce0a06a419",
+      id: "9d03324d-c94c-48ed-944b-825fcd218c8a",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -703,7 +703,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.221Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.769Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -737,7 +737,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "b19a725d-1df1-439d-8cbd-ccce0a06a419",
+      id: "9d03324d-c94c-48ed-944b-825fcd218c8a",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -746,7 +746,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.221Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.769Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -941,7 +941,7 @@ run();
 
 ## updateAdsCampaign
 
-Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -964,18 +964,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.255Z"),
-      id: "f6be6923-3cf5-41d9-98c8-8eef6f4f6009",
+      endAt: new Date("2025-07-11T10:10:02.646Z"),
+      id: "07c6c9d0-60da-47d1-8790-bbfe8dd76e43",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.522Z"),
+      startAt: new Date("2022-07-23T16:25:03.220Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.482Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.758Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1012,18 +1012,18 @@ async function run() {
       createdAt: new Date("2022-05-21T08:51:41.868Z"),
       currency: "USD",
       effectiveStatus: "NOT_ELIGIBLE",
-      endAt: new Date("2025-07-10T17:31:36.255Z"),
-      id: "f6be6923-3cf5-41d9-98c8-8eef6f4f6009",
+      endAt: new Date("2025-07-11T10:10:02.646Z"),
+      id: "07c6c9d0-60da-47d1-8790-bbfe8dd76e43",
       labels: [
         "adsuesco",
       ],
       metadata: [],
       name: "Davis-Ziemann - Gerhold",
-      startAt: new Date("2022-07-23T15:29:56.522Z"),
+      startAt: new Date("2022-07-23T16:25:03.220Z"),
       status: "PROCESSING_FAILED",
       targeting: {},
       totalSpendAmount: 2349.8642875347286,
-      updatedAt: new Date("2026-02-18T01:10:03.482Z"),
+      updatedAt: new Date("2026-02-18T21:02:07.758Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1060,7 +1060,7 @@ run();
 
 ## updateMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1080,7 +1080,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "b19a725d-1df1-439d-8cbd-ccce0a06a419",
+      id: "9d03324d-c94c-48ed-944b-825fcd218c8a",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -1089,7 +1089,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.221Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.769Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1123,7 +1123,7 @@ async function run() {
       createdAt: new Date("2019-05-19T11:18:15.589Z"),
       fromEmail: "liana.dare@gmail.com",
       fromName: "Liana Dare",
-      id: "b19a725d-1df1-439d-8cbd-ccce0a06a419",
+      id: "9d03324d-c94c-48ed-944b-825fcd218c8a",
       metadata: [],
       name: "Sumo trepide utpote conculco tibi solio supplanto.",
       previewText: "Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas.",
@@ -1132,7 +1132,7 @@ async function run() {
       status: "SCHEDULED",
       subjectLine: "Tibi volo auctus votum ver umbra corroboro.",
       type: "absplit",
-      updatedAt: new Date("2022-07-16T06:23:40.221Z"),
+      updatedAt: new Date("2022-07-16T16:30:12.769Z"),
     },
     connectionId: "<id>",
     id: "<id>",

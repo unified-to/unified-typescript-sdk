@@ -13,7 +13,7 @@
 
 ## createPaymentSubscription
 
-Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
 
 ### Example Usage
 
@@ -36,7 +36,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "b30a3638-c196-4193-b6e8-164711c46d85",
+      id: "50b4a76a-2596-4426-914b-092107ec6421",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -45,7 +45,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.278Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.143Z"),
     },
     connectionId: "<id>",
   });
@@ -81,7 +81,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "b30a3638-c196-4193-b6e8-164711c46d85",
+      id: "50b4a76a-2596-4426-914b-092107ec6421",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -90,7 +90,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.278Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.143Z"),
     },
     connectionId: "<id>",
   });
@@ -282,7 +282,7 @@ run();
 
 ## patchPaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "a351f041-9ead-4317-86fd-e2733db7a14c",
+      id: "b4f95440-c36f-402b-b963-147fa3f31be4",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -314,7 +314,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.279Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.144Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -351,7 +351,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "a351f041-9ead-4317-86fd-e2733db7a14c",
+      id: "b4f95440-c36f-402b-b963-147fa3f31be4",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -360,7 +360,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.279Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.144Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -476,7 +476,7 @@ run();
 
 ## updatePaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -499,7 +499,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "a351f041-9ead-4317-86fd-e2733db7a14c",
+      id: "b4f95440-c36f-402b-b963-147fa3f31be4",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -508,7 +508,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.279Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.144Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -545,7 +545,7 @@ async function run() {
       currentPeriodStartAt: new Date("2023-05-08T10:11:03.414Z"),
       dayOfMonth: 8,
       description: "New Bike model with 94 GB RAM, 813 GB storage, and narrow features",
-      id: "a351f041-9ead-4317-86fd-e2733db7a14c",
+      id: "b4f95440-c36f-402b-b963-147fa3f31be4",
       interval: 1,
       intervalUnit: "YEAR",
       lineitems: [],
@@ -554,7 +554,7 @@ async function run() {
       startAt: new Date("2023-05-08T10:11:03.414Z"),
       status: "ACTIVE",
       totalAmount: 0,
-      updatedAt: new Date("2023-10-11T09:18:24.279Z"),
+      updatedAt: new Date("2023-10-11T12:10:29.144Z"),
     },
     connectionId: "<id>",
     id: "<id>",

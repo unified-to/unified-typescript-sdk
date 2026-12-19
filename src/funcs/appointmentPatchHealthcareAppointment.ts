@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an appointment
  *
  * @remarks
- * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+ * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function appointmentPatchHealthcareAppointment(
   client: UnifiedToCore,

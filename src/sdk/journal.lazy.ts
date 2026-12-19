@@ -133,7 +133,7 @@ export class Journal extends ClientSDK {
    * Create a journal
    *
    * @remarks
-   * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Returns the created AccountingJournal.
+   * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingJournal.
    */
   async createAccountingJournal(
     request: operations.CreateAccountingJournalRequest,
@@ -184,7 +184,7 @@ export class Journal extends ClientSDK {
    * Update a journal
    *
    * @remarks
-   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingJournal(
     request: operations.PatchAccountingJournalRequest,
@@ -218,7 +218,7 @@ export class Journal extends ClientSDK {
    * Update a journal
    *
    * @remarks
-   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+   * Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingJournal(
     request: operations.UpdateAccountingJournalRequest,

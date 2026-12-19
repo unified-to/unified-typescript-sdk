@@ -25,7 +25,7 @@
 
 ## createAccountingContact
 
-Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Returns the created AccountingContact.
+Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingContact.
 
 ### Example Usage
 
@@ -66,7 +66,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "b244e491-d876-4167-8829-e2ed7dc62eff",
+      id: "48172bd4-bad8-4512-9520-52bd0d4f357d",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -77,7 +77,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "bb852bbb-5be5-43a7-b825-c98998c54521",
+          id: "a51d5aea-1e43-4bdc-b780-e27b059d4488",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -100,7 +100,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.188Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.437Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -155,7 +155,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "b244e491-d876-4167-8829-e2ed7dc62eff",
+      id: "48172bd4-bad8-4512-9520-52bd0d4f357d",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -166,7 +166,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "bb852bbb-5be5-43a7-b825-c98998c54521",
+          id: "a51d5aea-1e43-4bdc-b780-e27b059d4488",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -189,7 +189,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.188Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.437Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -226,7 +226,7 @@ run();
 
 ## createCrmContact
 
-Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Returns the created CrmContact.
+Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmContact.
 
 ### Example Usage
 
@@ -261,7 +261,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "6a33137b-00f7-4970-a096-d8bd0ef2129c",
+      id: "2be10452-ea90-4ba6-925e-20d1de779190",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -273,7 +273,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f4073024-7568-43b2-bc52-455e0aa8b3d2",
+          id: "49cc283f-49b5-4a95-a914-05455031c3ae",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -291,7 +291,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.462Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
   });
@@ -339,7 +339,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "6a33137b-00f7-4970-a096-d8bd0ef2129c",
+      id: "2be10452-ea90-4ba6-925e-20d1de779190",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -351,7 +351,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f4073024-7568-43b2-bc52-455e0aa8b3d2",
+          id: "49cc283f-49b5-4a95-a914-05455031c3ae",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -369,7 +369,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.462Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
   });
@@ -405,7 +405,7 @@ run();
 
 ## createUcContact
 
-Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
 
 ### Example Usage
 
@@ -431,7 +431,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "0a76808f-d02d-4b9a-aec7-4ce92e230429",
+      id: "5194410c-01af-45f7-9ade-2602483440c3",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -450,7 +450,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.192Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.022Z"),
     },
     connectionId: "<id>",
   });
@@ -489,7 +489,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "0a76808f-d02d-4b9a-aec7-4ce92e230429",
+      id: "5194410c-01af-45f7-9ade-2602483440c3",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -508,7 +508,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.192Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.022Z"),
     },
     connectionId: "<id>",
   });
@@ -1012,7 +1012,7 @@ run();
 
 ## patchAccountingContact
 
-Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1053,7 +1053,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "a3cf4985-9c7f-47aa-98e9-5345d693a952",
+      id: "987900b7-3a66-4d98-8b04-3d21ee949e4e",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -1064,7 +1064,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0",
+          id: "1b8c19f9-5320-4b25-852b-b402ed889a25",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -1087,7 +1087,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.198Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.444Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -1143,7 +1143,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "a3cf4985-9c7f-47aa-98e9-5345d693a952",
+      id: "987900b7-3a66-4d98-8b04-3d21ee949e4e",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -1154,7 +1154,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0",
+          id: "1b8c19f9-5320-4b25-852b-b402ed889a25",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -1177,7 +1177,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.198Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.444Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -1215,7 +1215,7 @@ run();
 
 ## patchCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1250,7 +1250,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "91174b51-31c3-4196-8a24-62ec7ec8b840",
+      id: "bf3e4a71-2016-436d-9942-59e1c6f10d68",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -1262,7 +1262,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f868252c-3d9e-4f7b-b77a-b21a12e77f82",
+          id: "33ebf844-0044-42bb-b25c-6aef805e110f",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -1280,7 +1280,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.463Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1329,7 +1329,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "91174b51-31c3-4196-8a24-62ec7ec8b840",
+      id: "bf3e4a71-2016-436d-9942-59e1c6f10d68",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -1341,7 +1341,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f868252c-3d9e-4f7b-b77a-b21a12e77f82",
+          id: "33ebf844-0044-42bb-b25c-6aef805e110f",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -1359,7 +1359,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.463Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1396,7 +1396,7 @@ run();
 
 ## patchUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1422,7 +1422,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "13c4e1b2-dd28-4749-91a8-426bbbeda5ed",
+      id: "e2db485d-0694-4f5e-b1ad-491dcd236eba",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -1441,7 +1441,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.196Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1481,7 +1481,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "13c4e1b2-dd28-4749-91a8-426bbbeda5ed",
+      id: "e2db485d-0694-4f5e-b1ad-491dcd236eba",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -1500,7 +1500,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.196Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1774,7 +1774,7 @@ run();
 
 ## updateAccountingContact
 
-Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1815,7 +1815,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "a3cf4985-9c7f-47aa-98e9-5345d693a952",
+      id: "987900b7-3a66-4d98-8b04-3d21ee949e4e",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -1826,7 +1826,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0",
+          id: "1b8c19f9-5320-4b25-852b-b402ed889a25",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -1849,7 +1849,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.198Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.444Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -1905,7 +1905,7 @@ async function run() {
         },
       ],
       firstName: "Michele",
-      id: "a3cf4985-9c7f-47aa-98e9-5345d693a952",
+      id: "987900b7-3a66-4d98-8b04-3d21ee949e4e",
       identification: "508720595",
       isActive: true,
       isCustomer: true,
@@ -1916,7 +1916,7 @@ async function run() {
       paymentMethods: [
         {
           default: true,
-          id: "c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0",
+          id: "1b8c19f9-5320-4b25-852b-b402ed889a25",
           name: "Visa 5318",
           type: "CARD",
         },
@@ -1939,7 +1939,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2024-01-15T02:18:06.198Z"),
+      updatedAt: new Date("2024-01-15T13:16:51.444Z"),
       website: "https://ricellc.com",
     },
     connectionId: "<id>",
@@ -1977,7 +1977,7 @@ run();
 
 ## updateCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2012,7 +2012,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "91174b51-31c3-4196-8a24-62ec7ec8b840",
+      id: "bf3e4a71-2016-436d-9942-59e1c6f10d68",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -2024,7 +2024,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f868252c-3d9e-4f7b-b77a-b21a12e77f82",
+          id: "33ebf844-0044-42bb-b25c-6aef805e110f",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -2042,7 +2042,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.463Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2091,7 +2091,7 @@ async function run() {
         },
       ],
       firstName: "Alexandro",
-      id: "91174b51-31c3-4196-8a24-62ec7ec8b840",
+      id: "bf3e4a71-2016-436d-9942-59e1c6f10d68",
       imageUrl: "https://avatars.githubusercontent.com/u/26594214",
       lastName: "Kuphal",
       linkUrls: [
@@ -2103,7 +2103,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "f868252c-3d9e-4f7b-b77a-b21a12e77f82",
+          id: "33ebf844-0044-42bb-b25c-6aef805e110f",
           namespace: "custom",
           slug: "custom_property",
           value: "amplus",
@@ -2121,7 +2121,7 @@ async function run() {
         },
       ],
       title: "Direct Infrastructure Administrator",
-      updatedAt: new Date("2021-02-25T16:02:28.463Z"),
+      updatedAt: new Date("2021-02-25T16:39:02.001Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2158,7 +2158,7 @@ run();
 
 ## updateUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2184,7 +2184,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "13c4e1b2-dd28-4749-91a8-426bbbeda5ed",
+      id: "e2db485d-0694-4f5e-b1ad-491dcd236eba",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -2203,7 +2203,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.196Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2243,7 +2243,7 @@ async function run() {
         },
       ],
       firstName: "Norval",
-      id: "13c4e1b2-dd28-4749-91a8-426bbbeda5ed",
+      id: "e2db485d-0694-4f5e-b1ad-491dcd236eba",
       lastName: "Brekke",
       metadata: [],
       name: "Norval Brekke",
@@ -2262,7 +2262,7 @@ async function run() {
         },
       ],
       title: "Internal Creative Director",
-      updatedAt: new Date("2024-01-11T12:36:49.196Z"),
+      updatedAt: new Date("2024-01-12T02:54:29.026Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -13,7 +13,7 @@
 
 ## createRepoBranch
 
-Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
 
 ### Example Usage
 
@@ -31,11 +31,11 @@ async function run() {
   const result = await unifiedTo.branch.createRepoBranch({
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "a5bc77f9-3452-4a0e-a9e1-3454c155ea29",
+      id: "90d831c1-471d-4214-9b9a-bb82bead210f",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
   });
@@ -66,11 +66,11 @@ async function run() {
   const res = await repoCreateRepoBranch(unifiedTo, {
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "a5bc77f9-3452-4a0e-a9e1-3454c155ea29",
+      id: "90d831c1-471d-4214-9b9a-bb82bead210f",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
   });
@@ -262,7 +262,7 @@ run();
 
 ## patchRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -280,11 +280,11 @@ async function run() {
   const result = await unifiedTo.branch.patchRepoBranch({
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "1ce9929c-4456-4aea-926b-4916ec2c0339",
+      id: "5626a9a0-4056-49a9-9158-77644cba25b8",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -316,11 +316,11 @@ async function run() {
   const res = await repoPatchRepoBranch(unifiedTo, {
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "1ce9929c-4456-4aea-926b-4916ec2c0339",
+      id: "5626a9a0-4056-49a9-9158-77644cba25b8",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -436,7 +436,7 @@ run();
 
 ## updateRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -454,11 +454,11 @@ async function run() {
   const result = await unifiedTo.branch.updateRepoBranch({
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "1ce9929c-4456-4aea-926b-4916ec2c0339",
+      id: "5626a9a0-4056-49a9-9158-77644cba25b8",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -490,11 +490,11 @@ async function run() {
   const res = await repoUpdateRepoBranch(unifiedTo, {
     repoBranch: {
       createdAt: new Date("2019-02-24T09:33:48.540Z"),
-      id: "1ce9929c-4456-4aea-926b-4916ec2c0339",
+      id: "5626a9a0-4056-49a9-9158-77644cba25b8",
       metadata: [],
       name: "feed-generate",
       repoId: "<id>",
-      updatedAt: new Date("2020-01-13T21:45:36.886Z"),
+      updatedAt: new Date("2020-01-14T00:30:40.133Z"),
     },
     connectionId: "<id>",
     id: "<id>",

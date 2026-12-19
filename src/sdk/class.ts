@@ -18,7 +18,7 @@ export class Class extends ClientSDK {
    * Create a class
    *
    * @remarks
-   * Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Returns the created LmsClass.
+   * Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsClass.
    */
   async createLmsClass(
     request: operations.CreateLmsClassRequest,
@@ -69,7 +69,7 @@ export class Class extends ClientSDK {
    * Update a class
    *
    * @remarks
-   * Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+   * Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLmsClass(
     request: operations.PatchLmsClassRequest,
@@ -103,7 +103,7 @@ export class Class extends ClientSDK {
    * Update a class
    *
    * @remarks
-   * Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+   * Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLmsClass(
     request: operations.UpdateLmsClassRequest,

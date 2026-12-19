@@ -133,7 +133,7 @@ export class Subscription extends ClientSDK {
    * Create a subscription
    *
    * @remarks
-   * Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+   * Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
    */
   async createPaymentSubscription(
     request: operations.CreatePaymentSubscriptionRequest,
@@ -184,7 +184,7 @@ export class Subscription extends ClientSDK {
    * Update a subscription
    *
    * @remarks
-   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPaymentSubscription(
     request: operations.PatchPaymentSubscriptionRequest,
@@ -218,7 +218,7 @@ export class Subscription extends ClientSDK {
    * Update a subscription
    *
    * @remarks
-   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePaymentSubscription(
     request: operations.UpdatePaymentSubscriptionRequest,

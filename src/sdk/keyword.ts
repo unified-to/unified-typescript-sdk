@@ -18,7 +18,7 @@ export class Keyword extends ClientSDK {
    * Create a keyword
    *
    * @remarks
-   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsKeyword.
    */
   async createAdsKeyword(
     request: operations.CreateAdsKeywordRequest,
@@ -69,7 +69,7 @@ export class Keyword extends ClientSDK {
    * Update a keyword
    *
    * @remarks
-   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsKeyword(
     request: operations.PatchAdsKeywordRequest,
@@ -103,7 +103,7 @@ export class Keyword extends ClientSDK {
    * Update a keyword
    *
    * @remarks
-   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsKeyword(
     request: operations.UpdateAdsKeywordRequest,

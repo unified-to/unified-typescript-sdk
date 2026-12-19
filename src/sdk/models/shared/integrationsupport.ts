@@ -386,6 +386,13 @@ export const NativeWebhookVisitorId = {
 } as const;
 export type NativeWebhookVisitorId = OpenEnum<typeof NativeWebhookVisitorId>;
 
+export const SearchCountry = {
+  SupportedRequired: "supported-required",
+  Supported: "supported",
+  NotSupported: "not-supported",
+} as const;
+export type SearchCountry = OpenEnum<typeof SearchCountry>;
+
 export const SearchDomain = {
   SupportedRequired: "supported-required",
   Supported: "supported",
@@ -1237,6 +1244,7 @@ export type IntegrationSupport = {
    * objects that we map from in the integration
    */
   rawObjects: Array<string>;
+  searchCountry?: SearchCountry | undefined;
   searchDomain?: SearchDomain | undefined;
   searchEmail?: SearchEmail | undefined;
   searchId?: SearchId | undefined;
@@ -1420,6 +1428,13 @@ export const NativeWebhookVisitorId$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(NativeWebhookVisitorId)
 );
+
+/** @internal */
+export const SearchCountry$inboundSchema: z.ZodType<
+  SearchCountry,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SearchCountry));
 
 /** @internal */
 export const SearchDomain$inboundSchema: z.ZodType<
@@ -2402,6 +2417,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
     native_webhook_visitor_id: NativeWebhookVisitorId$inboundSchema.optional(),
     outbound_fields: z.record(z.string()).optional(),
     raw_objects: z.array(z.string()),
+    search_country: SearchCountry$inboundSchema.optional(),
     search_domain: SearchDomain$inboundSchema.optional(),
     search_email: SearchEmail$inboundSchema.optional(),
     search_id: SearchId$inboundSchema.optional(),
@@ -2701,6 +2717,7 @@ export const IntegrationSupport$inboundSchema: z.ZodType<
       "native_webhook_visitor_id": "nativeWebhookVisitorId",
       "outbound_fields": "outboundFields",
       "raw_objects": "rawObjects",
+      "search_country": "searchCountry",
       "search_domain": "searchDomain",
       "search_email": "searchEmail",
       "search_id": "searchId",

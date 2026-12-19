@@ -17,7 +17,7 @@ export class Inspection extends ClientSDK {
    * Create an inspection
    *
    * @remarks
-   * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+   * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
    */
   async createQmsInspection(
     request: operations.CreateQmsInspectionRequest,
@@ -68,7 +68,7 @@ export class Inspection extends ClientSDK {
    * Update an inspection
    *
    * @remarks
-   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsInspection(
     request: operations.PatchQmsInspectionRequest,
@@ -85,7 +85,7 @@ export class Inspection extends ClientSDK {
    * Update an inspection
    *
    * @remarks
-   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+   * Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsInspection(
     request: operations.UpdateQmsInspectionRequest,

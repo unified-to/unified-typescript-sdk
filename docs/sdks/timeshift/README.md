@@ -13,7 +13,7 @@
 
 ## createHrisTimeshift
 
-Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 
 ### Example Usage
 
@@ -30,7 +30,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.createHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.387Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.420Z"),
       compensation: [
         {
           amount: 76761,
@@ -42,13 +42,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.955Z"),
+      endAt: new Date("2026-11-24T12:08:06.144Z"),
       hours: 6,
-      id: "050531ba-a45a-484c-86fe-24c0654b1ae5",
+      id: "e8a010e3-7bce-4a24-896f-b7d1e28d9099",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.248Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.140Z"),
+      startAt: new Date("2023-08-14T13:25:35.327Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.314Z"),
     },
     connectionId: "<id>",
   });
@@ -78,7 +78,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisCreateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.387Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.420Z"),
       compensation: [
         {
           amount: 76761,
@@ -90,13 +90,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.955Z"),
+      endAt: new Date("2026-11-24T12:08:06.144Z"),
       hours: 6,
-      id: "050531ba-a45a-484c-86fe-24c0654b1ae5",
+      id: "e8a010e3-7bce-4a24-896f-b7d1e28d9099",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.248Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.140Z"),
+      startAt: new Date("2023-08-14T13:25:35.327Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.314Z"),
     },
     connectionId: "<id>",
   });
@@ -288,7 +288,7 @@ run();
 
 ## patchHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.patchHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -317,13 +317,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -354,7 +354,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisPatchHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -366,13 +366,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -488,7 +488,7 @@ run();
 
 ## updateHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -505,7 +505,7 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.timeshift.updateHrisTimeshift({
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -517,13 +517,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -554,7 +554,7 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await hrisUpdateHrisTimeshift(unifiedTo, {
     hrisTimeshift: {
-      approvedAt: new Date("2022-08-11T05:42:07.391Z"),
+      approvedAt: new Date("2022-08-11T15:48:58.424Z"),
       compensation: [
         {
           amount: 76761,
@@ -566,13 +566,13 @@ async function run() {
       ],
       createdAt: new Date("2019-07-01T23:53:15.738Z"),
       employeeUserId: "<id>",
-      endAt: new Date("2026-11-23T12:05:15.962Z"),
+      endAt: new Date("2026-11-24T12:08:06.153Z"),
       hours: 6,
-      id: "c5ef60b2-383d-4750-8203-fadecaac0378",
+      id: "f46bd5e4-1aeb-46f8-bf81-487821e2d303",
       isApproved: false,
       metadata: [],
-      startAt: new Date("2023-08-14T00:02:19.253Z"),
-      updatedAt: new Date("2021-07-17T18:59:26.142Z"),
+      startAt: new Date("2023-08-14T13:25:35.332Z"),
+      updatedAt: new Date("2021-07-18T01:38:17.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",

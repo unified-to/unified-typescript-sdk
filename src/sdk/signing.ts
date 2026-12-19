@@ -26,7 +26,7 @@ export class Signing extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Returns the created SigningDocument.
+   * Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningDocument.
    */
   async createSigningDocument(
     request: operations.CreateSigningDocumentRequest,
@@ -43,7 +43,7 @@ export class Signing extends ClientSDK {
    * Create a signatory
    *
    * @remarks
-   * Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Returns the created SigningSignatory.
+   * Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningSignatory.
    */
   async createSigningSignatory(
     request: operations.CreateSigningSignatoryRequest,
@@ -162,7 +162,7 @@ export class Signing extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSigningDocument(
     request: operations.PatchSigningDocumentRequest,
@@ -179,7 +179,7 @@ export class Signing extends ClientSDK {
    * Update a signatory
    *
    * @remarks
-   * Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+   * Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSigningSignatory(
     request: operations.PatchSigningSignatoryRequest,
@@ -230,7 +230,7 @@ export class Signing extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSigningDocument(
     request: operations.UpdateSigningDocumentRequest,
@@ -247,7 +247,7 @@ export class Signing extends ClientSDK {
    * Update a signatory
    *
    * @remarks
-   * Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+   * Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSigningSignatory(
     request: operations.UpdateSigningSignatoryRequest,

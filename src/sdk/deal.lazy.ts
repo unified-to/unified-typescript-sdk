@@ -121,7 +121,7 @@ export class Deal extends ClientSDK {
    * Create a deal
    *
    * @remarks
-   * Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Returns the created CrmDeal.
+   * Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmDeal.
    */
   async createCrmDeal(
     request: operations.CreateCrmDealRequest,
@@ -172,7 +172,7 @@ export class Deal extends ClientSDK {
    * Update a deal
    *
    * @remarks
-   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmDeal(
     request: operations.PatchCrmDealRequest,
@@ -206,7 +206,7 @@ export class Deal extends ClientSDK {
    * Update a deal
    *
    * @remarks
-   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmDeal(
     request: operations.UpdateCrmDealRequest,

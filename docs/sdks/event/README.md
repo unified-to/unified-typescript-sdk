@@ -32,7 +32,7 @@
 
 ## createAnalyticsEvent
 
-Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
 
 ### Example Usage
 
@@ -51,13 +51,13 @@ async function run() {
     analyticsEvent: {
       createdAt: new Date("2023-06-21T03:13:22.954Z"),
       eventType: "SCREEN_VIEW",
-      id: "a470cadb-a284-49c7-82af-140248cf59a9",
+      id: "705e72a9-01fb-4143-a8ec-1eea886ef849",
       metadata: {
         "key": {},
       },
       name: "page_view",
       pageUrl: "https://colossal-intellect.info/",
-      updatedAt: new Date("2023-09-29T05:31:35.161Z"),
+      updatedAt: new Date("2023-09-29T07:25:48.563Z"),
     },
     connectionId: "<id>",
   });
@@ -89,13 +89,13 @@ async function run() {
     analyticsEvent: {
       createdAt: new Date("2023-06-21T03:13:22.954Z"),
       eventType: "SCREEN_VIEW",
-      id: "a470cadb-a284-49c7-82af-140248cf59a9",
+      id: "705e72a9-01fb-4143-a8ec-1eea886ef849",
       metadata: {
         "key": {},
       },
       name: "page_view",
       pageUrl: "https://colossal-intellect.info/",
-      updatedAt: new Date("2023-09-29T05:31:35.161Z"),
+      updatedAt: new Date("2023-09-29T07:25:48.563Z"),
     },
     connectionId: "<id>",
   });
@@ -131,7 +131,7 @@ run();
 
 ## createCalendarEvent
 
-Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
 
 ### Example Usage
 
@@ -151,9 +151,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.532Z",
+      endAt: "2020-05-30T20:48:30.842Z",
       hasConference: false,
-      id: "47b1e5c8-410c-4108-9f4b-2f9279ce049b",
+      id: "80577976-5790-48cf-8753-4c2945c756b9",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -163,15 +163,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.451Z"),
+          endAt: new Date("2025-05-09T17:57:17.294Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.412Z",
+            "2024-03-10T13:35:37.378Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.507Z",
-            "2025-03-08T21:25:35.159Z",
-            "2024-05-09T10:38:57.841Z",
+            "2023-08-08T03:05:18.202Z",
+            "2025-03-09T15:50:29.740Z",
+            "2024-05-10T02:19:46.992Z",
           ],
           interval: 7,
           onDays: [
@@ -508,11 +508,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.440Z",
+      startAt: "2020-05-30T11:22:30.001Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.338Z",
+      updatedAt: "2020-07-07T15:01:41.286Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -546,9 +546,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.532Z",
+      endAt: "2020-05-30T20:48:30.842Z",
       hasConference: false,
-      id: "47b1e5c8-410c-4108-9f4b-2f9279ce049b",
+      id: "80577976-5790-48cf-8753-4c2945c756b9",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -558,15 +558,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.451Z"),
+          endAt: new Date("2025-05-09T17:57:17.294Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.412Z",
+            "2024-03-10T13:35:37.378Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.507Z",
-            "2025-03-08T21:25:35.159Z",
-            "2024-05-09T10:38:57.841Z",
+            "2023-08-08T03:05:18.202Z",
+            "2025-03-09T15:50:29.740Z",
+            "2024-05-10T02:19:46.992Z",
           ],
           interval: 7,
           onDays: [
@@ -903,11 +903,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.440Z",
+      startAt: "2020-05-30T11:22:30.001Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.338Z",
+      updatedAt: "2020-07-07T15:01:41.286Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -944,7 +944,7 @@ run();
 
 ## createCdpEvent
 
-Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
 
 ### Example Usage
 
@@ -1023,7 +1023,7 @@ run();
 
 ## createCrmEvent
 
-Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
 
 ### Example Usage
 
@@ -1043,13 +1043,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.618Z"),
+        startAt: new Date("2025-01-21T12:30:24.783Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "438a3cf7-4193-4014-8bff-87b93aaf5d52",
+      id: "91957d92-2cdd-4d44-8b99-81737aaf43a9",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.285Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.658Z"),
     },
     connectionId: "<id>",
   });
@@ -1082,13 +1082,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.618Z"),
+        startAt: new Date("2025-01-21T12:30:24.783Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "438a3cf7-4193-4014-8bff-87b93aaf5d52",
+      id: "91957d92-2cdd-4d44-8b99-81737aaf43a9",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.285Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.658Z"),
     },
     connectionId: "<id>",
   });
@@ -1904,7 +1904,7 @@ run();
 
 ## patchCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1924,9 +1924,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -1936,15 +1936,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -2281,11 +2281,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -2320,9 +2320,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -2332,15 +2332,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -2677,11 +2677,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -2719,7 +2719,7 @@ run();
 
 ## patchCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2800,7 +2800,7 @@ run();
 
 ## patchCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2820,13 +2820,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.632Z"),
+        startAt: new Date("2025-01-21T12:30:24.795Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb",
+      id: "95f8240b-cc16-4b5a-9157-3f15b1c62ef6",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.305Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.675Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2860,13 +2860,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.632Z"),
+        startAt: new Date("2025-01-21T12:30:24.795Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb",
+      id: "95f8240b-cc16-4b5a-9157-3f15b1c62ef6",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.305Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.675Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2903,7 +2903,7 @@ run();
 
 ## patchMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2925,7 +2925,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -2964,7 +2964,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -3241,7 +3241,7 @@ run();
 
 ## updateCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3261,9 +3261,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -3273,15 +3273,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -3618,11 +3618,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -3657,9 +3657,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -3669,15 +3669,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -4014,11 +4014,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -4056,7 +4056,7 @@ run();
 
 ## updateCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4137,7 +4137,7 @@ run();
 
 ## updateCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4157,13 +4157,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.632Z"),
+        startAt: new Date("2025-01-21T12:30:24.795Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb",
+      id: "95f8240b-cc16-4b5a-9157-3f15b1c62ef6",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.305Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.675Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4197,13 +4197,13 @@ async function run() {
       call: {
         description: "Accusantium attero deludo.",
         duration: 64,
-        startAt: new Date("2025-01-20T19:26:12.632Z"),
+        startAt: new Date("2025-01-21T12:30:24.795Z"),
       },
       createdAt: new Date("2020-07-14T04:53:23.784Z"),
-      id: "d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb",
+      id: "95f8240b-cc16-4b5a-9157-3f15b1c62ef6",
       metadata: [],
       type: "CALL",
-      updatedAt: new Date("2026-12-08T06:18:22.305Z"),
+      updatedAt: new Date("2026-12-09T06:28:15.675Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4240,7 +4240,7 @@ run();
 
 ## updateMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4262,7 +4262,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",
@@ -4301,7 +4301,7 @@ async function run() {
         name: "",
       },
       createdAt: new Date("2019-05-30T19:44:46.461Z"),
-      id: "d6b5b1b8-25ca-4524-a0dd-40a388fd3af1",
+      id: "5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0",
       isReplacingOriginal: false,
       metadata: [],
       type: "BUTTON_CLICK",

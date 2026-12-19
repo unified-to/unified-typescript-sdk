@@ -101,7 +101,7 @@ export class Audit extends ClientSDK {
    * Create an audit
    *
    * @remarks
-   * Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Returns the created QmsAudit.
+   * Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAudit.
    */
   async createQmsAudit(
     request: operations.CreateQmsAuditRequest,
@@ -152,7 +152,7 @@ export class Audit extends ClientSDK {
    * Update an audit
    *
    * @remarks
-   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsAudit(
     request: operations.PatchQmsAuditRequest,
@@ -169,7 +169,7 @@ export class Audit extends ClientSDK {
    * Update an audit
    *
    * @remarks
-   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+   * Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsAudit(
     request: operations.UpdateQmsAuditRequest,

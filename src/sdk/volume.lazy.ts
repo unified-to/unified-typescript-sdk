@@ -131,7 +131,7 @@ export class Volume extends ClientSDK {
    * Create a volume
    *
    * @remarks
-   * Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+   * Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
    */
   async createComputeVolume(
     request: operations.CreateComputeVolumeRequest,
@@ -182,7 +182,7 @@ export class Volume extends ClientSDK {
    * Update a volume
    *
    * @remarks
-   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeVolume(
     request: operations.PatchComputeVolumeRequest,
@@ -216,7 +216,7 @@ export class Volume extends ClientSDK {
    * Update a volume
    *
    * @remarks
-   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+   * Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeVolume(
     request: operations.UpdateComputeVolumeRequest,

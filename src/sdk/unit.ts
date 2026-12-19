@@ -18,7 +18,7 @@ export class Unit extends ClientSDK {
    * Create an unit
    *
    * @remarks
-   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
    */
   async createPropertyUnit(
     request: operations.CreatePropertyUnitRequest,
@@ -69,7 +69,7 @@ export class Unit extends ClientSDK {
    * Update an unit
    *
    * @remarks
-   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyUnit(
     request: operations.PatchPropertyUnitRequest,
@@ -103,7 +103,7 @@ export class Unit extends ClientSDK {
    * Update an unit
    *
    * @remarks
-   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyUnit(
     request: operations.UpdatePropertyUnitRequest,

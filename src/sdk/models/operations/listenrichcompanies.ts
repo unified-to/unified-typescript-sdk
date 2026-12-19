@@ -12,6 +12,10 @@ export type ListEnrichCompaniesRequest = {
    */
   connectionId: string;
   /**
+   * The company's country (an ISO 3166-1 alpha-2 code or a name), to narrow the lookup; required by some integrations
+   */
+  country?: string | undefined;
+  /**
    * The domain of the company to search
    */
   domain?: string | undefined;
@@ -24,6 +28,7 @@ export type ListEnrichCompaniesRequest = {
 /** @internal */
 export type ListEnrichCompaniesRequest$Outbound = {
   connection_id: string;
+  country?: string | undefined;
   domain?: string | undefined;
   name?: string | undefined;
 };
@@ -36,6 +41,7 @@ export const ListEnrichCompaniesRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     connectionId: z.string(),
+    country: z.string().optional(),
     domain: z.string().optional(),
     name: z.string().optional(),
   }).transform((v) => {

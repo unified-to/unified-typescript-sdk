@@ -13,7 +13,7 @@
 
 ## createSocialPost
 
-Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Returns the created SocialPost.
+Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialPost.
 
 ### Example Usage
 
@@ -248,7 +248,7 @@ run();
 
 ## patchSocialPost
 
-Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -408,7 +408,7 @@ run();
 
 ## updateSocialPost
 
-Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 

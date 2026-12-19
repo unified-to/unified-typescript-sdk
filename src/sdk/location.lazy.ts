@@ -427,7 +427,7 @@ export class Location extends ClientSDK {
    * Create a location
    *
    * @remarks
-   * Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+   * Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
    */
   async createCommerceLocation(
     request: operations.CreateCommerceLocationRequest,
@@ -444,7 +444,7 @@ export class Location extends ClientSDK {
    * Create a location
    *
    * @remarks
-   * Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+   * Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
    */
   async createHrisLocation(
     request: operations.CreateHrisLocationRequest,
@@ -682,7 +682,7 @@ export class Location extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceLocation(
     request: operations.PatchCommerceLocationRequest,
@@ -699,7 +699,7 @@ export class Location extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisLocation(
     request: operations.PatchHrisLocationRequest,
@@ -750,7 +750,7 @@ export class Location extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceLocation(
     request: operations.UpdateCommerceLocationRequest,
@@ -767,7 +767,7 @@ export class Location extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisLocation(
     request: operations.UpdateHrisLocationRequest,

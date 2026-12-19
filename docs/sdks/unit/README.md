@@ -13,7 +13,7 @@
 
 ## createPropertyUnit
 
-Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 
 ### Example Usage
 
@@ -41,7 +41,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "08e94d97-83c9-4261-a00d-7e38d103fc8c",
+      id: "e00836f0-2399-456a-8a56-d96b138aa30a",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -49,7 +49,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.964Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.368Z"),
     },
     connectionId: "<id>",
   });
@@ -90,7 +90,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "08e94d97-83c9-4261-a00d-7e38d103fc8c",
+      id: "e00836f0-2399-456a-8a56-d96b138aa30a",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -98,7 +98,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.964Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.368Z"),
     },
     connectionId: "<id>",
   });
@@ -290,7 +290,7 @@ run();
 
 ## patchPropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -318,7 +318,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -326,7 +326,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -368,7 +368,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -376,7 +376,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -492,7 +492,7 @@ run();
 
 ## updatePropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -520,7 +520,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -528,7 +528,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -570,7 +570,7 @@ async function run() {
       currency: "USD",
       description: "Conqueror optio vix fuga voveo.",
       floor: "2",
-      id: "b5cd2e81-74d7-46bb-a769-cdcef4418221",
+      id: "a4d466bd-74d2-418e-a5f3-e99d0eddf637",
       imageUrls: [],
       isAvailable: false,
       marketRentAmount: 3829,
@@ -578,7 +578,7 @@ async function run() {
       name: "1946",
       squareFeet: 598,
       status: "UNAVAILABLE",
-      updatedAt: new Date("2026-04-22T17:00:09.973Z"),
+      updatedAt: new Date("2026-04-23T13:46:28.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",

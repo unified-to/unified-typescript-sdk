@@ -30,7 +30,7 @@ export class Kms extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+   * Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
    */
   async createKmsComment(
     request: operations.CreateKmsCommentRequest,
@@ -47,7 +47,7 @@ export class Kms extends ClientSDK {
    * Create a page
    *
    * @remarks
-   * Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Returns the created KmsPage.
+   * Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsPage.
    */
   async createKmsPage(
     request: operations.CreateKmsPageRequest,
@@ -64,7 +64,7 @@ export class Kms extends ClientSDK {
    * Create a space
    *
    * @remarks
-   * Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Returns the created KmsSpace.
+   * Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsSpace.
    */
   async createKmsSpace(
     request: operations.CreateKmsSpaceRequest,
@@ -183,7 +183,7 @@ export class Kms extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsComment(
     request: operations.PatchKmsCommentRequest,
@@ -200,7 +200,7 @@ export class Kms extends ClientSDK {
    * Update a page
    *
    * @remarks
-   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsPage(
     request: operations.PatchKmsPageRequest,
@@ -217,7 +217,7 @@ export class Kms extends ClientSDK {
    * Update a space
    *
    * @remarks
-   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsSpace(
     request: operations.PatchKmsSpaceRequest,
@@ -285,7 +285,7 @@ export class Kms extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsComment(
     request: operations.UpdateKmsCommentRequest,
@@ -302,7 +302,7 @@ export class Kms extends ClientSDK {
    * Update a page
    *
    * @remarks
-   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+   * Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsPage(
     request: operations.UpdateKmsPageRequest,
@@ -319,7 +319,7 @@ export class Kms extends ClientSDK {
    * Update a space
    *
    * @remarks
-   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsSpace(
     request: operations.UpdateKmsSpaceRequest,

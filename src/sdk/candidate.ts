@@ -18,7 +18,7 @@ export class Candidate extends ClientSDK {
    * Create a candidate
    *
    * @remarks
-   * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+   * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
    */
   async createAtsCandidate(
     request: operations.CreateAtsCandidateRequest,
@@ -69,7 +69,7 @@ export class Candidate extends ClientSDK {
    * Update a candidate
    *
    * @remarks
-   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsCandidate(
     request: operations.PatchAtsCandidateRequest,
@@ -103,7 +103,7 @@ export class Candidate extends ClientSDK {
    * Update a candidate
    *
    * @remarks
-   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsCandidate(
     request: operations.UpdateAtsCandidateRequest,

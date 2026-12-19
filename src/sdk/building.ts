@@ -18,7 +18,7 @@ export class Building extends ClientSDK {
    * Create a building
    *
    * @remarks
-   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
    */
   async createPropertyBuilding(
     request: operations.CreatePropertyBuildingRequest,
@@ -69,7 +69,7 @@ export class Building extends ClientSDK {
    * Update a building
    *
    * @remarks
-   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyBuilding(
     request: operations.PatchPropertyBuildingRequest,
@@ -103,7 +103,7 @@ export class Building extends ClientSDK {
    * Update a building
    *
    * @remarks
-   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyBuilding(
     request: operations.UpdatePropertyBuildingRequest,

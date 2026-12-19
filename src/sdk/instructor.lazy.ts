@@ -120,7 +120,7 @@ export class Instructor extends ClientSDK {
    * Create an instructor
    *
    * @remarks
-   * Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Returns the created LmsInstructor.
+   * Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsInstructor.
    */
   async createLmsInstructor(
     request: operations.CreateLmsInstructorRequest,
@@ -171,7 +171,7 @@ export class Instructor extends ClientSDK {
    * Update an instructor
    *
    * @remarks
-   * Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+   * Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLmsInstructor(
     request: operations.PatchLmsInstructorRequest,
@@ -205,7 +205,7 @@ export class Instructor extends ClientSDK {
    * Update an instructor
    *
    * @remarks
-   * Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+   * Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLmsInstructor(
     request: operations.UpdateLmsInstructorRequest,

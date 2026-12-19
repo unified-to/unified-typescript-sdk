@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an earning
  *
  * @remarks
- * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+ * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
  */
 export function hrisCreateHrisEarning(
   client: UnifiedToCore,

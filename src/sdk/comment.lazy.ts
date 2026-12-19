@@ -448,7 +448,7 @@ export class Comment extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+   * Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
    */
   async createKmsComment(
     request: operations.CreateKmsCommentRequest,
@@ -465,7 +465,7 @@ export class Comment extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Returns the created SocialComment.
+   * Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialComment.
    */
   async createSocialComment(
     request: operations.CreateSocialCommentRequest,
@@ -482,7 +482,7 @@ export class Comment extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+   * Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
    */
   async createTaskComment(
     request: operations.CreateTaskCommentRequest,
@@ -499,7 +499,7 @@ export class Comment extends ClientSDK {
    * Create a comment
    *
    * @remarks
-   * Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+   * Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
    */
   async createUcComment(
     request: operations.CreateUcCommentRequest,
@@ -652,7 +652,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsComment(
     request: operations.PatchKmsCommentRequest,
@@ -669,7 +669,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+   * Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSocialComment(
     request: operations.PatchSocialCommentRequest,
@@ -686,7 +686,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTaskComment(
     request: operations.PatchTaskCommentRequest,
@@ -703,7 +703,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcComment(
     request: operations.PatchUcCommentRequest,
@@ -788,7 +788,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+   * Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsComment(
     request: operations.UpdateKmsCommentRequest,
@@ -805,7 +805,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+   * Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSocialComment(
     request: operations.UpdateSocialCommentRequest,
@@ -822,7 +822,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+   * Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTaskComment(
     request: operations.UpdateTaskCommentRequest,
@@ -839,7 +839,7 @@ export class Comment extends ClientSDK {
    * Update a comment
    *
    * @remarks
-   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+   * Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcComment(
     request: operations.UpdateUcCommentRequest,

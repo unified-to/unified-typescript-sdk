@@ -18,7 +18,7 @@ export class Pipeline extends ClientSDK {
    * Create a pipeline
    *
    * @remarks
-   * Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Returns the created CrmPipeline.
+   * Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmPipeline.
    */
   async createCrmPipeline(
     request: operations.CreateCrmPipelineRequest,
@@ -69,7 +69,7 @@ export class Pipeline extends ClientSDK {
    * Update a pipeline
    *
    * @remarks
-   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmPipeline(
     request: operations.PatchCrmPipelineRequest,
@@ -103,7 +103,7 @@ export class Pipeline extends ClientSDK {
    * Update a pipeline
    *
    * @remarks
-   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmPipeline(
     request: operations.UpdateCrmPipelineRequest,

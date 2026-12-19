@@ -24,7 +24,7 @@ export class Link extends ClientSDK {
    * Create a link
    *
    * @remarks
-   * Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Returns the created CalendarLink.
+   * Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarLink.
    */
   async createCalendarLink(
     request: operations.CreateCalendarLinkRequest,
@@ -41,7 +41,7 @@ export class Link extends ClientSDK {
    * Create a link
    *
    * @remarks
-   * Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Returns the created PaymentLink.
+   * Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentLink.
    */
   async createPaymentLink(
     request: operations.CreatePaymentLinkRequest,
@@ -126,7 +126,7 @@ export class Link extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarLink(
     request: operations.PatchCalendarLinkRequest,
@@ -143,7 +143,7 @@ export class Link extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPaymentLink(
     request: operations.PatchPaymentLinkRequest,
@@ -194,7 +194,7 @@ export class Link extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarLink(
     request: operations.UpdateCalendarLinkRequest,
@@ -211,7 +211,7 @@ export class Link extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePaymentLink(
     request: operations.UpdatePaymentLinkRequest,

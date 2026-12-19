@@ -18,7 +18,7 @@ export class Timeoff extends ClientSDK {
    * Create a timeoff
    *
    * @remarks
-   * Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+   * Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
    */
   async createHrisTimeoff(
     request: operations.CreateHrisTimeoffRequest,
@@ -69,7 +69,7 @@ export class Timeoff extends ClientSDK {
    * Update a timeoff
    *
    * @remarks
-   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTimeoff(
     request: operations.PatchHrisTimeoffRequest,
@@ -103,7 +103,7 @@ export class Timeoff extends ClientSDK {
    * Update a timeoff
    *
    * @remarks
-   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTimeoff(
     request: operations.UpdateHrisTimeoffRequest,

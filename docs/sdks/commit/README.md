@@ -13,7 +13,7 @@
 
 ## createRepoCommit
 
-Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Returns the created RepoCommit.
+Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoCommit.
 
 ### Example Usage
 
@@ -31,14 +31,14 @@ async function run() {
   const result = await unifiedTo.commit.createRepoCommit({
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "135c90f0-7fce-4907-9fde-36f0f1f6bb6c",
+      id: "305441c4-9273-4bcd-b371-27fb54043e90",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.287Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.470Z"),
     },
     connectionId: "<id>",
   });
@@ -69,14 +69,14 @@ async function run() {
   const res = await repoCreateRepoCommit(unifiedTo, {
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "135c90f0-7fce-4907-9fde-36f0f1f6bb6c",
+      id: "305441c4-9273-4bcd-b371-27fb54043e90",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.287Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.470Z"),
     },
     connectionId: "<id>",
   });
@@ -268,7 +268,7 @@ run();
 
 ## patchRepoCommit
 
-Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -286,14 +286,14 @@ async function run() {
   const result = await unifiedTo.commit.patchRepoCommit({
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "87d3d20d-7f2b-4085-9bae-1c8d2505ddf3",
+      id: "af51b83b-0ab8-4320-ac79-5d5129213cb5",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.290Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.472Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -325,14 +325,14 @@ async function run() {
   const res = await repoPatchRepoCommit(unifiedTo, {
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "87d3d20d-7f2b-4085-9bae-1c8d2505ddf3",
+      id: "af51b83b-0ab8-4320-ac79-5d5129213cb5",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.290Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.472Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -448,7 +448,7 @@ run();
 
 ## updateRepoCommit
 
-Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -466,14 +466,14 @@ async function run() {
   const result = await unifiedTo.commit.updateRepoCommit({
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "87d3d20d-7f2b-4085-9bae-1c8d2505ddf3",
+      id: "af51b83b-0ab8-4320-ac79-5d5129213cb5",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.290Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.472Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -505,14 +505,14 @@ async function run() {
   const res = await repoUpdateRepoCommit(unifiedTo, {
     repoCommit: {
       createdAt: new Date("2020-07-12T16:20:42.520Z"),
-      id: "87d3d20d-7f2b-4085-9bae-1c8d2505ddf3",
+      id: "af51b83b-0ab8-4320-ac79-5d5129213cb5",
       linesAdded: 313,
       linesChanged: 659,
       linesDeleted: 482,
       message: "input bluetooth circuit",
       metadata: [],
       repoId: "<id>",
-      updatedAt: new Date("2023-06-26T21:55:25.290Z"),
+      updatedAt: new Date("2023-06-27T09:04:14.472Z"),
     },
     connectionId: "<id>",
     id: "<id>",

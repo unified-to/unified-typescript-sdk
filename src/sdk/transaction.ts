@@ -18,7 +18,7 @@ export class Transaction extends ClientSDK {
    * Create a transaction
    *
    * @remarks
-   * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingTransaction.
+   * Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTransaction.
    */
   async createAccountingTransaction(
     request: operations.CreateAccountingTransactionRequest,
@@ -69,7 +69,7 @@ export class Transaction extends ClientSDK {
    * Update a transaction
    *
    * @remarks
-   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingTransaction(
     request: operations.PatchAccountingTransactionRequest,
@@ -103,7 +103,7 @@ export class Transaction extends ClientSDK {
    * Update a transaction
    *
    * @remarks
-   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+   * Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingTransaction(
     request: operations.UpdateAccountingTransactionRequest,

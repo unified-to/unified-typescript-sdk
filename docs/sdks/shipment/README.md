@@ -13,7 +13,7 @@
 
 ## createShippingShipment
 
-Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Returns the created ShippingShipment.
+Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingShipment.
 
 ### Example Usage
 
@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.shipment.createShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "fc38b4ee-a81a-4654-8d9f-5dca20f6a6d6",
+      id: "7e8ea5c8-0dc2-4d61-8703-bbbb54226751",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -41,7 +41,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.390Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.505Z"),
     },
     connectionId: "<id>",
   });
@@ -72,7 +72,7 @@ async function run() {
   const res = await shippingCreateShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "fc38b4ee-a81a-4654-8d9f-5dca20f6a6d6",
+      id: "7e8ea5c8-0dc2-4d61-8703-bbbb54226751",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -82,7 +82,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.390Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.505Z"),
     },
     connectionId: "<id>",
   });
@@ -274,7 +274,7 @@ run();
 
 ## patchShippingShipment
 
-Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -292,7 +292,7 @@ async function run() {
   const result = await unifiedTo.shipment.patchShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "f763e3b4-b868-4657-b83e-0e5cdfdd5497",
+      id: "7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -302,7 +302,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.391Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.507Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -334,7 +334,7 @@ async function run() {
   const res = await shippingPatchShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "f763e3b4-b868-4657-b83e-0e5cdfdd5497",
+      id: "7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -344,7 +344,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.391Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.507Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -460,7 +460,7 @@ run();
 
 ## updateShippingShipment
 
-Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -478,7 +478,7 @@ async function run() {
   const result = await unifiedTo.shipment.updateShippingShipment({
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "f763e3b4-b868-4657-b83e-0e5cdfdd5497",
+      id: "7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -488,7 +488,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.391Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.507Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -520,7 +520,7 @@ async function run() {
   const res = await shippingUpdateShippingShipment(unifiedTo, {
     shippingShipment: {
       createdAt: new Date("2022-09-12T03:11:28.960Z"),
-      id: "f763e3b4-b868-4657-b83e-0e5cdfdd5497",
+      id: "7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc",
       isReturn: false,
       lineitems: [],
       metadata: [],
@@ -530,7 +530,7 @@ async function run() {
       serviceCode: "OVERNIGHT",
       shippedAt: new Date("2022-09-12T07:26:48.479Z"),
       status: "DELIVERED",
-      updatedAt: new Date("2022-11-17T18:16:15.391Z"),
+      updatedAt: new Date("2022-11-17T19:18:31.507Z"),
     },
     connectionId: "<id>",
     id: "<id>",

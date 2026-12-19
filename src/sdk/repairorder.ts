@@ -17,7 +17,7 @@ export class Repairorder extends ClientSDK {
    * Create a repairorder
    *
    * @remarks
-   * Creates a DmsRepairorder. Provide the unified DmsRepairorder fields in the request body; they are mapped to the provider's API. Returns the created DmsRepairorder.
+   * Creates a DmsRepairorder. Provide the unified DmsRepairorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsRepairorder.
    */
   async createDmsRepairorder(
     request: operations.CreateDmsRepairorderRequest,
@@ -68,7 +68,7 @@ export class Repairorder extends ClientSDK {
    * Update a repairorder
    *
    * @remarks
-   * Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body.
+   * Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsRepairorder(
     request: operations.PatchDmsRepairorderRequest,
@@ -85,7 +85,7 @@ export class Repairorder extends ClientSDK {
    * Update a repairorder
    *
    * @remarks
-   * Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body.
+   * Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsRepairorder(
     request: operations.UpdateDmsRepairorderRequest,

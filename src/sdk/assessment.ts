@@ -22,7 +22,7 @@ export class Assessment extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Returns the created AssessmentOrder.
+   * Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AssessmentOrder.
    */
   async createAssessmentOrder(
     request: operations.CreateAssessmentOrderRequest,
@@ -98,7 +98,7 @@ export class Assessment extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAssessmentOrder(
     request: operations.PatchAssessmentOrderRequest,
@@ -143,7 +143,7 @@ export class Assessment extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAssessmentOrder(
     request: operations.UpdateAssessmentOrderRequest,

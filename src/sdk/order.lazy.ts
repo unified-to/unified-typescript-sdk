@@ -319,7 +319,7 @@ export class Order extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Returns the created AccountingOrder.
+   * Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingOrder.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -338,7 +338,7 @@ export class Order extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Returns the created AssessmentOrder.
+   * Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AssessmentOrder.
    */
   async createAssessmentOrder(
     request: operations.CreateAssessmentOrderRequest,
@@ -355,7 +355,7 @@ export class Order extends ClientSDK {
    * Create an order
    *
    * @remarks
-   * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+   * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
    */
   async createPrintingOrder(
     request: operations.CreatePrintingOrderRequest,
@@ -461,7 +461,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -480,7 +480,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAssessmentOrder(
     request: operations.PatchAssessmentOrderRequest,
@@ -497,7 +497,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPrintingOrder(
     request: operations.PatchPrintingOrderRequest,
@@ -550,7 +550,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+   * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    *
    * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
@@ -569,7 +569,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+   * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAssessmentOrder(
     request: operations.UpdateAssessmentOrderRequest,
@@ -586,7 +586,7 @@ export class Order extends ClientSDK {
    * Update an order
    *
    * @remarks
-   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+   * Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePrintingOrder(
     request: operations.UpdatePrintingOrderRequest,

@@ -143,7 +143,7 @@ export class Bankfeedaccount extends ClientSDK {
    * Create a bankfeedaccount
    *
    * @remarks
-   * Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedaccount.
+   * Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedaccount.
    */
   async createAccountingBankfeedaccount(
     request: operations.CreateAccountingBankfeedaccountRequest,
@@ -194,7 +194,7 @@ export class Bankfeedaccount extends ClientSDK {
    * Update a bankfeedaccount
    *
    * @remarks
-   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBankfeedaccount(
     request: operations.PatchAccountingBankfeedaccountRequest,
@@ -228,7 +228,7 @@ export class Bankfeedaccount extends ClientSDK {
    * Update a bankfeedaccount
    *
    * @remarks
-   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+   * Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBankfeedaccount(
     request: operations.UpdateAccountingBankfeedaccountRequest,

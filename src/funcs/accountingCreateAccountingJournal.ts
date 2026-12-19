@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a journal
  *
  * @remarks
- * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Returns the created AccountingJournal.
+ * Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingJournal.
  */
 export function accountingCreateAccountingJournal(
   client: UnifiedToCore,

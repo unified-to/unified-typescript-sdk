@@ -133,7 +133,7 @@ export class Channel extends ClientSDK {
    * Create a channel
    *
    * @remarks
-   * Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Returns the created MessagingChannel.
+   * Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingChannel.
    */
   async createMessagingChannel(
     request: operations.CreateMessagingChannelRequest,
@@ -184,7 +184,7 @@ export class Channel extends ClientSDK {
    * Update a channel
    *
    * @remarks
-   * Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+   * Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMessagingChannel(
     request: operations.PatchMessagingChannelRequest,
@@ -218,7 +218,7 @@ export class Channel extends ClientSDK {
    * Update a channel
    *
    * @remarks
-   * Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+   * Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMessagingChannel(
     request: operations.UpdateMessagingChannelRequest,

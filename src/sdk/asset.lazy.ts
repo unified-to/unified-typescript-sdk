@@ -101,7 +101,7 @@ export class Asset extends ClientSDK {
    * Create an asset
    *
    * @remarks
-   * Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+   * Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
    */
   async createAdsAsset(
     request: operations.CreateAdsAssetRequest,
@@ -152,7 +152,7 @@ export class Asset extends ClientSDK {
    * Update an asset
    *
    * @remarks
-   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsAsset(
     request: operations.PatchAdsAssetRequest,
@@ -169,7 +169,7 @@ export class Asset extends ClientSDK {
    * Update an asset
    *
    * @remarks
-   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsAsset(
     request: operations.UpdateAdsAssetRequest,

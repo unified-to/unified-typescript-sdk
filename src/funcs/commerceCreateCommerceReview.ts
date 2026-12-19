@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a review
  *
  * @remarks
- * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+ * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
  */
 export function commerceCreateCommerceReview(
   client: UnifiedToCore,

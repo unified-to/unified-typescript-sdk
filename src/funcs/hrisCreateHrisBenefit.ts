@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a benefit
  *
  * @remarks
- * Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+ * Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
  */
 export function hrisCreateHrisBenefit(
   client: UnifiedToCore,

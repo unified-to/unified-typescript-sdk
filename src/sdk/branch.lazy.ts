@@ -119,7 +119,7 @@ export class Branch extends ClientSDK {
    * Create a branch
    *
    * @remarks
-   * Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+   * Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
    */
   async createRepoBranch(
     request: operations.CreateRepoBranchRequest,
@@ -170,7 +170,7 @@ export class Branch extends ClientSDK {
    * Update a branch
    *
    * @remarks
-   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoBranch(
     request: operations.PatchRepoBranchRequest,
@@ -204,7 +204,7 @@ export class Branch extends ClientSDK {
    * Update a branch
    *
    * @remarks
-   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+   * Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoBranch(
     request: operations.UpdateRepoBranchRequest,

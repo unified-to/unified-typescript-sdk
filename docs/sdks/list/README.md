@@ -13,7 +13,7 @@
 
 ## createMartechList
 
-Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "d00d1e62-e44a-4c80-93ba-20092221bd55",
+      id: "6f22e448-df40-4fad-81bd-3ec149fa3f0f",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -50,7 +50,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.205Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.523Z"),
     },
     connectionId: "<id>",
   });
@@ -90,7 +90,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "d00d1e62-e44a-4c80-93ba-20092221bd55",
+      id: "6f22e448-df40-4fad-81bd-3ec149fa3f0f",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -100,7 +100,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.205Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.523Z"),
     },
     connectionId: "<id>",
   });
@@ -292,7 +292,7 @@ run();
 
 ## patchMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -319,7 +319,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "e9c75db1-aa7b-41a9-b0fe-0e5955d853ac",
+      id: "4287deeb-e04a-4788-907a-1172d0990dbf",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -329,7 +329,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.209Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.526Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -370,7 +370,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "e9c75db1-aa7b-41a9-b0fe-0e5955d853ac",
+      id: "4287deeb-e04a-4788-907a-1172d0990dbf",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -380,7 +380,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.209Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.526Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -496,7 +496,7 @@ run();
 
 ## updateMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -523,7 +523,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "e9c75db1-aa7b-41a9-b0fe-0e5955d853ac",
+      id: "4287deeb-e04a-4788-907a-1172d0990dbf",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -533,7 +533,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.209Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.526Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -574,7 +574,7 @@ async function run() {
       },
       createdAt: new Date("2019-09-18T02:01:36.950Z"),
       description: "Adamo currus at tutamen cubo.",
-      id: "e9c75db1-aa7b-41a9-b0fe-0e5955d853ac",
+      id: "4287deeb-e04a-4788-907a-1172d0990dbf",
       isActive: true,
       language: "pl",
       metadata: [],
@@ -584,7 +584,7 @@ async function run() {
       senderName: "Kaci Weissnat",
       senderPhone: "595.823.3882 x724",
       subject: "Celo calco contra asporto vallum solutio deficio paens demergo.",
-      updatedAt: new Date("2022-10-07T20:20:13.209Z"),
+      updatedAt: new Date("2022-10-08T06:33:42.526Z"),
     },
     connectionId: "<id>",
     id: "<id>",

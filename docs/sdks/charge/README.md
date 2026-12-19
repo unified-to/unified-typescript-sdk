@@ -13,7 +13,7 @@
 
 ## createPropertyCharge
 
-Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
 
 ### Example Usage
 
@@ -34,14 +34,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "27159435-ec8d-4cbf-bebc-2508f0aaa83e",
+      id: "fb41ed11-1a8a-43b5-8017-acbbf492be99",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.405Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.426Z"),
     },
     connectionId: "<id>",
   });
@@ -75,14 +75,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "27159435-ec8d-4cbf-bebc-2508f0aaa83e",
+      id: "fb41ed11-1a8a-43b5-8017-acbbf492be99",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.405Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.426Z"),
     },
     connectionId: "<id>",
   });
@@ -274,7 +274,7 @@ run();
 
 ## patchPropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -295,14 +295,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -337,14 +337,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -460,7 +460,7 @@ run();
 
 ## updatePropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -481,14 +481,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -523,14 +523,14 @@ async function run() {
       createdAt: new Date("2020-02-13T15:06:35.052Z"),
       currency: "USD",
       dueAt: new Date("2023-06-13T08:54:02.758Z"),
-      id: "61419811-d586-444e-8100-0b29fda4d8d5",
+      id: "ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67",
       isRecurring: true,
       metadata: [],
       name: "Rent",
       postedAt: new Date("2023-06-13T08:54:02.758Z"),
       totalAmount: 2174,
       type: "RENT",
-      updatedAt: new Date("2021-08-07T20:26:11.406Z"),
+      updatedAt: new Date("2021-08-08T01:41:27.428Z"),
     },
     connectionId: "<id>",
     id: "<id>",

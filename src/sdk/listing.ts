@@ -18,7 +18,7 @@ export class Listing extends ClientSDK {
    * Create a listing
    *
    * @remarks
-   * Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+   * Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
    */
   async createPropertyListing(
     request: operations.CreatePropertyListingRequest,
@@ -69,7 +69,7 @@ export class Listing extends ClientSDK {
    * Update a listing
    *
    * @remarks
-   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyListing(
     request: operations.PatchPropertyListingRequest,
@@ -103,7 +103,7 @@ export class Listing extends ClientSDK {
    * Update a listing
    *
    * @remarks
-   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyListing(
     request: operations.UpdatePropertyListingRequest,

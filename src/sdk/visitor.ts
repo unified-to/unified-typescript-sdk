@@ -18,7 +18,7 @@ export class Visitor extends ClientSDK {
    * Create a visitor
    *
    * @remarks
-   * Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsVisitor.
+   * Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsVisitor.
    */
   async createAnalyticsVisitor(
     request: operations.CreateAnalyticsVisitorRequest,
@@ -69,7 +69,7 @@ export class Visitor extends ClientSDK {
    * Update a visitor
    *
    * @remarks
-   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAnalyticsVisitor(
     request: operations.PatchAnalyticsVisitorRequest,
@@ -103,7 +103,7 @@ export class Visitor extends ClientSDK {
    * Update a visitor
    *
    * @remarks
-   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+   * Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAnalyticsVisitor(
     request: operations.UpdateAnalyticsVisitorRequest,

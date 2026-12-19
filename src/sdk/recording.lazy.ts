@@ -171,7 +171,7 @@ export class Recording extends ClientSDK {
    * Create a recording
    *
    * @remarks
-   * Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Returns the created UcRecording.
+   * Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcRecording.
    */
   async createUcRecording(
     request: operations.CreateUcRecordingRequest,
@@ -256,7 +256,7 @@ export class Recording extends ClientSDK {
    * Update a recording
    *
    * @remarks
-   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchUcRecording(
     request: operations.PatchUcRecordingRequest,
@@ -290,7 +290,7 @@ export class Recording extends ClientSDK {
    * Update a recording
    *
    * @remarks
-   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+   * Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateUcRecording(
     request: operations.UpdateUcRecordingRequest,

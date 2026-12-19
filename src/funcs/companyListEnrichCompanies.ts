@@ -97,6 +97,7 @@ async function $do(
   const path = pathResult.value;
 
   const query = encodeFormQuery({
+    "country": payload.country,
     "domain": payload.domain,
     "name": payload.name,
   });

@@ -17,7 +17,7 @@ export class Opcode extends ClientSDK {
    * Create an opcode
    *
    * @remarks
-   * Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Returns the created DmsOpcode.
+   * Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsOpcode.
    */
   async createDmsOpcode(
     request: operations.CreateDmsOpcodeRequest,
@@ -68,7 +68,7 @@ export class Opcode extends ClientSDK {
    * Update an opcode
    *
    * @remarks
-   * Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+   * Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsOpcode(
     request: operations.PatchDmsOpcodeRequest,
@@ -85,7 +85,7 @@ export class Opcode extends ClientSDK {
    * Update an opcode
    *
    * @remarks
-   * Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+   * Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsOpcode(
     request: operations.UpdateDmsOpcodeRequest,

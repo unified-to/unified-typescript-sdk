@@ -66,7 +66,7 @@
 
 ## createComputeDeployment
 
-Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
 
 ### Example Usage
 
@@ -88,13 +88,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.354Z"),
-      id: "60c29acf-eb98-48fb-8718-2c2a744954d6",
+      finishedAt: new Date("2025-10-12T04:32:40.026Z"),
+      id: "235e4af1-df03-4f20-921a-50a310b232db",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.003Z"),
+      startedAt: new Date("2025-05-18T15:41:29.094Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.149Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.400Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -130,13 +130,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.354Z"),
-      id: "60c29acf-eb98-48fb-8718-2c2a744954d6",
+      finishedAt: new Date("2025-10-12T04:32:40.026Z"),
+      id: "235e4af1-df03-4f20-921a-50a310b232db",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.003Z"),
+      startedAt: new Date("2025-05-18T15:41:29.094Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.149Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.400Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -173,7 +173,7 @@ run();
 
 ## createComputeDomain
 
-Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
 
 ### Example Usage
 
@@ -191,12 +191,12 @@ async function run() {
   const result = await unifiedTo.compute.createComputeDomain({
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "c483fee0-bc26-4d70-9400-d51f1e744a4f",
+      id: "13fe0582-1ff2-4e51-ab61-37159d07e8b3",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.856Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.981Z"),
     },
     connectionId: "<id>",
   });
@@ -227,12 +227,12 @@ async function run() {
   const res = await computeCreateComputeDomain(unifiedTo, {
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "c483fee0-bc26-4d70-9400-d51f1e744a4f",
+      id: "13fe0582-1ff2-4e51-ab61-37159d07e8b3",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.856Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.981Z"),
     },
     connectionId: "<id>",
   });
@@ -268,7 +268,7 @@ run();
 
 ## createComputeEnvvar
 
-Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
 
 ### Example Usage
 
@@ -289,11 +289,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "a48214b3-7884-4045-bc38-b2db59495be5",
+      id: "2831d16e-8d76-4e41-862c-d4d9cb200e27",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.619Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.195Z"),
     },
     connectionId: "<id>",
   });
@@ -327,11 +327,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "a48214b3-7884-4045-bc38-b2db59495be5",
+      id: "2831d16e-8d76-4e41-862c-d4d9cb200e27",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.619Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.195Z"),
     },
     connectionId: "<id>",
   });
@@ -367,7 +367,7 @@ run();
 
 ## createComputeInstance
 
-Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 
 ### Example Usage
 
@@ -402,7 +402,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "c1a70ae6-9660-49b3-ac5e-1197368c38f9",
+      id: "41170d8f-cd94-4800-803d-f8d5f41944b4",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -417,11 +417,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.288Z"),
+      startedAt: new Date("2025-04-28T21:43:19.077Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.716Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.917Z"),
     },
     connectionId: "<id>",
   });
@@ -469,7 +469,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "c1a70ae6-9660-49b3-ac5e-1197368c38f9",
+      id: "41170d8f-cd94-4800-803d-f8d5f41944b4",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -484,11 +484,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.288Z"),
+      startedAt: new Date("2025-04-28T21:43:19.077Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.716Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.917Z"),
     },
     connectionId: "<id>",
   });
@@ -524,7 +524,7 @@ run();
 
 ## createComputeKey
 
-Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 
 ### Example Usage
 
@@ -542,11 +542,11 @@ async function run() {
   const result = await unifiedTo.compute.createComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "976762c9-71b8-4e65-89af-d8d63a2c9359",
+      id: "a2e45a30-9ff0-45d6-875f-f878feeca4fc",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.329Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.522Z"),
     },
     connectionId: "<id>",
   });
@@ -577,11 +577,11 @@ async function run() {
   const res = await computeCreateComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "976762c9-71b8-4e65-89af-d8d63a2c9359",
+      id: "a2e45a30-9ff0-45d6-875f-f878feeca4fc",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.329Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.522Z"),
     },
     connectionId: "<id>",
   });
@@ -617,7 +617,7 @@ run();
 
 ## createComputeService
 
-Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Returns the created ComputeService.
+Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeService.
 
 ### Example Usage
 
@@ -637,7 +637,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "338c54b7-dc2c-4e19-9a77-83dfa67a4f7a",
+      id: "3a686003-1923-4e00-bdfa-18c631f7bbad",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -648,7 +648,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.850Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.157Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -682,7 +682,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "338c54b7-dc2c-4e19-9a77-83dfa67a4f7a",
+      id: "3a686003-1923-4e00-bdfa-18c631f7bbad",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -693,7 +693,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.850Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.157Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -730,7 +730,7 @@ run();
 
 ## createComputeSnapshot
 
-Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
 
 ### Example Usage
 
@@ -748,13 +748,13 @@ async function run() {
   const result = await unifiedTo.compute.createComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "fe4e40ab-c5f6-4abb-89a2-b4a9bda14997",
+      id: "8c0da5b9-e072-43dd-a504-104d13b1e402",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.322Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.625Z"),
     },
     connectionId: "<id>",
   });
@@ -785,13 +785,13 @@ async function run() {
   const res = await computeCreateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "fe4e40ab-c5f6-4abb-89a2-b4a9bda14997",
+      id: "8c0da5b9-e072-43dd-a504-104d13b1e402",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.322Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.625Z"),
     },
     connectionId: "<id>",
   });
@@ -827,7 +827,7 @@ run();
 
 ## createComputeTemplate
 
-Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
 
 ### Example Usage
 
@@ -850,10 +850,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "5c34c3e6-5de5-4deb-8fad-e239f18dd364",
+      id: "09a8a2f5-4b71-49ad-b326-6aff52244b67",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.359Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.791Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -861,7 +861,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.168Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.459Z"),
     },
     connectionId: "<id>",
   });
@@ -897,10 +897,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "5c34c3e6-5de5-4deb-8fad-e239f18dd364",
+      id: "09a8a2f5-4b71-49ad-b326-6aff52244b67",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.359Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.791Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -908,7 +908,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.168Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.459Z"),
     },
     connectionId: "<id>",
   });
@@ -944,7 +944,7 @@ run();
 
 ## createComputeVolume
 
-Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
 
 ### Example Usage
 
@@ -962,14 +962,14 @@ async function run() {
   const result = await unifiedTo.compute.createComputeVolume({
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "e3005657-21c6-4a59-8d7d-11b11b5d7942",
+      id: "9086e711-06c4-461f-8d36-4307069bdf3b",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.845Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.687Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",
@@ -1001,14 +1001,14 @@ async function run() {
   const res = await computeCreateComputeVolume(unifiedTo, {
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "e3005657-21c6-4a59-8d7d-11b11b5d7942",
+      id: "9086e711-06c4-461f-8d36-4307069bdf3b",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.845Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.687Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",
@@ -2838,7 +2838,7 @@ run();
 
 ## patchComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2860,13 +2860,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.360Z"),
-      id: "ce2432d1-334d-44b2-a6a8-524b1a998c6f",
+      finishedAt: new Date("2025-10-12T04:32:40.031Z"),
+      id: "02b00e8d-a024-43d3-96d8-79ceda283212",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.008Z"),
+      startedAt: new Date("2025-05-18T15:41:29.098Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.156Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.406Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -2903,13 +2903,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.360Z"),
-      id: "ce2432d1-334d-44b2-a6a8-524b1a998c6f",
+      finishedAt: new Date("2025-10-12T04:32:40.031Z"),
+      id: "02b00e8d-a024-43d3-96d8-79ceda283212",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.008Z"),
+      startedAt: new Date("2025-05-18T15:41:29.098Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.156Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.406Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -2947,7 +2947,7 @@ run();
 
 ## patchComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2965,12 +2965,12 @@ async function run() {
   const result = await unifiedTo.compute.patchComputeDomain({
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "94b3b396-9539-47d1-8cda-ebcb3fb0d954",
+      id: "e8f93526-817f-47b1-a7cb-51773b114c32",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.859Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.984Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3002,12 +3002,12 @@ async function run() {
   const res = await computePatchComputeDomain(unifiedTo, {
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "94b3b396-9539-47d1-8cda-ebcb3fb0d954",
+      id: "e8f93526-817f-47b1-a7cb-51773b114c32",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.859Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.984Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3044,7 +3044,7 @@ run();
 
 ## patchComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3065,11 +3065,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "eeb217be-e0b2-4243-98ce-fba500a15b82",
+      id: "171f9edd-cbb6-4b1f-b263-9ac8ff602c17",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.623Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.198Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3104,11 +3104,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "eeb217be-e0b2-4243-98ce-fba500a15b82",
+      id: "171f9edd-cbb6-4b1f-b263-9ac8ff602c17",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.623Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.198Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3145,7 +3145,7 @@ run();
 
 ## patchComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3180,7 +3180,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -3195,11 +3195,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3248,7 +3248,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -3263,11 +3263,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3304,7 +3304,7 @@ run();
 
 ## patchComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3322,11 +3322,11 @@ async function run() {
   const result = await unifiedTo.compute.patchComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3358,11 +3358,11 @@ async function run() {
   const res = await computePatchComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3399,7 +3399,7 @@ run();
 
 ## patchComputeService
 
-Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3419,7 +3419,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "2f84ee55-353a-497c-b5ec-db90727a9e2c",
+      id: "7227b4a0-80df-448c-85c2-a764df16a4cd",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -3430,7 +3430,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.856Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.162Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -3465,7 +3465,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "2f84ee55-353a-497c-b5ec-db90727a9e2c",
+      id: "7227b4a0-80df-448c-85c2-a764df16a4cd",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -3476,7 +3476,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.856Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.162Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -3514,7 +3514,7 @@ run();
 
 ## patchComputeSnapshot
 
-Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3532,13 +3532,13 @@ async function run() {
   const result = await unifiedTo.compute.patchComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f",
+      id: "0e300904-c586-4894-be5a-dd6b351886d0",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.333Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.629Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3570,13 +3570,13 @@ async function run() {
   const res = await computePatchComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f",
+      id: "0e300904-c586-4894-be5a-dd6b351886d0",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.333Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.629Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3613,7 +3613,7 @@ run();
 
 ## patchComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3636,10 +3636,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "7b8710c0-7843-4a40-8f14-f8b93654566d",
+      id: "9fce7058-17a6-49af-baa9-c864657c5828",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.369Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.798Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -3647,7 +3647,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.175Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.463Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3684,10 +3684,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "7b8710c0-7843-4a40-8f14-f8b93654566d",
+      id: "9fce7058-17a6-49af-baa9-c864657c5828",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.369Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.798Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -3695,7 +3695,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.175Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.463Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3732,7 +3732,7 @@ run();
 
 ## patchComputeVolume
 
-Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3750,14 +3750,14 @@ async function run() {
   const result = await unifiedTo.compute.patchComputeVolume({
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "b162d139-133f-4f84-a6b2-a76e0b8adc88",
+      id: "763a758a-6346-4936-801b-23711bad3b9c",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.847Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.688Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",
@@ -3790,14 +3790,14 @@ async function run() {
   const res = await computePatchComputeVolume(unifiedTo, {
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "b162d139-133f-4f84-a6b2-a76e0b8adc88",
+      id: "763a758a-6346-4936-801b-23711bad3b9c",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.847Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.688Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",
@@ -4546,7 +4546,7 @@ run();
 
 ## updateComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4568,13 +4568,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.360Z"),
-      id: "ce2432d1-334d-44b2-a6a8-524b1a998c6f",
+      finishedAt: new Date("2025-10-12T04:32:40.031Z"),
+      id: "02b00e8d-a024-43d3-96d8-79ceda283212",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.008Z"),
+      startedAt: new Date("2025-05-18T15:41:29.098Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.156Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.406Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -4611,13 +4611,13 @@ async function run() {
       commitMessage: "transmit auxiliary microchip",
       createdAt: new Date("2022-06-07T03:52:04.613Z"),
       environment: "PREVIEW",
-      finishedAt: new Date("2025-10-11T10:37:18.360Z"),
-      id: "ce2432d1-334d-44b2-a6a8-524b1a998c6f",
+      finishedAt: new Date("2025-10-12T04:32:40.031Z"),
+      id: "02b00e8d-a024-43d3-96d8-79ceda283212",
       metadata: [],
-      startedAt: new Date("2025-05-17T23:54:58.008Z"),
+      startedAt: new Date("2025-05-18T15:41:29.098Z"),
       status: "LIVE",
       trigger: "API",
-      updatedAt: new Date("2026-04-19T05:06:37.156Z"),
+      updatedAt: new Date("2026-04-20T01:48:56.406Z"),
       url: "https://dismal-creature.info",
     },
     connectionId: "<id>",
@@ -4655,7 +4655,7 @@ run();
 
 ## updateComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4673,12 +4673,12 @@ async function run() {
   const result = await unifiedTo.compute.updateComputeDomain({
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "94b3b396-9539-47d1-8cda-ebcb3fb0d954",
+      id: "e8f93526-817f-47b1-a7cb-51773b114c32",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.859Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.984Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4710,12 +4710,12 @@ async function run() {
   const res = await computeUpdateComputeDomain(unifiedTo, {
     computeDomain: {
       createdAt: new Date("2019-11-22T16:38:26.009Z"),
-      id: "94b3b396-9539-47d1-8cda-ebcb3fb0d954",
+      id: "e8f93526-817f-47b1-a7cb-51773b114c32",
       isPrimary: false,
       metadata: [],
       name: "steel-hovercraft.humiliating-lender.com",
       status: "PENDING",
-      updatedAt: new Date("2023-12-06T17:50:15.859Z"),
+      updatedAt: new Date("2023-12-07T07:41:53.984Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4752,7 +4752,7 @@ run();
 
 ## updateComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4773,11 +4773,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "eeb217be-e0b2-4243-98ce-fba500a15b82",
+      id: "171f9edd-cbb6-4b1f-b263-9ac8ff602c17",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.623Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.198Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4812,11 +4812,11 @@ async function run() {
       environments: [
         "PREVIEW",
       ],
-      id: "eeb217be-e0b2-4243-98ce-fba500a15b82",
+      id: "171f9edd-cbb6-4b1f-b263-9ac8ff602c17",
       isSecret: true,
       metadata: [],
       name: "CLAMO_TOLLO",
-      updatedAt: new Date("2025-08-16T00:37:19.623Z"),
+      updatedAt: new Date("2025-08-16T18:48:06.198Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4853,7 +4853,7 @@ run();
 
 ## updateComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4888,7 +4888,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -4903,11 +4903,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4956,7 +4956,7 @@ async function run() {
       ],
       gpuCount: 0,
       hasInternetAccess: true,
-      id: "36ea7031-bbe1-4dbe-a18e-d99de0f5717e",
+      id: "ee26acad-e3ec-476a-a040-a2c98ebce25f",
       image: "ubuntu:24.04",
       market: "SPOT",
       memoryMb: 2048,
@@ -4971,11 +4971,11 @@ async function run() {
         port: 22,
         username: "root",
       },
-      startedAt: new Date("2025-04-28T06:56:13.300Z"),
+      startedAt: new Date("2025-04-28T21:43:19.087Z"),
       status: "ERROR",
       statusReason: "Alioqui reiciendis arca.",
       type: "BAREMETAL",
-      updatedAt: new Date("2025-07-24T19:57:11.730Z"),
+      updatedAt: new Date("2025-07-25T12:07:27.928Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5012,7 +5012,7 @@ run();
 
 ## updateComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5030,11 +5030,11 @@ async function run() {
   const result = await unifiedTo.compute.updateComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5066,11 +5066,11 @@ async function run() {
   const res = await computeUpdateComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5107,7 +5107,7 @@ run();
 
 ## updateComputeService
 
-Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5127,7 +5127,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "2f84ee55-353a-497c-b5ec-db90727a9e2c",
+      id: "7227b4a0-80df-448c-85c2-a764df16a4cd",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -5138,7 +5138,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.856Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.162Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -5173,7 +5173,7 @@ async function run() {
       branch: "main",
       buildCommand: "npm run build",
       createdAt: new Date("2023-10-04T02:06:29.391Z"),
-      id: "2f84ee55-353a-497c-b5ec-db90727a9e2c",
+      id: "7227b4a0-80df-448c-85c2-a764df16a4cd",
       instanceCount: 6,
       maxInstanceCount: 6,
       metadata: [],
@@ -5184,7 +5184,7 @@ async function run() {
       runtime: "python",
       status: "SUSPENDED",
       type: "OTHER",
-      updatedAt: new Date("2025-05-03T06:15:13.856Z"),
+      updatedAt: new Date("2025-05-03T18:12:54.162Z"),
       url: "https://infatuated-operating.warlike-publication.name",
     },
     connectionId: "<id>",
@@ -5222,7 +5222,7 @@ run();
 
 ## updateComputeSnapshot
 
-Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5240,13 +5240,13 @@ async function run() {
   const result = await unifiedTo.compute.updateComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f",
+      id: "0e300904-c586-4894-be5a-dd6b351886d0",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.333Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.629Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5278,13 +5278,13 @@ async function run() {
   const res = await computeUpdateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f",
+      id: "0e300904-c586-4894-be5a-dd6b351886d0",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-21T11:15:00.333Z"),
+      updatedAt: new Date("2026-05-22T08:50:28.629Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5321,7 +5321,7 @@ run();
 
 ## updateComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5344,10 +5344,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "7b8710c0-7843-4a40-8f14-f8b93654566d",
+      id: "9fce7058-17a6-49af-baa9-c864657c5828",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.369Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.798Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -5355,7 +5355,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.175Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.463Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5392,10 +5392,10 @@ async function run() {
       dockerfile: "FROM ubuntu:24.04\nRUN apt-get update",
       gpuCount: 2,
       gpuModel: "NVIDIA_GH200",
-      id: "7b8710c0-7843-4a40-8f14-f8b93654566d",
+      id: "9fce7058-17a6-49af-baa9-c864657c5828",
       image: "jaunty-tarragon/demum:5.2",
       isPublic: false,
-      lastUsedAt: new Date("2026-05-11T15:41:59.369Z"),
+      lastUsedAt: new Date("2026-05-12T12:07:45.798Z"),
       memoryMb: 8192,
       metadata: [],
       name: "online-matrix",
@@ -5403,7 +5403,7 @@ async function run() {
         8080,
       ],
       status: "OTHER",
-      updatedAt: new Date("2025-03-16T01:05:52.175Z"),
+      updatedAt: new Date("2025-03-16T14:11:15.463Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -5440,7 +5440,7 @@ run();
 
 ## updateComputeVolume
 
-Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5458,14 +5458,14 @@ async function run() {
   const result = await unifiedTo.compute.updateComputeVolume({
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "b162d139-133f-4f84-a6b2-a76e0b8adc88",
+      id: "763a758a-6346-4936-801b-23711bad3b9c",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.847Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.688Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",
@@ -5498,14 +5498,14 @@ async function run() {
   const res = await computeUpdateComputeVolume(unifiedTo, {
     computeVolume: {
       createdAt: new Date("2022-11-15T15:12:48.055Z"),
-      id: "b162d139-133f-4f84-a6b2-a76e0b8adc88",
+      id: "763a758a-6346-4936-801b-23711bad3b9c",
       instanceIds: [],
       metadata: [],
       name: "vol-accommodo",
       sizeMb: 1024000,
       status: "OTHER",
       type: "HIGH_PERFORMANCE",
-      updatedAt: new Date("2024-02-28T03:13:19.847Z"),
+      updatedAt: new Date("2024-02-28T10:51:03.688Z"),
       usedMb: 524986,
     },
     connectionId: "<id>",

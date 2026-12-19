@@ -18,7 +18,7 @@ export class Paymentterm extends ClientSDK {
    * Create a paymentterm
    *
    * @remarks
-   * Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Returns the created AccountingPaymentterm.
+   * Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPaymentterm.
    */
   async createAccountingPaymentterm(
     request: operations.CreateAccountingPaymenttermRequest,
@@ -69,7 +69,7 @@ export class Paymentterm extends ClientSDK {
    * Update a paymentterm
    *
    * @remarks
-   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingPaymentterm(
     request: operations.PatchAccountingPaymenttermRequest,
@@ -103,7 +103,7 @@ export class Paymentterm extends ClientSDK {
    * Update a paymentterm
    *
    * @remarks
-   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+   * Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingPaymentterm(
     request: operations.UpdateAccountingPaymenttermRequest,

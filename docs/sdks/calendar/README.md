@@ -44,7 +44,7 @@
 
 ## createCalendarBot
 
-Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Returns the created CalendarBot.
+Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarBot.
 
 ### Example Usage
 
@@ -123,7 +123,7 @@ run();
 
 ## createCalendarCalendar
 
-Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Returns the created CalendarCalendar.
+Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarCalendar.
 
 ### Example Usage
 
@@ -142,12 +142,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "502e844d-6a51-493e-8aba-8bcd3685e347",
+      id: "6657933f-dbce-4f76-b628-4fd742f8271b",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.433Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.794Z"),
     },
     connectionId: "<id>",
   });
@@ -179,12 +179,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "502e844d-6a51-493e-8aba-8bcd3685e347",
+      id: "6657933f-dbce-4f76-b628-4fd742f8271b",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.433Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.794Z"),
     },
     connectionId: "<id>",
   });
@@ -220,7 +220,7 @@ run();
 
 ## createCalendarEvent
 
-Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
 
 ### Example Usage
 
@@ -240,9 +240,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.532Z",
+      endAt: "2020-05-30T20:48:30.842Z",
       hasConference: false,
-      id: "47b1e5c8-410c-4108-9f4b-2f9279ce049b",
+      id: "80577976-5790-48cf-8753-4c2945c756b9",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -252,15 +252,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.451Z"),
+          endAt: new Date("2025-05-09T17:57:17.294Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.412Z",
+            "2024-03-10T13:35:37.378Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.507Z",
-            "2025-03-08T21:25:35.159Z",
-            "2024-05-09T10:38:57.841Z",
+            "2023-08-08T03:05:18.202Z",
+            "2025-03-09T15:50:29.740Z",
+            "2024-05-10T02:19:46.992Z",
           ],
           interval: 7,
           onDays: [
@@ -597,11 +597,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.440Z",
+      startAt: "2020-05-30T11:22:30.001Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.338Z",
+      updatedAt: "2020-07-07T15:01:41.286Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -635,9 +635,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.532Z",
+      endAt: "2020-05-30T20:48:30.842Z",
       hasConference: false,
-      id: "47b1e5c8-410c-4108-9f4b-2f9279ce049b",
+      id: "80577976-5790-48cf-8753-4c2945c756b9",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -647,15 +647,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.451Z"),
+          endAt: new Date("2025-05-09T17:57:17.294Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.412Z",
+            "2024-03-10T13:35:37.378Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.507Z",
-            "2025-03-08T21:25:35.159Z",
-            "2024-05-09T10:38:57.841Z",
+            "2023-08-08T03:05:18.202Z",
+            "2025-03-09T15:50:29.740Z",
+            "2024-05-10T02:19:46.992Z",
           ],
           interval: 7,
           onDays: [
@@ -992,11 +992,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.440Z",
+      startAt: "2020-05-30T11:22:30.001Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.338Z",
+      updatedAt: "2020-07-07T15:01:41.286Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -1033,7 +1033,7 @@ run();
 
 ## createCalendarLink
 
-Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Returns the created CalendarLink.
+Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarLink.
 
 ### Example Usage
 
@@ -1053,13 +1053,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "320c35c6-b5ac-4f9f-bc83-493d632b1a99",
+      id: "2c20769c-ab90-47bf-88dc-75f11a556c5d",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.525Z",
+      updatedAt: "2024-04-01T04:59:48.166Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -1093,13 +1093,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "320c35c6-b5ac-4f9f-bc83-493d632b1a99",
+      id: "2c20769c-ab90-47bf-88dc-75f11a556c5d",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.525Z",
+      updatedAt: "2024-04-01T04:59:48.166Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -1136,7 +1136,7 @@ run();
 
 ## createCalendarWebinar
 
-Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Returns the created CalendarWebinar.
+Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarWebinar.
 
 ### Example Usage
 
@@ -1155,10 +1155,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.325Z"),
+      endAt: new Date("2025-12-13T06:09:03.090Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "2694b6ec-3e3a-41c0-b0aa-ca20a3f88a77",
+      id: "7debd8fd-62a5-41cb-bf1d-2793361b3153",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -1168,13 +1168,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.485Z"),
+          endAt: new Date("2023-09-16T11:04:03.017Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.969Z",
+            "2025-03-20T20:41:53.746Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.601Z",
+            "2024-05-23T04:21:36.935Z",
           ],
           interval: 8,
           onDays: [
@@ -1565,16 +1565,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.773Z"),
+          endAt: new Date("2022-10-03T22:03:00.759Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.903Z",
-            "2024-09-14T18:54:46.703Z",
+            "2024-10-01T09:52:27.226Z",
+            "2024-09-15T06:52:28.997Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.854Z",
-            "2026-03-01T23:47:19.557Z",
-            "2023-08-29T04:42:49.358Z",
+            "2024-04-17T18:58:38.437Z",
+            "2026-03-02T19:42:36.538Z",
+            "2023-08-29T10:57:50.927Z",
           ],
           interval: 1,
           onDays: [
@@ -1718,16 +1718,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.185Z"),
+          endAt: new Date("2026-09-20T06:08:33.669Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.047Z",
-            "2023-06-20T01:39:26.986Z",
+            "2023-07-01T15:55:13.981Z",
+            "2023-06-20T06:51:39.866Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.156Z",
-            "2023-09-04T05:17:47.800Z",
-            "2024-10-27T00:49:04.467Z",
+            "2024-04-26T03:06:20.587Z",
+            "2023-09-04T11:38:13.119Z",
+            "2024-10-27T13:24:37.092Z",
           ],
           interval: 8,
           onDays: [
@@ -1880,11 +1880,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:14.989Z"),
+      startAt: new Date("2025-06-08T07:02:03.768Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.245Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.074Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -1917,10 +1917,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.325Z"),
+      endAt: new Date("2025-12-13T06:09:03.090Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "2694b6ec-3e3a-41c0-b0aa-ca20a3f88a77",
+      id: "7debd8fd-62a5-41cb-bf1d-2793361b3153",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -1930,13 +1930,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.485Z"),
+          endAt: new Date("2023-09-16T11:04:03.017Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.969Z",
+            "2025-03-20T20:41:53.746Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.601Z",
+            "2024-05-23T04:21:36.935Z",
           ],
           interval: 8,
           onDays: [
@@ -2327,16 +2327,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.773Z"),
+          endAt: new Date("2022-10-03T22:03:00.759Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.903Z",
-            "2024-09-14T18:54:46.703Z",
+            "2024-10-01T09:52:27.226Z",
+            "2024-09-15T06:52:28.997Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.854Z",
-            "2026-03-01T23:47:19.557Z",
-            "2023-08-29T04:42:49.358Z",
+            "2024-04-17T18:58:38.437Z",
+            "2026-03-02T19:42:36.538Z",
+            "2023-08-29T10:57:50.927Z",
           ],
           interval: 1,
           onDays: [
@@ -2480,16 +2480,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.185Z"),
+          endAt: new Date("2026-09-20T06:08:33.669Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.047Z",
-            "2023-06-20T01:39:26.986Z",
+            "2023-07-01T15:55:13.981Z",
+            "2023-06-20T06:51:39.866Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.156Z",
-            "2023-09-04T05:17:47.800Z",
-            "2024-10-27T00:49:04.467Z",
+            "2024-04-26T03:06:20.587Z",
+            "2023-09-04T11:38:13.119Z",
+            "2024-10-27T13:24:37.092Z",
           ],
           interval: 8,
           onDays: [
@@ -2642,11 +2642,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:14.989Z"),
+      startAt: new Date("2025-06-08T07:02:03.768Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.245Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.074Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -4008,7 +4008,7 @@ run();
 
 ## patchCalendarBot
 
-Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4089,7 +4089,7 @@ run();
 
 ## patchCalendarCalendar
 
-Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4108,12 +4108,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "099943ce-8088-47c8-9718-5f2f1e47694c",
+      id: "457ad3d1-d395-4776-8688-d13d8ea17525",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.436Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.796Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4146,12 +4146,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "099943ce-8088-47c8-9718-5f2f1e47694c",
+      id: "457ad3d1-d395-4776-8688-d13d8ea17525",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.436Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.796Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -4188,7 +4188,7 @@ run();
 
 ## patchCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4208,9 +4208,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -4220,15 +4220,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -4565,11 +4565,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -4604,9 +4604,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -4616,15 +4616,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -4961,11 +4961,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -5003,7 +5003,7 @@ run();
 
 ## patchCalendarLink
 
-Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5023,13 +5023,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "8f3603d9-6c05-44cf-a690-f95c79ded536",
+      id: "44a42f97-0bbd-4f26-a769-a4c4612d5380",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.527Z",
+      updatedAt: "2024-04-01T04:59:48.168Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -5064,13 +5064,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "8f3603d9-6c05-44cf-a690-f95c79ded536",
+      id: "44a42f97-0bbd-4f26-a769-a4c4612d5380",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.527Z",
+      updatedAt: "2024-04-01T04:59:48.168Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -5108,7 +5108,7 @@ run();
 
 ## patchCalendarWebinar
 
-Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5127,10 +5127,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -5140,13 +5140,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -5537,16 +5537,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -5690,16 +5690,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -5852,11 +5852,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -5890,10 +5890,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -5903,13 +5903,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -6300,16 +6300,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -6453,16 +6453,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -6615,11 +6615,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -7052,7 +7052,7 @@ run();
 
 ## updateCalendarBot
 
-Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7133,7 +7133,7 @@ run();
 
 ## updateCalendarCalendar
 
-Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7152,12 +7152,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "099943ce-8088-47c8-9718-5f2f1e47694c",
+      id: "457ad3d1-d395-4776-8688-d13d8ea17525",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.436Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.796Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7190,12 +7190,12 @@ async function run() {
     calendarCalendar: {
       createdAt: new Date("2020-01-09T23:11:34.147Z"),
       description: "Suasoria thesaurus omnis condico cognomen.",
-      id: "099943ce-8088-47c8-9718-5f2f1e47694c",
+      id: "457ad3d1-d395-4776-8688-d13d8ea17525",
       isPrimary: false,
       metadata: [],
       name: "Interviews",
       timezone: "Africa/Bangui",
-      updatedAt: new Date("2023-04-24T14:34:44.436Z"),
+      updatedAt: new Date("2023-04-25T02:04:33.796Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -7232,7 +7232,7 @@ run();
 
 ## updateCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -7252,9 +7252,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -7264,15 +7264,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -7609,11 +7609,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -7648,9 +7648,9 @@ async function run() {
       attachments: [],
       conference: [],
       createdAt: "2019-08-04T14:33:51.814Z",
-      endAt: "2020-05-30T18:06:12.534Z",
+      endAt: "2020-05-30T20:48:30.844Z",
       hasConference: false,
-      id: "3c8420f6-e429-4a42-8c34-9357bc9fbbe2",
+      id: "2928ed59-115b-4e04-8ef4-402bf2b6f929",
       isAllDay: false,
       isFree: false,
       isPrivate: false,
@@ -7660,15 +7660,15 @@ async function run() {
       recurrence: [
         {
           count: 4,
-          endAt: new Date("2025-05-08T22:59:21.469Z"),
+          endAt: new Date("2025-05-09T17:57:17.309Z"),
           excludedDates: [
-            "2024-03-09T22:27:31.426Z",
+            "2024-03-10T13:35:37.390Z",
           ],
           frequency: "YEARLY",
           includedDates: [
-            "2023-08-07T13:53:39.519Z",
-            "2025-03-08T21:25:35.176Z",
-            "2024-05-09T10:38:57.856Z",
+            "2023-08-08T03:05:18.212Z",
+            "2025-03-09T15:50:29.754Z",
+            "2024-05-10T02:19:47.005Z",
           ],
           interval: 7,
           onDays: [
@@ -8005,11 +8005,11 @@ async function run() {
           weekStart: "TU",
         },
       ],
-      startAt: "2020-05-30T08:40:24.442Z",
+      startAt: "2020-05-30T11:22:30.003Z",
       status: "CONFIRMED",
       subject: "Bestia vigor credo coadunatio appello error centum aegre.",
       timezone: "Europe/Moscow",
-      updatedAt: "2020-07-07T11:58:58.341Z",
+      updatedAt: "2020-07-07T15:01:41.288Z",
       webUrl: "https://good-natured-numeracy.net",
     },
     connectionId: "<id>",
@@ -8047,7 +8047,7 @@ run();
 
 ## updateCalendarLink
 
-Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8067,13 +8067,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "8f3603d9-6c05-44cf-a690-f95c79ded536",
+      id: "44a42f97-0bbd-4f26-a769-a4c4612d5380",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.527Z",
+      updatedAt: "2024-04-01T04:59:48.168Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -8108,13 +8108,13 @@ async function run() {
       createdAt: "2023-03-07T13:34:11.959Z",
       description: "Vito confero utilis.",
       duration: 74,
-      id: "8f3603d9-6c05-44cf-a690-f95c79ded536",
+      id: "44a42f97-0bbd-4f26-a769-a4c4612d5380",
       isActive: true,
       metadata: [],
       name: "Animus anser.",
       priceAmount: 44,
       priceCurrency: "USD",
-      updatedAt: "2024-03-31T22:08:23.527Z",
+      updatedAt: "2024-04-01T04:59:48.168Z",
       url: "https://whirlwind-entry.name",
     },
     connectionId: "<id>",
@@ -8152,7 +8152,7 @@ run();
 
 ## updateCalendarWebinar
 
-Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -8171,10 +8171,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -8184,13 +8184,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -8581,16 +8581,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -8734,16 +8734,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -8896,11 +8896,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -8934,10 +8934,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -8947,13 +8947,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -9344,16 +9344,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -9497,16 +9497,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -9659,11 +9659,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",

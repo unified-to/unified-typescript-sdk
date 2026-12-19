@@ -14,7 +14,7 @@
 
 ## createMetadataMetadata
 
-Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Returns the created MetadataMetadata.
+Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MetadataMetadata.
 
 ### Example Usage
 
@@ -33,7 +33,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "1ee6f806-89cd-499d-b758-be82053ea519",
+      id: "98b1abc8-43c6-41b2-a01e-ee0a057bdd67",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -43,7 +43,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.269Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.083Z"),
     },
     connectionId: "<id>",
   });
@@ -75,7 +75,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "1ee6f806-89cd-499d-b758-be82053ea519",
+      id: "98b1abc8-43c6-41b2-a01e-ee0a057bdd67",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -85,7 +85,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.269Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.083Z"),
     },
     connectionId: "<id>",
   });
@@ -354,7 +354,7 @@ run();
 
 ## patchMetadataMetadata
 
-Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -373,7 +373,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "ed7cda2a-d65b-44d9-9d8f-a71eae566814",
+      id: "c7e16697-93f1-4952-b62d-b1d793d19a33",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -383,7 +383,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.272Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.086Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -416,7 +416,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "ed7cda2a-d65b-44d9-9d8f-a71eae566814",
+      id: "c7e16697-93f1-4952-b62d-b1d793d19a33",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -426,7 +426,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.272Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.086Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -542,7 +542,7 @@ run();
 
 ## updateMetadataMetadata
 
-Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -561,7 +561,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "ed7cda2a-d65b-44d9-9d8f-a71eae566814",
+      id: "c7e16697-93f1-4952-b62d-b1d793d19a33",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -571,7 +571,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.272Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.086Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -604,7 +604,7 @@ async function run() {
     metadataMetadata: {
       createdAt: new Date("2021-03-25T03:02:17.656Z"),
       format: "PRICE",
-      id: "ed7cda2a-d65b-44d9-9d8f-a71eae566814",
+      id: "c7e16697-93f1-4952-b62d-b1d793d19a33",
       isRequired: false,
       name: "tollo",
       objectType: "property_listing",
@@ -614,7 +614,7 @@ async function run() {
       options: [],
       originalFormat: "deputo",
       slug: "acidus",
-      updatedAt: new Date("2025-05-02T11:20:42.272Z"),
+      updatedAt: new Date("2025-05-03T04:43:14.086Z"),
     },
     connectionId: "<id>",
     id: "<id>",

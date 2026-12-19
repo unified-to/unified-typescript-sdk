@@ -13,7 +13,7 @@
 
 ## createAccountingSalesorder
 
-Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingSalesorder.
+Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingSalesorder.
 
 ### Example Usage
 
@@ -41,13 +41,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.160Z"),
+      closedAt: new Date("2023-04-09T04:47:42.690Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "85d295b2-80a9-4876-964d-fdcebc81fc7f",
+      id: "eab6bf68-d694-4b53-8ed8-2570a3ccfcc0",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -70,7 +70,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.160Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.690Z"),
     },
     connectionId: "<id>",
   });
@@ -111,13 +111,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.160Z"),
+      closedAt: new Date("2023-04-09T04:47:42.690Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "85d295b2-80a9-4876-964d-fdcebc81fc7f",
+      id: "eab6bf68-d694-4b53-8ed8-2570a3ccfcc0",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -140,7 +140,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.160Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.690Z"),
     },
     connectionId: "<id>",
   });
@@ -332,7 +332,7 @@ run();
 
 ## patchAccountingSalesorder
 
-Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -360,13 +360,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.169Z"),
+      closedAt: new Date("2023-04-09T04:47:42.696Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "4d09014e-7f30-4f48-aaf5-f9ef7ba653b5",
+      id: "44d50acf-e69c-4b21-bccf-934047ded0b5",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -389,7 +389,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.169Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.696Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -431,13 +431,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.169Z"),
+      closedAt: new Date("2023-04-09T04:47:42.696Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "4d09014e-7f30-4f48-aaf5-f9ef7ba653b5",
+      id: "44d50acf-e69c-4b21-bccf-934047ded0b5",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -460,7 +460,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.169Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.696Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -576,7 +576,7 @@ run();
 
 ## updateAccountingSalesorder
 
-Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -604,13 +604,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.169Z"),
+      closedAt: new Date("2023-04-09T04:47:42.696Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "4d09014e-7f30-4f48-aaf5-f9ef7ba653b5",
+      id: "44d50acf-e69c-4b21-bccf-934047ded0b5",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -633,7 +633,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.169Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.696Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -675,13 +675,13 @@ async function run() {
         regionCode: "MT",
       },
       categoryIds: [],
-      closedAt: new Date("2023-04-08T22:45:48.169Z"),
+      closedAt: new Date("2023-04-09T04:47:42.696Z"),
       createdAt: new Date("2022-01-17T16:11:50.310Z"),
       currency: "USD",
       discountAmount: 0,
       fees: [],
       fulfillmentType: "OTHER",
-      id: "4d09014e-7f30-4f48-aaf5-f9ef7ba653b5",
+      id: "44d50acf-e69c-4b21-bccf-934047ded0b5",
       lineitems: [],
       metadata: [],
       orderNumber: "832663",
@@ -704,7 +704,7 @@ async function run() {
       taxAmount: 0,
       tipAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2023-04-08T22:45:48.169Z"),
+      updatedAt: new Date("2023-04-09T04:47:42.696Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -36,7 +36,7 @@ export class Legal extends ClientSDK {
    * Create an expense
    *
    * @remarks
-   * Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Returns the created LegalExpense.
+   * Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalExpense.
    */
   async createLegalExpense(
     request: operations.CreateLegalExpenseRequest,
@@ -53,7 +53,7 @@ export class Legal extends ClientSDK {
    * Create a matter
    *
    * @remarks
-   * Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Returns the created LegalMatter.
+   * Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalMatter.
    */
   async createLegalMatter(
     request: operations.CreateLegalMatterRequest,
@@ -70,7 +70,7 @@ export class Legal extends ClientSDK {
    * Create a practicearea
    *
    * @remarks
-   * Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Returns the created LegalPracticearea.
+   * Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalPracticearea.
    */
   async createLegalPracticearea(
     request: operations.CreateLegalPracticeareaRequest,
@@ -87,7 +87,7 @@ export class Legal extends ClientSDK {
    * Create a timeentry
    *
    * @remarks
-   * Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Returns the created LegalTimeentry.
+   * Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalTimeentry.
    */
   async createLegalTimeentry(
     request: operations.CreateLegalTimeentryRequest,
@@ -240,7 +240,7 @@ export class Legal extends ClientSDK {
    * Update an expense
    *
    * @remarks
-   * Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+   * Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLegalExpense(
     request: operations.PatchLegalExpenseRequest,
@@ -257,7 +257,7 @@ export class Legal extends ClientSDK {
    * Update a matter
    *
    * @remarks
-   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLegalMatter(
     request: operations.PatchLegalMatterRequest,
@@ -274,7 +274,7 @@ export class Legal extends ClientSDK {
    * Update a practicearea
    *
    * @remarks
-   * Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+   * Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLegalPracticearea(
     request: operations.PatchLegalPracticeareaRequest,
@@ -291,7 +291,7 @@ export class Legal extends ClientSDK {
    * Update a timeentry
    *
    * @remarks
-   * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+   * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLegalTimeentry(
     request: operations.PatchLegalTimeentryRequest,
@@ -376,7 +376,7 @@ export class Legal extends ClientSDK {
    * Update an expense
    *
    * @remarks
-   * Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+   * Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLegalExpense(
     request: operations.UpdateLegalExpenseRequest,
@@ -393,7 +393,7 @@ export class Legal extends ClientSDK {
    * Update a matter
    *
    * @remarks
-   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+   * Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLegalMatter(
     request: operations.UpdateLegalMatterRequest,
@@ -410,7 +410,7 @@ export class Legal extends ClientSDK {
    * Update a practicearea
    *
    * @remarks
-   * Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+   * Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLegalPracticearea(
     request: operations.UpdateLegalPracticeareaRequest,
@@ -427,7 +427,7 @@ export class Legal extends ClientSDK {
    * Update a timeentry
    *
    * @remarks
-   * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+   * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLegalTimeentry(
     request: operations.UpdateLegalTimeentryRequest,

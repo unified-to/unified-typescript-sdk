@@ -13,7 +13,7 @@
 
 ## createCalendarWebinar
 
-Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Returns the created CalendarWebinar.
+Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarWebinar.
 
 ### Example Usage
 
@@ -32,10 +32,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.325Z"),
+      endAt: new Date("2025-12-13T06:09:03.090Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "2694b6ec-3e3a-41c0-b0aa-ca20a3f88a77",
+      id: "7debd8fd-62a5-41cb-bf1d-2793361b3153",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -45,13 +45,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.485Z"),
+          endAt: new Date("2023-09-16T11:04:03.017Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.969Z",
+            "2025-03-20T20:41:53.746Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.601Z",
+            "2024-05-23T04:21:36.935Z",
           ],
           interval: 8,
           onDays: [
@@ -442,16 +442,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.773Z"),
+          endAt: new Date("2022-10-03T22:03:00.759Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.903Z",
-            "2024-09-14T18:54:46.703Z",
+            "2024-10-01T09:52:27.226Z",
+            "2024-09-15T06:52:28.997Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.854Z",
-            "2026-03-01T23:47:19.557Z",
-            "2023-08-29T04:42:49.358Z",
+            "2024-04-17T18:58:38.437Z",
+            "2026-03-02T19:42:36.538Z",
+            "2023-08-29T10:57:50.927Z",
           ],
           interval: 1,
           onDays: [
@@ -595,16 +595,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.185Z"),
+          endAt: new Date("2026-09-20T06:08:33.669Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.047Z",
-            "2023-06-20T01:39:26.986Z",
+            "2023-07-01T15:55:13.981Z",
+            "2023-06-20T06:51:39.866Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.156Z",
-            "2023-09-04T05:17:47.800Z",
-            "2024-10-27T00:49:04.467Z",
+            "2024-04-26T03:06:20.587Z",
+            "2023-09-04T11:38:13.119Z",
+            "2024-10-27T13:24:37.092Z",
           ],
           interval: 8,
           onDays: [
@@ -757,11 +757,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:14.989Z"),
+      startAt: new Date("2025-06-08T07:02:03.768Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.245Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.074Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -794,10 +794,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.325Z"),
+      endAt: new Date("2025-12-13T06:09:03.090Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "2694b6ec-3e3a-41c0-b0aa-ca20a3f88a77",
+      id: "7debd8fd-62a5-41cb-bf1d-2793361b3153",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -807,13 +807,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.485Z"),
+          endAt: new Date("2023-09-16T11:04:03.017Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.969Z",
+            "2025-03-20T20:41:53.746Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.601Z",
+            "2024-05-23T04:21:36.935Z",
           ],
           interval: 8,
           onDays: [
@@ -1204,16 +1204,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.773Z"),
+          endAt: new Date("2022-10-03T22:03:00.759Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.903Z",
-            "2024-09-14T18:54:46.703Z",
+            "2024-10-01T09:52:27.226Z",
+            "2024-09-15T06:52:28.997Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.854Z",
-            "2026-03-01T23:47:19.557Z",
-            "2023-08-29T04:42:49.358Z",
+            "2024-04-17T18:58:38.437Z",
+            "2026-03-02T19:42:36.538Z",
+            "2023-08-29T10:57:50.927Z",
           ],
           interval: 1,
           onDays: [
@@ -1357,16 +1357,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.185Z"),
+          endAt: new Date("2026-09-20T06:08:33.669Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.047Z",
-            "2023-06-20T01:39:26.986Z",
+            "2023-07-01T15:55:13.981Z",
+            "2023-06-20T06:51:39.866Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.156Z",
-            "2023-09-04T05:17:47.800Z",
-            "2024-10-27T00:49:04.467Z",
+            "2024-04-26T03:06:20.587Z",
+            "2023-09-04T11:38:13.119Z",
+            "2024-10-27T13:24:37.092Z",
           ],
           interval: 8,
           onDays: [
@@ -1519,11 +1519,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:14.989Z"),
+      startAt: new Date("2025-06-08T07:02:03.768Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.245Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.074Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -1716,7 +1716,7 @@ run();
 
 ## patchCalendarWebinar
 
-Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1735,10 +1735,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -1748,13 +1748,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -2145,16 +2145,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -2298,16 +2298,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -2460,11 +2460,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -2498,10 +2498,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -2511,13 +2511,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -2908,16 +2908,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -3061,16 +3061,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -3223,11 +3223,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -3344,7 +3344,7 @@ run();
 
 ## updateCalendarWebinar
 
-Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3363,10 +3363,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -3376,13 +3376,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -3773,16 +3773,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -3926,16 +3926,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -4088,11 +4088,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",
@@ -4126,10 +4126,10 @@ async function run() {
     calendarWebinar: {
       conference: [],
       createdAt: new Date("2022-07-06T11:45:14.631Z"),
-      endAt: new Date("2025-12-12T11:24:59.343Z"),
+      endAt: new Date("2025-12-13T06:09:03.104Z"),
       hasPolls: false,
       hasRecording: false,
-      id: "06662574-e809-4d72-b0bc-ea01eba7b1f0",
+      id: "20cf3e78-c9f0-47f0-8876-7b28f1009430",
       isAutoApprove: false,
       isEnabled: true,
       isWebcast: false,
@@ -4139,13 +4139,13 @@ async function run() {
       recurrence: [
         {
           count: 10,
-          endAt: new Date("2023-09-16T04:32:54.492Z"),
+          endAt: new Date("2023-09-16T11:04:03.021Z"),
           excludedDates: [
-            "2025-03-20T05:57:10.984Z",
+            "2025-03-20T20:41:53.757Z",
           ],
           frequency: "MONTHLY",
           includedDates: [
-            "2024-05-22T18:06:56.611Z",
+            "2024-05-23T04:21:36.942Z",
           ],
           interval: 8,
           onDays: [
@@ -4536,16 +4536,16 @@ async function run() {
         },
         {
           count: 3,
-          endAt: new Date("2022-10-03T20:42:57.775Z"),
+          endAt: new Date("2022-10-03T22:03:00.760Z"),
           excludedDates: [
-            "2024-09-30T21:40:18.916Z",
-            "2024-09-14T18:54:46.715Z",
+            "2024-10-01T09:52:27.235Z",
+            "2024-09-15T06:52:29.007Z",
           ],
           frequency: "DAILY",
           includedDates: [
-            "2024-04-17T09:15:38.864Z",
-            "2026-03-01T23:47:19.578Z",
-            "2023-08-29T04:42:49.364Z",
+            "2024-04-17T18:58:38.445Z",
+            "2026-03-02T19:42:36.553Z",
+            "2023-08-29T10:57:50.932Z",
           ],
           interval: 1,
           onDays: [
@@ -4689,16 +4689,16 @@ async function run() {
         },
         {
           count: 8,
-          endAt: new Date("2026-09-19T07:12:58.209Z"),
+          endAt: new Date("2026-09-20T06:08:33.687Z"),
           excludedDates: [
-            "2023-07-01T10:32:50.053Z",
-            "2023-06-20T01:39:26.991Z",
+            "2023-07-01T15:55:13.985Z",
+            "2023-06-20T06:51:39.870Z",
           ],
           frequency: "WEEKLY",
           includedDates: [
-            "2024-04-25T17:15:53.166Z",
-            "2023-09-04T05:17:47.806Z",
-            "2024-10-27T00:49:04.480Z",
+            "2024-04-26T03:06:20.594Z",
+            "2023-09-04T11:38:13.123Z",
+            "2024-10-27T13:24:37.101Z",
           ],
           interval: 8,
           onDays: [
@@ -4851,11 +4851,11 @@ async function run() {
       registrantPassword: "0W7J6Dhk",
       requireAddress: false,
       requireJobTitle: false,
-      startAt: new Date("2025-06-07T15:06:15.004Z"),
+      startAt: new Date("2025-06-08T07:02:03.780Z"),
       status: "TENTATIVE",
       subject: "Ex cubo ancilla cresco textor.",
       timezone: "Pacific/Pohnpei",
-      updatedAt: new Date("2026-11-26T17:01:56.269Z"),
+      updatedAt: new Date("2026-11-27T16:58:48.091Z"),
       webUrl: "https://nervous-perp.name/",
     },
     connectionId: "<id>",

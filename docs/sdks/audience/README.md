@@ -13,7 +13,7 @@
 
 ## createAdsAudience
 
-Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
 
 ### Example Usage
 
@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.audience.createAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "53a1d11b-3b5a-4040-b030-15cf8118cdb9",
+      id: "25f1f7f4-a7f9-4a2f-99fc-7de2f82d1819",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -40,7 +40,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.879Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.351Z"),
     },
     connectionId: "<id>",
   });
@@ -71,7 +71,7 @@ async function run() {
   const res = await adsCreateAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "53a1d11b-3b5a-4040-b030-15cf8118cdb9",
+      id: "25f1f7f4-a7f9-4a2f-99fc-7de2f82d1819",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -80,7 +80,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.879Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.351Z"),
     },
     connectionId: "<id>",
   });
@@ -272,7 +272,7 @@ run();
 
 ## patchAdsAudience
 
-Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -290,7 +290,7 @@ async function run() {
   const result = await unifiedTo.audience.patchAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "d6c44bdd-c947-48ce-a39a-e82b8371cd69",
+      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -299,7 +299,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.913Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -331,7 +331,7 @@ async function run() {
   const res = await adsPatchAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "d6c44bdd-c947-48ce-a39a-e82b8371cd69",
+      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -340,7 +340,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.913Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -456,7 +456,7 @@ run();
 
 ## updateAdsAudience
 
-Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -474,7 +474,7 @@ async function run() {
   const result = await unifiedTo.audience.updateAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "d6c44bdd-c947-48ce-a39a-e82b8371cd69",
+      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -483,7 +483,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.913Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -515,7 +515,7 @@ async function run() {
   const res = await adsUpdateAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "d6c44bdd-c947-48ce-a39a-e82b8371cd69",
+      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -524,7 +524,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T14:48:20.913Z"),
+      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
     },
     connectionId: "<id>",
     id: "<id>",

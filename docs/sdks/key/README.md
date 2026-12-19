@@ -13,7 +13,7 @@
 
 ## createComputeKey
 
-Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 
 ### Example Usage
 
@@ -31,11 +31,11 @@ async function run() {
   const result = await unifiedTo.key.createComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "976762c9-71b8-4e65-89af-d8d63a2c9359",
+      id: "a2e45a30-9ff0-45d6-875f-f878feeca4fc",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.329Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.522Z"),
     },
     connectionId: "<id>",
   });
@@ -66,11 +66,11 @@ async function run() {
   const res = await computeCreateComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "976762c9-71b8-4e65-89af-d8d63a2c9359",
+      id: "a2e45a30-9ff0-45d6-875f-f878feeca4fc",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.329Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.522Z"),
     },
     connectionId: "<id>",
   });
@@ -262,7 +262,7 @@ run();
 
 ## patchComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -280,11 +280,11 @@ async function run() {
   const result = await unifiedTo.key.patchComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -316,11 +316,11 @@ async function run() {
   const res = await computePatchComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -436,7 +436,7 @@ run();
 
 ## updateComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -454,11 +454,11 @@ async function run() {
   const result = await unifiedTo.key.updateComputeKey({
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -490,11 +490,11 @@ async function run() {
   const res = await computeUpdateComputeKey(unifiedTo, {
     computeKey: {
       createdAt: new Date("2023-08-19T14:31:46.492Z"),
-      id: "f3eeb111-b866-4df9-a5e8-1827728835f0",
+      id: "d0c04b69-bbaa-44b0-afeb-0b31f8e2f696",
       metadata: [],
       name: "huels-secret",
       type: "SECRET",
-      updatedAt: new Date("2024-10-27T16:57:54.331Z"),
+      updatedAt: new Date("2024-10-28T01:38:41.524Z"),
     },
     connectionId: "<id>",
     id: "<id>",

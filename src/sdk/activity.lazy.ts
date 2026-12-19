@@ -273,7 +273,7 @@ export class Activity extends ClientSDK {
    * Create an activity
    *
    * @remarks
-   * Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+   * Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
    */
   async createAtsActivity(
     request: operations.CreateAtsActivityRequest,
@@ -290,7 +290,7 @@ export class Activity extends ClientSDK {
    * Create an activity
    *
    * @remarks
-   * Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Returns the created LmsActivity.
+   * Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsActivity.
    */
   async createLmsActivity(
     request: operations.CreateLmsActivityRequest,
@@ -409,7 +409,7 @@ export class Activity extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsActivity(
     request: operations.PatchAtsActivityRequest,
@@ -426,7 +426,7 @@ export class Activity extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+   * Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLmsActivity(
     request: operations.PatchLmsActivityRequest,
@@ -477,7 +477,7 @@ export class Activity extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsActivity(
     request: operations.UpdateAtsActivityRequest,
@@ -494,7 +494,7 @@ export class Activity extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+   * Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLmsActivity(
     request: operations.UpdateLmsActivityRequest,

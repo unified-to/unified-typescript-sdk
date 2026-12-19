@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a candidate
  *
  * @remarks
- * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+ * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
  */
 export function atsCreateAtsCandidate(
   client: UnifiedToCore,

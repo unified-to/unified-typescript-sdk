@@ -18,7 +18,7 @@ export class RequestT extends ClientSDK {
    * Create a request
    *
    * @remarks
-   * Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Returns the created VerificationRequest.
+   * Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created VerificationRequest.
    */
   async createVerificationRequest(
     request: operations.CreateVerificationRequestRequest,
@@ -69,7 +69,7 @@ export class RequestT extends ClientSDK {
    * Update a request
    *
    * @remarks
-   * Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+   * Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchVerificationRequest(
     request: operations.PatchVerificationRequestRequest,
@@ -103,7 +103,7 @@ export class RequestT extends ClientSDK {
    * Update a request
    *
    * @remarks
-   * Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+   * Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateVerificationRequest(
     request: operations.UpdateVerificationRequestRequest,

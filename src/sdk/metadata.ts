@@ -19,7 +19,7 @@ export class Metadata extends ClientSDK {
    * Create a metadata
    *
    * @remarks
-   * Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Returns the created MetadataMetadata.
+   * Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MetadataMetadata.
    */
   async createMetadataMetadata(
     request: operations.CreateMetadataMetadataRequest,
@@ -87,7 +87,7 @@ export class Metadata extends ClientSDK {
    * Update a metadata
    *
    * @remarks
-   * Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+   * Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMetadataMetadata(
     request: operations.PatchMetadataMetadataRequest,
@@ -121,7 +121,7 @@ export class Metadata extends ClientSDK {
    * Update a metadata
    *
    * @remarks
-   * Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+   * Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMetadataMetadata(
     request: operations.UpdateMetadataMetadataRequest,

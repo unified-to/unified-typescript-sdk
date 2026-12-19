@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a timeentry
  *
  * @remarks
- * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+ * Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function legalUpdateLegalTimeentry(
   client: UnifiedToCore,

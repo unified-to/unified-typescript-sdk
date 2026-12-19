@@ -554,7 +554,7 @@ export class Payment extends ClientSDK {
    * Create a link
    *
    * @remarks
-   * Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Returns the created PaymentLink.
+   * Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentLink.
    */
   async createPaymentLink(
     request: operations.CreatePaymentLinkRequest,
@@ -571,7 +571,7 @@ export class Payment extends ClientSDK {
    * Create a payment
    *
    * @remarks
-   * Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Returns the created PaymentPayment.
+   * Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentPayment.
    */
   async createPaymentPayment(
     request: operations.CreatePaymentPaymentRequest,
@@ -588,7 +588,7 @@ export class Payment extends ClientSDK {
    * Create a subscription
    *
    * @remarks
-   * Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+   * Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
    */
   async createPaymentSubscription(
     request: operations.CreatePaymentSubscriptionRequest,
@@ -605,7 +605,7 @@ export class Payment extends ClientSDK {
    * Create a payment
    *
    * @remarks
-   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
    */
   async createPropertyPayment(
     request: operations.CreatePropertyPaymentRequest,
@@ -826,7 +826,7 @@ export class Payment extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPaymentLink(
     request: operations.PatchPaymentLinkRequest,
@@ -843,7 +843,7 @@ export class Payment extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+   * Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPaymentPayment(
     request: operations.PatchPaymentPaymentRequest,
@@ -860,7 +860,7 @@ export class Payment extends ClientSDK {
    * Update a subscription
    *
    * @remarks
-   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPaymentSubscription(
     request: operations.PatchPaymentSubscriptionRequest,
@@ -877,7 +877,7 @@ export class Payment extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyPayment(
     request: operations.PatchPropertyPaymentRequest,
@@ -962,7 +962,7 @@ export class Payment extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+   * Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePaymentLink(
     request: operations.UpdatePaymentLinkRequest,
@@ -979,7 +979,7 @@ export class Payment extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+   * Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePaymentPayment(
     request: operations.UpdatePaymentPaymentRequest,
@@ -996,7 +996,7 @@ export class Payment extends ClientSDK {
    * Update a subscription
    *
    * @remarks
-   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+   * Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePaymentSubscription(
     request: operations.UpdatePaymentSubscriptionRequest,
@@ -1013,7 +1013,7 @@ export class Payment extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyPayment(
     request: operations.UpdatePropertyPaymentRequest,

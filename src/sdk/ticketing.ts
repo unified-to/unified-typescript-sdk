@@ -36,7 +36,7 @@ export class Ticketing extends ClientSDK {
    * Create a category
    *
    * @remarks
-   * Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Returns the created TicketingCategory.
+   * Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCategory.
    */
   async createTicketingCategory(
     request: operations.CreateTicketingCategoryRequest,
@@ -53,7 +53,7 @@ export class Ticketing extends ClientSDK {
    * Create a customer
    *
    * @remarks
-   * Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+   * Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
    */
   async createTicketingCustomer(
     request: operations.CreateTicketingCustomerRequest,
@@ -70,7 +70,7 @@ export class Ticketing extends ClientSDK {
    * Create a note
    *
    * @remarks
-   * Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Returns the created TicketingNote.
+   * Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingNote.
    */
   async createTicketingNote(
     request: operations.CreateTicketingNoteRequest,
@@ -87,7 +87,7 @@ export class Ticketing extends ClientSDK {
    * Create a ticket
    *
    * @remarks
-   * Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Returns the created TicketingTicket.
+   * Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingTicket.
    */
   async createTicketingTicket(
     request: operations.CreateTicketingTicketRequest,
@@ -240,7 +240,7 @@ export class Ticketing extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingCategory(
     request: operations.PatchTicketingCategoryRequest,
@@ -257,7 +257,7 @@ export class Ticketing extends ClientSDK {
    * Update a customer
    *
    * @remarks
-   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingCustomer(
     request: operations.PatchTicketingCustomerRequest,
@@ -274,7 +274,7 @@ export class Ticketing extends ClientSDK {
    * Update a note
    *
    * @remarks
-   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingNote(
     request: operations.PatchTicketingNoteRequest,
@@ -291,7 +291,7 @@ export class Ticketing extends ClientSDK {
    * Update a ticket
    *
    * @remarks
-   * Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+   * Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingTicket(
     request: operations.PatchTicketingTicketRequest,
@@ -376,7 +376,7 @@ export class Ticketing extends ClientSDK {
    * Update a category
    *
    * @remarks
-   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+   * Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingCategory(
     request: operations.UpdateTicketingCategoryRequest,
@@ -393,7 +393,7 @@ export class Ticketing extends ClientSDK {
    * Update a customer
    *
    * @remarks
-   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+   * Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingCustomer(
     request: operations.UpdateTicketingCustomerRequest,
@@ -410,7 +410,7 @@ export class Ticketing extends ClientSDK {
    * Update a note
    *
    * @remarks
-   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingNote(
     request: operations.UpdateTicketingNoteRequest,
@@ -427,7 +427,7 @@ export class Ticketing extends ClientSDK {
    * Update a ticket
    *
    * @remarks
-   * Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+   * Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingTicket(
     request: operations.UpdateTicketingTicketRequest,

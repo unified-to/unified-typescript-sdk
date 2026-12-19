@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an inspection
  *
  * @remarks
- * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+ * Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
  */
 export function qmsCreateQmsInspection(
   client: UnifiedToCore,

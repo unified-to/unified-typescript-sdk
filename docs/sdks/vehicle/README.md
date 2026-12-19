@@ -12,7 +12,7 @@
 
 ## createDmsVehicle
 
-Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Returns the created DmsVehicle.
+Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehicle.
 
 ### Example Usage
 
@@ -37,7 +37,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "0faf0f6f-fd1d-4913-9d4a-66390c716183",
+      id: "ec83168a-fdd3-4ec1-a30d-c5b581e7df02",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -77,7 +77,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.088Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.778Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,
@@ -118,7 +118,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "0faf0f6f-fd1d-4913-9d4a-66390c716183",
+      id: "ec83168a-fdd3-4ec1-a30d-c5b581e7df02",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -158,7 +158,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.088Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.778Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,
@@ -353,7 +353,7 @@ run();
 
 ## patchDmsVehicle
 
-Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -378,7 +378,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "40b7983d-fada-42cb-a0e3-eee711611848",
+      id: "e7e2ffbd-6587-4e02-91c3-b104f5510c33",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -418,7 +418,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.097Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.786Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,
@@ -460,7 +460,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "40b7983d-fada-42cb-a0e3-eee711611848",
+      id: "e7e2ffbd-6587-4e02-91c3-b104f5510c33",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -500,7 +500,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.097Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.786Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,
@@ -540,7 +540,7 @@ run();
 
 ## updateDmsVehicle
 
-Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -565,7 +565,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "40b7983d-fada-42cb-a0e3-eee711611848",
+      id: "e7e2ffbd-6587-4e02-91c3-b104f5510c33",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -605,7 +605,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.097Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.786Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,
@@ -647,7 +647,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "ELECTRIC",
-      id: "40b7983d-fada-42cb-a0e3-eee711611848",
+      id: "e7e2ffbd-6587-4e02-91c3-b104f5510c33",
       imageUrls: [
         "https://picsum.photos/seed/tOUr5K/1358/1877",
       ],
@@ -687,7 +687,7 @@ async function run() {
       transmission: "Manual",
       trim: "Base",
       type: "SUV",
-      updatedAt: new Date("2023-11-13T11:26:26.097Z"),
+      updatedAt: new Date("2023-11-13T22:54:31.786Z"),
       vin: "C29ZDU474DDR70955",
       warrantyExpiresAt: new Date("2022-03-28T09:10:09.889Z"),
       year: 2023,

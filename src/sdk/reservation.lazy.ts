@@ -253,7 +253,7 @@ export class Reservation extends ClientSDK {
    * Create a reservation
    *
    * @remarks
-   * Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+   * Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
    */
   async createCommerceReservation(
     request: operations.CreateCommerceReservationRequest,
@@ -270,7 +270,7 @@ export class Reservation extends ClientSDK {
    * Create a reservation
    *
    * @remarks
-   * Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+   * Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
    */
   async createPropertyReservation(
     request: operations.CreatePropertyReservationRequest,
@@ -355,7 +355,7 @@ export class Reservation extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceReservation(
     request: operations.PatchCommerceReservationRequest,
@@ -372,7 +372,7 @@ export class Reservation extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyReservation(
     request: operations.PatchPropertyReservationRequest,
@@ -423,7 +423,7 @@ export class Reservation extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceReservation(
     request: operations.UpdateCommerceReservationRequest,
@@ -440,7 +440,7 @@ export class Reservation extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyReservation(
     request: operations.UpdatePropertyReservationRequest,

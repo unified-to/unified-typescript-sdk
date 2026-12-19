@@ -17,7 +17,7 @@ export class Partsale extends ClientSDK {
    * Create a partsale
    *
    * @remarks
-   * Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Returns the created DmsPartsale.
+   * Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPartsale.
    */
   async createDmsPartsale(
     request: operations.CreateDmsPartsaleRequest,
@@ -68,7 +68,7 @@ export class Partsale extends ClientSDK {
    * Update a partsale
    *
    * @remarks
-   * Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+   * Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsPartsale(
     request: operations.PatchDmsPartsaleRequest,
@@ -85,7 +85,7 @@ export class Partsale extends ClientSDK {
    * Update a partsale
    *
    * @remarks
-   * Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+   * Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsPartsale(
     request: operations.UpdateDmsPartsaleRequest,

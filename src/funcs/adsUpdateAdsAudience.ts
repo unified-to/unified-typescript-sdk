@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an audience
  *
  * @remarks
- * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+ * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function adsUpdateAdsAudience(
   client: UnifiedToCore,

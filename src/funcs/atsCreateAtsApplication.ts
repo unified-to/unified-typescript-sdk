@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an application
  *
  * @remarks
- * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+ * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
  */
 export function atsCreateAtsApplication(
   client: UnifiedToCore,

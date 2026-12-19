@@ -121,7 +121,7 @@ export class Attendance extends ClientSDK {
    * Create an attendance
    *
    * @remarks
-   * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+   * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
    */
   async createHrisAttendance(
     request: operations.CreateHrisAttendanceRequest,
@@ -172,7 +172,7 @@ export class Attendance extends ClientSDK {
    * Update an attendance
    *
    * @remarks
-   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisAttendance(
     request: operations.PatchHrisAttendanceRequest,
@@ -206,7 +206,7 @@ export class Attendance extends ClientSDK {
    * Update an attendance
    *
    * @remarks
-   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisAttendance(
     request: operations.UpdateHrisAttendanceRequest,

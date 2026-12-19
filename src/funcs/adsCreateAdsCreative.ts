@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a creative
  *
  * @remarks
- * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+ * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
  */
 export function adsCreateAdsCreative(
   client: UnifiedToCore,

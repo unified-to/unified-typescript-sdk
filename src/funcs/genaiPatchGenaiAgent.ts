@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an agent
  *
  * @remarks
- * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+ * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function genaiPatchGenaiAgent(
   client: UnifiedToCore,

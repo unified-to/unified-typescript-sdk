@@ -18,7 +18,7 @@ export class Space extends ClientSDK {
    * Create a space
    *
    * @remarks
-   * Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Returns the created KmsSpace.
+   * Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsSpace.
    */
   async createKmsSpace(
     request: operations.CreateKmsSpaceRequest,
@@ -69,7 +69,7 @@ export class Space extends ClientSDK {
    * Update a space
    *
    * @remarks
-   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchKmsSpace(
     request: operations.PatchKmsSpaceRequest,
@@ -103,7 +103,7 @@ export class Space extends ClientSDK {
    * Update a space
    *
    * @remarks
-   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+   * Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateKmsSpace(
     request: operations.UpdateKmsSpaceRequest,

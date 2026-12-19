@@ -13,7 +13,7 @@
 
 ## createPropertyWorkorder
 
-Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 
 ### Example Usage
 
@@ -31,20 +31,20 @@ async function run() {
   const result = await unifiedTo.workorder.createPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.391Z"),
+      completedAt: new Date("2021-12-15T06:20:52.557Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "9698bf8e-834e-4af7-8898-70bbed9f1b6e",
+      id: "2ebafa37-6e70-42bb-82d7-f6a86512874d",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.877Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
   });
@@ -75,20 +75,20 @@ async function run() {
   const res = await propertyCreatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.391Z"),
+      completedAt: new Date("2021-12-15T06:20:52.557Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "9698bf8e-834e-4af7-8898-70bbed9f1b6e",
+      id: "2ebafa37-6e70-42bb-82d7-f6a86512874d",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.877Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
   });
@@ -280,7 +280,7 @@ run();
 
 ## patchPropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -298,20 +298,20 @@ async function run() {
   const result = await unifiedTo.workorder.patchPropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -343,20 +343,20 @@ async function run() {
   const res = await propertyPatchPropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -472,7 +472,7 @@ run();
 
 ## updatePropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -490,20 +490,20 @@ async function run() {
   const result = await unifiedTo.workorder.updatePropertyWorkorder({
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -535,20 +535,20 @@ async function run() {
   const res = await propertyUpdatePropertyWorkorder(unifiedTo, {
     propertyWorkorder: {
       category: "General",
-      completedAt: new Date("2021-12-14T23:57:12.393Z"),
+      completedAt: new Date("2021-12-15T06:20:52.559Z"),
       costAmount: 1363,
       createdAt: new Date("2020-02-29T13:01:14.602Z"),
       currency: "USD",
       description: "Substantia confido accommodo verumtamen valetudo numquam.",
       dueAt: new Date("2024-01-05T21:50:39.334Z"),
-      id: "c37eb549-e127-4ee3-9d46-1589eb8a878c",
+      id: "df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de",
       isEntryPermitted: false,
       metadata: [],
       name: "Broken dishwasher",
       priority: "HIGH",
       scheduledAt: new Date("2024-01-02T03:43:37.840Z"),
       status: "COMPLETED",
-      updatedAt: new Date("2020-11-28T18:42:44.878Z"),
+      updatedAt: new Date("2020-11-28T21:22:55.866Z"),
     },
     connectionId: "<id>",
     id: "<id>",

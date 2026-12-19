@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an action
  *
  * @remarks
- * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+ * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function qmsUpdateQmsAction(
   client: UnifiedToCore,

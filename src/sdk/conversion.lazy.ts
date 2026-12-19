@@ -160,7 +160,7 @@ export class Conversion extends ClientSDK {
    * Create a conversion
    *
    * @remarks
-   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversion.
    */
   async createAdsConversion(
     request: operations.CreateAdsConversionRequest,
@@ -245,7 +245,7 @@ export class Conversion extends ClientSDK {
    * Update a conversion
    *
    * @remarks
-   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsConversion(
     request: operations.PatchAdsConversionRequest,
@@ -279,7 +279,7 @@ export class Conversion extends ClientSDK {
    * Update a conversion
    *
    * @remarks
-   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsConversion(
     request: operations.UpdateAdsConversionRequest,

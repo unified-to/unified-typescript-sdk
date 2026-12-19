@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a calendar
  *
  * @remarks
- * Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Returns the created CalendarCalendar.
+ * Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarCalendar.
  */
 export function calendarCreateCalendarCalendar(
   client: UnifiedToCore,

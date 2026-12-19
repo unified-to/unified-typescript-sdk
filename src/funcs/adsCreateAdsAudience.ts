@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an audience
  *
  * @remarks
- * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+ * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
  */
 export function adsCreateAdsAudience(
   client: UnifiedToCore,

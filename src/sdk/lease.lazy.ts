@@ -131,7 +131,7 @@ export class Lease extends ClientSDK {
    * Create a lease
    *
    * @remarks
-   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
    */
   async createPropertyLease(
     request: operations.CreatePropertyLeaseRequest,
@@ -182,7 +182,7 @@ export class Lease extends ClientSDK {
    * Update a lease
    *
    * @remarks
-   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyLease(
     request: operations.PatchPropertyLeaseRequest,
@@ -216,7 +216,7 @@ export class Lease extends ClientSDK {
    * Update a lease
    *
    * @remarks
-   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyLease(
     request: operations.UpdatePropertyLeaseRequest,

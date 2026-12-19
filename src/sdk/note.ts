@@ -18,7 +18,7 @@ export class Note extends ClientSDK {
    * Create a note
    *
    * @remarks
-   * Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Returns the created TicketingNote.
+   * Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingNote.
    */
   async createTicketingNote(
     request: operations.CreateTicketingNoteRequest,
@@ -69,7 +69,7 @@ export class Note extends ClientSDK {
    * Update a note
    *
    * @remarks
-   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTicketingNote(
     request: operations.PatchTicketingNoteRequest,
@@ -103,7 +103,7 @@ export class Note extends ClientSDK {
    * Update a note
    *
    * @remarks
-   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+   * Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTicketingNote(
     request: operations.UpdateTicketingNoteRequest,

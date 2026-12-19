@@ -26,7 +26,7 @@ export class Appointment extends ClientSDK {
    * Create an appointment
    *
    * @remarks
-   * Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Returns the created DmsAppointment.
+   * Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsAppointment.
    */
   async createDmsAppointment(
     request: operations.CreateDmsAppointmentRequest,
@@ -43,7 +43,7 @@ export class Appointment extends ClientSDK {
    * Create an appointment
    *
    * @remarks
-   * Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+   * Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
    */
   async createHealthcareAppointment(
     request: operations.CreateHealthcareAppointmentRequest,
@@ -162,7 +162,7 @@ export class Appointment extends ClientSDK {
    * Update an appointment
    *
    * @remarks
-   * Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+   * Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchDmsAppointment(
     request: operations.PatchDmsAppointmentRequest,
@@ -179,7 +179,7 @@ export class Appointment extends ClientSDK {
    * Update an appointment
    *
    * @remarks
-   * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+   * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHealthcareAppointment(
     request: operations.PatchHealthcareAppointmentRequest,
@@ -230,7 +230,7 @@ export class Appointment extends ClientSDK {
    * Update an appointment
    *
    * @remarks
-   * Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+   * Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateDmsAppointment(
     request: operations.UpdateDmsAppointmentRequest,
@@ -247,7 +247,7 @@ export class Appointment extends ClientSDK {
    * Update an appointment
    *
    * @remarks
-   * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+   * Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHealthcareAppointment(
     request: operations.UpdateHealthcareAppointmentRequest,

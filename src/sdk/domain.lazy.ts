@@ -131,7 +131,7 @@ export class Domain extends ClientSDK {
    * Create a domain
    *
    * @remarks
-   * Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+   * Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
    */
   async createComputeDomain(
     request: operations.CreateComputeDomainRequest,
@@ -182,7 +182,7 @@ export class Domain extends ClientSDK {
    * Update a domain
    *
    * @remarks
-   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeDomain(
     request: operations.PatchComputeDomainRequest,
@@ -216,7 +216,7 @@ export class Domain extends ClientSDK {
    * Update a domain
    *
    * @remarks
-   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+   * Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeDomain(
     request: operations.UpdateComputeDomainRequest,

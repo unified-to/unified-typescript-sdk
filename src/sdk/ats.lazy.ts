@@ -902,7 +902,7 @@ export class Ats extends ClientSDK {
    * Create an activity
    *
    * @remarks
-   * Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+   * Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
    */
   async createAtsActivity(
     request: operations.CreateAtsActivityRequest,
@@ -919,7 +919,7 @@ export class Ats extends ClientSDK {
    * Create an application
    *
    * @remarks
-   * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+   * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
    */
   async createAtsApplication(
     request: operations.CreateAtsApplicationRequest,
@@ -936,7 +936,7 @@ export class Ats extends ClientSDK {
    * Create a candidate
    *
    * @remarks
-   * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+   * Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
    */
   async createAtsCandidate(
     request: operations.CreateAtsCandidateRequest,
@@ -953,7 +953,7 @@ export class Ats extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+   * Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
    */
   async createAtsCompany(
     request: operations.CreateAtsCompanyRequest,
@@ -970,7 +970,7 @@ export class Ats extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+   * Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
    */
   async createAtsDocument(
     request: operations.CreateAtsDocumentRequest,
@@ -987,7 +987,7 @@ export class Ats extends ClientSDK {
    * Create an interview
    *
    * @remarks
-   * Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Returns the created AtsInterview.
+   * Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsInterview.
    */
   async createAtsInterview(
     request: operations.CreateAtsInterviewRequest,
@@ -1004,7 +1004,7 @@ export class Ats extends ClientSDK {
    * Create a job
    *
    * @remarks
-   * Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Returns the created AtsJob.
+   * Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsJob.
    */
   async createAtsJob(
     request: operations.CreateAtsJobRequest,
@@ -1021,7 +1021,7 @@ export class Ats extends ClientSDK {
    * Create a scorecard
    *
    * @remarks
-   * Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Returns the created AtsScorecard.
+   * Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsScorecard.
    */
   async createAtsScorecard(
     request: operations.CreateAtsScorecardRequest,
@@ -1344,7 +1344,7 @@ export class Ats extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsActivity(
     request: operations.PatchAtsActivityRequest,
@@ -1361,7 +1361,7 @@ export class Ats extends ClientSDK {
    * Update an application
    *
    * @remarks
-   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsApplication(
     request: operations.PatchAtsApplicationRequest,
@@ -1378,7 +1378,7 @@ export class Ats extends ClientSDK {
    * Update a candidate
    *
    * @remarks
-   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsCandidate(
     request: operations.PatchAtsCandidateRequest,
@@ -1395,7 +1395,7 @@ export class Ats extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsCompany(
     request: operations.PatchAtsCompanyRequest,
@@ -1412,7 +1412,7 @@ export class Ats extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsDocument(
     request: operations.PatchAtsDocumentRequest,
@@ -1429,7 +1429,7 @@ export class Ats extends ClientSDK {
    * Update an interview
    *
    * @remarks
-   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsInterview(
     request: operations.PatchAtsInterviewRequest,
@@ -1446,7 +1446,7 @@ export class Ats extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsJob(
     request: operations.PatchAtsJobRequest,
@@ -1463,7 +1463,7 @@ export class Ats extends ClientSDK {
    * Update a scorecard
    *
    * @remarks
-   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsScorecard(
     request: operations.PatchAtsScorecardRequest,
@@ -1616,7 +1616,7 @@ export class Ats extends ClientSDK {
    * Update an activity
    *
    * @remarks
-   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+   * Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsActivity(
     request: operations.UpdateAtsActivityRequest,
@@ -1633,7 +1633,7 @@ export class Ats extends ClientSDK {
    * Update an application
    *
    * @remarks
-   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsApplication(
     request: operations.UpdateAtsApplicationRequest,
@@ -1650,7 +1650,7 @@ export class Ats extends ClientSDK {
    * Update a candidate
    *
    * @remarks
-   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+   * Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsCandidate(
     request: operations.UpdateAtsCandidateRequest,
@@ -1667,7 +1667,7 @@ export class Ats extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsCompany(
     request: operations.UpdateAtsCompanyRequest,
@@ -1684,7 +1684,7 @@ export class Ats extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsDocument(
     request: operations.UpdateAtsDocumentRequest,
@@ -1701,7 +1701,7 @@ export class Ats extends ClientSDK {
    * Update an interview
    *
    * @remarks
-   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+   * Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsInterview(
     request: operations.UpdateAtsInterviewRequest,
@@ -1718,7 +1718,7 @@ export class Ats extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsJob(
     request: operations.UpdateAtsJobRequest,
@@ -1735,7 +1735,7 @@ export class Ats extends ClientSDK {
    * Update a scorecard
    *
    * @remarks
-   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+   * Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsScorecard(
     request: operations.UpdateAtsScorecardRequest,

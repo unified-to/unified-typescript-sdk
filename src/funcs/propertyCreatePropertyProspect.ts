@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a prospect
  *
  * @remarks
- * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+ * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
  */
 export function propertyCreatePropertyProspect(
   client: UnifiedToCore,

@@ -120,7 +120,7 @@ export class Employee extends ClientSDK {
    * Create an employee
    *
    * @remarks
-   * Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+   * Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
    */
   async createHrisEmployee(
     request: operations.CreateHrisEmployeeRequest,
@@ -171,7 +171,7 @@ export class Employee extends ClientSDK {
    * Update an employee
    *
    * @remarks
-   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisEmployee(
     request: operations.PatchHrisEmployeeRequest,
@@ -205,7 +205,7 @@ export class Employee extends ClientSDK {
    * Update an employee
    *
    * @remarks
-   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisEmployee(
     request: operations.UpdateHrisEmployeeRequest,

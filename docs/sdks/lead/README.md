@@ -13,7 +13,7 @@
 
 ## createCrmLead
 
-Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Returns the created CrmLead.
+Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmLead.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "d5cc13a0-32e8-43c6-b91a-f7bcfdc91438",
+      id: "6a276d57-8db7-43d5-8c4e-d9609d1dd1d5",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -59,7 +59,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "8a0b45b8-c060-4bcd-985c-56ea407bf7d3",
+          id: "cabc2f0d-67b2-4db3-9ca6-a56f4a08928c",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -83,7 +83,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.296Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.394Z"),
     },
     connectionId: "<id>",
   });
@@ -130,7 +130,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "d5cc13a0-32e8-43c6-b91a-f7bcfdc91438",
+      id: "6a276d57-8db7-43d5-8c4e-d9609d1dd1d5",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -142,7 +142,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "8a0b45b8-c060-4bcd-985c-56ea407bf7d3",
+          id: "cabc2f0d-67b2-4db3-9ca6-a56f4a08928c",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -166,7 +166,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.296Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.394Z"),
     },
     connectionId: "<id>",
   });
@@ -358,7 +358,7 @@ run();
 
 ## patchCrmLead
 
-Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -392,7 +392,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "e6feb2b3-a828-4e16-b2c5-5e5267e994a2",
+      id: "87b88812-26dc-4117-a2be-3c75bf4cea2c",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -404,7 +404,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9601f398-a457-4763-bc9d-1069b64ae033",
+          id: "5758ab07-3362-4899-8806-3c6038a1da63",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -428,7 +428,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.297Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.395Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -476,7 +476,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "e6feb2b3-a828-4e16-b2c5-5e5267e994a2",
+      id: "87b88812-26dc-4117-a2be-3c75bf4cea2c",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -488,7 +488,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9601f398-a457-4763-bc9d-1069b64ae033",
+          id: "5758ab07-3362-4899-8806-3c6038a1da63",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -512,7 +512,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.297Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.395Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -628,7 +628,7 @@ run();
 
 ## updateCrmLead
 
-Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -662,7 +662,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "e6feb2b3-a828-4e16-b2c5-5e5267e994a2",
+      id: "87b88812-26dc-4117-a2be-3c75bf4cea2c",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -674,7 +674,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9601f398-a457-4763-bc9d-1069b64ae033",
+          id: "5758ab07-3362-4899-8806-3c6038a1da63",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -698,7 +698,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.297Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.395Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -746,7 +746,7 @@ async function run() {
         },
       ],
       firstName: "Robbie",
-      id: "e6feb2b3-a828-4e16-b2c5-5e5267e994a2",
+      id: "87b88812-26dc-4117-a2be-3c75bf4cea2c",
       isActive: true,
       lastName: "Wiegand",
       linkUrls: [
@@ -758,7 +758,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "9601f398-a457-4763-bc9d-1069b64ae033",
+          id: "5758ab07-3362-4899-8806-3c6038a1da63",
           namespace: "custom",
           slug: "custom_property",
           value: "tripudio",
@@ -782,7 +782,7 @@ async function run() {
         },
       ],
       title: "Future Response Specialist",
-      updatedAt: new Date("2020-05-22T20:01:01.297Z"),
+      updatedAt: new Date("2020-05-22T22:04:58.395Z"),
     },
     connectionId: "<id>",
     id: "<id>",

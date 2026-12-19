@@ -44,7 +44,7 @@ export class Genai extends ClientSDK {
    * Create an agent
    *
    * @remarks
-   * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+   * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
    */
   async createGenaiAgent(
     request: operations.CreateGenaiAgentRequest,
@@ -61,7 +61,7 @@ export class Genai extends ClientSDK {
    * Create a decision
    *
    * @remarks
-   * Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+   * Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiDecision.
    */
   async createGenaiDecision(
     request: operations.CreateGenaiDecisionRequest,
@@ -78,7 +78,7 @@ export class Genai extends ClientSDK {
    * Create an embedding
    *
    * @remarks
-   * Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Returns the created GenaiEmbedding.
+   * Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiEmbedding.
    */
   async createGenaiEmbedding(
     request: operations.CreateGenaiEmbeddingRequest,
@@ -95,7 +95,7 @@ export class Genai extends ClientSDK {
    * Create a memory
    *
    * @remarks
-   * Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Returns the created GenaiMemory.
+   * Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiMemory.
    */
   async createGenaiMemory(
     request: operations.CreateGenaiMemoryRequest,
@@ -112,7 +112,7 @@ export class Genai extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Returns the created GenaiOrganization.
+   * Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiOrganization.
    */
   async createGenaiOrganization(
     request: operations.CreateGenaiOrganizationRequest,
@@ -129,7 +129,7 @@ export class Genai extends ClientSDK {
    * Create a prompt
    *
    * @remarks
-   * Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Returns the created GenaiPrompt.
+   * Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiPrompt.
    */
   async createGenaiPrompt(
     request: operations.CreateGenaiPromptRequest,
@@ -146,7 +146,7 @@ export class Genai extends ClientSDK {
    * Create a task
    *
    * @remarks
-   * Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+   * Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
    */
   async createGenaiTask(
     request: operations.CreateGenaiTaskRequest,
@@ -367,7 +367,7 @@ export class Genai extends ClientSDK {
    * Update an agent
    *
    * @remarks
-   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiAgent(
     request: operations.PatchGenaiAgentRequest,
@@ -384,7 +384,7 @@ export class Genai extends ClientSDK {
    * Update a memory
    *
    * @remarks
-   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiMemory(
     request: operations.PatchGenaiMemoryRequest,
@@ -401,7 +401,7 @@ export class Genai extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiOrganization(
     request: operations.PatchGenaiOrganizationRequest,
@@ -418,7 +418,7 @@ export class Genai extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiTask(
     request: operations.PatchGenaiTaskRequest,
@@ -520,7 +520,7 @@ export class Genai extends ClientSDK {
    * Update an agent
    *
    * @remarks
-   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiAgent(
     request: operations.UpdateGenaiAgentRequest,
@@ -537,7 +537,7 @@ export class Genai extends ClientSDK {
    * Update a memory
    *
    * @remarks
-   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+   * Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiMemory(
     request: operations.UpdateGenaiMemoryRequest,
@@ -554,7 +554,7 @@ export class Genai extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+   * Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiOrganization(
     request: operations.UpdateGenaiOrganizationRequest,
@@ -571,7 +571,7 @@ export class Genai extends ClientSDK {
    * Update a task
    *
    * @remarks
-   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+   * Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiTask(
     request: operations.UpdateGenaiTaskRequest,

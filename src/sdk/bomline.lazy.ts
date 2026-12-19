@@ -116,7 +116,7 @@ export class Bomline extends ClientSDK {
    * Create a bomline
    *
    * @remarks
-   * Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+   * Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
    */
   async createPlmBomline(
     request: operations.CreatePlmBomlineRequest,
@@ -167,7 +167,7 @@ export class Bomline extends ClientSDK {
    * Update a bomline
    *
    * @remarks
-   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmBomline(
     request: operations.PatchPlmBomlineRequest,
@@ -201,7 +201,7 @@ export class Bomline extends ClientSDK {
    * Update a bomline
    *
    * @remarks
-   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmBomline(
     request: operations.UpdatePlmBomlineRequest,

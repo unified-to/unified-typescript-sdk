@@ -133,7 +133,7 @@ export class Shipment extends ClientSDK {
    * Create a shipment
    *
    * @remarks
-   * Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Returns the created ShippingShipment.
+   * Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingShipment.
    */
   async createShippingShipment(
     request: operations.CreateShippingShipmentRequest,
@@ -184,7 +184,7 @@ export class Shipment extends ClientSDK {
    * Update a shipment
    *
    * @remarks
-   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchShippingShipment(
     request: operations.PatchShippingShipmentRequest,
@@ -218,7 +218,7 @@ export class Shipment extends ClientSDK {
    * Update a shipment
    *
    * @remarks
-   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+   * Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateShippingShipment(
     request: operations.UpdateShippingShipmentRequest,

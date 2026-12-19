@@ -18,7 +18,7 @@ export class Application extends ClientSDK {
    * Create an application
    *
    * @remarks
-   * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+   * Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
    */
   async createAtsApplication(
     request: operations.CreateAtsApplicationRequest,
@@ -69,7 +69,7 @@ export class Application extends ClientSDK {
    * Update an application
    *
    * @remarks
-   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsApplication(
     request: operations.PatchAtsApplicationRequest,
@@ -103,7 +103,7 @@ export class Application extends ClientSDK {
    * Update an application
    *
    * @remarks
-   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+   * Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsApplication(
     request: operations.UpdateAtsApplicationRequest,

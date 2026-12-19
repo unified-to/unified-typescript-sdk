@@ -21,7 +21,7 @@
 
 ## createAtsActivity
 
-Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "95e4838f-f9a7-4efd-8423-e544843c97c3",
+      id: "ff61e7ff-8e6b-4bea-ade7-2f2c349c0d3b",
       isPrivate: false,
       metadata: [
         {
@@ -48,7 +48,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "6d457b4f-59da-4510-a3ef-f9c1ba179443",
+          id: "6c70b033-5d77-49b3-9249-4a18017cf621",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -57,7 +57,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.865Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.811Z"),
     },
     connectionId: "<id>",
   });
@@ -89,7 +89,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "95e4838f-f9a7-4efd-8423-e544843c97c3",
+      id: "ff61e7ff-8e6b-4bea-ade7-2f2c349c0d3b",
       isPrivate: false,
       metadata: [
         {
@@ -97,7 +97,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "6d457b4f-59da-4510-a3ef-f9c1ba179443",
+          id: "6c70b033-5d77-49b3-9249-4a18017cf621",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -106,7 +106,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.865Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.811Z"),
     },
     connectionId: "<id>",
   });
@@ -142,7 +142,7 @@ run();
 
 ## createLmsActivity
 
-Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Returns the created LmsActivity.
+Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsActivity.
 
 ### Example Usage
 
@@ -160,15 +160,15 @@ async function run() {
   const result = await unifiedTo.activity.createLmsActivity({
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.376Z"),
+      completedAt: new Date("2024-01-05T17:58:29.840Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "28c95821-9b6c-4494-95f7-af05bfbc0d23",
+      id: "c7031473-48b0-4069-9201-0cdb759ebbb9",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.528Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.367Z"),
     },
     connectionId: "<id>",
   });
@@ -199,15 +199,15 @@ async function run() {
   const res = await activityCreateLmsActivity(unifiedTo, {
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.376Z"),
+      completedAt: new Date("2024-01-05T17:58:29.840Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "28c95821-9b6c-4494-95f7-af05bfbc0d23",
+      id: "c7031473-48b0-4069-9201-0cdb759ebbb9",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.528Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.367Z"),
     },
     connectionId: "<id>",
   });
@@ -711,7 +711,7 @@ run();
 
 ## patchAtsActivity
 
-Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -730,7 +730,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "c68d6af0-8e48-40c5-bece-f2d854d745fc",
+      id: "d9c4613e-5127-42a1-a7ac-6829721fb613",
       isPrivate: false,
       metadata: [
         {
@@ -738,7 +738,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32",
+          id: "c0233cd8-0845-4451-9119-dd9d3b85ecf6",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -747,7 +747,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.875Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.820Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -780,7 +780,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "c68d6af0-8e48-40c5-bece-f2d854d745fc",
+      id: "d9c4613e-5127-42a1-a7ac-6829721fb613",
       isPrivate: false,
       metadata: [
         {
@@ -788,7 +788,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32",
+          id: "c0233cd8-0845-4451-9119-dd9d3b85ecf6",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -797,7 +797,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.875Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.820Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -834,7 +834,7 @@ run();
 
 ## patchLmsActivity
 
-Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -852,15 +852,15 @@ async function run() {
   const result = await unifiedTo.activity.patchLmsActivity({
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.378Z"),
+      completedAt: new Date("2024-01-05T17:58:29.843Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "128664a2-2f37-42e5-8772-04bac9cf33f5",
+      id: "6f34c14c-f48b-4512-8b92-da0a9bae6ba8",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.529Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -892,15 +892,15 @@ async function run() {
   const res = await activityPatchLmsActivity(unifiedTo, {
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.378Z"),
+      completedAt: new Date("2024-01-05T17:58:29.843Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "128664a2-2f37-42e5-8772-04bac9cf33f5",
+      id: "6f34c14c-f48b-4512-8b92-da0a9bae6ba8",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.529Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1095,7 +1095,7 @@ run();
 
 ## updateAtsActivity
 
-Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1114,7 +1114,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "c68d6af0-8e48-40c5-bece-f2d854d745fc",
+      id: "d9c4613e-5127-42a1-a7ac-6829721fb613",
       isPrivate: false,
       metadata: [
         {
@@ -1122,7 +1122,7 @@ async function run() {
 
           },
           format: "TEXT",
-          id: "86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32",
+          id: "c0233cd8-0845-4451-9119-dd9d3b85ecf6",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -1131,7 +1131,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.875Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.820Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1164,7 +1164,7 @@ async function run() {
     atsActivity: {
       createdAt: new Date("2022-08-07T03:16:43.865Z"),
       description: "Reprehenderit.",
-      id: "c68d6af0-8e48-40c5-bece-f2d854d745fc",
+      id: "d9c4613e-5127-42a1-a7ac-6829721fb613",
       isPrivate: false,
       metadata: [
         {
@@ -1172,7 +1172,7 @@ async function run() {
   
           },
           format: "TEXT",
-          id: "86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32",
+          id: "c0233cd8-0845-4451-9119-dd9d3b85ecf6",
           namespace: "activity",
           slug: "verto",
           value: "Sint varietas officia aequus stillicidium vereor victus tricesimus vester.",
@@ -1181,7 +1181,7 @@ async function run() {
       subType: "TASK",
       title: "Amplus sapiente cimentarius.",
       type: "TASK",
-      updatedAt: new Date("2026-05-24T16:51:51.875Z"),
+      updatedAt: new Date("2026-05-25T13:58:26.820Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1218,7 +1218,7 @@ run();
 
 ## updateLmsActivity
 
-Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1236,15 +1236,15 @@ async function run() {
   const result = await unifiedTo.activity.updateLmsActivity({
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.378Z"),
+      completedAt: new Date("2024-01-05T17:58:29.843Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "128664a2-2f37-42e5-8772-04bac9cf33f5",
+      id: "6f34c14c-f48b-4512-8b92-da0a9bae6ba8",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.529Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1276,15 +1276,15 @@ async function run() {
   const res = await activityUpdateLmsActivity(unifiedTo, {
     lmsActivity: {
       assignedGrade: "deserunt",
-      completedAt: new Date("2024-01-05T05:19:04.378Z"),
+      completedAt: new Date("2024-01-05T17:58:29.843Z"),
       createdAt: new Date("2020-10-17T01:25:21.745Z"),
       durationMinutes: 55,
-      id: "128664a2-2f37-42e5-8772-04bac9cf33f5",
+      id: "6f34c14c-f48b-4512-8b92-da0a9bae6ba8",
       isCompleted: true,
       metadata: [],
       progressPercentage: 100,
-      startedAt: new Date("2021-04-30T04:53:25.343Z"),
-      updatedAt: new Date("2022-02-12T10:09:25.529Z"),
+      startedAt: new Date("2021-04-30T06:59:31.829Z"),
+      updatedAt: new Date("2022-02-12T15:21:47.368Z"),
     },
     connectionId: "<id>",
     id: "<id>",

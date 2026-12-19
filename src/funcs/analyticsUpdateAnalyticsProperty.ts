@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a property
  *
  * @remarks
- * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+ * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function analyticsUpdateAnalyticsProperty(
   client: UnifiedToCore,

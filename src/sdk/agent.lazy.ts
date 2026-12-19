@@ -120,7 +120,7 @@ export class Agent extends ClientSDK {
    * Create an agent
    *
    * @remarks
-   * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+   * Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
    */
   async createGenaiAgent(
     request: operations.CreateGenaiAgentRequest,
@@ -171,7 +171,7 @@ export class Agent extends ClientSDK {
    * Update an agent
    *
    * @remarks
-   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchGenaiAgent(
     request: operations.PatchGenaiAgentRequest,
@@ -205,7 +205,7 @@ export class Agent extends ClientSDK {
    * Update an agent
    *
    * @remarks
-   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+   * Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateGenaiAgent(
     request: operations.UpdateGenaiAgentRequest,

@@ -24,7 +24,7 @@ export class Project extends ClientSDK {
    * Create a project
    *
    * @remarks
-   * Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Returns the created AccountingProject.
+   * Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingProject.
    */
   async createAccountingProject(
     request: operations.CreateAccountingProjectRequest,
@@ -41,7 +41,7 @@ export class Project extends ClientSDK {
    * Create a project
    *
    * @remarks
-   * Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+   * Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
    */
   async createTaskProject(
     request: operations.CreateTaskProjectRequest,
@@ -126,7 +126,7 @@ export class Project extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingProject(
     request: operations.PatchAccountingProjectRequest,
@@ -143,7 +143,7 @@ export class Project extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchTaskProject(
     request: operations.PatchTaskProjectRequest,
@@ -194,7 +194,7 @@ export class Project extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+   * Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingProject(
     request: operations.UpdateAccountingProjectRequest,
@@ -211,7 +211,7 @@ export class Project extends ClientSDK {
    * Update a project
    *
    * @remarks
-   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+   * Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateTaskProject(
     request: operations.UpdateTaskProjectRequest,

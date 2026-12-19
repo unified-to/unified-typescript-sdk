@@ -36,7 +36,13 @@ export type CrmDeal = {
    * expected closing date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   closingAt?: Date | undefined;
+  /**
+   * IDs of the companies associated with this deal
+   */
   companyIds?: Array<string> | undefined;
+  /**
+   * IDs of the contacts associated with this deal
+   */
   contactIds?: Array<string> | undefined;
   /**
    * The date that this deal object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -46,18 +52,30 @@ export type CrmDeal = {
    * The currency for the deal amount (3 letter ISO code; eg. USD)
    */
   currency?: string | undefined;
+  /**
+   * A free-text description of this deal
+   */
   description?: string | undefined;
   /**
    * Unique identifier for this deal object
    */
   id?: string | undefined;
+  /**
+   * Why the deal was lost
+   */
   lostReason?: string | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   /**
    * The name of this deal
    */
   name?: string | undefined;
+  /**
+   * The pipelines this deal is in (usually one; several where the integration supports it). Integrations without pipelines return a single pipeline with id `default` that holds their stages. Empty when the integration has no stages.
+   */
   pipelines?: Array<CrmReference> | undefined;
+  /**
+   * The likelihood of winning the deal, as a percentage (0-100)
+   */
   probability?: number | undefined;
   /**
    * The raw data returned by the integration for this deal
@@ -67,20 +85,29 @@ export type CrmDeal = {
    * The source for this deal
    */
   source?: string | undefined;
+  /**
+   * The deal's current stages: one per pipeline in `pipelines` (usually one). Each stage `id` is one of its pipeline's `stages` ids (see crm_pipeline). To move the deal, update `stages` with the target stage `id`.
+   */
   stages?: Array<CrmReference> | undefined;
+  /**
+   * Tags (labels) on this deal
+   */
   tags?: Array<string> | undefined;
   /**
    * The last date that this deal object was updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   updatedAt?: Date | undefined;
   /**
-   * (reference to HrisEmployee)
+   * The ID of the user who owns this deal (reference to HrisEmployee)
    */
   userId?: string | undefined;
   /**
    * DMS Vehicles this deal is for
    */
   vehicleIds?: Array<string> | undefined;
+  /**
+   * Why the deal was won
+   */
   wonReason?: string | undefined;
 };
 

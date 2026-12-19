@@ -13,7 +13,7 @@
 
 ## createAdsCreative
 
-Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
 
 ### Example Usage
 
@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.creative.createAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "59470fcb-de6f-4ead-9a04-b7b28866c207",
+      id: "3cd15c42-4a15-438f-90c8-33591fe87e99",
       labels: [
         "ventosus",
         "in",
@@ -40,7 +40,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.167Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.618Z"),
     },
     connectionId: "<id>",
   });
@@ -71,7 +71,7 @@ async function run() {
   const res = await adsCreateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "59470fcb-de6f-4ead-9a04-b7b28866c207",
+      id: "3cd15c42-4a15-438f-90c8-33591fe87e99",
       labels: [
         "ventosus",
         "in",
@@ -80,7 +80,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.167Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.618Z"),
     },
     connectionId: "<id>",
   });
@@ -272,7 +272,7 @@ run();
 
 ## patchAdsCreative
 
-Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -290,7 +290,7 @@ async function run() {
   const result = await unifiedTo.creative.patchAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "a5397e0a-7f25-48bf-85da-8f101b095815",
+      id: "59d9ca90-2912-47ad-9f09-8b208a78b301",
       labels: [
         "ventosus",
         "in",
@@ -299,7 +299,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.170Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.621Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -331,7 +331,7 @@ async function run() {
   const res = await adsPatchAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "a5397e0a-7f25-48bf-85da-8f101b095815",
+      id: "59d9ca90-2912-47ad-9f09-8b208a78b301",
       labels: [
         "ventosus",
         "in",
@@ -340,7 +340,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.170Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.621Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -456,7 +456,7 @@ run();
 
 ## updateAdsCreative
 
-Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -474,7 +474,7 @@ async function run() {
   const result = await unifiedTo.creative.updateAdsCreative({
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "a5397e0a-7f25-48bf-85da-8f101b095815",
+      id: "59d9ca90-2912-47ad-9f09-8b208a78b301",
       labels: [
         "ventosus",
         "in",
@@ -483,7 +483,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.170Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.621Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -515,7 +515,7 @@ async function run() {
   const res = await adsUpdateAdsCreative(unifiedTo, {
     adsCreative: {
       createdAt: new Date("2020-02-17T11:24:51.093Z"),
-      id: "a5397e0a-7f25-48bf-85da-8f101b095815",
+      id: "59d9ca90-2912-47ad-9f09-8b208a78b301",
       labels: [
         "ventosus",
         "in",
@@ -524,7 +524,7 @@ async function run() {
       metadata: [],
       name: "Sauer, Stiedemann and Bauch",
       status: "PAUSED",
-      updatedAt: new Date("2021-07-09T13:31:44.170Z"),
+      updatedAt: new Date("2021-07-09T18:28:09.621Z"),
     },
     connectionId: "<id>",
     id: "<id>",

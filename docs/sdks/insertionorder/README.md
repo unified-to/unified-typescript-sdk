@@ -13,7 +13,7 @@
 
 ## createAdsInsertionorder
 
-Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Returns the created AdsInsertionorder.
+Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsInsertionorder.
 
 ### Example Usage
 
@@ -31,11 +31,11 @@ async function run() {
   const result = await unifiedTo.insertionorder.createAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "fe7fa046-5b5d-4912-8562-1e249682b992",
+      id: "37b7bbb9-0a7a-4d78-882b-069dc8b5e59d",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.933Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
   });
@@ -66,11 +66,11 @@ async function run() {
   const res = await adsCreateAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "fe7fa046-5b5d-4912-8562-1e249682b992",
+      id: "37b7bbb9-0a7a-4d78-882b-069dc8b5e59d",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.933Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
   });
@@ -262,7 +262,7 @@ run();
 
 ## patchAdsInsertionorder
 
-Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -280,11 +280,11 @@ async function run() {
   const result = await unifiedTo.insertionorder.patchAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "ce14625a-9977-4a44-9f4d-00cdefe33b8a",
+      id: "c5b7b66f-32a4-4799-8ee1-f89d24a09f9a",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.934Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -316,11 +316,11 @@ async function run() {
   const res = await adsPatchAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "ce14625a-9977-4a44-9f4d-00cdefe33b8a",
+      id: "c5b7b66f-32a4-4799-8ee1-f89d24a09f9a",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.934Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -436,7 +436,7 @@ run();
 
 ## updateAdsInsertionorder
 
-Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -454,11 +454,11 @@ async function run() {
   const result = await unifiedTo.insertionorder.updateAdsInsertionorder({
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "ce14625a-9977-4a44-9f4d-00cdefe33b8a",
+      id: "c5b7b66f-32a4-4799-8ee1-f89d24a09f9a",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.934Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -490,11 +490,11 @@ async function run() {
   const res = await adsUpdateAdsInsertionorder(unifiedTo, {
     adsInsertionorder: {
       createdAt: new Date("2021-04-10T06:57:36.611Z"),
-      id: "ce14625a-9977-4a44-9f4d-00cdefe33b8a",
+      id: "c5b7b66f-32a4-4799-8ee1-f89d24a09f9a",
       metadata: [],
       name: "Barton, Gorczany and Marks",
       status: "UNSPECIFIED",
-      updatedAt: new Date("2021-04-29T08:33:27.934Z"),
+      updatedAt: new Date("2021-04-29T08:46:49.568Z"),
     },
     connectionId: "<id>",
     id: "<id>",

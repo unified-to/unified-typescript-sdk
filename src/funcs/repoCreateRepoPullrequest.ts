@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a pullrequest
  *
  * @remarks
- * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+ * Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
  */
 export function repoCreateRepoPullrequest(
   client: UnifiedToCore,

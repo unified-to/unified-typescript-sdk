@@ -14,7 +14,7 @@
 
 ## createHrisTaxonomy
 
-Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
 
 ### Example Usage
 
@@ -38,13 +38,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "b56d1d56-31ee-43d9-a3f2-373165f298ab",
+      id: "610ce0f1-c8d3-4e4f-882e-96d5b5cd67f2",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.784Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.817Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -82,13 +82,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "b56d1d56-31ee-43d9-a3f2-373165f298ab",
+      id: "610ce0f1-c8d3-4e4f-882e-96d5b5cd67f2",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.784Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.817Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -358,7 +358,7 @@ run();
 
 ## patchHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -382,13 +382,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -427,13 +427,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -550,7 +550,7 @@ run();
 
 ## updateHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -574,13 +574,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",
@@ -619,13 +619,13 @@ async function run() {
       createdAt: new Date("2022-06-23T02:10:00.789Z"),
       description: "Ea commodo turbo.",
       domain: "Music",
-      id: "c3a3061f-d494-4408-b083-87b0aa23e2e8",
+      id: "73b03c00-e3a4-4f56-b242-ace3106e8434",
       isActive: false,
       metadata: [],
       name: "Chief Accountability Representative",
       subcategory: "Granite",
       type: "KNOWLEDGE",
-      updatedAt: new Date("2023-06-10T18:47:40.786Z"),
+      updatedAt: new Date("2023-06-11T00:00:59.819Z"),
       url: "https://happy-go-lucky-devastation.com",
     },
     connectionId: "<id>",

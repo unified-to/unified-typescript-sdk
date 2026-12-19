@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an organization
  *
  * @remarks
- * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+ * Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
  */
 export function organizationCreateRepoOrganization(
   client: UnifiedToCore,

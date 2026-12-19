@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a form
  *
  * @remarks
- * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body.
+ * Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function formsUpdateFormsForm(
   client: UnifiedToCore,

@@ -13,7 +13,7 @@
 
 ## createLmsStudent
 
-Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Returns the created LmsStudent.
+Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsStudent.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "f1817ccf-bf9b-460b-a21f-161fa50695ff",
+      id: "9026add9-0fcf-4336-956d-10e5b4813f4e",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -62,7 +62,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.538Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.811Z"),
     },
     connectionId: "<id>",
   });
@@ -105,7 +105,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "f1817ccf-bf9b-460b-a21f-161fa50695ff",
+      id: "9026add9-0fcf-4336-956d-10e5b4813f4e",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -124,7 +124,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.538Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.811Z"),
     },
     connectionId: "<id>",
   });
@@ -316,7 +316,7 @@ run();
 
 ## patchLmsStudent
 
-Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -346,7 +346,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "c6270e9d-4ae3-4f99-8cd5-cfc3b8ff0168",
+      id: "acb7f9d4-b851-4b4e-a645-f925281bdba9",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -365,7 +365,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.541Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.814Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -409,7 +409,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "c6270e9d-4ae3-4f99-8cd5-cfc3b8ff0168",
+      id: "acb7f9d4-b851-4b4e-a645-f925281bdba9",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -428,7 +428,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.541Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.814Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -544,7 +544,7 @@ run();
 
 ## updateLmsStudent
 
-Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -574,7 +574,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "c6270e9d-4ae3-4f99-8cd5-cfc3b8ff0168",
+      id: "acb7f9d4-b851-4b4e-a645-f925281bdba9",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -593,7 +593,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.541Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.814Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -637,7 +637,7 @@ async function run() {
         {},
       ],
       firstName: "Lazaro",
-      id: "c6270e9d-4ae3-4f99-8cd5-cfc3b8ff0168",
+      id: "acb7f9d4-b851-4b4e-a645-f925281bdba9",
       imageUrl: "https://avatars.githubusercontent.com/u/3245424",
       lastName: "Zulauf-Schowalter",
       metadata: [],
@@ -656,7 +656,7 @@ async function run() {
           type: "FAX",
         },
       ],
-      updatedAt: new Date("2022-07-20T23:49:09.541Z"),
+      updatedAt: new Date("2022-07-21T08:11:53.814Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -267,7 +267,7 @@ export class Performance extends ClientSDK {
    * Create a feedback
    *
    * @remarks
-   * Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Returns the created PerformanceFeedback.
+   * Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceFeedback.
    */
   async createPerformanceFeedback(
     request: operations.CreatePerformanceFeedbackRequest,
@@ -284,7 +284,7 @@ export class Performance extends ClientSDK {
    * Create a goal
    *
    * @remarks
-   * Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Returns the created PerformanceGoal.
+   * Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceGoal.
    */
   async createPerformanceGoal(
     request: operations.CreatePerformanceGoalRequest,
@@ -437,7 +437,7 @@ export class Performance extends ClientSDK {
    * Update a goal
    *
    * @remarks
-   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPerformanceGoal(
     request: operations.PatchPerformanceGoalRequest,
@@ -471,7 +471,7 @@ export class Performance extends ClientSDK {
    * Update a goal
    *
    * @remarks
-   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+   * Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePerformanceGoal(
     request: operations.UpdatePerformanceGoalRequest,

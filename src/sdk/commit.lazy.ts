@@ -118,7 +118,7 @@ export class Commit extends ClientSDK {
    * Create a commit
    *
    * @remarks
-   * Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Returns the created RepoCommit.
+   * Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoCommit.
    */
   async createRepoCommit(
     request: operations.CreateRepoCommitRequest,
@@ -169,7 +169,7 @@ export class Commit extends ClientSDK {
    * Update a commit
    *
    * @remarks
-   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchRepoCommit(
     request: operations.PatchRepoCommitRequest,
@@ -203,7 +203,7 @@ export class Commit extends ClientSDK {
    * Update a commit
    *
    * @remarks
-   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+   * Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateRepoCommit(
     request: operations.UpdateRepoCommitRequest,

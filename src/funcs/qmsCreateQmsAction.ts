@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an action
  *
  * @remarks
- * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+ * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
  */
 export function qmsCreateQmsAction(
   client: UnifiedToCore,

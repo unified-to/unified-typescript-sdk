@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a guest
  *
  * @remarks
- * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+ * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
  */
 export function propertyCreatePropertyGuest(
   client: UnifiedToCore,

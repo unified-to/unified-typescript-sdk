@@ -38,7 +38,7 @@ export class Document extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+   * Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
    */
   async createAtsDocument(
     request: operations.CreateAtsDocumentRequest,
@@ -55,7 +55,7 @@ export class Document extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+   * Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
    */
   async createHealthcareDocument(
     request: operations.CreateHealthcareDocumentRequest,
@@ -72,7 +72,7 @@ export class Document extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+   * Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
    */
   async createHrisDocument(
     request: operations.CreateHrisDocumentRequest,
@@ -89,7 +89,7 @@ export class Document extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+   * Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
    */
   async createPlmDocument(
     request: operations.CreatePlmDocumentRequest,
@@ -106,7 +106,7 @@ export class Document extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Returns the created SigningDocument.
+   * Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningDocument.
    */
   async createSigningDocument(
     request: operations.CreateSigningDocumentRequest,
@@ -293,7 +293,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsDocument(
     request: operations.PatchAtsDocumentRequest,
@@ -310,7 +310,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDocument(
     request: operations.PatchHrisDocumentRequest,
@@ -327,7 +327,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmDocument(
     request: operations.PatchPlmDocumentRequest,
@@ -344,7 +344,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSigningDocument(
     request: operations.PatchSigningDocumentRequest,
@@ -412,7 +412,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+   * Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsDocument(
     request: operations.UpdateAtsDocumentRequest,
@@ -429,7 +429,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDocument(
     request: operations.UpdateHrisDocumentRequest,
@@ -446,7 +446,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmDocument(
     request: operations.UpdatePlmDocumentRequest,
@@ -463,7 +463,7 @@ export class Document extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+   * Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSigningDocument(
     request: operations.UpdateSigningDocumentRequest,

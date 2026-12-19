@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an issue
  *
  * @remarks
- * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+ * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
  */
 export function qmsCreateQmsIssue(
   client: UnifiedToCore,

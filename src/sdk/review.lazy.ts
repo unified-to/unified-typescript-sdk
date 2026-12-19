@@ -325,7 +325,7 @@ export class Review extends ClientSDK {
    * Create a review
    *
    * @remarks
-   * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+   * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
    */
   async createCommerceReview(
     request: operations.CreateCommerceReviewRequest,
@@ -478,7 +478,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceReview(
     request: operations.PatchCommerceReviewRequest,
@@ -495,7 +495,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyReview(
     request: operations.PatchPropertyReviewRequest,
@@ -512,7 +512,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+   * Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSocialReview(
     request: operations.PatchSocialReviewRequest,
@@ -546,7 +546,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceReview(
     request: operations.UpdateCommerceReviewRequest,
@@ -563,7 +563,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyReview(
     request: operations.UpdatePropertyReviewRequest,
@@ -580,7 +580,7 @@ export class Review extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+   * Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSocialReview(
     request: operations.UpdateSocialReviewRequest,

@@ -133,7 +133,7 @@ export class Prospect extends ClientSDK {
    * Create a prospect
    *
    * @remarks
-   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
    */
   async createPropertyProspect(
     request: operations.CreatePropertyProspectRequest,
@@ -184,7 +184,7 @@ export class Prospect extends ClientSDK {
    * Update a prospect
    *
    * @remarks
-   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyProspect(
     request: operations.PatchPropertyProspectRequest,
@@ -218,7 +218,7 @@ export class Prospect extends ClientSDK {
    * Update a prospect
    *
    * @remarks
-   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyProspect(
     request: operations.UpdatePropertyProspectRequest,

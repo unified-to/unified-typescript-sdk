@@ -133,7 +133,7 @@ export class Bill extends ClientSDK {
    * Create a bill
    *
    * @remarks
-   * Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Returns the created AccountingBill.
+   * Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBill.
    */
   async createAccountingBill(
     request: operations.CreateAccountingBillRequest,
@@ -184,7 +184,7 @@ export class Bill extends ClientSDK {
    * Update a bill
    *
    * @remarks
-   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingBill(
     request: operations.PatchAccountingBillRequest,
@@ -218,7 +218,7 @@ export class Bill extends ClientSDK {
    * Update a bill
    *
    * @remarks
-   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+   * Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingBill(
     request: operations.UpdateAccountingBillRequest,

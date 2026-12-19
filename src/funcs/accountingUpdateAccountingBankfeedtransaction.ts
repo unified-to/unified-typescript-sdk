@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a bankfeedtransaction
  *
  * @remarks
- * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+ * Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function accountingUpdateAccountingBankfeedtransaction(
   client: UnifiedToCore,

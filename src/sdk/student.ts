@@ -18,7 +18,7 @@ export class Student extends ClientSDK {
    * Create a student
    *
    * @remarks
-   * Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Returns the created LmsStudent.
+   * Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsStudent.
    */
   async createLmsStudent(
     request: operations.CreateLmsStudentRequest,
@@ -69,7 +69,7 @@ export class Student extends ClientSDK {
    * Update a student
    *
    * @remarks
-   * Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+   * Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLmsStudent(
     request: operations.PatchLmsStudentRequest,
@@ -103,7 +103,7 @@ export class Student extends ClientSDK {
    * Update a student
    *
    * @remarks
-   * Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+   * Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLmsStudent(
     request: operations.UpdateLmsStudentRequest,

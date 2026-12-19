@@ -24,7 +24,7 @@ export class Job extends ClientSDK {
    * Create a job
    *
    * @remarks
-   * Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Returns the created AtsJob.
+   * Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsJob.
    */
   async createAtsJob(
     request: operations.CreateAtsJobRequest,
@@ -41,7 +41,7 @@ export class Job extends ClientSDK {
    * Create a job
    *
    * @remarks
-   * Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+   * Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
    */
   async createHrisJob(
     request: operations.CreateHrisJobRequest,
@@ -126,7 +126,7 @@ export class Job extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsJob(
     request: operations.PatchAtsJobRequest,
@@ -143,7 +143,7 @@ export class Job extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisJob(
     request: operations.PatchHrisJobRequest,
@@ -194,7 +194,7 @@ export class Job extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+   * Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsJob(
     request: operations.UpdateAtsJobRequest,
@@ -211,7 +211,7 @@ export class Job extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisJob(
     request: operations.UpdateHrisJobRequest,

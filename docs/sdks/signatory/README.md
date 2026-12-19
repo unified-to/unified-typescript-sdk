@@ -13,7 +13,7 @@
 
 ## createSigningSignatory
 
-Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Returns the created SigningSignatory.
+Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningSignatory.
 
 ### Example Usage
 
@@ -32,12 +32,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "d17ab6d6-6a41-4a8e-9e33-c3bfffb84dc0",
+      id: "c921180b-a6e6-43ff-9138-61ce6687eaca",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.358Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.349Z"),
     },
     connectionId: "<id>",
   });
@@ -69,12 +69,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "d17ab6d6-6a41-4a8e-9e33-c3bfffb84dc0",
+      id: "c921180b-a6e6-43ff-9138-61ce6687eaca",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.358Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.349Z"),
     },
     connectionId: "<id>",
   });
@@ -266,7 +266,7 @@ run();
 
 ## patchSigningSignatory
 
-Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -285,12 +285,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "712bc491-db0a-4c5e-a521-6d8edc0720a5",
+      id: "5f5f6fbb-a291-4dfa-9065-c0b78738cdf4",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.361Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.351Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -323,12 +323,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "712bc491-db0a-4c5e-a521-6d8edc0720a5",
+      id: "5f5f6fbb-a291-4dfa-9065-c0b78738cdf4",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.361Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.351Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -444,7 +444,7 @@ run();
 
 ## updateSigningSignatory
 
-Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -463,12 +463,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "712bc491-db0a-4c5e-a521-6d8edc0720a5",
+      id: "5f5f6fbb-a291-4dfa-9065-c0b78738cdf4",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.361Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.351Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -501,12 +501,12 @@ async function run() {
     signingSignatory: {
       createdAt: new Date("2022-04-16T19:25:01.966Z"),
       email: "karli.fisher@icloud.com",
-      id: "712bc491-db0a-4c5e-a521-6d8edc0720a5",
+      id: "5f5f6fbb-a291-4dfa-9065-c0b78738cdf4",
       metadata: [],
       name: "Karli Fisher",
       role: "SIGNER",
       status: "ERROR",
-      updatedAt: new Date("2024-06-13T15:08:09.361Z"),
+      updatedAt: new Date("2024-06-14T02:21:16.351Z"),
     },
     connectionId: "<id>",
     id: "<id>",

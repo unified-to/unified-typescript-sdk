@@ -18,7 +18,7 @@ export class Post extends ClientSDK {
    * Create a post
    *
    * @remarks
-   * Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Returns the created SocialPost.
+   * Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialPost.
    */
   async createSocialPost(
     request: operations.CreateSocialPostRequest,
@@ -69,7 +69,7 @@ export class Post extends ClientSDK {
    * Update a post
    *
    * @remarks
-   * Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+   * Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchSocialPost(
     request: operations.PatchSocialPostRequest,
@@ -103,7 +103,7 @@ export class Post extends ClientSDK {
    * Update a post
    *
    * @remarks
-   * Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+   * Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateSocialPost(
     request: operations.UpdateSocialPostRequest,

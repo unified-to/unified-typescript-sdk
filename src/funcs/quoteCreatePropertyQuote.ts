@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a quote
  *
  * @remarks
- * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+ * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
  */
 export function quoteCreatePropertyQuote(
   client: UnifiedToCore,

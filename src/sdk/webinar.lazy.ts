@@ -133,7 +133,7 @@ export class Webinar extends ClientSDK {
    * Create a webinar
    *
    * @remarks
-   * Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Returns the created CalendarWebinar.
+   * Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarWebinar.
    */
   async createCalendarWebinar(
     request: operations.CreateCalendarWebinarRequest,
@@ -184,7 +184,7 @@ export class Webinar extends ClientSDK {
    * Update a webinar
    *
    * @remarks
-   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarWebinar(
     request: operations.PatchCalendarWebinarRequest,
@@ -218,7 +218,7 @@ export class Webinar extends ClientSDK {
    * Update a webinar
    *
    * @remarks
-   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarWebinar(
     request: operations.UpdateCalendarWebinarRequest,

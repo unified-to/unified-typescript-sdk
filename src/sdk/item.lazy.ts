@@ -131,7 +131,7 @@ export class Item extends ClientSDK {
    * Create an item
    *
    * @remarks
-   * Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Returns the created CommerceItem.
+   * Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItem.
    */
   async createCommerceItem(
     request: operations.CreateCommerceItemRequest,
@@ -182,7 +182,7 @@ export class Item extends ClientSDK {
    * Update an item
    *
    * @remarks
-   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceItem(
     request: operations.PatchCommerceItemRequest,
@@ -216,7 +216,7 @@ export class Item extends ClientSDK {
    * Update an item
    *
    * @remarks
-   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceItem(
     request: operations.UpdateCommerceItemRequest,

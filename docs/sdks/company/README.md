@@ -27,7 +27,7 @@
 
 ## createAtsCompany
 
-Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
 
 ### Example Usage
 
@@ -51,10 +51,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "2f939906-ba6a-41c2-918d-a9d2104d2236",
+      id: "449858d3-6315-465a-8fdc-38cfe9d44d91",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.548Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.377Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -92,10 +92,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "2f939906-ba6a-41c2-918d-a9d2104d2236",
+      id: "449858d3-6315-465a-8fdc-38cfe9d44d91",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.548Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.377Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -132,7 +132,7 @@ run();
 
 ## createCrmCompany
 
-Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
 
 ### Example Usage
 
@@ -178,7 +178,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "c2366d8b-bad7-4643-ad33-a49b165a368e",
+      id: "c0437c3f-b956-4b6f-96ec-09381beeceeb",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -191,7 +191,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "ba57805d-eeae-409f-b170-56eee9b771ce",
+          id: "6445804b-058b-45c5-9405-f43b40c3ea24",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -210,7 +210,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.387Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.244Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -272,7 +272,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "c2366d8b-bad7-4643-ad33-a49b165a368e",
+      id: "c0437c3f-b956-4b6f-96ec-09381beeceeb",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -285,7 +285,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "ba57805d-eeae-409f-b170-56eee9b771ce",
+          id: "6445804b-058b-45c5-9405-f43b40c3ea24",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -304,7 +304,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.387Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.244Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -343,7 +343,7 @@ run();
 
 ## createHrisCompany
 
-Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 
 ### Example Usage
 
@@ -369,11 +369,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "14e1ebbd-0b11-429c-bc8c-9a27841947b1",
+      id: "689f9f3d-0143-4cb1-bdbf-7389e7dca6dc",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.575Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.070Z"),
     },
     connectionId: "<id>",
   });
@@ -412,11 +412,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "14e1ebbd-0b11-429c-bc8c-9a27841947b1",
+      id: "689f9f3d-0143-4cb1-bdbf-7389e7dca6dc",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.575Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.070Z"),
     },
     connectionId: "<id>",
   });
@@ -997,7 +997,7 @@ run();
 
 ## patchAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1021,10 +1021,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "5879f7f5-edb2-41da-95fb-b9b7980e236c",
+      id: "ac67e0a0-acf3-4276-ab75-b207490746ed",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.550Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.379Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -1063,10 +1063,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "5879f7f5-edb2-41da-95fb-b9b7980e236c",
+      id: "ac67e0a0-acf3-4276-ab75-b207490746ed",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.550Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.379Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -1104,7 +1104,7 @@ run();
 
 ## patchCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1150,7 +1150,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579",
+      id: "b296c3a5-e942-4d56-bd52-354fcf08f53e",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -1163,7 +1163,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "27ab01a2-5f36-47ec-9f72-9d998711bf6e",
+          id: "4d4922f5-f7c3-4214-afc6-05afd92e4ab7",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -1182,7 +1182,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.397Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.251Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -1245,7 +1245,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579",
+      id: "b296c3a5-e942-4d56-bd52-354fcf08f53e",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -1258,7 +1258,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "27ab01a2-5f36-47ec-9f72-9d998711bf6e",
+          id: "4d4922f5-f7c3-4214-afc6-05afd92e4ab7",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -1277,7 +1277,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.397Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.251Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -1317,7 +1317,7 @@ run();
 
 ## patchHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1343,11 +1343,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1387,11 +1387,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1742,7 +1742,7 @@ run();
 
 ## updateAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1766,10 +1766,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "5879f7f5-edb2-41da-95fb-b9b7980e236c",
+      id: "ac67e0a0-acf3-4276-ab75-b207490746ed",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.550Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.379Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -1808,10 +1808,10 @@ async function run() {
           type: "CONTINGENCY",
         },
       ],
-      id: "5879f7f5-edb2-41da-95fb-b9b7980e236c",
+      id: "ac67e0a0-acf3-4276-ab75-b207490746ed",
       name: "Streich, Mohr and Barton",
       phone: "245-586-5728 x0090",
-      updatedAt: new Date("2020-10-12T08:23:54.550Z"),
+      updatedAt: new Date("2020-10-12T13:04:35.379Z"),
       websiteUrl: "https://www.streichmohr.com",
     },
     connectionId: "<id>",
@@ -1849,7 +1849,7 @@ run();
 
 ## updateCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1895,7 +1895,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579",
+      id: "b296c3a5-e942-4d56-bd52-354fcf08f53e",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -1908,7 +1908,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "27ab01a2-5f36-47ec-9f72-9d998711bf6e",
+          id: "4d4922f5-f7c3-4214-afc6-05afd92e4ab7",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -1927,7 +1927,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.397Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.251Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -1990,7 +1990,7 @@ async function run() {
         },
       ],
       employees: 4177,
-      id: "da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579",
+      id: "b296c3a5-e942-4d56-bd52-354fcf08f53e",
       industry: "Accounts",
       isActive: true,
       linkUrls: [
@@ -2003,7 +2003,7 @@ async function run() {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "27ab01a2-5f36-47ec-9f72-9d998711bf6e",
+          id: "4d4922f5-f7c3-4214-afc6-05afd92e4ab7",
           namespace: "custom",
           slug: "custom_property",
           value: "crur",
@@ -2022,7 +2022,7 @@ async function run() {
         },
       ],
       timezone: "Australia/Hobart",
-      updatedAt: new Date("2025-04-15T10:02:16.397Z"),
+      updatedAt: new Date("2025-04-16T04:08:55.251Z"),
       websites: [
         "https://www.muellergroup.com",
       ],
@@ -2062,7 +2062,7 @@ run();
 
 ## updateHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2088,11 +2088,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2132,11 +2132,11 @@ async function run() {
         regionCode: "DE",
       },
       createdAt: new Date("2021-05-02T22:27:38.970Z"),
-      id: "8378b910-3448-4301-b4b8-377162c98016",
+      id: "0b77830c-6279-4579-949e-c940ef9bd8aa",
       legalName: "Robel LLC LLC",
       metadata: [],
       name: "Robel LLC",
-      updatedAt: new Date("2026-12-05T06:55:41.583Z"),
+      updatedAt: new Date("2026-12-06T07:02:37.076Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a practicearea
  *
  * @remarks
- * Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Returns the created LegalPracticearea.
+ * Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalPracticearea.
  */
 export function legalCreateLegalPracticearea(
   client: UnifiedToCore,

@@ -671,7 +671,7 @@ export class Crm extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+   * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
    */
   async createCrmCompany(
     request: operations.CreateCrmCompanyRequest,
@@ -688,7 +688,7 @@ export class Crm extends ClientSDK {
    * Create a contact
    *
    * @remarks
-   * Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Returns the created CrmContact.
+   * Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmContact.
    */
   async createCrmContact(
     request: operations.CreateCrmContactRequest,
@@ -705,7 +705,7 @@ export class Crm extends ClientSDK {
    * Create a deal
    *
    * @remarks
-   * Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Returns the created CrmDeal.
+   * Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmDeal.
    */
   async createCrmDeal(
     request: operations.CreateCrmDealRequest,
@@ -722,7 +722,7 @@ export class Crm extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+   * Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
    */
   async createCrmEvent(
     request: operations.CreateCrmEventRequest,
@@ -739,7 +739,7 @@ export class Crm extends ClientSDK {
    * Create a lead
    *
    * @remarks
-   * Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Returns the created CrmLead.
+   * Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmLead.
    */
   async createCrmLead(
     request: operations.CreateCrmLeadRequest,
@@ -756,7 +756,7 @@ export class Crm extends ClientSDK {
    * Create a pipeline
    *
    * @remarks
-   * Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Returns the created CrmPipeline.
+   * Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmPipeline.
    */
   async createCrmPipeline(
     request: operations.CreateCrmPipelineRequest,
@@ -994,7 +994,7 @@ export class Crm extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmCompany(
     request: operations.PatchCrmCompanyRequest,
@@ -1011,7 +1011,7 @@ export class Crm extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmContact(
     request: operations.PatchCrmContactRequest,
@@ -1028,7 +1028,7 @@ export class Crm extends ClientSDK {
    * Update a deal
    *
    * @remarks
-   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmDeal(
     request: operations.PatchCrmDealRequest,
@@ -1045,7 +1045,7 @@ export class Crm extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmEvent(
     request: operations.PatchCrmEventRequest,
@@ -1062,7 +1062,7 @@ export class Crm extends ClientSDK {
    * Update a lead
    *
    * @remarks
-   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmLead(
     request: operations.PatchCrmLeadRequest,
@@ -1079,7 +1079,7 @@ export class Crm extends ClientSDK {
    * Update a pipeline
    *
    * @remarks
-   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmPipeline(
     request: operations.PatchCrmPipelineRequest,
@@ -1198,7 +1198,7 @@ export class Crm extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmCompany(
     request: operations.UpdateCrmCompanyRequest,
@@ -1215,7 +1215,7 @@ export class Crm extends ClientSDK {
    * Update a contact
    *
    * @remarks
-   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+   * Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmContact(
     request: operations.UpdateCrmContactRequest,
@@ -1232,7 +1232,7 @@ export class Crm extends ClientSDK {
    * Update a deal
    *
    * @remarks
-   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+   * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmDeal(
     request: operations.UpdateCrmDealRequest,
@@ -1249,7 +1249,7 @@ export class Crm extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+   * Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmEvent(
     request: operations.UpdateCrmEventRequest,
@@ -1266,7 +1266,7 @@ export class Crm extends ClientSDK {
    * Update a lead
    *
    * @remarks
-   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmLead(
     request: operations.UpdateCrmLeadRequest,
@@ -1283,7 +1283,7 @@ export class Crm extends ClientSDK {
    * Update a pipeline
    *
    * @remarks
-   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+   * Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmPipeline(
     request: operations.UpdateCrmPipelineRequest,

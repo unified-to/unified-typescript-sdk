@@ -18,7 +18,7 @@ export class Earning extends ClientSDK {
    * Create an earning
    *
    * @remarks
-   * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+   * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
    */
   async createHrisEarning(
     request: operations.CreateHrisEarningRequest,
@@ -69,7 +69,7 @@ export class Earning extends ClientSDK {
    * Update an earning
    *
    * @remarks
-   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisEarning(
     request: operations.PatchHrisEarningRequest,
@@ -103,7 +103,7 @@ export class Earning extends ClientSDK {
    * Update an earning
    *
    * @remarks
-   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisEarning(
     request: operations.UpdateHrisEarningRequest,

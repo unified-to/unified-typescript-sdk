@@ -13,7 +13,7 @@
 
 ## createPlmBomline
 
-Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
 
 ### Example Usage
 
@@ -32,11 +32,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "74fc1fbc-498f-4a5d-9d6f-d80b222f291f",
+      id: "9c16be40-584e-4e64-a01b-e09274bcbab8",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.846Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.296Z"),
     },
     connectionId: "<id>",
   });
@@ -68,11 +68,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "74fc1fbc-498f-4a5d-9d6f-d80b222f291f",
+      id: "9c16be40-584e-4e64-a01b-e09274bcbab8",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.846Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.296Z"),
     },
     connectionId: "<id>",
   });
@@ -264,7 +264,7 @@ run();
 
 ## patchPlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -283,11 +283,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8",
+      id: "6d4531d0-1508-476b-911d-eeac1c311119",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.847Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.297Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -320,11 +320,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8",
+      id: "6d4531d0-1508-476b-911d-eeac1c311119",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.847Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.297Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -440,7 +440,7 @@ run();
 
 ## updatePlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -459,11 +459,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8",
+      id: "6d4531d0-1508-476b-911d-eeac1c311119",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.847Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.297Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -496,11 +496,11 @@ async function run() {
     plmBomline: {
       createdAt: new Date("2022-04-02T07:09:29.598Z"),
       effectiveAt: new Date("2022-04-02T07:09:29.598Z"),
-      id: "f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8",
+      id: "6d4531d0-1508-476b-911d-eeac1c311119",
       quantity: 7,
       referenceDesignators: [],
       unitOfMeasure: "EA",
-      updatedAt: new Date("2023-04-27T16:15:08.847Z"),
+      updatedAt: new Date("2023-04-27T21:45:27.297Z"),
     },
     connectionId: "<id>",
     id: "<id>",

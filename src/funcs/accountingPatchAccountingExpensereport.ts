@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an expensereport
  *
  * @remarks
- * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+ * Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function accountingPatchAccountingExpensereport(
   client: UnifiedToCore,

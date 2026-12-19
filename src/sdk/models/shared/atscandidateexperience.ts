@@ -11,9 +11,17 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 export type AtsCandidateExperience = {
   companyName?: string | undefined;
   /**
+   * The duties or summary of the candidate's work in this position
+   */
+  description?: string | undefined;
+  /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   endAt?: Date | undefined;
+  /**
+   * Whether this is the candidate's current position, from the vendor's explicit flag
+   */
+  isCurrent?: boolean | undefined;
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
@@ -29,8 +37,10 @@ export const AtsCandidateExperience$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     company_name: z.string().optional(),
+    description: z.string().optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    is_current: z.boolean().optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     title: z.string().optional(),
@@ -38,6 +48,7 @@ export const AtsCandidateExperience$inboundSchema: z.ZodType<
     return remap$(v, {
       "company_name": "companyName",
       "end_at": "endAt",
+      "is_current": "isCurrent",
       "start_at": "startAt",
     });
   })
@@ -45,7 +56,9 @@ export const AtsCandidateExperience$inboundSchema: z.ZodType<
 /** @internal */
 export type AtsCandidateExperience$Outbound = {
   company_name?: string | undefined;
+  description?: string | undefined;
   end_at?: string | undefined;
+  is_current?: boolean | undefined;
   start_at?: string | undefined;
   title?: string | undefined;
 };
@@ -58,13 +71,16 @@ export const AtsCandidateExperience$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     companyName: z.string().optional(),
+    description: z.string().optional(),
     endAt: z.date().transform(v => v.toISOString()).optional(),
+    isCurrent: z.boolean().optional(),
     startAt: z.date().transform(v => v.toISOString()).optional(),
     title: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       companyName: "company_name",
       endAt: "end_at",
+      isCurrent: "is_current",
       startAt: "start_at",
     });
   })

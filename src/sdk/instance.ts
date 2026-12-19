@@ -18,7 +18,7 @@ export class Instance extends ClientSDK {
    * Create an instance
    *
    * @remarks
-   * Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+   * Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
    */
   async createComputeInstance(
     request: operations.CreateComputeInstanceRequest,
@@ -69,7 +69,7 @@ export class Instance extends ClientSDK {
    * Update an instance
    *
    * @remarks
-   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeInstance(
     request: operations.PatchComputeInstanceRequest,
@@ -103,7 +103,7 @@ export class Instance extends ClientSDK {
    * Update an instance
    *
    * @remarks
-   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+   * Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeInstance(
     request: operations.UpdateComputeInstanceRequest,

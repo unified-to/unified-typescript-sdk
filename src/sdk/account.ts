@@ -18,7 +18,7 @@ export class Account extends ClientSDK {
    * Create an account
    *
    * @remarks
-   * Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingAccount.
+   * Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingAccount.
    */
   async createAccountingAccount(
     request: operations.CreateAccountingAccountRequest,
@@ -69,7 +69,7 @@ export class Account extends ClientSDK {
    * Update an account
    *
    * @remarks
-   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingAccount(
     request: operations.PatchAccountingAccountRequest,
@@ -103,7 +103,7 @@ export class Account extends ClientSDK {
    * Update an account
    *
    * @remarks
-   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+   * Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingAccount(
     request: operations.UpdateAccountingAccountRequest,

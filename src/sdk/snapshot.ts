@@ -18,7 +18,7 @@ export class Snapshot extends ClientSDK {
    * Create a snapshot
    *
    * @remarks
-   * Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+   * Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
    */
   async createComputeSnapshot(
     request: operations.CreateComputeSnapshotRequest,
@@ -69,7 +69,7 @@ export class Snapshot extends ClientSDK {
    * Update a snapshot
    *
    * @remarks
-   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeSnapshot(
     request: operations.PatchComputeSnapshotRequest,
@@ -103,7 +103,7 @@ export class Snapshot extends ClientSDK {
    * Update a snapshot
    *
    * @remarks
-   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+   * Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeSnapshot(
     request: operations.UpdateComputeSnapshotRequest,

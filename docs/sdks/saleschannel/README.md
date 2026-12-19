@@ -13,7 +13,7 @@
 
 ## createCommerceSaleschannel
 
-Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Returns the created CommerceSaleschannel.
+Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceSaleschannel.
 
 ### Example Usage
 
@@ -33,11 +33,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "c484ba09-8799-4f26-87d6-1eebeadd244b",
+      id: "1369bc0c-3127-40d4-8333-65ed744bbfe3",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.494Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.689Z"),
     },
     connectionId: "<id>",
   });
@@ -70,11 +70,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "c484ba09-8799-4f26-87d6-1eebeadd244b",
+      id: "1369bc0c-3127-40d4-8333-65ed744bbfe3",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.494Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.689Z"),
     },
     connectionId: "<id>",
   });
@@ -266,7 +266,7 @@ run();
 
 ## patchCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -286,11 +286,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "a8d4ceca-ddc3-4fae-95be-928508722faf",
+      id: "814f6007-1d60-4c7b-a176-0359a30fbd1e",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.498Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.692Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -324,11 +324,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "a8d4ceca-ddc3-4fae-95be-928508722faf",
+      id: "814f6007-1d60-4c7b-a176-0359a30fbd1e",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.498Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.692Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -444,7 +444,7 @@ run();
 
 ## updateCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -464,11 +464,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "a8d4ceca-ddc3-4fae-95be-928508722faf",
+      id: "814f6007-1d60-4c7b-a176-0359a30fbd1e",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.498Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.692Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -502,11 +502,11 @@ async function run() {
       collections: [],
       createdAt: new Date("2021-12-12T06:19:55.421Z"),
       description: "Solus speciosus caveo aegrus.",
-      id: "a8d4ceca-ddc3-4fae-95be-928508722faf",
+      id: "814f6007-1d60-4c7b-a176-0359a30fbd1e",
       isActive: false,
       metadata: [],
       slug: "dapifer-utroque-denuncio",
-      updatedAt: new Date("2025-03-06T08:16:17.498Z"),
+      updatedAt: new Date("2025-03-06T23:54:15.692Z"),
     },
     connectionId: "<id>",
     id: "<id>",

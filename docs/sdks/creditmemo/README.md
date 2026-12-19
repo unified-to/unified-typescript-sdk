@@ -13,7 +13,7 @@
 
 ## createAccountingCreditmemo
 
-Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Returns the created AccountingCreditmemo.
+Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCreditmemo.
 
 ### Example Usage
 
@@ -37,7 +37,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "5fd63f66-ac8f-4f74-b56f-b39459cff407",
+      id: "10cd44c0-8904-4948-a56e-c5ce3c1da54d",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -47,7 +47,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.943Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.306Z"),
     },
     connectionId: "<id>",
   });
@@ -84,7 +84,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "5fd63f66-ac8f-4f74-b56f-b39459cff407",
+      id: "10cd44c0-8904-4948-a56e-c5ce3c1da54d",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -94,7 +94,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.943Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.306Z"),
     },
     connectionId: "<id>",
   });
@@ -286,7 +286,7 @@ run();
 
 ## patchAccountingCreditmemo
 
-Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -310,7 +310,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "a4e81f67-5adc-4452-969c-0c248453f4db",
+      id: "d2fa2b8c-a693-48ff-a246-a3096dd19335",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -320,7 +320,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.958Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -358,7 +358,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "a4e81f67-5adc-4452-969c-0c248453f4db",
+      id: "d2fa2b8c-a693-48ff-a246-a3096dd19335",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -368,7 +368,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.958Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -484,7 +484,7 @@ run();
 
 ## updateAccountingCreditmemo
 
-Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -508,7 +508,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "a4e81f67-5adc-4452-969c-0c248453f4db",
+      id: "d2fa2b8c-a693-48ff-a246-a3096dd19335",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -518,7 +518,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.958Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -556,7 +556,7 @@ async function run() {
       creditmemoNumber: "CM-99537",
       currency: "AUD",
       discountAmount: 0,
-      id: "a4e81f67-5adc-4452-969c-0c248453f4db",
+      id: "d2fa2b8c-a693-48ff-a246-a3096dd19335",
       issuedAt: new Date("2023-09-20T01:47:01.571Z"),
       lineitems: [],
       metadata: [],
@@ -566,7 +566,7 @@ async function run() {
       status: "AUTHORIZED",
       taxAmount: 0,
       totalAmount: 0,
-      updatedAt: new Date("2025-10-18T11:32:47.958Z"),
+      updatedAt: new Date("2025-10-19T03:05:54.316Z"),
     },
     connectionId: "<id>",
     id: "<id>",

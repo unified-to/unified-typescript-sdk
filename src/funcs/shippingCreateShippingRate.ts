@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a rate
  *
  * @remarks
- * Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Returns the created ShippingRate.
+ * Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingRate.
  */
 export function shippingCreateShippingRate(
   client: UnifiedToCore,

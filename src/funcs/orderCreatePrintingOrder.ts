@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an order
  *
  * @remarks
- * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+ * Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
  */
 export function orderCreatePrintingOrder(
   client: UnifiedToCore,

@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a vendorcredit
  *
  * @remarks
- * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+ * Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function accountingUpdateAccountingVendorcredit(
   client: UnifiedToCore,

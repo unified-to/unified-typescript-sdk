@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an envvar
  *
  * @remarks
- * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+ * Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
  */
 export function computeCreateComputeEnvvar(
   client: UnifiedToCore,

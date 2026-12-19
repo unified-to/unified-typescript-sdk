@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a deal
  *
  * @remarks
- * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+ * Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function crmPatchCrmDeal(
   client: UnifiedToCore,

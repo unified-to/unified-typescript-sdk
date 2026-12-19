@@ -1884,7 +1884,7 @@ export class Hris extends ClientSDK {
    * Create an attendance
    *
    * @remarks
-   * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+   * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
    */
   async createHrisAttendance(
     request: operations.CreateHrisAttendanceRequest,
@@ -1901,7 +1901,7 @@ export class Hris extends ClientSDK {
    * Create a bankaccount
    *
    * @remarks
-   * Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+   * Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
    */
   async createHrisBankaccount(
     request: operations.CreateHrisBankaccountRequest,
@@ -1918,7 +1918,7 @@ export class Hris extends ClientSDK {
    * Create a benefit
    *
    * @remarks
-   * Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+   * Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
    */
   async createHrisBenefit(
     request: operations.CreateHrisBenefitRequest,
@@ -1935,7 +1935,7 @@ export class Hris extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+   * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
    */
   async createHrisCompany(
     request: operations.CreateHrisCompanyRequest,
@@ -1952,7 +1952,7 @@ export class Hris extends ClientSDK {
    * Create a deduction
    *
    * @remarks
-   * Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+   * Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
    */
   async createHrisDeduction(
     request: operations.CreateHrisDeductionRequest,
@@ -1969,7 +1969,7 @@ export class Hris extends ClientSDK {
    * Create a device
    *
    * @remarks
-   * Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+   * Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
    */
   async createHrisDevice(
     request: operations.CreateHrisDeviceRequest,
@@ -1986,7 +1986,7 @@ export class Hris extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+   * Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
    */
   async createHrisDocument(
     request: operations.CreateHrisDocumentRequest,
@@ -2003,7 +2003,7 @@ export class Hris extends ClientSDK {
    * Create an earning
    *
    * @remarks
-   * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+   * Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
    */
   async createHrisEarning(
     request: operations.CreateHrisEarningRequest,
@@ -2020,7 +2020,7 @@ export class Hris extends ClientSDK {
    * Create an employee
    *
    * @remarks
-   * Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+   * Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
    */
   async createHrisEmployee(
     request: operations.CreateHrisEmployeeRequest,
@@ -2037,7 +2037,7 @@ export class Hris extends ClientSDK {
    * Create a group
    *
    * @remarks
-   * Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+   * Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
    */
   async createHrisGroup(
     request: operations.CreateHrisGroupRequest,
@@ -2054,7 +2054,7 @@ export class Hris extends ClientSDK {
    * Create a job
    *
    * @remarks
-   * Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+   * Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
    */
   async createHrisJob(
     request: operations.CreateHrisJobRequest,
@@ -2071,7 +2071,7 @@ export class Hris extends ClientSDK {
    * Create a location
    *
    * @remarks
-   * Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+   * Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
    */
   async createHrisLocation(
     request: operations.CreateHrisLocationRequest,
@@ -2088,7 +2088,7 @@ export class Hris extends ClientSDK {
    * Create a taxonomy
    *
    * @remarks
-   * Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+   * Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
    */
   async createHrisTaxonomy(
     request: operations.CreateHrisTaxonomyRequest,
@@ -2105,7 +2105,7 @@ export class Hris extends ClientSDK {
    * Create a taxwithholding
    *
    * @remarks
-   * Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+   * Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
    */
   async createHrisTaxwithholding(
     request: operations.CreateHrisTaxwithholdingRequest,
@@ -2122,7 +2122,7 @@ export class Hris extends ClientSDK {
    * Create a timeoff
    *
    * @remarks
-   * Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+   * Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
    */
   async createHrisTimeoff(
     request: operations.CreateHrisTimeoffRequest,
@@ -2139,7 +2139,7 @@ export class Hris extends ClientSDK {
    * Create a timeshift
    *
    * @remarks
-   * Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+   * Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
    */
   async createHrisTimeshift(
     request: operations.CreateHrisTimeshiftRequest,
@@ -2802,7 +2802,7 @@ export class Hris extends ClientSDK {
    * Update an attendance
    *
    * @remarks
-   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisAttendance(
     request: operations.PatchHrisAttendanceRequest,
@@ -2819,7 +2819,7 @@ export class Hris extends ClientSDK {
    * Update a bankaccount
    *
    * @remarks
-   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisBankaccount(
     request: operations.PatchHrisBankaccountRequest,
@@ -2836,7 +2836,7 @@ export class Hris extends ClientSDK {
    * Update a benefit
    *
    * @remarks
-   * Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+   * Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisBenefit(
     request: operations.PatchHrisBenefitRequest,
@@ -2853,7 +2853,7 @@ export class Hris extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisCompany(
     request: operations.PatchHrisCompanyRequest,
@@ -2870,7 +2870,7 @@ export class Hris extends ClientSDK {
    * Update a deduction
    *
    * @remarks
-   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDeduction(
     request: operations.PatchHrisDeductionRequest,
@@ -2887,7 +2887,7 @@ export class Hris extends ClientSDK {
    * Update a device
    *
    * @remarks
-   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDevice(
     request: operations.PatchHrisDeviceRequest,
@@ -2904,7 +2904,7 @@ export class Hris extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDocument(
     request: operations.PatchHrisDocumentRequest,
@@ -2921,7 +2921,7 @@ export class Hris extends ClientSDK {
    * Update an earning
    *
    * @remarks
-   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisEarning(
     request: operations.PatchHrisEarningRequest,
@@ -2938,7 +2938,7 @@ export class Hris extends ClientSDK {
    * Update an employee
    *
    * @remarks
-   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisEmployee(
     request: operations.PatchHrisEmployeeRequest,
@@ -2955,7 +2955,7 @@ export class Hris extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisGroup(
     request: operations.PatchHrisGroupRequest,
@@ -2972,7 +2972,7 @@ export class Hris extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisJob(
     request: operations.PatchHrisJobRequest,
@@ -2989,7 +2989,7 @@ export class Hris extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisLocation(
     request: operations.PatchHrisLocationRequest,
@@ -3006,7 +3006,7 @@ export class Hris extends ClientSDK {
    * Update a taxonomy
    *
    * @remarks
-   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTaxonomy(
     request: operations.PatchHrisTaxonomyRequest,
@@ -3023,7 +3023,7 @@ export class Hris extends ClientSDK {
    * Update a taxwithholding
    *
    * @remarks
-   * Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+   * Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTaxwithholding(
     request: operations.PatchHrisTaxwithholdingRequest,
@@ -3040,7 +3040,7 @@ export class Hris extends ClientSDK {
    * Update a timeoff
    *
    * @remarks
-   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTimeoff(
     request: operations.PatchHrisTimeoffRequest,
@@ -3057,7 +3057,7 @@ export class Hris extends ClientSDK {
    * Update a timeshift
    *
    * @remarks
-   * Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+   * Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTimeshift(
     request: operations.PatchHrisTimeshiftRequest,
@@ -3346,7 +3346,7 @@ export class Hris extends ClientSDK {
    * Update an attendance
    *
    * @remarks
-   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+   * Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisAttendance(
     request: operations.UpdateHrisAttendanceRequest,
@@ -3363,7 +3363,7 @@ export class Hris extends ClientSDK {
    * Update a bankaccount
    *
    * @remarks
-   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+   * Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisBankaccount(
     request: operations.UpdateHrisBankaccountRequest,
@@ -3380,7 +3380,7 @@ export class Hris extends ClientSDK {
    * Update a benefit
    *
    * @remarks
-   * Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+   * Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisBenefit(
     request: operations.UpdateHrisBenefitRequest,
@@ -3397,7 +3397,7 @@ export class Hris extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisCompany(
     request: operations.UpdateHrisCompanyRequest,
@@ -3414,7 +3414,7 @@ export class Hris extends ClientSDK {
    * Update a deduction
    *
    * @remarks
-   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+   * Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDeduction(
     request: operations.UpdateHrisDeductionRequest,
@@ -3431,7 +3431,7 @@ export class Hris extends ClientSDK {
    * Update a device
    *
    * @remarks
-   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDevice(
     request: operations.UpdateHrisDeviceRequest,
@@ -3448,7 +3448,7 @@ export class Hris extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+   * Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDocument(
     request: operations.UpdateHrisDocumentRequest,
@@ -3465,7 +3465,7 @@ export class Hris extends ClientSDK {
    * Update an earning
    *
    * @remarks
-   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+   * Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisEarning(
     request: operations.UpdateHrisEarningRequest,
@@ -3482,7 +3482,7 @@ export class Hris extends ClientSDK {
    * Update an employee
    *
    * @remarks
-   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+   * Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisEmployee(
     request: operations.UpdateHrisEmployeeRequest,
@@ -3499,7 +3499,7 @@ export class Hris extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+   * Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisGroup(
     request: operations.UpdateHrisGroupRequest,
@@ -3516,7 +3516,7 @@ export class Hris extends ClientSDK {
    * Update a job
    *
    * @remarks
-   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+   * Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisJob(
     request: operations.UpdateHrisJobRequest,
@@ -3533,7 +3533,7 @@ export class Hris extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+   * Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisLocation(
     request: operations.UpdateHrisLocationRequest,
@@ -3550,7 +3550,7 @@ export class Hris extends ClientSDK {
    * Update a taxonomy
    *
    * @remarks
-   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTaxonomy(
     request: operations.UpdateHrisTaxonomyRequest,
@@ -3567,7 +3567,7 @@ export class Hris extends ClientSDK {
    * Update a taxwithholding
    *
    * @remarks
-   * Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+   * Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTaxwithholding(
     request: operations.UpdateHrisTaxwithholdingRequest,
@@ -3584,7 +3584,7 @@ export class Hris extends ClientSDK {
    * Update a timeoff
    *
    * @remarks
-   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+   * Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTimeoff(
     request: operations.UpdateHrisTimeoffRequest,
@@ -3601,7 +3601,7 @@ export class Hris extends ClientSDK {
    * Update a timeshift
    *
    * @remarks
-   * Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+   * Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTimeshift(
     request: operations.UpdateHrisTimeshiftRequest,

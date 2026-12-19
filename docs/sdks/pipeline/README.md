@@ -13,7 +13,7 @@
 
 ## createCrmPipeline
 
-Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Returns the created CrmPipeline.
+Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmPipeline.
 
 ### Example Usage
 
@@ -33,7 +33,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "ec4d68cd-d1b4-4dbd-9993-6d8c88ba6b5a",
+      id: "ac0ce5aa-f8b7-4583-9e01-03b573fd1c2c",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -43,13 +43,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "c2ffbc58-704a-442f-b789-c2abe2f5612b",
+          id: "d3bd18a2-fd61-449c-bd02-21e61bfee5b7",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.031Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.720Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.687Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.407Z"),
     },
     connectionId: "<id>",
   });
@@ -82,7 +82,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "ec4d68cd-d1b4-4dbd-9993-6d8c88ba6b5a",
+      id: "ac0ce5aa-f8b7-4583-9e01-03b573fd1c2c",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -92,13 +92,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "c2ffbc58-704a-442f-b789-c2abe2f5612b",
+          id: "d3bd18a2-fd61-449c-bd02-21e61bfee5b7",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.031Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.720Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.687Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.407Z"),
     },
     connectionId: "<id>",
   });
@@ -290,7 +290,7 @@ run();
 
 ## patchCrmPipeline
 
-Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -310,7 +310,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "71b9e800-3384-409a-b2b7-123b53f055a4",
+      id: "0227136a-ed01-4a15-ba0d-fb8721ad89ea",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -320,13 +320,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "8948509e-ab19-4619-b02f-309b3e67fdbf",
+          id: "1ac4a6e3-2017-4599-96ab-b7387294d53a",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.035Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.725Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.691Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.412Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -360,7 +360,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "71b9e800-3384-409a-b2b7-123b53f055a4",
+      id: "0227136a-ed01-4a15-ba0d-fb8721ad89ea",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -370,13 +370,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "8948509e-ab19-4619-b02f-309b3e67fdbf",
+          id: "1ac4a6e3-2017-4599-96ab-b7387294d53a",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.035Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.725Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.691Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.412Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -492,7 +492,7 @@ run();
 
 ## updateCrmPipeline
 
-Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -512,7 +512,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "71b9e800-3384-409a-b2b7-123b53f055a4",
+      id: "0227136a-ed01-4a15-ba0d-fb8721ad89ea",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -522,13 +522,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "8948509e-ab19-4619-b02f-309b3e67fdbf",
+          id: "1ac4a6e3-2017-4599-96ab-b7387294d53a",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.035Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.725Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.691Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.412Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -562,7 +562,7 @@ async function run() {
       createdAt: new Date("2022-12-28T13:45:38.446Z"),
       dealProbability: 99,
       displayOrder: 8,
-      id: "71b9e800-3384-409a-b2b7-123b53f055a4",
+      id: "0227136a-ed01-4a15-ba0d-fb8721ad89ea",
       isActive: true,
       metadata: [],
       name: "Bespoke Steel Chicken",
@@ -572,13 +572,13 @@ async function run() {
           createdAt: new Date("2022-12-28T13:45:38.446Z"),
           dealProbability: 84,
           displayOrder: 72,
-          id: "8948509e-ab19-4619-b02f-309b3e67fdbf",
+          id: "1ac4a6e3-2017-4599-96ab-b7387294d53a",
           isClosed: true,
           name: "Barba.",
-          updatedAt: new Date("2025-11-21T20:28:32.035Z"),
+          updatedAt: new Date("2025-11-22T14:11:50.725Z"),
         },
       ],
-      updatedAt: new Date("2025-12-14T11:37:14.691Z"),
+      updatedAt: new Date("2025-12-15T05:43:16.412Z"),
     },
     connectionId: "<id>",
     id: "<id>",

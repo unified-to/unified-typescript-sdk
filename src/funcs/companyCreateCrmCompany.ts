@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a company
  *
  * @remarks
- * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+ * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
  */
 export function companyCreateCrmCompany(
   client: UnifiedToCore,

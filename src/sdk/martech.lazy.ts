@@ -373,7 +373,7 @@ export class Martech extends ClientSDK {
    * Create a campaign
    *
    * @remarks
-   * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+   * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
    */
   async createMartechCampaign(
     request: operations.CreateMartechCampaignRequest,
@@ -390,7 +390,7 @@ export class Martech extends ClientSDK {
    * Create a list
    *
    * @remarks
-   * Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+   * Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
    */
   async createMartechList(
     request: operations.CreateMartechListRequest,
@@ -407,7 +407,7 @@ export class Martech extends ClientSDK {
    * Create a member
    *
    * @remarks
-   * Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Returns the created MarketingMember.
+   * Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingMember.
    */
   async createMartechMember(
     request: operations.CreateMartechMemberRequest,
@@ -543,7 +543,7 @@ export class Martech extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechCampaign(
     request: operations.PatchMartechCampaignRequest,
@@ -560,7 +560,7 @@ export class Martech extends ClientSDK {
    * Update a list
    *
    * @remarks
-   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechList(
     request: operations.PatchMartechListRequest,
@@ -577,7 +577,7 @@ export class Martech extends ClientSDK {
    * Update a member
    *
    * @remarks
-   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchMartechMember(
     request: operations.PatchMartechMemberRequest,
@@ -645,7 +645,7 @@ export class Martech extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+   * Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechCampaign(
     request: operations.UpdateMartechCampaignRequest,
@@ -662,7 +662,7 @@ export class Martech extends ClientSDK {
    * Update a list
    *
    * @remarks
-   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+   * Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechList(
     request: operations.UpdateMartechListRequest,
@@ -679,7 +679,7 @@ export class Martech extends ClientSDK {
    * Update a member
    *
    * @remarks
-   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+   * Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateMartechMember(
     request: operations.UpdateMartechMemberRequest,

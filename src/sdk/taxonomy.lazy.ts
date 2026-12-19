@@ -149,7 +149,7 @@ export class Taxonomy extends ClientSDK {
    * Create a taxonomy
    *
    * @remarks
-   * Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+   * Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
    */
   async createHrisTaxonomy(
     request: operations.CreateHrisTaxonomyRequest,
@@ -217,7 +217,7 @@ export class Taxonomy extends ClientSDK {
    * Update a taxonomy
    *
    * @remarks
-   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisTaxonomy(
     request: operations.PatchHrisTaxonomyRequest,
@@ -251,7 +251,7 @@ export class Taxonomy extends ClientSDK {
    * Update a taxonomy
    *
    * @remarks
-   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+   * Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisTaxonomy(
     request: operations.UpdateHrisTaxonomyRequest,

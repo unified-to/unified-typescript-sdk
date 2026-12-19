@@ -118,7 +118,7 @@ export class Creative extends ClientSDK {
    * Create a creative
    *
    * @remarks
-   * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+   * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
    */
   async createAdsCreative(
     request: operations.CreateAdsCreativeRequest,
@@ -169,7 +169,7 @@ export class Creative extends ClientSDK {
    * Update a creative
    *
    * @remarks
-   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsCreative(
     request: operations.PatchAdsCreativeRequest,
@@ -203,7 +203,7 @@ export class Creative extends ClientSDK {
    * Update a creative
    *
    * @remarks
-   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsCreative(
     request: operations.UpdateAdsCreativeRequest,

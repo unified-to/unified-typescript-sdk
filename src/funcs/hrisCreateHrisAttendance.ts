@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create an attendance
  *
  * @remarks
- * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+ * Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
  */
 export function hrisCreateHrisAttendance(
   client: UnifiedToCore,

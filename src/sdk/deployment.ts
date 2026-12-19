@@ -18,7 +18,7 @@ export class Deployment extends ClientSDK {
    * Create a deployment
    *
    * @remarks
-   * Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+   * Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
    */
   async createComputeDeployment(
     request: operations.CreateComputeDeploymentRequest,
@@ -69,7 +69,7 @@ export class Deployment extends ClientSDK {
    * Update a deployment
    *
    * @remarks
-   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeDeployment(
     request: operations.PatchComputeDeploymentRequest,
@@ -103,7 +103,7 @@ export class Deployment extends ClientSDK {
    * Update a deployment
    *
    * @remarks
-   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+   * Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeDeployment(
     request: operations.UpdateComputeDeploymentRequest,

@@ -154,7 +154,7 @@ export class Profile extends ClientSDK {
    * Create a profile
    *
    * @remarks
-   * Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+   * Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
    */
   async createCdpProfile(
     request: operations.CreateCdpProfileRequest,
@@ -239,7 +239,7 @@ export class Profile extends ClientSDK {
    * Update a profile
    *
    * @remarks
-   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCdpProfile(
     request: operations.PatchCdpProfileRequest,
@@ -273,7 +273,7 @@ export class Profile extends ClientSDK {
    * Update a profile
    *
    * @remarks
-   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+   * Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCdpProfile(
     request: operations.UpdateCdpProfileRequest,

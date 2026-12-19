@@ -131,7 +131,7 @@ export class Service extends ClientSDK {
    * Create a service
    *
    * @remarks
-   * Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Returns the created ComputeService.
+   * Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeService.
    */
   async createComputeService(
     request: operations.CreateComputeServiceRequest,
@@ -182,7 +182,7 @@ export class Service extends ClientSDK {
    * Update a service
    *
    * @remarks
-   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchComputeService(
     request: operations.PatchComputeServiceRequest,
@@ -216,7 +216,7 @@ export class Service extends ClientSDK {
    * Update a service
    *
    * @remarks
-   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+   * Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateComputeService(
     request: operations.UpdateComputeServiceRequest,

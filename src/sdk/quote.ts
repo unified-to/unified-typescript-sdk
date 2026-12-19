@@ -20,7 +20,7 @@ export class Quote extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Returns the created AccountingQuote.
+   * Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingQuote.
    */
   async createAccountingQuote(
     request: operations.CreateAccountingQuoteRequest,
@@ -37,7 +37,7 @@ export class Quote extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Returns the created PrintingQuote.
+   * Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingQuote.
    */
   async createPrintingQuote(
     request: operations.CreatePrintingQuoteRequest,
@@ -54,7 +54,7 @@ export class Quote extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+   * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
    */
   async createPropertyQuote(
     request: operations.CreatePropertyQuoteRequest,
@@ -105,7 +105,7 @@ export class Quote extends ClientSDK {
    * Update a quote
    *
    * @remarks
-   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAccountingQuote(
     request: operations.PatchAccountingQuoteRequest,
@@ -139,7 +139,7 @@ export class Quote extends ClientSDK {
    * Update a quote
    *
    * @remarks
-   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+   * Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAccountingQuote(
     request: operations.UpdateAccountingQuoteRequest,

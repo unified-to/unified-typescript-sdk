@@ -13,7 +13,7 @@
 
 ## createRepoPullrequest
 
-Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
 
 ### Example Usage
 
@@ -30,9 +30,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.createRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.509Z"),
+      closedAt: new Date("2025-06-05T18:02:12.168Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "f8e38d85-3c7c-4ec4-b5e4-18bf923806d9",
+      id: "4965f8a8-cb65-4e25-bdcf-2a4ba945a6ff",
       labels: [
         "crudelis",
         "uxor",
@@ -41,7 +41,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.813Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.737Z"),
     },
     connectionId: "<id>",
   });
@@ -71,9 +71,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoCreateRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.509Z"),
+      closedAt: new Date("2025-06-05T18:02:12.168Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "f8e38d85-3c7c-4ec4-b5e4-18bf923806d9",
+      id: "4965f8a8-cb65-4e25-bdcf-2a4ba945a6ff",
       labels: [
         "crudelis",
         "uxor",
@@ -82,7 +82,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.813Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.737Z"),
     },
     connectionId: "<id>",
   });
@@ -274,7 +274,7 @@ run();
 
 ## patchRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -291,9 +291,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.patchRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.513Z"),
+      closedAt: new Date("2025-06-05T18:02:12.172Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "c547629d-ced5-4d40-a1d7-2be1921fbd61",
+      id: "1f9c33c5-febc-455e-8d59-34ab4b67f0d3",
       labels: [
         "crudelis",
         "uxor",
@@ -302,7 +302,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.818Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.742Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -333,9 +333,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoPatchRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.513Z"),
+      closedAt: new Date("2025-06-05T18:02:12.172Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "c547629d-ced5-4d40-a1d7-2be1921fbd61",
+      id: "1f9c33c5-febc-455e-8d59-34ab4b67f0d3",
       labels: [
         "crudelis",
         "uxor",
@@ -344,7 +344,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.818Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.742Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -460,7 +460,7 @@ run();
 
 ## updateRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -477,9 +477,9 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.pullrequest.updateRepoPullrequest({
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.513Z"),
+      closedAt: new Date("2025-06-05T18:02:12.172Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "c547629d-ced5-4d40-a1d7-2be1921fbd61",
+      id: "1f9c33c5-febc-455e-8d59-34ab4b67f0d3",
       labels: [
         "crudelis",
         "uxor",
@@ -488,7 +488,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.818Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.742Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -519,9 +519,9 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await repoUpdateRepoPullrequest(unifiedTo, {
     repoPullrequest: {
-      closedAt: new Date("2025-06-05T03:33:53.513Z"),
+      closedAt: new Date("2025-06-05T18:02:12.172Z"),
       createdAt: new Date("2023-02-27T09:37:13.663Z"),
-      id: "c547629d-ced5-4d40-a1d7-2be1921fbd61",
+      id: "1f9c33c5-febc-455e-8d59-34ab4b67f0d3",
       labels: [
         "crudelis",
         "uxor",
@@ -530,7 +530,7 @@ async function run() {
       notes: "Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus.",
       status: "APPROVED",
       title: "compress redundant application",
-      updatedAt: new Date("2026-03-04T05:09:24.818Z"),
+      updatedAt: new Date("2026-03-05T00:22:46.742Z"),
     },
     connectionId: "<id>",
     id: "<id>",

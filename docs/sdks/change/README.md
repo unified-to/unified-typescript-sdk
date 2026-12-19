@@ -14,7 +14,7 @@
 
 ## createPlmChange
 
-Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
 
 ### Example Usage
 
@@ -34,14 +34,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "bcbdad86-1187-4089-b1e9-7ad3646f34a0",
+      id: "052265f3-56a9-4aed-821a-3c73749872c4",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.260Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.589Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -75,14 +75,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "bcbdad86-1187-4089-b1e9-7ad3646f34a0",
+      id: "052265f3-56a9-4aed-821a-3c73749872c4",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.260Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.589Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -431,7 +431,7 @@ run();
 
 ## patchPlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -451,14 +451,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "b6b76413-6127-48a3-a886-2932af78b240",
+      id: "2261195d-3d18-48b7-bc8a-a1db356a2e53",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.269Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.596Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -493,14 +493,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "b6b76413-6127-48a3-a886-2932af78b240",
+      id: "2261195d-3d18-48b7-bc8a-a1db356a2e53",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.269Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.596Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -538,7 +538,7 @@ run();
 
 ## updatePlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -558,14 +558,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "b6b76413-6127-48a3-a886-2932af78b240",
+      id: "2261195d-3d18-48b7-bc8a-a1db356a2e53",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.269Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.596Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",
@@ -600,14 +600,14 @@ async function run() {
       affectedItems: [],
       createdAt: new Date("2021-08-02T05:58:32.287Z"),
       description: "Adipiscor callide caelestis vigilo.",
-      id: "b6b76413-6127-48a3-a886-2932af78b240",
+      id: "2261195d-3d18-48b7-bc8a-a1db356a2e53",
       metadata: [],
       name: "Update planula",
       number: "ECO-6591",
       priority: "Medium",
       status: "IN_REVIEW",
       type: "ORDER",
-      updatedAt: new Date("2026-10-30T13:01:01.269Z"),
+      updatedAt: new Date("2026-10-31T12:41:00.596Z"),
       url: "https://candid-integer.org/",
     },
     connectionId: "<id>",

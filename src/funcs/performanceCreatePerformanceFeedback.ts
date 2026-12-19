@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a feedback
  *
  * @remarks
- * Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Returns the created PerformanceFeedback.
+ * Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceFeedback.
  */
 export function performanceCreatePerformanceFeedback(
   client: UnifiedToCore,

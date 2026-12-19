@@ -13,7 +13,7 @@
 
 ## createDatastoreRecord
 
-Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Returns the created DatastoreRecord.
+Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreRecord.
 
 ### Example Usage
 
@@ -34,10 +34,10 @@ async function run() {
       fields: {
 
       },
-      id: "7a786473-6b1f-4f23-a8b2-cc4e96d8155b",
+      id: "e6b30658-5726-435a-9a40-de634817da54",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.732Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.318Z"),
     },
     connectionId: "<id>",
   });
@@ -71,10 +71,10 @@ async function run() {
       fields: {
   
       },
-      id: "7a786473-6b1f-4f23-a8b2-cc4e96d8155b",
+      id: "e6b30658-5726-435a-9a40-de634817da54",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.732Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.318Z"),
     },
     connectionId: "<id>",
   });
@@ -266,7 +266,7 @@ run();
 
 ## patchDatastoreRecord
 
-Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -287,10 +287,10 @@ async function run() {
       fields: {
 
       },
-      id: "d930e3d4-e238-44c4-b7c5-f93336b28a73",
+      id: "808b9903-a57d-414f-8887-c78cec8aa775",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.737Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.323Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -325,10 +325,10 @@ async function run() {
       fields: {
   
       },
-      id: "d930e3d4-e238-44c4-b7c5-f93336b28a73",
+      id: "808b9903-a57d-414f-8887-c78cec8aa775",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.737Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.323Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -444,7 +444,7 @@ run();
 
 ## updateDatastoreRecord
 
-Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -465,10 +465,10 @@ async function run() {
       fields: {
 
       },
-      id: "d930e3d4-e238-44c4-b7c5-f93336b28a73",
+      id: "808b9903-a57d-414f-8887-c78cec8aa775",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.737Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.323Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -503,10 +503,10 @@ async function run() {
       fields: {
   
       },
-      id: "d930e3d4-e238-44c4-b7c5-f93336b28a73",
+      id: "808b9903-a57d-414f-8887-c78cec8aa775",
       metadata: [],
       rowNumber: 33,
-      updatedAt: new Date("2025-04-10T01:07:11.737Z"),
+      updatedAt: new Date("2025-04-10T16:09:16.323Z"),
     },
     connectionId: "<id>",
     id: "<id>",

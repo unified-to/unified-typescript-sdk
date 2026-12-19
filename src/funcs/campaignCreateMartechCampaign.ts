@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a campaign
  *
  * @remarks
- * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+ * Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
  */
 export function campaignCreateMartechCampaign(
   client: UnifiedToCore,

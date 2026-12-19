@@ -1069,7 +1069,7 @@ export class Commerce extends ClientSDK {
    * Create a collection
    *
    * @remarks
-   * Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+   * Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
    */
   async createCommerceCollection(
     request: operations.CreateCommerceCollectionRequest,
@@ -1086,7 +1086,7 @@ export class Commerce extends ClientSDK {
    * Create an inventory
    *
    * @remarks
-   * Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+   * Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
    */
   async createCommerceInventory(
     request: operations.CreateCommerceInventoryRequest,
@@ -1103,7 +1103,7 @@ export class Commerce extends ClientSDK {
    * Create an item
    *
    * @remarks
-   * Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Returns the created CommerceItem.
+   * Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItem.
    */
   async createCommerceItem(
     request: operations.CreateCommerceItemRequest,
@@ -1120,7 +1120,7 @@ export class Commerce extends ClientSDK {
    * Create an itemvariant
    *
    * @remarks
-   * Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Returns the created CommerceItemvariant.
+   * Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItemvariant.
    */
   async createCommerceItemvariant(
     request: operations.CreateCommerceItemvariantRequest,
@@ -1137,7 +1137,7 @@ export class Commerce extends ClientSDK {
    * Create a location
    *
    * @remarks
-   * Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+   * Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
    */
   async createCommerceLocation(
     request: operations.CreateCommerceLocationRequest,
@@ -1154,7 +1154,7 @@ export class Commerce extends ClientSDK {
    * Create a reservation
    *
    * @remarks
-   * Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+   * Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
    */
   async createCommerceReservation(
     request: operations.CreateCommerceReservationRequest,
@@ -1171,7 +1171,7 @@ export class Commerce extends ClientSDK {
    * Create a review
    *
    * @remarks
-   * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+   * Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
    */
   async createCommerceReview(
     request: operations.CreateCommerceReviewRequest,
@@ -1188,7 +1188,7 @@ export class Commerce extends ClientSDK {
    * Create a saleschannel
    *
    * @remarks
-   * Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Returns the created CommerceSaleschannel.
+   * Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceSaleschannel.
    */
   async createCommerceSaleschannel(
     request: operations.CreateCommerceSaleschannelRequest,
@@ -1562,7 +1562,7 @@ export class Commerce extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceCollection(
     request: operations.PatchCommerceCollectionRequest,
@@ -1579,7 +1579,7 @@ export class Commerce extends ClientSDK {
    * Update an inventory
    *
    * @remarks
-   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceInventory(
     request: operations.PatchCommerceInventoryRequest,
@@ -1596,7 +1596,7 @@ export class Commerce extends ClientSDK {
    * Update an item
    *
    * @remarks
-   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceItem(
     request: operations.PatchCommerceItemRequest,
@@ -1613,7 +1613,7 @@ export class Commerce extends ClientSDK {
    * Update an itemvariant
    *
    * @remarks
-   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceItemvariant(
     request: operations.PatchCommerceItemvariantRequest,
@@ -1630,7 +1630,7 @@ export class Commerce extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceLocation(
     request: operations.PatchCommerceLocationRequest,
@@ -1647,7 +1647,7 @@ export class Commerce extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceReservation(
     request: operations.PatchCommerceReservationRequest,
@@ -1664,7 +1664,7 @@ export class Commerce extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceReview(
     request: operations.PatchCommerceReviewRequest,
@@ -1681,7 +1681,7 @@ export class Commerce extends ClientSDK {
    * Update a saleschannel
    *
    * @remarks
-   * Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+   * Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceSaleschannel(
     request: operations.PatchCommerceSaleschannelRequest,
@@ -1834,7 +1834,7 @@ export class Commerce extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceCollection(
     request: operations.UpdateCommerceCollectionRequest,
@@ -1851,7 +1851,7 @@ export class Commerce extends ClientSDK {
    * Update an inventory
    *
    * @remarks
-   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+   * Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceInventory(
     request: operations.UpdateCommerceInventoryRequest,
@@ -1868,7 +1868,7 @@ export class Commerce extends ClientSDK {
    * Update an item
    *
    * @remarks
-   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+   * Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceItem(
     request: operations.UpdateCommerceItemRequest,
@@ -1885,7 +1885,7 @@ export class Commerce extends ClientSDK {
    * Update an itemvariant
    *
    * @remarks
-   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+   * Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceItemvariant(
     request: operations.UpdateCommerceItemvariantRequest,
@@ -1902,7 +1902,7 @@ export class Commerce extends ClientSDK {
    * Update a location
    *
    * @remarks
-   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+   * Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceLocation(
     request: operations.UpdateCommerceLocationRequest,
@@ -1919,7 +1919,7 @@ export class Commerce extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+   * Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceReservation(
     request: operations.UpdateCommerceReservationRequest,
@@ -1936,7 +1936,7 @@ export class Commerce extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+   * Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceReview(
     request: operations.UpdateCommerceReviewRequest,
@@ -1953,7 +1953,7 @@ export class Commerce extends ClientSDK {
    * Update a saleschannel
    *
    * @remarks
-   * Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+   * Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceSaleschannel(
     request: operations.UpdateCommerceSaleschannelRequest,

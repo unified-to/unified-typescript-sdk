@@ -439,7 +439,7 @@ export class Plm extends ClientSDK {
    * Create a bomline
    *
    * @remarks
-   * Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+   * Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
    */
   async createPlmBomline(
     request: operations.CreatePlmBomlineRequest,
@@ -456,7 +456,7 @@ export class Plm extends ClientSDK {
    * Create a change
    *
    * @remarks
-   * Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+   * Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
    */
   async createPlmChange(
     request: operations.CreatePlmChangeRequest,
@@ -473,7 +473,7 @@ export class Plm extends ClientSDK {
    * Create a document
    *
    * @remarks
-   * Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+   * Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
    */
   async createPlmDocument(
     request: operations.CreatePlmDocumentRequest,
@@ -490,7 +490,7 @@ export class Plm extends ClientSDK {
    * Create a part
    *
    * @remarks
-   * Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+   * Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
    */
   async createPlmPart(
     request: operations.CreatePlmPartRequest,
@@ -677,7 +677,7 @@ export class Plm extends ClientSDK {
    * Update a bomline
    *
    * @remarks
-   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmBomline(
     request: operations.PatchPlmBomlineRequest,
@@ -694,7 +694,7 @@ export class Plm extends ClientSDK {
    * Update a change
    *
    * @remarks
-   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmChange(
     request: operations.PatchPlmChangeRequest,
@@ -711,7 +711,7 @@ export class Plm extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmDocument(
     request: operations.PatchPlmDocumentRequest,
@@ -728,7 +728,7 @@ export class Plm extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPlmPart(
     request: operations.PatchPlmPartRequest,
@@ -779,7 +779,7 @@ export class Plm extends ClientSDK {
    * Update a bomline
    *
    * @remarks
-   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+   * Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmBomline(
     request: operations.UpdatePlmBomlineRequest,
@@ -796,7 +796,7 @@ export class Plm extends ClientSDK {
    * Update a change
    *
    * @remarks
-   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+   * Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmChange(
     request: operations.UpdatePlmChangeRequest,
@@ -813,7 +813,7 @@ export class Plm extends ClientSDK {
    * Update a document
    *
    * @remarks
-   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+   * Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmDocument(
     request: operations.UpdatePlmDocumentRequest,
@@ -830,7 +830,7 @@ export class Plm extends ClientSDK {
    * Update a part
    *
    * @remarks
-   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+   * Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePlmPart(
     request: operations.UpdatePlmPartRequest,

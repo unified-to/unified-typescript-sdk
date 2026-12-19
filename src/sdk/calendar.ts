@@ -49,7 +49,7 @@ export class Calendar extends ClientSDK {
    * Create a bot
    *
    * @remarks
-   * Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Returns the created CalendarBot.
+   * Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarBot.
    */
   async createCalendarBot(
     request: operations.CreateCalendarBotRequest,
@@ -66,7 +66,7 @@ export class Calendar extends ClientSDK {
    * Create a calendar
    *
    * @remarks
-   * Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Returns the created CalendarCalendar.
+   * Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarCalendar.
    */
   async createCalendarCalendar(
     request: operations.CreateCalendarCalendarRequest,
@@ -83,7 +83,7 @@ export class Calendar extends ClientSDK {
    * Create an event
    *
    * @remarks
-   * Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+   * Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
    */
   async createCalendarEvent(
     request: operations.CreateCalendarEventRequest,
@@ -100,7 +100,7 @@ export class Calendar extends ClientSDK {
    * Create a link
    *
    * @remarks
-   * Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Returns the created CalendarLink.
+   * Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarLink.
    */
   async createCalendarLink(
     request: operations.CreateCalendarLinkRequest,
@@ -117,7 +117,7 @@ export class Calendar extends ClientSDK {
    * Create a webinar
    *
    * @remarks
-   * Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Returns the created CalendarWebinar.
+   * Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarWebinar.
    */
   async createCalendarWebinar(
     request: operations.CreateCalendarWebinarRequest,
@@ -423,7 +423,7 @@ export class Calendar extends ClientSDK {
    * Update a bot
    *
    * @remarks
-   * Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+   * Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarBot(
     request: operations.PatchCalendarBotRequest,
@@ -440,7 +440,7 @@ export class Calendar extends ClientSDK {
    * Update a calendar
    *
    * @remarks
-   * Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+   * Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarCalendar(
     request: operations.PatchCalendarCalendarRequest,
@@ -457,7 +457,7 @@ export class Calendar extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarEvent(
     request: operations.PatchCalendarEventRequest,
@@ -474,7 +474,7 @@ export class Calendar extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarLink(
     request: operations.PatchCalendarLinkRequest,
@@ -491,7 +491,7 @@ export class Calendar extends ClientSDK {
    * Update a webinar
    *
    * @remarks
-   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCalendarWebinar(
     request: operations.PatchCalendarWebinarRequest,
@@ -593,7 +593,7 @@ export class Calendar extends ClientSDK {
    * Update a bot
    *
    * @remarks
-   * Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+   * Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarBot(
     request: operations.UpdateCalendarBotRequest,
@@ -610,7 +610,7 @@ export class Calendar extends ClientSDK {
    * Update a calendar
    *
    * @remarks
-   * Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+   * Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarCalendar(
     request: operations.UpdateCalendarCalendarRequest,
@@ -627,7 +627,7 @@ export class Calendar extends ClientSDK {
    * Update an event
    *
    * @remarks
-   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+   * Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarEvent(
     request: operations.UpdateCalendarEventRequest,
@@ -644,7 +644,7 @@ export class Calendar extends ClientSDK {
    * Update a link
    *
    * @remarks
-   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+   * Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarLink(
     request: operations.UpdateCalendarLinkRequest,
@@ -661,7 +661,7 @@ export class Calendar extends ClientSDK {
    * Update a webinar
    *
    * @remarks
-   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+   * Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCalendarWebinar(
     request: operations.UpdateCalendarWebinarRequest,

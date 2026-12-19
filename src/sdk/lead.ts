@@ -18,7 +18,7 @@ export class Lead extends ClientSDK {
    * Create a lead
    *
    * @remarks
-   * Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Returns the created CrmLead.
+   * Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmLead.
    */
   async createCrmLead(
     request: operations.CreateCrmLeadRequest,
@@ -69,7 +69,7 @@ export class Lead extends ClientSDK {
    * Update a lead
    *
    * @remarks
-   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmLead(
     request: operations.PatchCrmLeadRequest,
@@ -103,7 +103,7 @@ export class Lead extends ClientSDK {
    * Update a lead
    *
    * @remarks
-   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+   * Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmLead(
     request: operations.UpdateCrmLeadRequest,

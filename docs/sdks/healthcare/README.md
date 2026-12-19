@@ -51,7 +51,7 @@
 
 ## createHealthcareAppointment
 
-Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
 
 ### Example Usage
 
@@ -71,7 +71,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "25f69bba-b813-4b20-957b-ebf0d4ca37fa",
+      id: "3c649e88-220b-4543-9789-58d10dbfaccf",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -87,7 +87,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.986Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.486Z"),
     },
     connectionId: "<id>",
   });
@@ -120,7 +120,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "25f69bba-b813-4b20-957b-ebf0d4ca37fa",
+      id: "3c649e88-220b-4543-9789-58d10dbfaccf",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -136,7 +136,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.986Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.486Z"),
     },
     connectionId: "<id>",
   });
@@ -172,7 +172,7 @@ run();
 
 ## createHealthcareDocument
 
-Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
 
 ### Example Usage
 
@@ -200,7 +200,7 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "601d986e-7014-4995-a3db-eaf8a4160547",
+      id: "110c25e0-0919-4619-a1d7-71f4029bb7d0",
       isAiGenerated: false,
       isDraft: false,
       metadata: [],
@@ -208,7 +208,7 @@ async function run() {
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-21T12:09:44.963Z"),
+      updatedAt: new Date("2025-01-21T22:56:09.056Z"),
     },
     connectionId: "<id>",
   });
@@ -249,7 +249,7 @@ async function run() {
       createdAt: new Date("2023-07-16T04:00:25.853Z"),
       documentUrl: "https://noxious-abacus.biz/",
       filename: "quip.eot",
-      id: "601d986e-7014-4995-a3db-eaf8a4160547",
+      id: "110c25e0-0919-4619-a1d7-71f4029bb7d0",
       isAiGenerated: false,
       isDraft: false,
       metadata: [],
@@ -257,7 +257,7 @@ async function run() {
       name: "History and physical",
       status: "SUPERSEDED",
       type: "CONSULTATION_NOTE",
-      updatedAt: new Date("2025-01-21T12:09:44.963Z"),
+      updatedAt: new Date("2025-01-21T22:56:09.056Z"),
     },
     connectionId: "<id>",
   });
@@ -293,7 +293,7 @@ run();
 
 ## createHealthcareObservation
 
-Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Returns the created HealthcareObservation.
+Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareObservation.
 
 ### Example Usage
 
@@ -342,15 +342,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "07dc430c-6933-4981-b1dd-632eed7750cd",
+      id: "4189e92c-37f0-436f-a984-524fcfd032d2",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-16T18:37:43.939Z"),
+      issuedAt: new Date("2025-06-17T09:50:28.290Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-20T22:40:45.948Z"),
+      observedAt: new Date("2025-02-21T11:58:56.774Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-12T14:13:53.668Z"),
+      updatedAt: new Date("2026-05-13T10:52:49.633Z"),
     },
     connectionId: "<id>",
   });
@@ -412,15 +412,15 @@ async function run() {
         },
       ],
       createdAt: new Date("2022-12-06T21:34:04.293Z"),
-      id: "07dc430c-6933-4981-b1dd-632eed7750cd",
+      id: "4189e92c-37f0-436f-a984-524fcfd032d2",
       interpretation: "CRITICAL_HIGH",
-      issuedAt: new Date("2025-06-16T18:37:43.939Z"),
+      issuedAt: new Date("2025-06-17T09:50:28.290Z"),
       metadata: [],
       name: "Blood pressure panel",
-      observedAt: new Date("2025-02-20T22:40:45.948Z"),
+      observedAt: new Date("2025-02-21T11:58:56.774Z"),
       status: "CORRECTED",
       type: "VITAL_SIGNS",
-      updatedAt: new Date("2026-05-12T14:13:53.668Z"),
+      updatedAt: new Date("2026-05-13T10:52:49.633Z"),
     },
     connectionId: "<id>",
   });
@@ -456,7 +456,7 @@ run();
 
 ## createHealthcarePatient
 
-Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Returns the created HealthcarePatient.
+Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcarePatient.
 
 ### Example Usage
 
@@ -480,7 +480,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -503,7 +503,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "d92f24ea-7bc4-47e1-9314-f14ba6d44ffd",
+      id: "8beadb0a-0792-4a1b-9ee8-11d3c85b92a5",
       identifiers: [
         {
           type: "MRN",
@@ -523,7 +523,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.550Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.439Z"),
     },
     connectionId: "<id>",
   });
@@ -560,7 +560,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -583,7 +583,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "d92f24ea-7bc4-47e1-9314-f14ba6d44ffd",
+      id: "8beadb0a-0792-4a1b-9ee8-11d3c85b92a5",
       identifiers: [
         {
           type: "MRN",
@@ -603,7 +603,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.550Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.439Z"),
     },
     connectionId: "<id>",
   });
@@ -3370,7 +3370,7 @@ run();
 
 ## patchHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3390,7 +3390,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "0d820a88-ec68-48d2-9215-ea500e49ba6f",
+      id: "32c222c4-c2f8-4e78-9c2b-eb48edfca441",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3406,7 +3406,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.999Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.494Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3440,7 +3440,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "0d820a88-ec68-48d2-9215-ea500e49ba6f",
+      id: "32c222c4-c2f8-4e78-9c2b-eb48edfca441",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3456,7 +3456,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.999Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.494Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3493,7 +3493,7 @@ run();
 
 ## patchHealthcarePatient
 
-Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3517,7 +3517,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -3540,7 +3540,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2",
+      id: "074f9703-f9bc-4a5f-ae77-3cc2674c494b",
       identifiers: [
         {
           type: "MRN",
@@ -3560,7 +3560,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.569Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.456Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3598,7 +3598,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -3621,7 +3621,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2",
+      id: "074f9703-f9bc-4a5f-ae77-3cc2674c494b",
       identifiers: [
         {
           type: "MRN",
@@ -3641,7 +3641,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.569Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.456Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3757,7 +3757,7 @@ run();
 
 ## updateHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3777,7 +3777,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "0d820a88-ec68-48d2-9215-ea500e49ba6f",
+      id: "32c222c4-c2f8-4e78-9c2b-eb48edfca441",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3793,7 +3793,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.999Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.494Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3827,7 +3827,7 @@ async function run() {
       createdAt: new Date("2023-04-11T08:16:20.874Z"),
       description: "cubicularis caput viriliter",
       endAt: new Date("2023-12-12T13:04:41.451Z"),
-      id: "0d820a88-ec68-48d2-9215-ea500e49ba6f",
+      id: "32c222c4-c2f8-4e78-9c2b-eb48edfca441",
       isVirtual: true,
       meetingUrl: "https://cautious-cannon.com/",
       metadata: [],
@@ -3843,7 +3843,7 @@ async function run() {
       slotIds: [],
       startAt: new Date("2023-12-12T12:34:41.451Z"),
       status: "BOOKED",
-      updatedAt: new Date("2026-11-17T21:35:51.999Z"),
+      updatedAt: new Date("2026-11-18T21:19:15.494Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3880,7 +3880,7 @@ run();
 
 ## updateHealthcarePatient
 
-Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3904,7 +3904,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -3927,7 +3927,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2",
+      id: "074f9703-f9bc-4a5f-ae77-3cc2674c494b",
       identifiers: [
         {
           type: "MRN",
@@ -3947,7 +3947,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.569Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.456Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3985,7 +3985,7 @@ async function run() {
         postalCode: "99263-6004",
         region: "New Jersey",
       },
-      birthdate: "1942-01-16",
+      birthdate: "1942-01-17",
       contacts: [
         {
           emails: [],
@@ -4008,7 +4008,7 @@ async function run() {
       ],
       firstName: "Monroe",
       gender: "FEMALE",
-      id: "7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2",
+      id: "074f9703-f9bc-4a5f-ae77-3cc2674c494b",
       identifiers: [
         {
           type: "MRN",
@@ -4028,7 +4028,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-08-16T06:17:24.569Z"),
+      updatedAt: new Date("2026-08-17T05:04:11.456Z"),
     },
     connectionId: "<id>",
     id: "<id>",

@@ -1705,7 +1705,7 @@ export class Property extends ClientSDK {
    * Create a property
    *
    * @remarks
-   * Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+   * Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
    */
   async createAnalyticsProperty(
     request: operations.CreateAnalyticsPropertyRequest,
@@ -1722,7 +1722,7 @@ export class Property extends ClientSDK {
    * Create a building
    *
    * @remarks
-   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+   * Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
    */
   async createPropertyBuilding(
     request: operations.CreatePropertyBuildingRequest,
@@ -1739,7 +1739,7 @@ export class Property extends ClientSDK {
    * Create a charge
    *
    * @remarks
-   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+   * Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
    */
   async createPropertyCharge(
     request: operations.CreatePropertyChargeRequest,
@@ -1756,7 +1756,7 @@ export class Property extends ClientSDK {
    * Create a conversation
    *
    * @remarks
-   * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+   * Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
    */
   async createPropertyConversation(
     request: operations.CreatePropertyConversationRequest,
@@ -1773,7 +1773,7 @@ export class Property extends ClientSDK {
    * Create a guest
    *
    * @remarks
-   * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+   * Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
    */
   async createPropertyGuest(
     request: operations.CreatePropertyGuestRequest,
@@ -1790,7 +1790,7 @@ export class Property extends ClientSDK {
    * Create a lease
    *
    * @remarks
-   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+   * Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
    */
   async createPropertyLease(
     request: operations.CreatePropertyLeaseRequest,
@@ -1807,7 +1807,7 @@ export class Property extends ClientSDK {
    * Create a listing
    *
    * @remarks
-   * Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+   * Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
    */
   async createPropertyListing(
     request: operations.CreatePropertyListingRequest,
@@ -1824,7 +1824,7 @@ export class Property extends ClientSDK {
    * Create a payment
    *
    * @remarks
-   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+   * Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
    */
   async createPropertyPayment(
     request: operations.CreatePropertyPaymentRequest,
@@ -1841,7 +1841,7 @@ export class Property extends ClientSDK {
    * Create a prospect
    *
    * @remarks
-   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+   * Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
    */
   async createPropertyProspect(
     request: operations.CreatePropertyProspectRequest,
@@ -1858,7 +1858,7 @@ export class Property extends ClientSDK {
    * Create a quote
    *
    * @remarks
-   * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+   * Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
    */
   async createPropertyQuote(
     request: operations.CreatePropertyQuoteRequest,
@@ -1875,7 +1875,7 @@ export class Property extends ClientSDK {
    * Create a reservation
    *
    * @remarks
-   * Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+   * Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
    */
   async createPropertyReservation(
     request: operations.CreatePropertyReservationRequest,
@@ -1892,7 +1892,7 @@ export class Property extends ClientSDK {
    * Create a resident
    *
    * @remarks
-   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+   * Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
    */
   async createPropertyResident(
     request: operations.CreatePropertyResidentRequest,
@@ -1909,7 +1909,7 @@ export class Property extends ClientSDK {
    * Create an unit
    *
    * @remarks
-   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+   * Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
    */
   async createPropertyUnit(
     request: operations.CreatePropertyUnitRequest,
@@ -1926,7 +1926,7 @@ export class Property extends ClientSDK {
    * Create a workorder
    *
    * @remarks
-   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
    */
   async createPropertyWorkorder(
     request: operations.CreatePropertyWorkorderRequest,
@@ -2504,7 +2504,7 @@ export class Property extends ClientSDK {
    * Update a property
    *
    * @remarks
-   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAnalyticsProperty(
     request: operations.PatchAnalyticsPropertyRequest,
@@ -2521,7 +2521,7 @@ export class Property extends ClientSDK {
    * Update a building
    *
    * @remarks
-   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyBuilding(
     request: operations.PatchPropertyBuildingRequest,
@@ -2538,7 +2538,7 @@ export class Property extends ClientSDK {
    * Update a charge
    *
    * @remarks
-   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyCharge(
     request: operations.PatchPropertyChargeRequest,
@@ -2555,7 +2555,7 @@ export class Property extends ClientSDK {
    * Update a guest
    *
    * @remarks
-   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyGuest(
     request: operations.PatchPropertyGuestRequest,
@@ -2572,7 +2572,7 @@ export class Property extends ClientSDK {
    * Update a lease
    *
    * @remarks
-   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyLease(
     request: operations.PatchPropertyLeaseRequest,
@@ -2589,7 +2589,7 @@ export class Property extends ClientSDK {
    * Update a listing
    *
    * @remarks
-   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyListing(
     request: operations.PatchPropertyListingRequest,
@@ -2606,7 +2606,7 @@ export class Property extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyPayment(
     request: operations.PatchPropertyPaymentRequest,
@@ -2623,7 +2623,7 @@ export class Property extends ClientSDK {
    * Update a prospect
    *
    * @remarks
-   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyProspect(
     request: operations.PatchPropertyProspectRequest,
@@ -2640,7 +2640,7 @@ export class Property extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyReservation(
     request: operations.PatchPropertyReservationRequest,
@@ -2657,7 +2657,7 @@ export class Property extends ClientSDK {
    * Update a resident
    *
    * @remarks
-   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyResident(
     request: operations.PatchPropertyResidentRequest,
@@ -2674,7 +2674,7 @@ export class Property extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyReview(
     request: operations.PatchPropertyReviewRequest,
@@ -2691,7 +2691,7 @@ export class Property extends ClientSDK {
    * Update an unit
    *
    * @remarks
-   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyUnit(
     request: operations.PatchPropertyUnitRequest,
@@ -2708,7 +2708,7 @@ export class Property extends ClientSDK {
    * Update a workorder
    *
    * @remarks
-   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyWorkorder(
     request: operations.PatchPropertyWorkorderRequest,
@@ -2929,7 +2929,7 @@ export class Property extends ClientSDK {
    * Update a property
    *
    * @remarks
-   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+   * Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAnalyticsProperty(
     request: operations.UpdateAnalyticsPropertyRequest,
@@ -2946,7 +2946,7 @@ export class Property extends ClientSDK {
    * Update a building
    *
    * @remarks
-   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+   * Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyBuilding(
     request: operations.UpdatePropertyBuildingRequest,
@@ -2963,7 +2963,7 @@ export class Property extends ClientSDK {
    * Update a charge
    *
    * @remarks
-   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+   * Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyCharge(
     request: operations.UpdatePropertyChargeRequest,
@@ -2980,7 +2980,7 @@ export class Property extends ClientSDK {
    * Update a guest
    *
    * @remarks
-   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+   * Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyGuest(
     request: operations.UpdatePropertyGuestRequest,
@@ -2997,7 +2997,7 @@ export class Property extends ClientSDK {
    * Update a lease
    *
    * @remarks
-   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+   * Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyLease(
     request: operations.UpdatePropertyLeaseRequest,
@@ -3014,7 +3014,7 @@ export class Property extends ClientSDK {
    * Update a listing
    *
    * @remarks
-   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+   * Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyListing(
     request: operations.UpdatePropertyListingRequest,
@@ -3031,7 +3031,7 @@ export class Property extends ClientSDK {
    * Update a payment
    *
    * @remarks
-   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+   * Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyPayment(
     request: operations.UpdatePropertyPaymentRequest,
@@ -3048,7 +3048,7 @@ export class Property extends ClientSDK {
    * Update a prospect
    *
    * @remarks
-   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+   * Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyProspect(
     request: operations.UpdatePropertyProspectRequest,
@@ -3065,7 +3065,7 @@ export class Property extends ClientSDK {
    * Update a reservation
    *
    * @remarks
-   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+   * Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyReservation(
     request: operations.UpdatePropertyReservationRequest,
@@ -3082,7 +3082,7 @@ export class Property extends ClientSDK {
    * Update a resident
    *
    * @remarks
-   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+   * Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyResident(
     request: operations.UpdatePropertyResidentRequest,
@@ -3099,7 +3099,7 @@ export class Property extends ClientSDK {
    * Update a review
    *
    * @remarks
-   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+   * Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyReview(
     request: operations.UpdatePropertyReviewRequest,
@@ -3116,7 +3116,7 @@ export class Property extends ClientSDK {
    * Update an unit
    *
    * @remarks
-   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+   * Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyUnit(
     request: operations.UpdatePropertyUnitRequest,
@@ -3133,7 +3133,7 @@ export class Property extends ClientSDK {
    * Update a workorder
    *
    * @remarks
-   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyWorkorder(
     request: operations.UpdatePropertyWorkorderRequest,

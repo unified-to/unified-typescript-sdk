@@ -188,7 +188,7 @@ export class Patient extends ClientSDK {
    * Create a patient
    *
    * @remarks
-   * Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Returns the created HealthcarePatient.
+   * Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcarePatient.
    */
   async createHealthcarePatient(
     request: operations.CreateHealthcarePatientRequest,
@@ -307,7 +307,7 @@ export class Patient extends ClientSDK {
    * Update a patient
    *
    * @remarks
-   * Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+   * Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHealthcarePatient(
     request: operations.PatchHealthcarePatientRequest,
@@ -324,7 +324,7 @@ export class Patient extends ClientSDK {
    * Update a patient
    *
    * @remarks
-   * Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+   * Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHealthcarePatient(
     request: operations.UpdateHealthcarePatientRequest,

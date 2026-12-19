@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a database
  *
  * @remarks
- * Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Returns the created DatastoreDatabase.
+ * Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreDatabase.
  */
 export function datastoreCreateDatastoreDatabase(
   client: UnifiedToCore,

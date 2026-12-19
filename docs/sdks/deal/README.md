@@ -13,7 +13,7 @@
 
 ## createCrmDeal
 
-Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Returns the created CrmDeal.
+Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmDeal.
 
 ### Example Usage
 
@@ -31,19 +31,19 @@ async function run() {
   const result = await unifiedTo.deal.createCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.441Z"),
-      closingAt: new Date("2025-10-08T11:54:04.399Z"),
+      closedAt: new Date("2024-03-22T15:45:31.709Z"),
+      closingAt: new Date("2025-10-09T03:47:46.667Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "7857c75e-f4ad-49c1-ba84-179c44d64cbc",
+      id: "66ad2a00-5858-462e-9dcc-919122e6b59b",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d99a844c-4eb3-4112-bf5e-dedde803680b",
+          id: "9b58ad5c-cf48-4489-971a-61a532fa3b53",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -56,7 +56,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.958Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.824Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -88,19 +88,19 @@ async function run() {
   const res = await crmCreateCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.441Z"),
-      closingAt: new Date("2025-10-08T11:54:04.399Z"),
+      closedAt: new Date("2024-03-22T15:45:31.709Z"),
+      closingAt: new Date("2025-10-09T03:47:46.667Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "7857c75e-f4ad-49c1-ba84-179c44d64cbc",
+      id: "66ad2a00-5858-462e-9dcc-919122e6b59b",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "d99a844c-4eb3-4112-bf5e-dedde803680b",
+          id: "9b58ad5c-cf48-4489-971a-61a532fa3b53",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -113,7 +113,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.958Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.824Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -306,7 +306,7 @@ run();
 
 ## patchCrmDeal
 
-Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -324,19 +324,19 @@ async function run() {
   const result = await unifiedTo.deal.patchCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.443Z"),
-      closingAt: new Date("2025-10-08T11:54:04.406Z"),
+      closedAt: new Date("2024-03-22T15:45:31.711Z"),
+      closingAt: new Date("2025-10-09T03:47:46.673Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "1dc9daa1-eb78-462c-be02-77f518ac9e52",
+      id: "a4cc1a0d-d828-44a7-972d-b4b88efa43a8",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "5f2d9ce5-53bc-48e9-bd89-91395a0be221",
+          id: "524b2f4f-57b3-4dc2-9d28-cfd317d8d4af",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -349,7 +349,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.961Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.828Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -382,19 +382,19 @@ async function run() {
   const res = await crmPatchCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.443Z"),
-      closingAt: new Date("2025-10-08T11:54:04.406Z"),
+      closedAt: new Date("2024-03-22T15:45:31.711Z"),
+      closingAt: new Date("2025-10-09T03:47:46.673Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "1dc9daa1-eb78-462c-be02-77f518ac9e52",
+      id: "a4cc1a0d-d828-44a7-972d-b4b88efa43a8",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "5f2d9ce5-53bc-48e9-bd89-91395a0be221",
+          id: "524b2f4f-57b3-4dc2-9d28-cfd317d8d4af",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -407,7 +407,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.961Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.828Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -524,7 +524,7 @@ run();
 
 ## updateCrmDeal
 
-Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -542,19 +542,19 @@ async function run() {
   const result = await unifiedTo.deal.updateCrmDeal({
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.443Z"),
-      closingAt: new Date("2025-10-08T11:54:04.406Z"),
+      closedAt: new Date("2024-03-22T15:45:31.711Z"),
+      closingAt: new Date("2025-10-09T03:47:46.673Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "1dc9daa1-eb78-462c-be02-77f518ac9e52",
+      id: "a4cc1a0d-d828-44a7-972d-b4b88efa43a8",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "5f2d9ce5-53bc-48e9-bd89-91395a0be221",
+          id: "524b2f4f-57b3-4dc2-9d28-cfd317d8d4af",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -567,7 +567,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.961Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.828Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",
@@ -600,19 +600,19 @@ async function run() {
   const res = await crmUpdateCrmDeal(unifiedTo, {
     crmDeal: {
       amount: 98162,
-      closedAt: new Date("2024-03-22T10:43:28.443Z"),
-      closingAt: new Date("2025-10-08T11:54:04.406Z"),
+      closedAt: new Date("2024-03-22T15:45:31.711Z"),
+      closingAt: new Date("2025-10-09T03:47:46.673Z"),
       createdAt: new Date("2023-07-04T12:48:48.470Z"),
       currency: "USD",
       description: "Trans tubineus adfectus cubo causa suus.",
-      id: "1dc9daa1-eb78-462c-be02-77f518ac9e52",
+      id: "a4cc1a0d-d828-44a7-972d-b4b88efa43a8",
       metadata: [
         {
           extraData: {
             "display_name": "Custom Property",
           },
           format: "TEXT",
-          id: "5f2d9ce5-53bc-48e9-bd89-91395a0be221",
+          id: "524b2f4f-57b3-4dc2-9d28-cfd317d8d4af",
           namespace: "custom",
           slug: "custom_property",
           value: "tandem",
@@ -625,7 +625,7 @@ async function run() {
         "sol",
         "odit",
       ],
-      updatedAt: new Date("2024-11-03T06:41:08.961Z"),
+      updatedAt: new Date("2024-11-03T16:03:38.828Z"),
       wonReason: "Libero soleo cetera unus caterva.",
     },
     connectionId: "<id>",

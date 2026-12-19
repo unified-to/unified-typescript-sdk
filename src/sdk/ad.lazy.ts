@@ -119,7 +119,7 @@ export class Ad extends ClientSDK {
    * Create an ad
    *
    * @remarks
-   * Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Returns the created AdsAd.
+   * Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAd.
    */
   async createAdsAd(
     request: operations.CreateAdsAdRequest,
@@ -170,7 +170,7 @@ export class Ad extends ClientSDK {
    * Update an ad
    *
    * @remarks
-   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsAd(
     request: operations.PatchAdsAdRequest,
@@ -204,7 +204,7 @@ export class Ad extends ClientSDK {
    * Update an ad
    *
    * @remarks
-   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsAd(
     request: operations.UpdateAdsAdRequest,

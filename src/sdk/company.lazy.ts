@@ -372,7 +372,7 @@ export class Company extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+   * Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
    */
   async createAtsCompany(
     request: operations.CreateAtsCompanyRequest,
@@ -389,7 +389,7 @@ export class Company extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+   * Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
    */
   async createCrmCompany(
     request: operations.CreateCrmCompanyRequest,
@@ -406,7 +406,7 @@ export class Company extends ClientSDK {
    * Create a company
    *
    * @remarks
-   * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+   * Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
    */
   async createHrisCompany(
     request: operations.CreateHrisCompanyRequest,
@@ -539,7 +539,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAtsCompany(
     request: operations.PatchAtsCompanyRequest,
@@ -556,7 +556,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCrmCompany(
     request: operations.PatchCrmCompanyRequest,
@@ -573,7 +573,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisCompany(
     request: operations.PatchHrisCompanyRequest,
@@ -658,7 +658,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+   * Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAtsCompany(
     request: operations.UpdateAtsCompanyRequest,
@@ -675,7 +675,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+   * Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCrmCompany(
     request: operations.UpdateCrmCompanyRequest,
@@ -692,7 +692,7 @@ export class Company extends ClientSDK {
    * Update a company
    *
    * @remarks
-   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+   * Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisCompany(
     request: operations.UpdateHrisCompanyRequest,

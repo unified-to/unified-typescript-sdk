@@ -31,7 +31,7 @@
 
 ## createKmsComment
 
-Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
 
 ### Example Usage
 
@@ -51,10 +51,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "667cdfae-731a-4798-a38a-92027f0f4925",
+      id: "7c30f828-adcf-4c02-8441-ba93beb1f914",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.668Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.981Z"),
     },
     connectionId: "<id>",
   });
@@ -87,10 +87,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "667cdfae-731a-4798-a38a-92027f0f4925",
+      id: "7c30f828-adcf-4c02-8441-ba93beb1f914",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.668Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.981Z"),
     },
     connectionId: "<id>",
   });
@@ -126,7 +126,7 @@ run();
 
 ## createSocialComment
 
-Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Returns the created SocialComment.
+Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialComment.
 
 ### Example Usage
 
@@ -205,7 +205,7 @@ run();
 
 ## createTaskComment
 
-Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 
 ### Example Usage
 
@@ -224,10 +224,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "a992511a-c854-437a-998c-d982d96e52cb",
+      id: "890d184e-45c6-4e9e-b802-6a4b49f9b4dc",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.247Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.505Z"),
     },
     connectionId: "<id>",
   });
@@ -259,10 +259,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "a992511a-c854-437a-998c-d982d96e52cb",
+      id: "890d184e-45c6-4e9e-b802-6a4b49f9b4dc",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.247Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.505Z"),
     },
     connectionId: "<id>",
   });
@@ -298,7 +298,7 @@ run();
 
 ## createUcComment
 
-Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
 
 ### Example Usage
 
@@ -317,9 +317,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "069c3d50-ded4-47a7-92e6-70620197c3f4",
+      id: "e85d8790-35a1-4b46-a891-0793fcf09631",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.538Z",
+      updatedAt: "2024-02-23T23:49:59.692Z",
     },
     connectionId: "<id>",
   });
@@ -351,9 +351,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "069c3d50-ded4-47a7-92e6-70620197c3f4",
+      id: "e85d8790-35a1-4b46-a891-0793fcf09631",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.538Z",
+      updatedAt: "2024-02-23T23:49:59.692Z",
     },
     connectionId: "<id>",
   });
@@ -1013,7 +1013,7 @@ run();
 
 ## patchKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1033,10 +1033,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1070,10 +1070,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1110,7 +1110,7 @@ run();
 
 ## patchSocialComment
 
-Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1191,7 +1191,7 @@ run();
 
 ## patchTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1210,10 +1210,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1246,10 +1246,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1286,7 +1286,7 @@ run();
 
 ## patchUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1305,9 +1305,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "f4d7a9a4-3197-4541-a6e7-6ae84d2dc441",
+      id: "13269627-0e04-46ce-9528-479903a7aeb3",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.539Z",
+      updatedAt: "2024-02-23T23:49:59.693Z",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1340,9 +1340,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "f4d7a9a4-3197-4541-a6e7-6ae84d2dc441",
+      id: "13269627-0e04-46ce-9528-479903a7aeb3",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.539Z",
+      updatedAt: "2024-02-23T23:49:59.693Z",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1695,7 +1695,7 @@ run();
 
 ## updateKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1715,10 +1715,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1752,10 +1752,10 @@ async function run() {
       content: "Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter.",
       contentType: "HTML",
       createdAt: new Date("2022-08-26T14:40:49.732Z"),
-      id: "f1b18f2c-a1dc-4204-ac62-65ca6b81961c",
+      id: "35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1",
       metadata: [],
       type: "PAGE",
-      updatedAt: new Date("2023-12-13T17:44:34.671Z"),
+      updatedAt: new Date("2023-12-14T01:03:01.983Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1792,7 +1792,7 @@ run();
 
 ## updateSocialComment
 
-Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1873,7 +1873,7 @@ run();
 
 ## updateTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1892,10 +1892,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1928,10 +1928,10 @@ async function run() {
     taskComment: {
       createdAt: new Date("2019-10-12T20:33:37.879Z"),
       hasChildren: false,
-      id: "8826ef3f-6238-447e-b689-f59f32fd67a4",
+      id: "84b12dd4-1484-4ba9-bc56-b453f960d8d5",
       metadata: [],
       text: "Tabernus circumvenio demens placeat.",
-      updatedAt: new Date("2021-10-19T15:15:46.249Z"),
+      updatedAt: new Date("2021-10-19T22:05:15.506Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1968,7 +1968,7 @@ run();
 
 ## updateUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1987,9 +1987,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "f4d7a9a4-3197-4541-a6e7-6ae84d2dc441",
+      id: "13269627-0e04-46ce-9528-479903a7aeb3",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.539Z",
+      updatedAt: "2024-02-23T23:49:59.693Z",
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2022,9 +2022,9 @@ async function run() {
     ucComment: {
       content: "Aestivus odit ducimus nulla talis.",
       createdAt: "2023-04-02T23:42:31.571Z",
-      id: "f4d7a9a4-3197-4541-a6e7-6ae84d2dc441",
+      id: "13269627-0e04-46ce-9528-479903a7aeb3",
       metadata: [],
-      updatedAt: "2024-02-23T17:58:53.539Z",
+      updatedAt: "2024-02-23T23:49:59.693Z",
     },
     connectionId: "<id>",
     id: "<id>",

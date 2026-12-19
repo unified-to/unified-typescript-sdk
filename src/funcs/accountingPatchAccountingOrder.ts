@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an order
  *
  * @remarks
- * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+ * Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  *
  * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
  */

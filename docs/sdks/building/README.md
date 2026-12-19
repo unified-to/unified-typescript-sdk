@@ -13,7 +13,7 @@
 
 ## createPropertyBuilding
 
-Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "d721418d-c778-4655-a8f6-b495505fbb63",
+      id: "39c88194-6598-47d2-9f56-14f8c9ac031a",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -65,7 +65,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.305Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.807Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -113,7 +113,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "d721418d-c778-4655-a8f6-b495505fbb63",
+      id: "39c88194-6598-47d2-9f56-14f8c9ac031a",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -131,7 +131,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.305Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.807Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -324,7 +324,7 @@ run();
 
 ## patchPropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -358,7 +358,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -376,7 +376,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -425,7 +425,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -443,7 +443,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -560,7 +560,7 @@ run();
 
 ## updatePropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -594,7 +594,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -612,7 +612,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",
@@ -661,7 +661,7 @@ async function run() {
           type: "WORK",
         },
       ],
-      id: "2d9ac759-4b35-4eb3-a83b-5a48b2926a28",
+      id: "1aef16b7-ce69-41bf-a964-e21649045f00",
       imageUrls: [
         "https://picsum.photos/seed/iKwTH/3933/54",
       ],
@@ -679,7 +679,7 @@ async function run() {
       timezone: "America/Los_Angeles",
       type: "STUDENT",
       unitCount: 132,
-      updatedAt: new Date("2026-10-02T22:16:21.317Z"),
+      updatedAt: new Date("2026-10-03T21:08:23.816Z"),
       yearBuilt: 1963,
     },
     connectionId: "<id>",

@@ -19,7 +19,7 @@ export class Issue extends ClientSDK {
    * Create an issue
    *
    * @remarks
-   * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+   * Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
    */
   async createQmsIssue(
     request: operations.CreateQmsIssueRequest,
@@ -98,7 +98,7 @@ export class Issue extends ClientSDK {
    * Update an issue
    *
    * @remarks
-   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsIssue(
     request: operations.PatchQmsIssueRequest,
@@ -115,7 +115,7 @@ export class Issue extends ClientSDK {
    * Update an issue
    *
    * @remarks
-   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+   * Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsIssue(
     request: operations.UpdateQmsIssueRequest,

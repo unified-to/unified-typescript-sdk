@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update a record
  *
  * @remarks
- * Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+ * Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function datastoreUpdateDatastoreRecord(
   client: UnifiedToCore,

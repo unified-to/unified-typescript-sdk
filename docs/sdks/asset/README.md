@@ -12,7 +12,7 @@
 
 ## createAdsAsset
 
-Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
 
 ### Example Usage
 
@@ -35,13 +35,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "650bd986-2247-47ac-b69f-9f724109cffc",
+      id: "d8d21e64-8dbe-489e-a6ed-fd77217a1c08",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.540Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.307Z"),
     },
     connectionId: "<id>",
   });
@@ -77,13 +77,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "650bd986-2247-47ac-b69f-9f724109cffc",
+      id: "d8d21e64-8dbe-489e-a6ed-fd77217a1c08",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.540Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.307Z"),
     },
     connectionId: "<id>",
   });
@@ -275,7 +275,7 @@ run();
 
 ## patchAdsAsset
 
-Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -298,13 +298,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "2ac2578d-b8ac-49b5-9432-22134e27c5e2",
+      id: "1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.541Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.308Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -341,13 +341,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "2ac2578d-b8ac-49b5-9432-22134e27c5e2",
+      id: "1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.541Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.308Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -384,7 +384,7 @@ run();
 
 ## updateAdsAsset
 
-Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -407,13 +407,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "2ac2578d-b8ac-49b5-9432-22134e27c5e2",
+      id: "1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.541Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.308Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -450,13 +450,13 @@ async function run() {
         "talus coma alienus",
       ],
       finalUrl: "https://distant-rosemary.org/",
-      id: "2ac2578d-b8ac-49b5-9432-22134e27c5e2",
+      id: "1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd",
       isOrganizationLevel: false,
       metadata: [],
       name: "Gibson and Sons",
       text: "Shop now",
       type: "SITELINK",
-      updatedAt: new Date("2020-07-11T12:00:39.541Z"),
+      updatedAt: new Date("2020-07-11T13:03:17.308Z"),
     },
     connectionId: "<id>",
     id: "<id>",

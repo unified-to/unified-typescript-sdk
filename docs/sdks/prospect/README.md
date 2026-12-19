@@ -13,7 +13,7 @@
 
 ## createPropertyProspect
 
-Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "8ab312aa-d246-4ed3-a00a-5084859a51e4",
+      id: "049b34bd-27cb-4346-b4e9-643ea2ca6b70",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -53,7 +53,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.058Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.574Z"),
     },
     connectionId: "<id>",
   });
@@ -93,7 +93,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "8ab312aa-d246-4ed3-a00a-5084859a51e4",
+      id: "049b34bd-27cb-4346-b4e9-643ea2ca6b70",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -106,7 +106,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.058Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.574Z"),
     },
     connectionId: "<id>",
   });
@@ -298,7 +298,7 @@ run();
 
 ## patchPropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -325,7 +325,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -338,7 +338,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -379,7 +379,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -392,7 +392,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -508,7 +508,7 @@ run();
 
 ## updatePropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -535,7 +535,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -548,7 +548,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -589,7 +589,7 @@ async function run() {
         },
       ],
       firstName: "Kristian",
-      id: "54a3c5d0-968e-4831-a85d-f664041b8b00",
+      id: "9e7033d7-de99-4f19-9fde-242dcfcc55b0",
       lastName: "Howe",
       maxRentAmount: 1113,
       metadata: [],
@@ -602,7 +602,7 @@ async function run() {
           type: "MOBILE",
         },
       ],
-      updatedAt: new Date("2026-11-12T19:03:40.067Z"),
+      updatedAt: new Date("2026-11-13T18:56:40.581Z"),
     },
     connectionId: "<id>",
     id: "<id>",

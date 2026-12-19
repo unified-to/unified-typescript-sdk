@@ -18,7 +18,7 @@ export class Workorder extends ClientSDK {
    * Create a workorder
    *
    * @remarks
-   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+   * Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
    */
   async createPropertyWorkorder(
     request: operations.CreatePropertyWorkorderRequest,
@@ -69,7 +69,7 @@ export class Workorder extends ClientSDK {
    * Update a workorder
    *
    * @remarks
-   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchPropertyWorkorder(
     request: operations.PatchPropertyWorkorderRequest,
@@ -103,7 +103,7 @@ export class Workorder extends ClientSDK {
    * Update a workorder
    *
    * @remarks
-   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+   * Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updatePropertyWorkorder(
     request: operations.UpdatePropertyWorkorderRequest,

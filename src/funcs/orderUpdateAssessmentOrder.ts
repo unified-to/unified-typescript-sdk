@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Update an order
  *
  * @remarks
- * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+ * Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
  */
 export function orderUpdateAssessmentOrder(
   client: UnifiedToCore,

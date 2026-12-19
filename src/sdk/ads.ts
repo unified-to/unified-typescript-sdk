@@ -80,7 +80,7 @@ export class Ads extends ClientSDK {
    * Create an ad
    *
    * @remarks
-   * Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Returns the created AdsAd.
+   * Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAd.
    */
   async createAdsAd(
     request: operations.CreateAdsAdRequest,
@@ -97,7 +97,7 @@ export class Ads extends ClientSDK {
    * Create an asset
    *
    * @remarks
-   * Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+   * Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
    */
   async createAdsAsset(
     request: operations.CreateAdsAssetRequest,
@@ -114,7 +114,7 @@ export class Ads extends ClientSDK {
    * Create an audience
    *
    * @remarks
-   * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+   * Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
    */
   async createAdsAudience(
     request: operations.CreateAdsAudienceRequest,
@@ -131,7 +131,7 @@ export class Ads extends ClientSDK {
    * Create an audiencemember
    *
    * @remarks
-   * Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+   * Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudiencemember.
    */
   async createAdsAudiencemember(
     request: operations.CreateAdsAudiencememberRequest,
@@ -148,7 +148,7 @@ export class Ads extends ClientSDK {
    * Create a campaign
    *
    * @remarks
-   * Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
+   * Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCampaign.
    */
   async createAdsCampaign(
     request: operations.CreateAdsCampaignRequest,
@@ -165,7 +165,7 @@ export class Ads extends ClientSDK {
    * Create a conversion
    *
    * @remarks
-   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+   * Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversion.
    */
   async createAdsConversion(
     request: operations.CreateAdsConversionRequest,
@@ -182,7 +182,7 @@ export class Ads extends ClientSDK {
    * Create a conversionevent
    *
    * @remarks
-   * Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+   * Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversionevent.
    */
   async createAdsConversionevent(
     request: operations.CreateAdsConversioneventRequest,
@@ -199,7 +199,7 @@ export class Ads extends ClientSDK {
    * Create a creative
    *
    * @remarks
-   * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+   * Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
    */
   async createAdsCreative(
     request: operations.CreateAdsCreativeRequest,
@@ -216,7 +216,7 @@ export class Ads extends ClientSDK {
    * Create a group
    *
    * @remarks
-   * Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+   * Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
    */
   async createAdsGroup(
     request: operations.CreateAdsGroupRequest,
@@ -233,7 +233,7 @@ export class Ads extends ClientSDK {
    * Create an insertionorder
    *
    * @remarks
-   * Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Returns the created AdsInsertionorder.
+   * Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsInsertionorder.
    */
   async createAdsInsertionorder(
     request: operations.CreateAdsInsertionorderRequest,
@@ -250,7 +250,7 @@ export class Ads extends ClientSDK {
    * Create a keyword
    *
    * @remarks
-   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+   * Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsKeyword.
    */
   async createAdsKeyword(
     request: operations.CreateAdsKeywordRequest,
@@ -267,7 +267,7 @@ export class Ads extends ClientSDK {
    * Create an organization
    *
    * @remarks
-   * Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Returns the created AdsOrganization.
+   * Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsOrganization.
    */
   async createAdsOrganization(
     request: operations.CreateAdsOrganizationRequest,
@@ -743,7 +743,7 @@ export class Ads extends ClientSDK {
    * Update an ad
    *
    * @remarks
-   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsAd(
     request: operations.PatchAdsAdRequest,
@@ -760,7 +760,7 @@ export class Ads extends ClientSDK {
    * Update an asset
    *
    * @remarks
-   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsAsset(
     request: operations.PatchAdsAssetRequest,
@@ -777,7 +777,7 @@ export class Ads extends ClientSDK {
    * Update an audience
    *
    * @remarks
-   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsAudience(
     request: operations.PatchAdsAudienceRequest,
@@ -794,7 +794,7 @@ export class Ads extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsCampaign(
     request: operations.PatchAdsCampaignRequest,
@@ -811,7 +811,7 @@ export class Ads extends ClientSDK {
    * Update a conversion
    *
    * @remarks
-   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsConversion(
     request: operations.PatchAdsConversionRequest,
@@ -828,7 +828,7 @@ export class Ads extends ClientSDK {
    * Update a creative
    *
    * @remarks
-   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsCreative(
     request: operations.PatchAdsCreativeRequest,
@@ -845,7 +845,7 @@ export class Ads extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsGroup(
     request: operations.PatchAdsGroupRequest,
@@ -862,7 +862,7 @@ export class Ads extends ClientSDK {
    * Update an insertionorder
    *
    * @remarks
-   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsInsertionorder(
     request: operations.PatchAdsInsertionorderRequest,
@@ -879,7 +879,7 @@ export class Ads extends ClientSDK {
    * Update a keyword
    *
    * @remarks
-   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsKeyword(
     request: operations.PatchAdsKeywordRequest,
@@ -896,7 +896,7 @@ export class Ads extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchAdsOrganization(
     request: operations.PatchAdsOrganizationRequest,
@@ -1066,7 +1066,7 @@ export class Ads extends ClientSDK {
    * Update an ad
    *
    * @remarks
-   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+   * Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsAd(
     request: operations.UpdateAdsAdRequest,
@@ -1083,7 +1083,7 @@ export class Ads extends ClientSDK {
    * Update an asset
    *
    * @remarks
-   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+   * Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsAsset(
     request: operations.UpdateAdsAssetRequest,
@@ -1100,7 +1100,7 @@ export class Ads extends ClientSDK {
    * Update an audience
    *
    * @remarks
-   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+   * Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsAudience(
     request: operations.UpdateAdsAudienceRequest,
@@ -1117,7 +1117,7 @@ export class Ads extends ClientSDK {
    * Update a campaign
    *
    * @remarks
-   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+   * Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsCampaign(
     request: operations.UpdateAdsCampaignRequest,
@@ -1134,7 +1134,7 @@ export class Ads extends ClientSDK {
    * Update a conversion
    *
    * @remarks
-   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+   * Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsConversion(
     request: operations.UpdateAdsConversionRequest,
@@ -1151,7 +1151,7 @@ export class Ads extends ClientSDK {
    * Update a creative
    *
    * @remarks
-   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+   * Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsCreative(
     request: operations.UpdateAdsCreativeRequest,
@@ -1168,7 +1168,7 @@ export class Ads extends ClientSDK {
    * Update a group
    *
    * @remarks
-   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+   * Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsGroup(
     request: operations.UpdateAdsGroupRequest,
@@ -1185,7 +1185,7 @@ export class Ads extends ClientSDK {
    * Update an insertionorder
    *
    * @remarks
-   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+   * Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsInsertionorder(
     request: operations.UpdateAdsInsertionorderRequest,
@@ -1202,7 +1202,7 @@ export class Ads extends ClientSDK {
    * Update a keyword
    *
    * @remarks
-   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+   * Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsKeyword(
     request: operations.UpdateAdsKeywordRequest,
@@ -1219,7 +1219,7 @@ export class Ads extends ClientSDK {
    * Update an organization
    *
    * @remarks
-   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+   * Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateAdsOrganization(
     request: operations.UpdateAdsOrganizationRequest,

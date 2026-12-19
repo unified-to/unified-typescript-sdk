@@ -24,7 +24,7 @@ export class Collection extends ClientSDK {
    * Create a collection
    *
    * @remarks
-   * Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+   * Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
    */
   async createCommerceCollection(
     request: operations.CreateCommerceCollectionRequest,
@@ -41,7 +41,7 @@ export class Collection extends ClientSDK {
    * Create a collection
    *
    * @remarks
-   * Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Returns the created LmsCollection.
+   * Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCollection.
    */
   async createLmsCollection(
     request: operations.CreateLmsCollectionRequest,
@@ -126,7 +126,7 @@ export class Collection extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchCommerceCollection(
     request: operations.PatchCommerceCollectionRequest,
@@ -143,7 +143,7 @@ export class Collection extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+   * Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchLmsCollection(
     request: operations.PatchLmsCollectionRequest,
@@ -194,7 +194,7 @@ export class Collection extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+   * Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateCommerceCollection(
     request: operations.UpdateCommerceCollectionRequest,
@@ -211,7 +211,7 @@ export class Collection extends ClientSDK {
    * Update a collection
    *
    * @remarks
-   * Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+   * Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateLmsCollection(
     request: operations.UpdateLmsCollectionRequest,

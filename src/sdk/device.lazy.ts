@@ -118,7 +118,7 @@ export class Device extends ClientSDK {
    * Create a device
    *
    * @remarks
-   * Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+   * Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
    */
   async createHrisDevice(
     request: operations.CreateHrisDeviceRequest,
@@ -169,7 +169,7 @@ export class Device extends ClientSDK {
    * Update a device
    *
    * @remarks
-   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchHrisDevice(
     request: operations.PatchHrisDeviceRequest,
@@ -203,7 +203,7 @@ export class Device extends ClientSDK {
    * Update a device
    *
    * @remarks
-   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+   * Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateHrisDevice(
     request: operations.UpdateHrisDeviceRequest,

@@ -99,7 +99,7 @@ export class Action extends ClientSDK {
    * Create an action
    *
    * @remarks
-   * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+   * Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
    */
   async createQmsAction(
     request: operations.CreateQmsActionRequest,
@@ -150,7 +150,7 @@ export class Action extends ClientSDK {
    * Update an action
    *
    * @remarks
-   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async patchQmsAction(
     request: operations.PatchQmsActionRequest,
@@ -167,7 +167,7 @@ export class Action extends ClientSDK {
    * Update an action
    *
    * @remarks
-   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+   * Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
    */
   async updateQmsAction(
     request: operations.UpdateQmsActionRequest,

@@ -43,7 +43,7 @@
 
 ## createCdpActivation
 
-Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Returns the created CdpActivation.
+Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpActivation.
 
 ### Example Usage
 
@@ -122,7 +122,7 @@ run();
 
 ## createCdpDestination
 
-Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Returns the created CdpDestination.
+Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpDestination.
 
 ### Example Usage
 
@@ -201,7 +201,7 @@ run();
 
 ## createCdpEvent
 
-Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
 
 ### Example Usage
 
@@ -280,7 +280,7 @@ run();
 
 ## createCdpProfile
 
-Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
 
 ### Example Usage
 
@@ -359,7 +359,7 @@ run();
 
 ## createCdpSegment
 
-Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Returns the created CdpSegment.
+Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSegment.
 
 ### Example Usage
 
@@ -438,7 +438,7 @@ run();
 
 ## createCdpSource
 
-Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Returns the created CdpSource.
+Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSource.
 
 ### Example Usage
 
@@ -1453,7 +1453,7 @@ run();
 
 ## patchCdpActivation
 
-Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1534,7 +1534,7 @@ run();
 
 ## patchCdpDestination
 
-Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1615,7 +1615,7 @@ run();
 
 ## patchCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1696,7 +1696,7 @@ run();
 
 ## patchCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1777,7 +1777,7 @@ run();
 
 ## patchCdpSegment
 
-Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1858,7 +1858,7 @@ run();
 
 ## patchCdpSource
 
-Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2413,7 +2413,7 @@ run();
 
 ## updateCdpActivation
 
-Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2494,7 +2494,7 @@ run();
 
 ## updateCdpDestination
 
-Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2575,7 +2575,7 @@ run();
 
 ## updateCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2656,7 +2656,7 @@ run();
 
 ## updateCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2737,7 +2737,7 @@ run();
 
 ## updateCdpSegment
 
-Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2818,7 +2818,7 @@ run();
 
 ## updateCdpSource
 
-Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 

@@ -10,7 +10,7 @@
 
 ## createPerformanceFeedback
 
-Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Returns the created PerformanceFeedback.
+Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceFeedback.
 
 ### Example Usage
 
@@ -28,7 +28,7 @@ async function run() {
   const result = await unifiedTo.feedback.createPerformanceFeedback({
     performanceFeedback: {
       createdAt: new Date("2023-04-11T16:21:53.862Z"),
-      id: "8280b7f1-2045-4291-9455-49fdfb2c7bd0",
+      id: "2f33d9ac-916c-4085-8597-840c90dfc9e4",
       isVisible: true,
       message: "Aestus viscus curo iure cernuus contigo damno decor carpo succedo est tergiversatio.",
       metadata: [],
@@ -37,7 +37,7 @@ async function run() {
         "mathematics",
       ],
       type: "PRAISE",
-      updatedAt: new Date("2025-10-13T12:49:48.185Z"),
+      updatedAt: new Date("2025-10-14T05:20:13.490Z"),
       userId: "<id>",
     },
     connectionId: "<id>",
@@ -69,7 +69,7 @@ async function run() {
   const res = await performanceCreatePerformanceFeedback(unifiedTo, {
     performanceFeedback: {
       createdAt: new Date("2023-04-11T16:21:53.862Z"),
-      id: "8280b7f1-2045-4291-9455-49fdfb2c7bd0",
+      id: "2f33d9ac-916c-4085-8597-840c90dfc9e4",
       isVisible: true,
       message: "Aestus viscus curo iure cernuus contigo damno decor carpo succedo est tergiversatio.",
       metadata: [],
@@ -78,7 +78,7 @@ async function run() {
         "mathematics",
       ],
       type: "PRAISE",
-      updatedAt: new Date("2025-10-13T12:49:48.185Z"),
+      updatedAt: new Date("2025-10-14T05:20:13.490Z"),
       userId: "<id>",
     },
     connectionId: "<id>",

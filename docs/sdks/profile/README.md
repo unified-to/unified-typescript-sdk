@@ -15,7 +15,7 @@
 
 ## createCdpProfile
 
-Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
 
 ### Example Usage
 
@@ -406,7 +406,7 @@ run();
 
 ## patchCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -566,7 +566,7 @@ run();
 
 ## updateCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 

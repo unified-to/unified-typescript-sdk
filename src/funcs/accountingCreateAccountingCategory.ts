@@ -29,7 +29,7 @@ import { Result } from "../sdk/types/fp.js";
  * Create a category
  *
  * @remarks
- * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Returns the created AccountingCategory.
+ * Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCategory.
  */
 export function accountingCreateAccountingCategory(
   client: UnifiedToCore,
