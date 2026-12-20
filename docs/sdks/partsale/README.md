@@ -34,10 +34,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "0b998ad0-da63-4572-8892-d4896d95505b",
+      id: "8d323092-f288-42a9-a344-6ef2d1368267",
       lines: [
         {
-          id: "4d0f5888-a2da-4017-8b5a-aec69559dfd2",
+          id: "849ea470-f448-4d05-bdbb-cf8233c1172c",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -45,7 +45,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "d66aaa1a-fb9f-4e45-80e4-a437bd1413fa",
+          id: "2bb63f4e-ae1d-4c4e-8398-58c8aa0ecc36",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -53,7 +53,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "8bc71386-a6f8-4582-afb0-8367170fe479",
+          id: "039623b7-9766-48f3-9cda-d853fc73b03c",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -69,7 +69,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.230Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.020Z"),
     },
     connectionId: "<id>",
   });
@@ -104,10 +104,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "0b998ad0-da63-4572-8892-d4896d95505b",
+      id: "8d323092-f288-42a9-a344-6ef2d1368267",
       lines: [
         {
-          id: "4d0f5888-a2da-4017-8b5a-aec69559dfd2",
+          id: "849ea470-f448-4d05-bdbb-cf8233c1172c",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -115,7 +115,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "d66aaa1a-fb9f-4e45-80e4-a437bd1413fa",
+          id: "2bb63f4e-ae1d-4c4e-8398-58c8aa0ecc36",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -123,7 +123,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "8bc71386-a6f8-4582-afb0-8367170fe479",
+          id: "039623b7-9766-48f3-9cda-d853fc73b03c",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -139,7 +139,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.230Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.020Z"),
     },
     connectionId: "<id>",
   });
@@ -353,10 +353,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "c1a239c9-87f0-49a1-9406-83a3c3d6a305",
+      id: "c398eee5-1c61-4f88-a041-12eb2881ecbf",
       lines: [
         {
-          id: "8a09fe1f-d779-45c2-bf7e-e89f030f688c",
+          id: "49b766a4-bb59-45ba-b0be-30670c2ea70a",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -364,7 +364,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "92fc879a-f791-42ad-a911-557b1fd84fb0",
+          id: "4a2b7ebf-aa35-48fa-ad85-6f5b6a08d462",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -372,7 +372,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "10d181c8-26e7-435d-baed-877e44643d48",
+          id: "8b804db5-f439-4c74-98bd-7c282b69bb60",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -388,7 +388,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.244Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.032Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -424,10 +424,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "c1a239c9-87f0-49a1-9406-83a3c3d6a305",
+      id: "c398eee5-1c61-4f88-a041-12eb2881ecbf",
       lines: [
         {
-          id: "8a09fe1f-d779-45c2-bf7e-e89f030f688c",
+          id: "49b766a4-bb59-45ba-b0be-30670c2ea70a",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -435,7 +435,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "92fc879a-f791-42ad-a911-557b1fd84fb0",
+          id: "4a2b7ebf-aa35-48fa-ad85-6f5b6a08d462",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -443,7 +443,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "10d181c8-26e7-435d-baed-877e44643d48",
+          id: "8b804db5-f439-4c74-98bd-7c282b69bb60",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -459,7 +459,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.244Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.032Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -518,10 +518,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "c1a239c9-87f0-49a1-9406-83a3c3d6a305",
+      id: "c398eee5-1c61-4f88-a041-12eb2881ecbf",
       lines: [
         {
-          id: "8a09fe1f-d779-45c2-bf7e-e89f030f688c",
+          id: "49b766a4-bb59-45ba-b0be-30670c2ea70a",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -529,7 +529,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "92fc879a-f791-42ad-a911-557b1fd84fb0",
+          id: "4a2b7ebf-aa35-48fa-ad85-6f5b6a08d462",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -537,7 +537,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "10d181c8-26e7-435d-baed-877e44643d48",
+          id: "8b804db5-f439-4c74-98bd-7c282b69bb60",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -553,7 +553,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.244Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.032Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -589,10 +589,10 @@ async function run() {
       currency: "USD",
       discountAmount: 0,
       freightAmount: 0,
-      id: "c1a239c9-87f0-49a1-9406-83a3c3d6a305",
+      id: "c398eee5-1c61-4f88-a041-12eb2881ecbf",
       lines: [
         {
-          id: "8a09fe1f-d779-45c2-bf7e-e89f030f688c",
+          id: "49b766a4-bb59-45ba-b0be-30670c2ea70a",
           payType: "CUSTOMER",
           quantity: 5,
           quantityOrdered: 5,
@@ -600,7 +600,7 @@ async function run() {
           unitPriceAmount: 98.29,
         },
         {
-          id: "92fc879a-f791-42ad-a911-557b1fd84fb0",
+          id: "4a2b7ebf-aa35-48fa-ad85-6f5b6a08d462",
           payType: "CUSTOMER",
           quantity: 2,
           quantityOrdered: 2,
@@ -608,7 +608,7 @@ async function run() {
           unitPriceAmount: 120.45,
         },
         {
-          id: "10d181c8-26e7-435d-baed-877e44643d48",
+          id: "8b804db5-f439-4c74-98bd-7c282b69bb60",
           payType: "CUSTOMER",
           quantity: 3,
           quantityOrdered: 3,
@@ -624,7 +624,7 @@ async function run() {
       taxAmount: 68.73,
       totalAmount: 1050.62,
       type: "SALE",
-      updatedAt: new Date("2026-05-06T17:01:00.244Z"),
+      updatedAt: new Date("2026-05-06T20:07:27.032Z"),
     },
     connectionId: "<id>",
     id: "<id>",

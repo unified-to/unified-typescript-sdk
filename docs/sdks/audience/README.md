@@ -31,7 +31,7 @@ async function run() {
   const result = await unifiedTo.audience.createAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "25f1f7f4-a7f9-4a2f-99fc-7de2f82d1819",
+      id: "956f1c71-ca68-4eee-813b-a04c68dd89b5",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -40,7 +40,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.351Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.255Z"),
     },
     connectionId: "<id>",
   });
@@ -71,7 +71,7 @@ async function run() {
   const res = await adsCreateAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "25f1f7f4-a7f9-4a2f-99fc-7de2f82d1819",
+      id: "956f1c71-ca68-4eee-813b-a04c68dd89b5",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -80,7 +80,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.351Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.255Z"),
     },
     connectionId: "<id>",
   });
@@ -290,7 +290,7 @@ async function run() {
   const result = await unifiedTo.audience.patchAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
+      id: "4d31b886-6c91-4cd1-b1c6-1b9cb437333a",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -299,7 +299,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.272Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -331,7 +331,7 @@ async function run() {
   const res = await adsPatchAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
+      id: "4d31b886-6c91-4cd1-b1c6-1b9cb437333a",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -340,7 +340,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.272Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -474,7 +474,7 @@ async function run() {
   const result = await unifiedTo.audience.updateAdsAudience({
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
+      id: "4d31b886-6c91-4cd1-b1c6-1b9cb437333a",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -483,7 +483,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.272Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -515,7 +515,7 @@ async function run() {
   const res = await adsUpdateAdsAudience(unifiedTo, {
     adsAudience: {
       createdAt: new Date("2023-11-10T10:18:59.315Z"),
-      id: "8656bfc3-d904-48a8-9dcd-f9ad552cd391",
+      id: "4d31b886-6c91-4cd1-b1c6-1b9cb437333a",
       isReadOnly: false,
       matchRatePercent: 32,
       membershipDurationDays: 30,
@@ -524,7 +524,7 @@ async function run() {
       size: 352652,
       status: "ACTIVE",
       type: "LOOKALIKE",
-      updatedAt: new Date("2024-09-20T21:33:10.369Z"),
+      updatedAt: new Date("2024-09-20T22:35:52.272Z"),
     },
     connectionId: "<id>",
     id: "<id>",
