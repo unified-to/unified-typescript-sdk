@@ -105,6 +105,7 @@ async function $do(
 
   const query = encodeFormQuery({
     "channel_id": payload.channel_id,
+    "channel_type": payload.channel_type,
     "end_lt": payload.end_lt,
     "expand": payload.expand,
     "fields": payload.fields,

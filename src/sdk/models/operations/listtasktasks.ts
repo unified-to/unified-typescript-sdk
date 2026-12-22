@@ -56,6 +56,10 @@ export type ListTaskTasksRequest = {
    */
   endLt?: string | undefined;
   /**
+   * Whether to flatten grouped or recurring items into individual entries.
+   */
+  expand?: boolean | undefined;
+  /**
    * Fields to return
    */
   fields?: Array<ListTaskTasksQueryParamFields> | undefined;
@@ -109,6 +113,7 @@ export type ListTaskTasksRequest$Outbound = {
   assigned_user_id?: string | undefined;
   connection_id: string;
   end_lt?: string | undefined;
+  expand?: boolean | undefined;
   fields?: Array<string> | undefined;
   limit?: number | undefined;
   offset?: number | undefined;
@@ -134,6 +139,7 @@ export const ListTaskTasksRequest$outboundSchema: z.ZodType<
     assignedUserId: z.string().optional(),
     connectionId: z.string(),
     endLt: z.string().optional(),
+    expand: z.boolean().optional(),
     fields: z.array(ListTaskTasksQueryParamFields$outboundSchema).optional(),
     limit: z.number().optional(),
     offset: z.number().optional(),

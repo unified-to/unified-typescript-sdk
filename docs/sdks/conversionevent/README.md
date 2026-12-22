@@ -35,7 +35,7 @@ async function run() {
         "Giuseppe71@gmail.com",
       ],
       eventIdentifier: "43af85e4-db0e-4351-968f-8df92f480f7e",
-      id: "017d2f6d-df7f-4a95-bf6d-485d08af1254",
+      id: "c915e2e0-c544-4130-8ee1-6ea0f7d90340",
       items: [
         {
           identifier: "uVc1e9Ay",
@@ -49,7 +49,7 @@ async function run() {
       source: "WEBSITE",
       sourceUrl: "https://circular-mixture.name/",
       type: "CONVERSION",
-      updatedAt: new Date("2024-10-17T02:45:57.597Z"),
+      updatedAt: new Date("2024-10-17T23:39:29.803Z"),
       userAgent: "Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)",
       valueAmount: 23.588218060322106,
     },
@@ -91,7 +91,7 @@ async function run() {
         "Giuseppe71@gmail.com",
       ],
       eventIdentifier: "43af85e4-db0e-4351-968f-8df92f480f7e",
-      id: "017d2f6d-df7f-4a95-bf6d-485d08af1254",
+      id: "c915e2e0-c544-4130-8ee1-6ea0f7d90340",
       items: [
         {
           identifier: "uVc1e9Ay",
@@ -105,7 +105,7 @@ async function run() {
       source: "WEBSITE",
       sourceUrl: "https://circular-mixture.name/",
       type: "CONVERSION",
-      updatedAt: new Date("2024-10-17T02:45:57.597Z"),
+      updatedAt: new Date("2024-10-17T23:39:29.803Z"),
       userAgent: "Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)",
       valueAmount: 23.588218060322106,
     },

@@ -42,6 +42,10 @@ export type ListMessagingMessagesRequest = {
    */
   channelId?: string | undefined;
   /**
+   * Comma-separated conversation types to filter by: `public`, `private`, `direct` or `group`. Prefix a type with `!` to exclude it (e.g. `!public`).
+   */
+  channelType?: string | undefined;
+  /**
    * ID of the connection
    */
   connectionId: string;
@@ -102,6 +106,7 @@ export const ListMessagingMessagesQueryParamFields$outboundSchema:
 /** @internal */
 export type ListMessagingMessagesRequest$Outbound = {
   channel_id?: string | undefined;
+  channel_type?: string | undefined;
   connection_id: string;
   end_lt?: string | undefined;
   expand?: boolean | undefined;
@@ -128,6 +133,7 @@ export const ListMessagingMessagesRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     channelId: z.string().optional(),
+    channelType: z.string().optional(),
     connectionId: z.string(),
     endLt: z.string().optional(),
     expand: z.boolean().optional(),
@@ -148,6 +154,7 @@ export const ListMessagingMessagesRequest$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       channelId: "channel_id",
+      channelType: "channel_type",
       connectionId: "connection_id",
       endLt: "end_lt",
       parentId: "parent_id",

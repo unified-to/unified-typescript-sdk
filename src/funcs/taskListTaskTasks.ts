@@ -102,6 +102,7 @@ async function $do(
   const query = encodeFormQuery({
     "assigned_user_id": payload.assigned_user_id,
     "end_lt": payload.end_lt,
+    "expand": payload.expand,
     "fields": payload.fields,
     "limit": payload.limit,
     "offset": payload.offset,
