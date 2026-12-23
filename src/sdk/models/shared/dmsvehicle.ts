@@ -21,6 +21,12 @@ import {
   DmsVehicleOption$Outbound,
   DmsVehicleOption$outboundSchema,
 } from "./dmsvehicleoption.js";
+import {
+  PropertyDmsVehicleVinDecoded,
+  PropertyDmsVehicleVinDecoded$inboundSchema,
+  PropertyDmsVehicleVinDecoded$Outbound,
+  PropertyDmsVehicleVinDecoded$outboundSchema,
+} from "./propertydmsvehiclevindecoded.js";
 
 export const Condition = {
   New: "NEW",
@@ -216,6 +222,10 @@ export type DmsVehicle = {
    */
   vin?: string | undefined;
   /**
+   * Specification decoded from the VIN by Unified (US-market vehicles). Only returned when requested in `fields`, or by default for workspaces with slow fields opt-in
+   */
+  vinDecoded?: PropertyDmsVehicleVinDecoded | undefined;
+  /**
    * Factory warranty expiry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   warrantyExpiresAt?: Date | undefined;
@@ -360,6 +370,7 @@ export const DmsVehicle$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     vin: z.string().optional(),
+    vin_decoded: PropertyDmsVehicleVinDecoded$inboundSchema.optional(),
     warranty_expires_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
@@ -393,6 +404,7 @@ export const DmsVehicle$inboundSchema: z.ZodType<
       "sold_at": "soldAt",
       "stock_number": "stockNumber",
       "updated_at": "updatedAt",
+      "vin_decoded": "vinDecoded",
       "warranty_expires_at": "warrantyExpiresAt",
     });
   })
@@ -441,6 +453,7 @@ export type DmsVehicle$Outbound = {
   type?: string | undefined;
   updated_at?: string | undefined;
   vin?: string | undefined;
+  vin_decoded?: PropertyDmsVehicleVinDecoded$Outbound | undefined;
   warranty_expires_at?: string | undefined;
   year?: number | undefined;
 };
@@ -494,6 +507,7 @@ export const DmsVehicle$outboundSchema: z.ZodType<
     type: DmsVehicleType$outboundSchema.optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),
     vin: z.string().optional(),
+    vinDecoded: PropertyDmsVehicleVinDecoded$outboundSchema.optional(),
     warrantyExpiresAt: z.date().transform(v => v.toISOString()).optional(),
     year: z.number().optional(),
   }).transform((v) => {
@@ -525,6 +539,7 @@ export const DmsVehicle$outboundSchema: z.ZodType<
       soldAt: "sold_at",
       stockNumber: "stock_number",
       updatedAt: "updated_at",
+      vinDecoded: "vin_decoded",
       warrantyExpiresAt: "warranty_expires_at",
     });
   })

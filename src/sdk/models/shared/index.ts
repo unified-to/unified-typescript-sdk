@@ -684,6 +684,7 @@ export * from "./propertydatastorequeryresponse.js";
 export * from "./propertydatastorequeryresponseaggregates.js";
 export * from "./propertydmspartsaleshippingaddress.js";
 export * from "./propertydmsvehiclesalefinance.js";
+export * from "./propertydmsvehiclevindecoded.js";
 export * from "./propertyemail.js";
 export * from "./propertyenrichcompanyaddress.js";
 export * from "./propertyenrichlocationaddress.js";

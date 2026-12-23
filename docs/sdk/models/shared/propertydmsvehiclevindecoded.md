@@ -1,0 +1,23 @@
+# PropertyDmsVehicleVinDecoded
+
+Specification decoded from the VIN by Unified (US-market vehicles). Only returned when requested in `fields`, or by default for workspaces with slow fields opt-in
+
+## Example Usage
+
+```typescript
+import { PropertyDmsVehicleVinDecoded } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: PropertyDmsVehicleVinDecoded = {};
+```
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `bodyStyle`                                                                                                       | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
+| `fuelType`                                                                                                        | [shared.PropertyDmsVehicleVinDecodedFuelType](../../../sdk/models/shared/propertydmsvehiclevindecodedfueltype.md) | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
+| `make`                                                                                                            | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
+| `model`                                                                                                           | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | N/A                                                                                                               |
+| `transmission`                                                                                                    | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | Transmission description                                                                                          |
+| `trim`                                                                                                            | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | Trim, variant or series                                                                                           |
+| `year`                                                                                                            | *number*                                                                                                          | :heavy_minus_sign:                                                                                                | Model year                                                                                                        |
