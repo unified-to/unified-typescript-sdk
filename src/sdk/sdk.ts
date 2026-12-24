@@ -993,6 +993,11 @@ export class UnifiedTo extends ClientSDK {
     return (this._agent ??= new Agent(this._options));
   }
 
+  private _conversation?: Conversation;
+  get conversation(): Conversation {
+    return (this._conversation ??= new Conversation(this._options));
+  }
+
   private _decision?: Decision;
   get decision(): Decision {
     return (this._decision ??= new Decision(this._options));
@@ -1291,11 +1296,6 @@ export class UnifiedTo extends ClientSDK {
   private _charge?: Charge;
   get charge(): Charge {
     return (this._charge ??= new Charge(this._options));
-  }
-
-  private _conversation?: Conversation;
-  get conversation(): Conversation {
-    return (this._conversation ??= new Conversation(this._options));
   }
 
   private _guest?: Guest;

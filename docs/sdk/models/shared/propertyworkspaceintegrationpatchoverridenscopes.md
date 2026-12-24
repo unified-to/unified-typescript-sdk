@@ -256,6 +256,7 @@ let value: PropertyWorkspaceIntegrationPatchOverridenScopes = {};
 | `formsSubmissionWrite`               | *string*                             | :heavy_minus_sign:                   | N/A                                  |
 | `genaiAgentRead`                     | *string*                             | :heavy_minus_sign:                   | N/A                                  |
 | `genaiAgentWrite`                    | *string*                             | :heavy_minus_sign:                   | N/A                                  |
+| `genaiConversationRead`              | *string*                             | :heavy_minus_sign:                   | N/A                                  |
 | `genaiDecisionRead`                  | *string*                             | :heavy_minus_sign:                   | N/A                                  |
 | `genaiDecisionWrite`                 | *string*                             | :heavy_minus_sign:                   | N/A                                  |
 | `genaiEmbeddingRead`                 | *string*                             | :heavy_minus_sign:                   | N/A                                  |

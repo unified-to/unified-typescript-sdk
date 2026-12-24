@@ -12,12 +12,14 @@
 * [createGenaiPrompt](#creategenaiprompt) - Create a prompt
 * [createGenaiTask](#creategenaitask) - Create a task
 * [getGenaiAgent](#getgenaiagent) - Retrieve an agent
+* [getGenaiConversation](#getgenaiconversation) - Retrieve a conversation
 * [getGenaiMemory](#getgenaimemory) - Retrieve a memory
 * [getGenaiModel](#getgenaimodel) - Retrieve a model
 * [getGenaiOrganization](#getgenaiorganization) - Retrieve an organization
 * [getGenaiSkill](#getgenaiskill) - Retrieve a skill
 * [getGenaiTask](#getgenaitask) - Retrieve a task
 * [listGenaiAgents](#listgenaiagents) - List all agents
+* [listGenaiConversations](#listgenaiconversations) - List all conversations
 * [listGenaiMemories](#listgenaimemories) - List all memories
 * [listGenaiModels](#listgenaimodels) - List all models
 * [listGenaiOrganizations](#listgenaiorganizations) - List all organizations
@@ -58,11 +60,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "9b79a660-a3a8-41be-871b-7e38a47f8315",
+      id: "5e19bd2f-c577-4513-a6c8-8bb294c863ea",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.287Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.953Z"),
     },
     connectionId: "<id>",
   });
@@ -94,11 +96,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "9b79a660-a3a8-41be-871b-7e38a47f8315",
+      id: "5e19bd2f-c577-4513-a6c8-8bb294c863ea",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.287Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.953Z"),
     },
     connectionId: "<id>",
   });
@@ -370,7 +372,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "b1d72b05-4091-4d10-9807-5ccf5c1d7702",
+      id: "323ec26f-1c2f-40b6-95fe-b514022c3cc4",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -411,7 +413,7 @@ async function run() {
       dimension: 423,
       embeddings: "Venia tutis cernuus viscus officiis utilis porro utique.",
       encodingFormat: "FLOAT",
-      id: "b1d72b05-4091-4d10-9807-5ccf5c1d7702",
+      id: "323ec26f-1c2f-40b6-95fe-b514022c3cc4",
       maxTokens: 223,
       tokensUsed: 836,
       type: "classification",
@@ -469,7 +471,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "f11112b3-b3c0-4993-bec0-c15736f863ce",
+      id: "e2ace49e-9daa-4e84-8371-f5b96945cd02",
       metadata: [
         {
           extraData: {
@@ -484,7 +486,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.267Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -517,7 +519,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "f11112b3-b3c0-4993-bec0-c15736f863ce",
+      id: "e2ace49e-9daa-4e84-8371-f5b96945cd02",
       metadata: [
         {
           extraData: {
@@ -532,7 +534,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.267Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -588,10 +590,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "395ddbf2-4862-4e50-aa94-c23b7254a60e",
+      id: "845f6418-e417-412d-b092-d130df3150fd",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.001Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.275Z"),
     },
     connectionId: "<id>",
   });
@@ -623,10 +625,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "395ddbf2-4862-4e50-aa94-c23b7254a60e",
+      id: "845f6418-e417-412d-b092-d130df3150fd",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.001Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.275Z"),
     },
     connectionId: "<id>",
   });
@@ -806,10 +808,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.createGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.320Z"),
+      completedAt: new Date("2025-11-22T23:38:12.950Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bc35071b-371a-4dd0-933d-b6f80c0d7ddc",
+      id: "71f3084d-cb60-465d-9c63-89ea3c7952be",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -824,12 +826,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.063Z"),
+      startedAt: new Date("2024-06-28T13:52:46.161Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.186Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.222Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -860,10 +862,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiCreateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.320Z"),
+      completedAt: new Date("2025-11-22T23:38:12.950Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "bc35071b-371a-4dd0-933d-b6f80c0d7ddc",
+      id: "71f3084d-cb60-465d-9c63-89ea3c7952be",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -878,12 +880,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.063Z"),
+      startedAt: new Date("2024-06-28T13:52:46.161Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.186Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.222Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -990,6 +992,85 @@ run();
 ### Response
 
 **Promise\<[shared.GenaiAgent](../../sdk/models/shared/genaiagent.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getGenaiConversation
+
+Retrieves a single GenaiConversation by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getGenaiConversation" method="get" path="/genai/{connection_id}/conversation/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.genai.getGenaiConversation({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { genaiGetGenaiConversation } from "@unified-api/typescript-sdk/funcs/genaiGetGenaiConversation.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await genaiGetGenaiConversation(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("genaiGetGenaiConversation failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetGenaiConversationRequest](../../sdk/models/operations/getgenaiconversationrequest.md)                                                                           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.GenaiConversation](../../sdk/models/shared/genaiconversation.md)\>**
 
 ### Errors
 
@@ -1469,6 +1550,83 @@ run();
 | --------------- | --------------- | --------------- |
 | errors.SDKError | 4XX, 5XX        | \*/\*           |
 
+## listGenaiConversations
+
+Returns a list of GenaiConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listGenaiConversations" method="get" path="/genai/{connection_id}/conversation" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.genai.listGenaiConversations({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { genaiListGenaiConversations } from "@unified-api/typescript-sdk/funcs/genaiListGenaiConversations.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await genaiListGenaiConversations(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("genaiListGenaiConversations failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListGenaiConversationsRequest](../../sdk/models/operations/listgenaiconversationsrequest.md)                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.GenaiConversation[]](../../models/.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
 ## listGenaiMemories
 
 Returns a list of GenaiMemories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -1875,11 +2033,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "3f5b99a8-35ee-4e3c-a8d8-d25288e4b0db",
+      id: "892a086a-a734-4964-b9da-e93ea8952ba4",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.289Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.954Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1912,11 +2070,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "3f5b99a8-35ee-4e3c-a8d8-d25288e4b0db",
+      id: "892a086a-a734-4964-b9da-e93ea8952ba4",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.289Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.954Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -1972,7 +2130,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "8f565ff5-f6d8-4d5c-8352-5185ade5b7d9",
+      id: "c87d5bc6-17ca-40db-9499-8d16eb519402",
       metadata: [
         {
           extraData: {
@@ -1987,7 +2145,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.268Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2021,7 +2179,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "8f565ff5-f6d8-4d5c-8352-5185ade5b7d9",
+      id: "c87d5bc6-17ca-40db-9499-8d16eb519402",
       metadata: [
         {
           extraData: {
@@ -2036,7 +2194,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.268Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2093,10 +2251,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "044dda47-c63d-4fb0-820a-3601bff1b26e",
+      id: "00c71443-4d3b-414e-8fbd-a1db1c3793b8",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.002Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.276Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2129,10 +2287,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "044dda47-c63d-4fb0-820a-3601bff1b26e",
+      id: "00c71443-4d3b-414e-8fbd-a1db1c3793b8",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.002Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.276Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2186,10 +2344,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.patchGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.326Z"),
+      completedAt: new Date("2025-11-22T23:38:12.954Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "38197bec-8b73-40a9-a0d5-7b5263df7d91",
+      id: "b1954475-0bca-4bbd-915f-ac25091e5e80",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2204,12 +2362,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.067Z"),
+      startedAt: new Date("2024-06-28T13:52:46.164Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.189Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.224Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2241,10 +2399,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiPatchGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.326Z"),
+      completedAt: new Date("2025-11-22T23:38:12.954Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "38197bec-8b73-40a9-a0d5-7b5263df7d91",
+      id: "b1954475-0bca-4bbd-915f-ac25091e5e80",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -2259,12 +2417,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.067Z"),
+      startedAt: new Date("2024-06-28T13:52:46.164Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.189Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.224Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -2716,11 +2874,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "3f5b99a8-35ee-4e3c-a8d8-d25288e4b0db",
+      id: "892a086a-a734-4964-b9da-e93ea8952ba4",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.289Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.954Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2753,11 +2911,11 @@ async function run() {
     genaiAgent: {
       createdAt: new Date("2020-12-18T02:23:33.723Z"),
       description: "Sperno despecto.",
-      id: "3f5b99a8-35ee-4e3c-a8d8-d25288e4b0db",
+      id: "892a086a-a734-4964-b9da-e93ea8952ba4",
       instructions: "Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non.",
       isActive: false,
       name: "testimonial suddenly",
-      updatedAt: new Date("2025-12-06T11:50:14.289Z"),
+      updatedAt: new Date("2025-12-07T07:12:58.954Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2813,7 +2971,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "8f565ff5-f6d8-4d5c-8352-5185ade5b7d9",
+      id: "c87d5bc6-17ca-40db-9499-8d16eb519402",
       metadata: [
         {
           extraData: {
@@ -2828,7 +2986,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.268Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2862,7 +3020,7 @@ async function run() {
     genaiMemory: {
       content: "Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis.",
       createdAt: new Date("2021-10-22T04:14:41.668Z"),
-      id: "8f565ff5-f6d8-4d5c-8352-5185ade5b7d9",
+      id: "c87d5bc6-17ca-40db-9499-8d16eb519402",
       metadata: [
         {
           extraData: {
@@ -2877,7 +3035,7 @@ async function run() {
       ],
       name: "tabella.md",
       type: "MEMORY",
-      updatedAt: new Date("2023-05-14T21:41:30.268Z"),
+      updatedAt: new Date("2023-05-15T04:46:11.649Z"),
       userIdentifier: "70613433-847d-4db6-a8ea-96a2d7513dad",
     },
     connectionId: "<id>",
@@ -2934,10 +3092,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "044dda47-c63d-4fb0-820a-3601bff1b26e",
+      id: "00c71443-4d3b-414e-8fbd-a1db1c3793b8",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.002Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.276Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -2970,10 +3128,10 @@ async function run() {
     genaiOrganization: {
       createdAt: new Date("2020-10-27T16:03:47.122Z"),
       description: "Subito teneo arbor.",
-      id: "044dda47-c63d-4fb0-820a-3601bff1b26e",
+      id: "00c71443-4d3b-414e-8fbd-a1db1c3793b8",
       isActive: false,
       name: "yum yuck",
-      updatedAt: new Date("2023-02-19T02:39:30.002Z"),
+      updatedAt: new Date("2023-02-19T11:28:16.276Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -3027,10 +3185,10 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.genai.updateGenaiTask({
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.326Z"),
+      completedAt: new Date("2025-11-22T23:38:12.954Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "38197bec-8b73-40a9-a0d5-7b5263df7d91",
+      id: "b1954475-0bca-4bbd-915f-ac25091e5e80",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -3045,12 +3203,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.067Z"),
+      startedAt: new Date("2024-06-28T13:52:46.164Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.189Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.224Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",
@@ -3082,10 +3240,10 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await genaiUpdateGenaiTask(unifiedTo, {
     genaiTask: {
-      completedAt: new Date("2025-11-22T04:18:38.326Z"),
+      completedAt: new Date("2025-11-22T23:38:12.954Z"),
       createdAt: new Date("2020-10-25T20:19:33.247Z"),
       filesChanged: 19,
-      id: "38197bec-8b73-40a9-a0d5-7b5263df7d91",
+      id: "b1954475-0bca-4bbd-915f-ac25091e5e80",
       instructions: "Angustus cubo cupio abundans admoveo sumptus.",
       linesAdded: 244,
       linesDeleted: 118,
@@ -3100,12 +3258,12 @@ async function run() {
       pullrequestUrl: "https://github.com/felicity.rowe61/eek-save/pull/383",
       repoUrl: "https://github.com/felicity.rowe61/eek-save",
       sourceBranchIdentifier: "main",
-      startedAt: new Date("2024-06-27T23:53:39.067Z"),
+      startedAt: new Date("2024-06-28T13:52:46.164Z"),
       status: "BLOCKED",
       summary: "Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius.",
       targetBranchIdentifier: "agent/eek-save",
       tokensUsed: 2165,
-      updatedAt: new Date("2023-03-22T21:23:35.189Z"),
+      updatedAt: new Date("2023-03-23T06:32:57.224Z"),
       webUrl: "https://monstrous-honesty.net",
     },
     connectionId: "<id>",

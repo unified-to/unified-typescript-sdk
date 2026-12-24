@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+      id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+      updatedAt: new Date("2023-08-23T03:54:23.924Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+      id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+      updatedAt: new Date("2023-08-23T03:54:23.924Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+      id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+      updatedAt: new Date("2023-08-23T03:54:23.924Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+        id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+        updatedAt: new Date("2023-08-23T03:54:23.924Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+      id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+      updatedAt: new Date("2023-08-23T03:54:23.924Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "8d4efdb0-1f31-4369-a878-e5e3a61285de",
+      id: "675657c7-00e5-45e7-acbb-ecb2d39dd937",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-22T21:56:40.980Z"),
+      updatedAt: new Date("2023-08-23T03:54:23.924Z"),
     },
     connectionId: "<id>",
   });
@@ -1976,6 +1976,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`genaiCreateGenaiTask`](docs/sdks/task/README.md#creategenaitask) - Create a task
 - [`genaiGetGenaiAgent`](docs/sdks/agent/README.md#getgenaiagent) - Retrieve an agent
 - [`genaiGetGenaiAgent`](docs/sdks/genai/README.md#getgenaiagent) - Retrieve an agent
+- [`genaiGetGenaiConversation`](docs/sdks/conversation/README.md#getgenaiconversation) - Retrieve a conversation
+- [`genaiGetGenaiConversation`](docs/sdks/genai/README.md#getgenaiconversation) - Retrieve a conversation
 - [`genaiGetGenaiMemory`](docs/sdks/genai/README.md#getgenaimemory) - Retrieve a memory
 - [`genaiGetGenaiMemory`](docs/sdks/memory/README.md#getgenaimemory) - Retrieve a memory
 - [`genaiGetGenaiModel`](docs/sdks/genai/README.md#getgenaimodel) - Retrieve a model
@@ -1986,6 +1988,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`genaiGetGenaiTask`](docs/sdks/task/README.md#getgenaitask) - Retrieve a task
 - [`genaiListGenaiAgents`](docs/sdks/agent/README.md#listgenaiagents) - List all agents
 - [`genaiListGenaiAgents`](docs/sdks/genai/README.md#listgenaiagents) - List all agents
+- [`genaiListGenaiConversations`](docs/sdks/conversation/README.md#listgenaiconversations) - List all conversations
+- [`genaiListGenaiConversations`](docs/sdks/genai/README.md#listgenaiconversations) - List all conversations
 - [`genaiListGenaiMemories`](docs/sdks/genai/README.md#listgenaimemories) - List all memories
 - [`genaiListGenaiMemories`](docs/sdks/memory/README.md#listgenaimemories) - List all memories
 - [`genaiListGenaiModels`](docs/sdks/genai/README.md#listgenaimodels) - List all models

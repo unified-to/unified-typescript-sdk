@@ -1,0 +1,24 @@
+# GenaiConversation
+
+## Example Usage
+
+```typescript
+import { GenaiConversation } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: GenaiConversation = {};
+```
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `agentId`                                                                                     | *string*                                                                                      | :heavy_minus_sign:                                                                            | id of the genai_agent that the conversation was held with.                                    |
+| `createdAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |
+| `id`                                                                                          | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `messages`                                                                                    | [shared.GenaiContent](../../../sdk/models/shared/genaicontent.md)[]                           | :heavy_minus_sign:                                                                            | The prompts and responses, oldest first. Tool calls and their results are left out.           |
+| `metadata`                                                                                    | [shared.GenaiMetadata](../../../sdk/models/shared/genaimetadata.md)[]                         | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `modelId`                                                                                     | *string*                                                                                      | :heavy_minus_sign:                                                                            | The model that answered.                                                                      |
+| `name`                                                                                        | *string*                                                                                      | :heavy_minus_sign:                                                                            | The conversation's title, where the LLM API has one.                                          |
+| `raw`                                                                                         | Record<string, *any*>                                                                         | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `tokensUsed`                                                                                  | *number*                                                                                      | :heavy_minus_sign:                                                                            | Input and output tokens of the conversation.                                                  |
+| `updatedAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                      |

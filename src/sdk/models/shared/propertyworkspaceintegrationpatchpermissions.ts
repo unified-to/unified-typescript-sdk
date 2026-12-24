@@ -222,6 +222,7 @@ export const PropertyWorkspaceIntegrationPatchPermissions = {
   GenaiSkillWrite: "genai_skill_write",
   GenaiMemoryRead: "genai_memory_read",
   GenaiMemoryWrite: "genai_memory_write",
+  GenaiConversationRead: "genai_conversation_read",
   MessagingMessageRead: "messaging_message_read",
   MessagingMessageWrite: "messaging_message_write",
   MessagingChannelRead: "messaging_channel_read",

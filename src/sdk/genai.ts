@@ -9,11 +9,13 @@ import { genaiCreateGenaiMemory } from "../funcs/genaiCreateGenaiMemory.js";
 import { genaiCreateGenaiPrompt } from "../funcs/genaiCreateGenaiPrompt.js";
 import { genaiCreateGenaiTask } from "../funcs/genaiCreateGenaiTask.js";
 import { genaiGetGenaiAgent } from "../funcs/genaiGetGenaiAgent.js";
+import { genaiGetGenaiConversation } from "../funcs/genaiGetGenaiConversation.js";
 import { genaiGetGenaiMemory } from "../funcs/genaiGetGenaiMemory.js";
 import { genaiGetGenaiModel } from "../funcs/genaiGetGenaiModel.js";
 import { genaiGetGenaiSkill } from "../funcs/genaiGetGenaiSkill.js";
 import { genaiGetGenaiTask } from "../funcs/genaiGetGenaiTask.js";
 import { genaiListGenaiAgents } from "../funcs/genaiListGenaiAgents.js";
+import { genaiListGenaiConversations } from "../funcs/genaiListGenaiConversations.js";
 import { genaiListGenaiMemories } from "../funcs/genaiListGenaiMemories.js";
 import { genaiListGenaiModels } from "../funcs/genaiListGenaiModels.js";
 import { genaiListGenaiSkills } from "../funcs/genaiListGenaiSkills.js";
@@ -177,6 +179,23 @@ export class Genai extends ClientSDK {
   }
 
   /**
+   * Retrieve a conversation
+   *
+   * @remarks
+   * Retrieves a single GenaiConversation by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getGenaiConversation(
+    request: operations.GetGenaiConversationRequest,
+    options?: RequestOptions,
+  ): Promise<shared.GenaiConversation> {
+    return unwrapAsync(genaiGetGenaiConversation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a memory
    *
    * @remarks
@@ -272,6 +291,23 @@ export class Genai extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<shared.GenaiAgent>> {
     return unwrapAsync(genaiListGenaiAgents(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all conversations
+   *
+   * @remarks
+   * Returns a list of GenaiConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listGenaiConversations(
+    request: operations.ListGenaiConversationsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.GenaiConversation>> {
+    return unwrapAsync(genaiListGenaiConversations(
       this,
       request,
       options,

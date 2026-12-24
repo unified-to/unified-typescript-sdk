@@ -330,6 +330,7 @@ export * from "./genaiagent.js";
 export * from "./genaianswer.js";
 export * from "./genaianswerprobability.js";
 export * from "./genaicontent.js";
+export * from "./genaiconversation.js";
 export * from "./genaidecision.js";
 export * from "./genaiembedding.js";
 export * from "./genaiembeddingcontent.js";

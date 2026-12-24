@@ -28,6 +28,26 @@ const propertyCreatePropertyConversation =
       ),
     )) as typeof import("../funcs/propertyCreatePropertyConversation.js").propertyCreatePropertyConversation;
 
+let genaiGetGenaiConversation$module:
+  | Promise<typeof import("../funcs/genaiGetGenaiConversation.js")>
+  | undefined;
+const genaiGetGenaiConversation =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/genaiGetGenaiConversation.js").genaiGetGenaiConversation
+    >
+  ) =>
+    new APIPromise(
+      (genaiGetGenaiConversation$module ??= import(
+        "../funcs/genaiGetGenaiConversation.js"
+      ).catch((error: unknown) => {
+        genaiGetGenaiConversation$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.genaiGetGenaiConversation(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/genaiGetGenaiConversation.js").genaiGetGenaiConversation;
+
 let propertyGetPropertyConversation$module:
   | Promise<typeof import("../funcs/propertyGetPropertyConversation.js")>
   | undefined;
@@ -47,6 +67,26 @@ const propertyGetPropertyConversation =
         module.propertyGetPropertyConversation(...args).$inspect()
       ),
     )) as typeof import("../funcs/propertyGetPropertyConversation.js").propertyGetPropertyConversation;
+
+let genaiListGenaiConversations$module:
+  | Promise<typeof import("../funcs/genaiListGenaiConversations.js")>
+  | undefined;
+const genaiListGenaiConversations =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/genaiListGenaiConversations.js").genaiListGenaiConversations
+    >
+  ) =>
+    new APIPromise(
+      (genaiListGenaiConversations$module ??= import(
+        "../funcs/genaiListGenaiConversations.js"
+      ).catch((error: unknown) => {
+        genaiListGenaiConversations$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.genaiListGenaiConversations(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/genaiListGenaiConversations.js").genaiListGenaiConversations;
 
 let propertyListPropertyConversations$module:
   | Promise<typeof import("../funcs/propertyListPropertyConversations.js")>
@@ -90,6 +130,23 @@ export class Conversation extends ClientSDK {
    * Retrieve a conversation
    *
    * @remarks
+   * Retrieves a single GenaiConversation by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+   */
+  async getGenaiConversation(
+    request: operations.GetGenaiConversationRequest,
+    options?: RequestOptions,
+  ): Promise<shared.GenaiConversation> {
+    return unwrapAsync(genaiGetGenaiConversation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a conversation
+   *
+   * @remarks
    * Retrieves a single PropertyConversation by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
    */
   async getPropertyConversation(
@@ -97,6 +154,23 @@ export class Conversation extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.PropertyConversation> {
     return unwrapAsync(propertyGetPropertyConversation(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List all conversations
+   *
+   * @remarks
+   * Returns a list of GenaiConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+   */
+  async listGenaiConversations(
+    request: operations.ListGenaiConversationsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.GenaiConversation>> {
+    return unwrapAsync(genaiListGenaiConversations(
       this,
       request,
       options,

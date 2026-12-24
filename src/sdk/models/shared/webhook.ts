@@ -155,6 +155,7 @@ export const WebhookObjectType = {
   GenaiOrganization: "genai_organization",
   GenaiSkill: "genai_skill",
   GenaiMemory: "genai_memory",
+  GenaiConversation: "genai_conversation",
   MessagingMessage: "messaging_message",
   MessagingChannel: "messaging_channel",
   MessagingEvent: "messaging_event",

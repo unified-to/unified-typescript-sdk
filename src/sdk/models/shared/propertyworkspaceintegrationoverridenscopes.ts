@@ -253,6 +253,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes = {
   formsSubmissionWrite?: string | undefined;
   genaiAgentRead?: string | undefined;
   genaiAgentWrite?: string | undefined;
+  genaiConversationRead?: string | undefined;
   genaiDecisionRead?: string | undefined;
   genaiDecisionWrite?: string | undefined;
   genaiEmbeddingRead?: string | undefined;
@@ -782,6 +783,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
       forms_submission_write: z.string().optional(),
       genai_agent_read: z.string().optional(),
       genai_agent_write: z.string().optional(),
+      genai_conversation_read: z.string().optional(),
       genai_decision_read: z.string().optional(),
       genai_decision_write: z.string().optional(),
       genai_embedding_read: z.string().optional(),
@@ -1305,6 +1307,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$inboundSchema:
         "forms_submission_write": "formsSubmissionWrite",
         "genai_agent_read": "genaiAgentRead",
         "genai_agent_write": "genaiAgentWrite",
+        "genai_conversation_read": "genaiConversationRead",
         "genai_decision_read": "genaiDecisionRead",
         "genai_decision_write": "genaiDecisionWrite",
         "genai_embedding_read": "genaiEmbeddingRead",
@@ -1828,6 +1831,7 @@ export type PropertyWorkspaceIntegrationOverridenScopes$Outbound = {
   forms_submission_write?: string | undefined;
   genai_agent_read?: string | undefined;
   genai_agent_write?: string | undefined;
+  genai_conversation_read?: string | undefined;
   genai_decision_read?: string | undefined;
   genai_decision_write?: string | undefined;
   genai_embedding_read?: string | undefined;
@@ -2357,6 +2361,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
       formsSubmissionWrite: z.string().optional(),
       genaiAgentRead: z.string().optional(),
       genaiAgentWrite: z.string().optional(),
+      genaiConversationRead: z.string().optional(),
       genaiDecisionRead: z.string().optional(),
       genaiDecisionWrite: z.string().optional(),
       genaiEmbeddingRead: z.string().optional(),
@@ -2880,6 +2885,7 @@ export const PropertyWorkspaceIntegrationOverridenScopes$outboundSchema:
         formsSubmissionWrite: "forms_submission_write",
         genaiAgentRead: "genai_agent_read",
         genaiAgentWrite: "genai_agent_write",
+        genaiConversationRead: "genai_conversation_read",
         genaiDecisionRead: "genai_decision_read",
         genaiDecisionWrite: "genai_decision_write",
         genaiEmbeddingRead: "genai_embedding_read",

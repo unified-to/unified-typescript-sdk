@@ -251,6 +251,7 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes = {
   formsSubmissionWrite?: string | undefined;
   genaiAgentRead?: string | undefined;
   genaiAgentWrite?: string | undefined;
+  genaiConversationRead?: string | undefined;
   genaiDecisionRead?: string | undefined;
   genaiDecisionWrite?: string | undefined;
   genaiEmbeddingRead?: string | undefined;
@@ -774,6 +775,7 @@ export type PropertyWorkspaceIntegrationPatchOverridenScopes$Outbound = {
   forms_submission_write?: string | undefined;
   genai_agent_read?: string | undefined;
   genai_agent_write?: string | undefined;
+  genai_conversation_read?: string | undefined;
   genai_decision_read?: string | undefined;
   genai_decision_write?: string | undefined;
   genai_embedding_read?: string | undefined;
@@ -1303,6 +1305,7 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
       formsSubmissionWrite: z.string().optional(),
       genaiAgentRead: z.string().optional(),
       genaiAgentWrite: z.string().optional(),
+      genaiConversationRead: z.string().optional(),
       genaiDecisionRead: z.string().optional(),
       genaiDecisionWrite: z.string().optional(),
       genaiEmbeddingRead: z.string().optional(),
@@ -1826,6 +1829,7 @@ export const PropertyWorkspaceIntegrationPatchOverridenScopes$outboundSchema:
         formsSubmissionWrite: "forms_submission_write",
         genaiAgentRead: "genai_agent_read",
         genaiAgentWrite: "genai_agent_write",
+        genaiConversationRead: "genai_conversation_read",
         genaiDecisionRead: "genai_decision_read",
         genaiDecisionWrite: "genai_decision_write",
         genaiEmbeddingRead: "genai_embedding_read",

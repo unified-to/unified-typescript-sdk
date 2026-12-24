@@ -5,7 +5,9 @@
 ### Available Operations
 
 * [createPropertyConversation](#createpropertyconversation) - Create a conversation
+* [getGenaiConversation](#getgenaiconversation) - Retrieve a conversation
 * [getPropertyConversation](#getpropertyconversation) - Retrieve a conversation
+* [listGenaiConversations](#listgenaiconversations) - List all conversations
 * [listPropertyConversations](#listpropertyconversations) - List all conversations
 
 ## createPropertyConversation
@@ -29,13 +31,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "535ed13a-15eb-480e-af64-fa4410062c01",
+      id: "a85b9380-bd49-46dc-8168-7087dcf3ed17",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-27T13:14:01.308Z"),
-          id: "76ebf1fe-d480-4389-afd6-fd33acb16fec",
+          createdAt: new Date("2025-05-28T04:30:25.564Z"),
+          id: "74456005-a508-4ba8-95a1-acc6414ed451",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -43,8 +45,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-22T15:13:30.674Z"),
-          id: "998a774a-2889-4ec8-b1cb-e40543888e55",
+          createdAt: new Date("2026-06-23T12:04:03.801Z"),
+          id: "83ef80b0-0dd1-44db-bfdf-971021076a23",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -52,7 +54,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-22T15:13:30.674Z"),
+      updatedAt: new Date("2026-06-23T12:04:03.801Z"),
     },
     connectionId: "<id>",
   });
@@ -84,13 +86,13 @@ async function run() {
     propertyConversation: {
       createdAt: new Date("2022-06-20T00:02:46.530Z"),
       guestName: "Maida Funk",
-      id: "535ed13a-15eb-480e-af64-fa4410062c01",
+      id: "a85b9380-bd49-46dc-8168-7087dcf3ed17",
       isUnread: false,
       messages: [
         {
           attachments: [],
-          createdAt: new Date("2025-05-27T13:14:01.308Z"),
-          id: "76ebf1fe-d480-4389-afd6-fd33acb16fec",
+          createdAt: new Date("2025-05-28T04:30:25.564Z"),
+          id: "74456005-a508-4ba8-95a1-acc6414ed451",
           isAutomatic: false,
           message: "Sophismata admitto colo.",
           senderName: "Maida Funk",
@@ -98,8 +100,8 @@ async function run() {
         },
         {
           attachments: [],
-          createdAt: new Date("2026-06-22T15:13:30.674Z"),
-          id: "998a774a-2889-4ec8-b1cb-e40543888e55",
+          createdAt: new Date("2026-06-23T12:04:03.801Z"),
+          id: "83ef80b0-0dd1-44db-bfdf-971021076a23",
           message: "Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor.",
           senderName: "Alysson Sanford",
           senderType: "HOST",
@@ -107,7 +109,7 @@ async function run() {
       ],
       metadata: [],
       source: "Airbnb",
-      updatedAt: new Date("2026-06-22T15:13:30.674Z"),
+      updatedAt: new Date("2026-06-23T12:04:03.801Z"),
     },
     connectionId: "<id>",
   });
@@ -134,6 +136,85 @@ run();
 ### Response
 
 **Promise\<[shared.PropertyConversation](../../sdk/models/shared/propertyconversation.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## getGenaiConversation
+
+Retrieves a single GenaiConversation by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getGenaiConversation" method="get" path="/genai/{connection_id}/conversation/{id}" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.conversation.getGenaiConversation({
+    connectionId: "<id>",
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { genaiGetGenaiConversation } from "@unified-api/typescript-sdk/funcs/genaiGetGenaiConversation.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await genaiGetGenaiConversation(unifiedTo, {
+    connectionId: "<id>",
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("genaiGetGenaiConversation failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetGenaiConversationRequest](../../sdk/models/operations/getgenaiconversationrequest.md)                                                                           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.GenaiConversation](../../sdk/models/shared/genaiconversation.md)\>**
 
 ### Errors
 
@@ -213,6 +294,83 @@ run();
 ### Response
 
 **Promise\<[shared.PropertyConversation](../../sdk/models/shared/propertyconversation.md)\>**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.SDKError | 4XX, 5XX        | \*/\*           |
+
+## listGenaiConversations
+
+Returns a list of GenaiConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listGenaiConversations" method="get" path="/genai/{connection_id}/conversation" -->
+```typescript
+import { UnifiedTo } from "@unified-api/typescript-sdk";
+
+const unifiedTo = new UnifiedTo({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const result = await unifiedTo.conversation.listGenaiConversations({
+    connectionId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { UnifiedToCore } from "@unified-api/typescript-sdk/core.js";
+import { genaiListGenaiConversations } from "@unified-api/typescript-sdk/funcs/genaiListGenaiConversations.js";
+
+// Use `UnifiedToCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const unifiedTo = new UnifiedToCore({
+  security: {
+    jwt: "<YOUR_API_KEY_HERE>",
+  },
+});
+
+async function run() {
+  const res = await genaiListGenaiConversations(unifiedTo, {
+    connectionId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("genaiListGenaiConversations failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListGenaiConversationsRequest](../../sdk/models/operations/listgenaiconversationsrequest.md)                                                                       | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[shared.GenaiConversation[]](../../models/.md)\>**
 
 ### Errors
 
