@@ -14,6 +14,20 @@ import {
   CalendarMetadata$inboundSchema,
 } from "./calendarmetadata.js";
 
+export type CalendarRoom1 = {};
+
+export type CalendarRoom5 = CalendarRoom1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarRoomMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarRoom1 | string | number | boolean>;
+
 export const CalendarRoomType = {
   Room: "ROOM",
   Desk: "DESK",
@@ -45,6 +59,16 @@ export type CalendarRoom = {
   isActive?: boolean | undefined;
   isBookable?: boolean | undefined;
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarRoom1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -56,6 +80,79 @@ export type CalendarRoom = {
   updatedAt?: Date | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const CalendarRoom1$inboundSchema: z.ZodType<
+  CalendarRoom1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarRoom1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRoom1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRoom1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRoom1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarRoom5$inboundSchema: z.ZodType<
+  CalendarRoom5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarRoom1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarRoom5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRoom5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRoom5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRoom5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarRoomMapped$inboundSchema: z.ZodType<
+  CalendarRoomMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarRoom1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarRoomMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRoomMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRoomMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRoomMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarRoomType$inboundSchema: z.ZodType<
@@ -86,6 +183,20 @@ export const CalendarRoom$inboundSchema: z.ZodType<
     is_active: z.boolean().optional(),
     is_bookable: z.boolean().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarRoom1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

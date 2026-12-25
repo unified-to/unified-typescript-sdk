@@ -28,6 +28,20 @@ import {
   CommerceReviewComment$outboundSchema,
 } from "./commercereviewcomment.js";
 
+export type CommerceReview1 = {};
+
+export type CommerceReview5 = CommerceReview1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceReviewMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceReview1 | string | number | boolean>;
+
 export const CommerceReviewStatus = {
   Pending: "PENDING",
   Approved: "APPROVED",
@@ -65,6 +79,16 @@ export type CommerceReview = {
    */
   locationId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceReview1 | string | number | boolean>
+    | undefined;
+  /**
    * Photosvideos attached to the review
    */
   media?: Array<CommerceItemMedia> | undefined;
@@ -87,6 +111,154 @@ export type CommerceReview = {
   url?: string | undefined;
   verifiedPurchase?: boolean | undefined;
 };
+
+/** @internal */
+export const CommerceReview1$inboundSchema: z.ZodType<
+  CommerceReview1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CommerceReview1$Outbound = {};
+
+/** @internal */
+export const CommerceReview1$outboundSchema: z.ZodType<
+  CommerceReview1$Outbound,
+  z.ZodTypeDef,
+  CommerceReview1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceReview1ToJSON(
+  commerceReview1: CommerceReview1,
+): string {
+  return JSON.stringify(CommerceReview1$outboundSchema.parse(commerceReview1));
+}
+export function commerceReview1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReview1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReview1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReview1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReview5$inboundSchema: z.ZodType<
+  CommerceReview5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceReview1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CommerceReview5$Outbound =
+  | CommerceReview1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CommerceReview5$outboundSchema: z.ZodType<
+  CommerceReview5$Outbound,
+  z.ZodTypeDef,
+  CommerceReview5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceReview1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceReview5ToJSON(
+  commerceReview5: CommerceReview5,
+): string {
+  return JSON.stringify(CommerceReview5$outboundSchema.parse(commerceReview5));
+}
+export function commerceReview5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReview5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReview5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReview5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReviewMapped$inboundSchema: z.ZodType<
+  CommerceReviewMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceReview1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CommerceReviewMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceReview1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CommerceReviewMapped$outboundSchema: z.ZodType<
+  CommerceReviewMapped$Outbound,
+  z.ZodTypeDef,
+  CommerceReviewMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceReview1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceReviewMappedToJSON(
+  commerceReviewMapped: CommerceReviewMapped,
+): string {
+  return JSON.stringify(
+    CommerceReviewMapped$outboundSchema.parse(commerceReviewMapped),
+  );
+}
+export function commerceReviewMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReviewMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReviewMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReviewMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CommerceReviewStatus$inboundSchema: z.ZodType<
@@ -129,6 +301,20 @@ export const CommerceReview$inboundSchema: z.ZodType<
     item_id: z.string().optional(),
     item_variant_id: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceReview1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(CommerceItemMedia$inboundSchema).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     rating: z.number().optional(),
@@ -178,6 +364,13 @@ export type CommerceReview$Outbound = {
   item_id?: string | undefined;
   item_variant_id?: string | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceReview1$Outbound | string | number | boolean>
+    | undefined;
   media?: Array<CommerceItemMedia$Outbound> | undefined;
   metadata?: Array<CommerceMetadata$Outbound> | undefined;
   rating?: number | undefined;
@@ -212,6 +405,20 @@ export const CommerceReview$outboundSchema: z.ZodType<
     itemId: z.string().optional(),
     itemVariantId: z.string().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceReview1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(CommerceItemMedia$outboundSchema).optional(),
     metadata: z.array(CommerceMetadata$outboundSchema).optional(),
     rating: z.number().optional(),

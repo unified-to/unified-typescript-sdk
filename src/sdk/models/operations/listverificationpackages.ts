@@ -28,6 +28,7 @@ export const ListVerificationPackagesQueryParamFields = {
   ValidRegions: "valid_regions",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListVerificationPackagesQueryParamFields = ClosedEnum<
   typeof ListVerificationPackagesQueryParamFields

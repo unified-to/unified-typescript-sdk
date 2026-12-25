@@ -8,6 +8,20 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type PlmBomline1 = {};
+
+export type PlmBomline5 = PlmBomline1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PlmBomlineMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmBomline1 | string | number | boolean>;
+
 /**
  * One parent to child usage in a bill of materials
  */
@@ -37,6 +51,16 @@ export type PlmBomline = {
    * Find or item number on the BOM
    */
   lineNumber?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmBomline1 | string | number | boolean>
+    | undefined;
   notes?: string | undefined;
   /**
    * The assembly
@@ -54,6 +78,150 @@ export type PlmBomline = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const PlmBomline1$inboundSchema: z.ZodType<
+  PlmBomline1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PlmBomline1$Outbound = {};
+
+/** @internal */
+export const PlmBomline1$outboundSchema: z.ZodType<
+  PlmBomline1$Outbound,
+  z.ZodTypeDef,
+  PlmBomline1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function plmBomline1ToJSON(plmBomline1: PlmBomline1): string {
+  return JSON.stringify(PlmBomline1$outboundSchema.parse(plmBomline1));
+}
+export function plmBomline1FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmBomline1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmBomline1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmBomline1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmBomline5$inboundSchema: z.ZodType<
+  PlmBomline5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmBomline1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PlmBomline5$Outbound =
+  | PlmBomline1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PlmBomline5$outboundSchema: z.ZodType<
+  PlmBomline5$Outbound,
+  z.ZodTypeDef,
+  PlmBomline5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmBomline1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function plmBomline5ToJSON(plmBomline5: PlmBomline5): string {
+  return JSON.stringify(PlmBomline5$outboundSchema.parse(plmBomline5));
+}
+export function plmBomline5FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmBomline5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmBomline5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmBomline5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmBomlineMapped$inboundSchema: z.ZodType<
+  PlmBomlineMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmBomline1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PlmBomlineMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmBomline1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PlmBomlineMapped$outboundSchema: z.ZodType<
+  PlmBomlineMapped$Outbound,
+  z.ZodTypeDef,
+  PlmBomlineMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmBomline1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function plmBomlineMappedToJSON(
+  plmBomlineMapped: PlmBomlineMapped,
+): string {
+  return JSON.stringify(
+    PlmBomlineMapped$outboundSchema.parse(plmBomlineMapped),
+  );
+}
+export function plmBomlineMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PlmBomlineMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmBomlineMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmBomlineMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PlmBomline$inboundSchema: z.ZodType<
@@ -75,6 +243,20 @@ export const PlmBomline$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     line_number: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmBomline1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     notes: z.string().optional(),
     parent_part_id: z.string().optional(),
     quantity: z.number().optional(),
@@ -108,6 +290,13 @@ export type PlmBomline$Outbound = {
   expires_at?: string | undefined;
   id?: string | undefined;
   line_number?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmBomline1$Outbound | string | number | boolean>
+    | undefined;
   notes?: string | undefined;
   parent_part_id?: string | undefined;
   quantity?: number | undefined;
@@ -131,6 +320,20 @@ export const PlmBomline$outboundSchema: z.ZodType<
     expiresAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     lineNumber: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmBomline1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     notes: z.string().optional(),
     parentPartId: z.string().optional(),
     quantity: z.number().optional(),

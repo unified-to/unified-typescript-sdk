@@ -16,6 +16,20 @@ import {
   PlmMetadata$outboundSchema,
 } from "./plmmetadata.js";
 
+export type PlmPart1 = {};
+
+export type PlmPart5 = PlmPart1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PlmPartMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmPart1 | string | number | boolean>;
+
 /**
  * Whether a part is made in-house or bought
  */
@@ -94,6 +108,16 @@ export type PlmPart = {
    */
   lifecycleState?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmPart1 | string | number | boolean>
+    | undefined;
+  /**
    * Vendor ID shared by every revision of the same part (Windchill WTPartMaster, Aras config_id); not a unified object
    */
   masterIdentifier?: string | undefined;
@@ -141,6 +165,142 @@ export type PlmPart = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const PlmPart1$inboundSchema: z.ZodType<
+  PlmPart1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PlmPart1$Outbound = {};
+
+/** @internal */
+export const PlmPart1$outboundSchema: z.ZodType<
+  PlmPart1$Outbound,
+  z.ZodTypeDef,
+  PlmPart1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function plmPart1ToJSON(plmPart1: PlmPart1): string {
+  return JSON.stringify(PlmPart1$outboundSchema.parse(plmPart1));
+}
+export function plmPart1FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmPart1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmPart1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmPart1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmPart5$inboundSchema: z.ZodType<
+  PlmPart5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmPart1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PlmPart5$Outbound = PlmPart1$Outbound | string | number | boolean;
+
+/** @internal */
+export const PlmPart5$outboundSchema: z.ZodType<
+  PlmPart5$Outbound,
+  z.ZodTypeDef,
+  PlmPart5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmPart1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function plmPart5ToJSON(plmPart5: PlmPart5): string {
+  return JSON.stringify(PlmPart5$outboundSchema.parse(plmPart5));
+}
+export function plmPart5FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmPart5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmPart5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmPart5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmPartMapped$inboundSchema: z.ZodType<
+  PlmPartMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmPart1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PlmPartMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmPart1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PlmPartMapped$outboundSchema: z.ZodType<
+  PlmPartMapped$Outbound,
+  z.ZodTypeDef,
+  PlmPartMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmPart1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function plmPartMappedToJSON(plmPartMapped: PlmPartMapped): string {
+  return JSON.stringify(PlmPartMapped$outboundSchema.parse(plmPartMapped));
+}
+export function plmPartMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PlmPartMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmPartMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmPartMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PlmPartSource$inboundSchema: z.ZodType<
@@ -195,6 +355,20 @@ export const PlmPart$inboundSchema: z.ZodType<PlmPart, z.ZodTypeDef, unknown> =
       id: z.string().optional(),
       is_assembly: z.boolean().optional(),
       lifecycle_state: z.string().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => PlmPart1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       master_identifier: z.string().optional(),
       metadata: z.array(PlmMetadata$inboundSchema).optional(),
       name: z.string().optional(),
@@ -237,6 +411,13 @@ export type PlmPart$Outbound = {
   id?: string | undefined;
   is_assembly?: boolean | undefined;
   lifecycle_state?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmPart1$Outbound | string | number | boolean>
+    | undefined;
   master_identifier?: string | undefined;
   metadata?: Array<PlmMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -268,6 +449,20 @@ export const PlmPart$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isAssembly: z.boolean().optional(),
     lifecycleState: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmPart1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     masterIdentifier: z.string().optional(),
     metadata: z.array(PlmMetadata$outboundSchema).optional(),
     name: z.string().optional(),

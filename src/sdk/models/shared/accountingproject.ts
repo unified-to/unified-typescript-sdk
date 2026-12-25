@@ -24,6 +24,20 @@ export const BillingType = {
 } as const;
 export type BillingType = OpenEnum<typeof BillingType>;
 
+export type AccountingProject1 = {};
+
+export type AccountingProject5 = AccountingProject1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingProjectMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingProject1 | string | number | boolean>;
+
 export const AccountingProjectStatus = {
   NotStarted: "NOT_STARTED",
   InProgress: "IN_PROGRESS",
@@ -75,6 +89,16 @@ export type AccountingProject = {
    * references a HRIS employee/user (reference to HrisEmployee)
    */
   managerUserId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingProject1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * integer minutes, not hours
@@ -119,6 +143,158 @@ export const BillingType$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   BillingType
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(BillingType));
+
+/** @internal */
+export const AccountingProject1$inboundSchema: z.ZodType<
+  AccountingProject1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingProject1$Outbound = {};
+
+/** @internal */
+export const AccountingProject1$outboundSchema: z.ZodType<
+  AccountingProject1$Outbound,
+  z.ZodTypeDef,
+  AccountingProject1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingProject1ToJSON(
+  accountingProject1: AccountingProject1,
+): string {
+  return JSON.stringify(
+    AccountingProject1$outboundSchema.parse(accountingProject1),
+  );
+}
+export function accountingProject1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProject1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProject1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProject1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingProject5$inboundSchema: z.ZodType<
+  AccountingProject5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingProject1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingProject5$Outbound =
+  | AccountingProject1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingProject5$outboundSchema: z.ZodType<
+  AccountingProject5$Outbound,
+  z.ZodTypeDef,
+  AccountingProject5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingProject1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingProject5ToJSON(
+  accountingProject5: AccountingProject5,
+): string {
+  return JSON.stringify(
+    AccountingProject5$outboundSchema.parse(accountingProject5),
+  );
+}
+export function accountingProject5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProject5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProject5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProject5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingProjectMapped$inboundSchema: z.ZodType<
+  AccountingProjectMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingProject1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingProjectMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingProject1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingProjectMapped$outboundSchema: z.ZodType<
+  AccountingProjectMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingProjectMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingProject1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingProjectMappedToJSON(
+  accountingProjectMapped: AccountingProjectMapped,
+): string {
+  return JSON.stringify(
+    AccountingProjectMapped$outboundSchema.parse(accountingProjectMapped),
+  );
+}
+export function accountingProjectMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProjectMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProjectMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProjectMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingProjectStatus$inboundSchema: z.ZodType<
@@ -170,6 +346,20 @@ export const AccountingProject$inboundSchema: z.ZodType<
     is_billable: z.boolean().optional(),
     location_id: z.string().optional(),
     manager_user_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingProject1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     minutes_logged: z.number().optional(),
     minutes_to_be_invoiced: z.number().optional(),
@@ -241,6 +431,13 @@ export type AccountingProject$Outbound = {
   is_billable?: boolean | undefined;
   location_id?: string | undefined;
   manager_user_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingProject1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   minutes_logged?: number | undefined;
   minutes_to_be_invoiced?: number | undefined;
@@ -284,6 +481,20 @@ export const AccountingProject$outboundSchema: z.ZodType<
     isBillable: z.boolean().optional(),
     locationId: z.string().optional(),
     managerUserId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingProject1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     minutesLogged: z.number().optional(),
     minutesToBeInvoiced: z.number().optional(),

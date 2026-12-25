@@ -40,6 +40,20 @@ import {
   AccountingPaymentReference$outboundSchema,
 } from "./accountingpaymentreference.js";
 
+export type AccountingBill1 = {};
+
+export type AccountingBill5 = AccountingBill1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingBillMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingBill1 | string | number | boolean>;
+
 /**
  * When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
  */
@@ -146,6 +160,16 @@ export type AccountingBill = {
    * The bill's line items: what is billed, with the quantity, price and amount of each
    */
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingBill1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
   organizationId?: string | undefined;
@@ -212,6 +236,154 @@ export type AccountingBill = {
    */
   url?: string | undefined;
 };
+
+/** @internal */
+export const AccountingBill1$inboundSchema: z.ZodType<
+  AccountingBill1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingBill1$Outbound = {};
+
+/** @internal */
+export const AccountingBill1$outboundSchema: z.ZodType<
+  AccountingBill1$Outbound,
+  z.ZodTypeDef,
+  AccountingBill1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingBill1ToJSON(
+  accountingBill1: AccountingBill1,
+): string {
+  return JSON.stringify(AccountingBill1$outboundSchema.parse(accountingBill1));
+}
+export function accountingBill1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBill1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBill1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBill1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBill5$inboundSchema: z.ZodType<
+  AccountingBill5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingBill1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingBill5$Outbound =
+  | AccountingBill1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingBill5$outboundSchema: z.ZodType<
+  AccountingBill5$Outbound,
+  z.ZodTypeDef,
+  AccountingBill5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingBill1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingBill5ToJSON(
+  accountingBill5: AccountingBill5,
+): string {
+  return JSON.stringify(AccountingBill5$outboundSchema.parse(accountingBill5));
+}
+export function accountingBill5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBill5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBill5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBill5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBillMapped$inboundSchema: z.ZodType<
+  AccountingBillMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingBill1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingBillMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingBill1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingBillMapped$outboundSchema: z.ZodType<
+  AccountingBillMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingBillMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingBill1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingBillMappedToJSON(
+  accountingBillMapped: AccountingBillMapped,
+): string {
+  return JSON.stringify(
+    AccountingBillMapped$outboundSchema.parse(accountingBillMapped),
+  );
+}
+export function accountingBillMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBillMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBillMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBillMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PaymentCollectionMethod$inboundSchema: z.ZodType<
@@ -298,6 +470,20 @@ export const AccountingBill$inboundSchema: z.ZodType<
     issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingBill1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organization_id: z.string().optional(),
@@ -387,6 +573,13 @@ export type AccountingBill$Outbound = {
   id?: string | undefined;
   issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingBill1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
   organization_id?: string | undefined;
@@ -438,6 +631,20 @@ export const AccountingBill$outboundSchema: z.ZodType<
     id: z.string().optional(),
     issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingBill1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     organizationId: z.string().optional(),

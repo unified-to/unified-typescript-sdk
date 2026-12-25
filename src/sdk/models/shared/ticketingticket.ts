@@ -16,6 +16,20 @@ import {
   TicketingMetadata$outboundSchema,
 } from "./ticketingmetadata.js";
 
+export type TicketingTicket1 = {};
+
+export type TicketingTicket5 = TicketingTicket1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TicketingTicketMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingTicket1 | string | number | boolean>;
+
 export const TicketingTicketStatus = {
   Active: "ACTIVE",
   Closed: "CLOSED",
@@ -49,6 +63,16 @@ export type TicketingTicket = {
    */
   dueAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingTicket1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata> | undefined;
   /**
    * The integration's original status, e.g. a custom workflow status
@@ -80,6 +104,158 @@ export type TicketingTicket = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const TicketingTicket1$inboundSchema: z.ZodType<
+  TicketingTicket1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TicketingTicket1$Outbound = {};
+
+/** @internal */
+export const TicketingTicket1$outboundSchema: z.ZodType<
+  TicketingTicket1$Outbound,
+  z.ZodTypeDef,
+  TicketingTicket1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ticketingTicket1ToJSON(
+  ticketingTicket1: TicketingTicket1,
+): string {
+  return JSON.stringify(
+    TicketingTicket1$outboundSchema.parse(ticketingTicket1),
+  );
+}
+export function ticketingTicket1FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingTicket1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingTicket1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingTicket1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingTicket5$inboundSchema: z.ZodType<
+  TicketingTicket5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingTicket1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TicketingTicket5$Outbound =
+  | TicketingTicket1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const TicketingTicket5$outboundSchema: z.ZodType<
+  TicketingTicket5$Outbound,
+  z.ZodTypeDef,
+  TicketingTicket5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingTicket1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ticketingTicket5ToJSON(
+  ticketingTicket5: TicketingTicket5,
+): string {
+  return JSON.stringify(
+    TicketingTicket5$outboundSchema.parse(ticketingTicket5),
+  );
+}
+export function ticketingTicket5FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingTicket5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingTicket5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingTicket5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingTicketMapped$inboundSchema: z.ZodType<
+  TicketingTicketMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingTicket1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TicketingTicketMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingTicket1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TicketingTicketMapped$outboundSchema: z.ZodType<
+  TicketingTicketMapped$Outbound,
+  z.ZodTypeDef,
+  TicketingTicketMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingTicket1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ticketingTicketMappedToJSON(
+  ticketingTicketMapped: TicketingTicketMapped,
+): string {
+  return JSON.stringify(
+    TicketingTicketMapped$outboundSchema.parse(ticketingTicketMapped),
+  );
+}
+export function ticketingTicketMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingTicketMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingTicketMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingTicketMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const TicketingTicketStatus$inboundSchema: z.ZodType<
@@ -117,6 +293,20 @@ export const TicketingTicket$inboundSchema: z.ZodType<
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingTicket1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$inboundSchema).optional(),
     original_status: z.string().optional(),
     priority: z.string().optional(),
@@ -156,6 +346,13 @@ export type TicketingTicket$Outbound = {
   description?: string | undefined;
   due_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingTicket1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata$Outbound> | undefined;
   original_status?: string | undefined;
   priority?: string | undefined;
@@ -185,6 +382,20 @@ export const TicketingTicket$outboundSchema: z.ZodType<
     description: z.string().optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingTicket1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$outboundSchema).optional(),
     originalStatus: z.string().optional(),
     priority: z.string().optional(),

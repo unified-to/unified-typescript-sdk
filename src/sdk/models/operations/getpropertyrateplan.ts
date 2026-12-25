@@ -26,6 +26,7 @@ export const GetPropertyRateplanQueryParamFields = {
   MaxNights: "max_nights",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyRateplanQueryParamFields = ClosedEnum<
   typeof GetPropertyRateplanQueryParamFields

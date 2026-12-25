@@ -54,6 +54,7 @@ export const PatchDmsVehicleQueryParamFields = {
   Metadata: "metadata",
   VinDecoded: "vin_decoded",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDmsVehicleQueryParamFields = ClosedEnum<
   typeof PatchDmsVehicleQueryParamFields

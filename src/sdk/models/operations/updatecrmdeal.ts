@@ -31,6 +31,7 @@ export const UpdateCrmDealQueryParamFields = {
   Metadata: "metadata",
   VehicleIds: "vehicle_ids",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCrmDealQueryParamFields = ClosedEnum<
   typeof UpdateCrmDealQueryParamFields

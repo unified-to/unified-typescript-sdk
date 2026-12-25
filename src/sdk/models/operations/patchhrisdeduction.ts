@@ -31,6 +31,7 @@ export const PatchHrisDeductionQueryParamFields = {
   LoanIdentifier: "loan_identifier",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisDeductionQueryParamFields = ClosedEnum<
   typeof PatchHrisDeductionQueryParamFields

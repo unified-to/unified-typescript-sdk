@@ -18,6 +18,7 @@ export const UpdateCommerceInventoryQueryParamFields = {
   Available: "available",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCommerceInventoryQueryParamFields = ClosedEnum<
   typeof UpdateCommerceInventoryQueryParamFields

@@ -20,6 +20,7 @@ export const PatchKmsCommentQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchKmsCommentQueryParamFields = ClosedEnum<
   typeof PatchKmsCommentQueryParamFields

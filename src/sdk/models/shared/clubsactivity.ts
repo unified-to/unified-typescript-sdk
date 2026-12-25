@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ClubsMetadata, ClubsMetadata$inboundSchema } from "./clubsmetadata.js";
 
+export type ClubsActivity1 = {};
+
+export type ClubsActivity5 = ClubsActivity1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ClubsActivityMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ClubsActivity1 | string | number | boolean>;
+
 /**
  * The activity type
  */
@@ -141,6 +155,16 @@ export type ClubsActivity = {
    */
   mapSummaryPolyline?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ClubsActivity1 | string | number | boolean>
+    | undefined;
+  /**
    * The activity's max heart rate, in beats per minute
    */
   maxHeartrate?: number | undefined;
@@ -208,6 +232,79 @@ export type ClubsActivity = {
 };
 
 /** @internal */
+export const ClubsActivity1$inboundSchema: z.ZodType<
+  ClubsActivity1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function clubsActivity1FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsActivity1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsActivity1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsActivity1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsActivity5$inboundSchema: z.ZodType<
+  ClubsActivity5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ClubsActivity1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function clubsActivity5FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsActivity5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsActivity5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsActivity5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsActivityMapped$inboundSchema: z.ZodType<
+  ClubsActivityMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ClubsActivity1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function clubsActivityMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsActivityMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsActivityMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsActivityMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ClubsActivityType$inboundSchema: z.ZodType<
   ClubsActivityType,
   z.ZodTypeDef,
@@ -252,6 +349,20 @@ export const ClubsActivity$inboundSchema: z.ZodType<
     kudos_count: z.number().optional(),
     map_polyline: z.string().optional(),
     map_summary_polyline: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ClubsActivity1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_heartrate: z.number().optional(),
     max_speed: z.number().optional(),
     max_watts: z.number().optional(),

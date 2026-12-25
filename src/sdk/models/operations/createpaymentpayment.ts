@@ -40,6 +40,7 @@ export const CreatePaymentPaymentQueryParamFields = {
   NetAmount: "net_amount",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePaymentPaymentQueryParamFields = ClosedEnum<
   typeof CreatePaymentPaymentQueryParamFields

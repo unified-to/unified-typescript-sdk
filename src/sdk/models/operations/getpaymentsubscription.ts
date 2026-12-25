@@ -30,6 +30,7 @@ export const GetPaymentSubscriptionQueryParamFields = {
   Lineitems: "lineitems",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPaymentSubscriptionQueryParamFields = ClosedEnum<
   typeof GetPaymentSubscriptionQueryParamFields

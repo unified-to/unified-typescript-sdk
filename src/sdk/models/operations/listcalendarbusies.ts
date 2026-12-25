@@ -15,6 +15,7 @@ export const ListCalendarBusiesQueryParamFields = {
   Description: "description",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCalendarBusiesQueryParamFields = ClosedEnum<
   typeof ListCalendarBusiesQueryParamFields

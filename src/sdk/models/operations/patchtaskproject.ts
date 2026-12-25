@@ -21,6 +21,7 @@ export const PatchTaskProjectQueryParamFields = {
   HasChildren: "has_children",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchTaskProjectQueryParamFields = ClosedEnum<
   typeof PatchTaskProjectQueryParamFields

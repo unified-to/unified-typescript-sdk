@@ -20,6 +20,7 @@ export const CreateGenaiMemoryQueryParamFields = {
   Description: "description",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateGenaiMemoryQueryParamFields = ClosedEnum<
   typeof CreateGenaiMemoryQueryParamFields

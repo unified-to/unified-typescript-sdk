@@ -23,6 +23,7 @@ export const ListShippingLabelsQueryParamFields = {
   ServiceCode: "service_code",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListShippingLabelsQueryParamFields = ClosedEnum<
   typeof ListShippingLabelsQueryParamFields

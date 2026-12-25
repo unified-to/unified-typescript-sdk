@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AtsMetadata, AtsMetadata$inboundSchema } from "./atsmetadata.js";
 
+export type AtsStatus1 = {};
+
+export type AtsStatus5 = AtsStatus1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsStatusMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsStatus1 | string | number | boolean>;
+
 export const AtsStatusStatus = {
   New: "NEW",
   Reviewing: "REVIEWING",
@@ -36,11 +50,94 @@ export type AtsStatus = {
    * The ID of the job this status/stage belongs to, when the provider scopes statuses per job.
    */
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsStatus1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   originalStatus?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   status?: AtsStatusStatus | undefined;
 };
+
+/** @internal */
+export const AtsStatus1$inboundSchema: z.ZodType<
+  AtsStatus1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsStatus1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsStatus1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsStatus1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsStatus1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsStatus5$inboundSchema: z.ZodType<
+  AtsStatus5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsStatus1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsStatus5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsStatus5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsStatus5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsStatus5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsStatusMapped$inboundSchema: z.ZodType<
+  AtsStatusMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsStatus1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsStatusMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsStatusMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsStatusMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsStatusMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AtsStatusStatus$inboundSchema: z.ZodType<
@@ -59,6 +156,20 @@ export const AtsStatus$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsStatus1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     original_status: z.string().optional(),
     raw: z.record(z.any()).optional(),

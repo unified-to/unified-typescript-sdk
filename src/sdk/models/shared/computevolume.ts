@@ -16,6 +16,20 @@ import {
   ComputeMetadata$outboundSchema,
 } from "./computemetadata.js";
 
+export type ComputeVolume1 = {};
+
+export type ComputeVolume5 = ComputeVolume1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeVolumeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeVolume1 | string | number | boolean>;
+
 /**
  * Normalized volume status
  */
@@ -65,6 +79,16 @@ export type ComputeVolume = {
    */
   instanceIds?: Array<string> | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeVolume1 | string | number | boolean>
+    | undefined;
+  /**
    * Vendor labels, tags and metadata
    */
   metadata?: Array<ComputeMetadata> | undefined;
@@ -101,6 +125,150 @@ export type ComputeVolume = {
    */
   usedMb?: number | undefined;
 };
+
+/** @internal */
+export const ComputeVolume1$inboundSchema: z.ZodType<
+  ComputeVolume1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeVolume1$Outbound = {};
+
+/** @internal */
+export const ComputeVolume1$outboundSchema: z.ZodType<
+  ComputeVolume1$Outbound,
+  z.ZodTypeDef,
+  ComputeVolume1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeVolume1ToJSON(computeVolume1: ComputeVolume1): string {
+  return JSON.stringify(ComputeVolume1$outboundSchema.parse(computeVolume1));
+}
+export function computeVolume1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeVolume1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeVolume1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeVolume1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeVolume5$inboundSchema: z.ZodType<
+  ComputeVolume5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeVolume1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeVolume5$Outbound =
+  | ComputeVolume1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeVolume5$outboundSchema: z.ZodType<
+  ComputeVolume5$Outbound,
+  z.ZodTypeDef,
+  ComputeVolume5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeVolume1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeVolume5ToJSON(computeVolume5: ComputeVolume5): string {
+  return JSON.stringify(ComputeVolume5$outboundSchema.parse(computeVolume5));
+}
+export function computeVolume5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeVolume5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeVolume5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeVolume5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeVolumeMapped$inboundSchema: z.ZodType<
+  ComputeVolumeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeVolume1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeVolumeMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeVolume1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeVolumeMapped$outboundSchema: z.ZodType<
+  ComputeVolumeMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeVolumeMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeVolume1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeVolumeMappedToJSON(
+  computeVolumeMapped: ComputeVolumeMapped,
+): string {
+  return JSON.stringify(
+    ComputeVolumeMapped$outboundSchema.parse(computeVolumeMapped),
+  );
+}
+export function computeVolumeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeVolumeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeVolumeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeVolumeMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const ComputeVolumeStatus$inboundSchema: z.ZodType<
@@ -149,6 +317,20 @@ export const ComputeVolume$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     instance_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeVolume1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -178,6 +360,13 @@ export type ComputeVolume$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   instance_ids?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeVolume1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -200,6 +389,20 @@ export const ComputeVolume$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     instanceIds: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeVolume1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

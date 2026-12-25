@@ -16,6 +16,24 @@ import {
   AccountingMetadata$inboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingBalancesheet1 = {};
+
+export type AccountingBalancesheet5 =
+  | AccountingBalancesheet1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingBalancesheetMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingBalancesheet1 | string | number | boolean>;
+
 export type AccountingBalancesheet = {
   assets?: Array<AccountingBalancesheetItem> | undefined;
   /**
@@ -30,6 +48,16 @@ export type AccountingBalancesheet = {
   equity?: Array<AccountingBalancesheetItem> | undefined;
   id?: string | undefined;
   liabilities?: Array<AccountingBalancesheetItem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingBalancesheet1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   netAssetsAmount?: number | undefined;
@@ -43,6 +71,79 @@ export type AccountingBalancesheet = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingBalancesheet1$inboundSchema: z.ZodType<
+  AccountingBalancesheet1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingBalancesheet1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBalancesheet1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBalancesheet1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBalancesheet1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBalancesheet5$inboundSchema: z.ZodType<
+  AccountingBalancesheet5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingBalancesheet1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingBalancesheet5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBalancesheet5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBalancesheet5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBalancesheet5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBalancesheetMapped$inboundSchema: z.ZodType<
+  AccountingBalancesheetMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingBalancesheet1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingBalancesheetMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBalancesheetMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBalancesheetMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBalancesheetMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingBalancesheet$inboundSchema: z.ZodType<
@@ -61,6 +162,20 @@ export const AccountingBalancesheet$inboundSchema: z.ZodType<
     equity: z.array(AccountingBalancesheetItem$inboundSchema).optional(),
     id: z.string().optional(),
     liabilities: z.array(AccountingBalancesheetItem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingBalancesheet1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     net_assets_amount: z.number().optional(),

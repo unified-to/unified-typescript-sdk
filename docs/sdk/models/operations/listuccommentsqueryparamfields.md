@@ -11,5 +11,5 @@ let value: ListUcCommentsQueryParamFields = "updated_at";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "content" | "user_id" | "call_id" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "content" | "user_id" | "call_id" | "metadata" | "raw" | "mapped"
 ```

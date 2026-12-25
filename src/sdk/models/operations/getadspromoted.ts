@@ -13,6 +13,7 @@ export const GetAdsPromotedQueryParamFields = {
   Type: "type",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAdsPromotedQueryParamFields = ClosedEnum<
   typeof GetAdsPromotedQueryParamFields

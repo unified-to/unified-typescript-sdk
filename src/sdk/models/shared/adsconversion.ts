@@ -50,6 +50,20 @@ export const CountType = {
  */
 export type CountType = OpenEnum<typeof CountType>;
 
+export type AdsConversion1 = {};
+
+export type AdsConversion5 = AdsConversion1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsConversionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsConversion1 | string | number | boolean>;
+
 export const AdsConversionStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -95,6 +109,16 @@ export type AdsConversion = {
    * Counted in the main conversions metric and used for bidding
    */
   isPrimary?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsConversion1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -157,6 +181,150 @@ export const CountType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(CountType));
 
 /** @internal */
+export const AdsConversion1$inboundSchema: z.ZodType<
+  AdsConversion1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsConversion1$Outbound = {};
+
+/** @internal */
+export const AdsConversion1$outboundSchema: z.ZodType<
+  AdsConversion1$Outbound,
+  z.ZodTypeDef,
+  AdsConversion1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsConversion1ToJSON(adsConversion1: AdsConversion1): string {
+  return JSON.stringify(AdsConversion1$outboundSchema.parse(adsConversion1));
+}
+export function adsConversion1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversion1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversion1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversion1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsConversion5$inboundSchema: z.ZodType<
+  AdsConversion5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsConversion1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsConversion5$Outbound =
+  | AdsConversion1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsConversion5$outboundSchema: z.ZodType<
+  AdsConversion5$Outbound,
+  z.ZodTypeDef,
+  AdsConversion5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsConversion1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsConversion5ToJSON(adsConversion5: AdsConversion5): string {
+  return JSON.stringify(AdsConversion5$outboundSchema.parse(adsConversion5));
+}
+export function adsConversion5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversion5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversion5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversion5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsConversionMapped$inboundSchema: z.ZodType<
+  AdsConversionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsConversion1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsConversionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsConversion1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsConversionMapped$outboundSchema: z.ZodType<
+  AdsConversionMapped$Outbound,
+  z.ZodTypeDef,
+  AdsConversionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsConversion1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsConversionMappedToJSON(
+  adsConversionMapped: AdsConversionMapped,
+): string {
+  return JSON.stringify(
+    AdsConversionMapped$outboundSchema.parse(adsConversionMapped),
+  );
+}
+export function adsConversionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsConversionStatus$inboundSchema: z.ZodType<
   AdsConversionStatus,
   z.ZodTypeDef,
@@ -206,6 +374,20 @@ export const AdsConversion$inboundSchema: z.ZodType<
     default_value_amount: z.number().optional(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsConversion1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -243,6 +425,13 @@ export type AdsConversion$Outbound = {
   default_value_amount?: number | undefined;
   id?: string | undefined;
   is_primary?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsConversion1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -270,6 +459,20 @@ export const AdsConversion$outboundSchema: z.ZodType<
     defaultValueAmount: z.number().optional(),
     id: z.string().optional(),
     isPrimary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsConversion1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

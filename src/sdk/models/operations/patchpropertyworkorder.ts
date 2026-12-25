@@ -30,6 +30,7 @@ export const PatchPropertyWorkorderQueryParamFields = {
   CostAmount: "cost_amount",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyWorkorderQueryParamFields = ClosedEnum<
   typeof PatchPropertyWorkorderQueryParamFields

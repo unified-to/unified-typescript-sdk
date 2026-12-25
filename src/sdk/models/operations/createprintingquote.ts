@@ -24,6 +24,7 @@ export const CreatePrintingQuoteQueryParamFields = {
   ShippingOptions: "shipping_options",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePrintingQuoteQueryParamFields = ClosedEnum<
   typeof CreatePrintingQuoteQueryParamFields

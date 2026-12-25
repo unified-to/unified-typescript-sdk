@@ -26,6 +26,20 @@ import {
   TicketingTelephone$outboundSchema,
 } from "./ticketingtelephone.js";
 
+export type TicketingCustomer1 = {};
+
+export type TicketingCustomer5 = TicketingCustomer1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TicketingCustomerMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingCustomer1 | string | number | boolean>;
+
 export type TicketingCustomer = {
   /**
    * Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
@@ -37,6 +51,16 @@ export type TicketingCustomer = {
   createdAt?: Date | undefined;
   emails?: Array<TicketingEmail> | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingCustomer1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -47,6 +71,158 @@ export type TicketingCustomer = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const TicketingCustomer1$inboundSchema: z.ZodType<
+  TicketingCustomer1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TicketingCustomer1$Outbound = {};
+
+/** @internal */
+export const TicketingCustomer1$outboundSchema: z.ZodType<
+  TicketingCustomer1$Outbound,
+  z.ZodTypeDef,
+  TicketingCustomer1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ticketingCustomer1ToJSON(
+  ticketingCustomer1: TicketingCustomer1,
+): string {
+  return JSON.stringify(
+    TicketingCustomer1$outboundSchema.parse(ticketingCustomer1),
+  );
+}
+export function ticketingCustomer1FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingCustomer1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingCustomer1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingCustomer1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingCustomer5$inboundSchema: z.ZodType<
+  TicketingCustomer5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingCustomer1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TicketingCustomer5$Outbound =
+  | TicketingCustomer1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const TicketingCustomer5$outboundSchema: z.ZodType<
+  TicketingCustomer5$Outbound,
+  z.ZodTypeDef,
+  TicketingCustomer5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingCustomer1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ticketingCustomer5ToJSON(
+  ticketingCustomer5: TicketingCustomer5,
+): string {
+  return JSON.stringify(
+    TicketingCustomer5$outboundSchema.parse(ticketingCustomer5),
+  );
+}
+export function ticketingCustomer5FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingCustomer5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingCustomer5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingCustomer5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingCustomerMapped$inboundSchema: z.ZodType<
+  TicketingCustomerMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingCustomer1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TicketingCustomerMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingCustomer1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TicketingCustomerMapped$outboundSchema: z.ZodType<
+  TicketingCustomerMapped$Outbound,
+  z.ZodTypeDef,
+  TicketingCustomerMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingCustomer1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ticketingCustomerMappedToJSON(
+  ticketingCustomerMapped: TicketingCustomerMapped,
+): string {
+  return JSON.stringify(
+    TicketingCustomerMapped$outboundSchema.parse(ticketingCustomerMapped),
+  );
+}
+export function ticketingCustomerMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingCustomerMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingCustomerMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingCustomerMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const TicketingCustomer$inboundSchema: z.ZodType<
@@ -61,6 +237,20 @@ export const TicketingCustomer$inboundSchema: z.ZodType<
     ).optional(),
     emails: z.array(TicketingEmail$inboundSchema).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingCustomer1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -83,6 +273,13 @@ export type TicketingCustomer$Outbound = {
   created_at?: string | undefined;
   emails?: Array<TicketingEmail$Outbound> | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingCustomer1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -102,6 +299,20 @@ export const TicketingCustomer$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     emails: z.array(TicketingEmail$outboundSchema).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingCustomer1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

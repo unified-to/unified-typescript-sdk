@@ -24,6 +24,7 @@ export const PatchRepoPullrequestQueryParamFields = {
   CommitIds: "commit_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchRepoPullrequestQueryParamFields = ClosedEnum<
   typeof PatchRepoPullrequestQueryParamFields

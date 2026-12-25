@@ -31,6 +31,7 @@ export const CreateCrmCompanyQueryParamFields = {
   Domains: "domains",
   LogoUrl: "logo_url",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateCrmCompanyQueryParamFields = ClosedEnum<
   typeof CreateCrmCompanyQueryParamFields

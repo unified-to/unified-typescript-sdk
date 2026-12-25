@@ -18,6 +18,20 @@ import {
   PropertyCommerceTableLayout$inboundSchema,
 } from "./propertycommercetablelayout.js";
 
+export type CommerceTable1 = {};
+
+export type CommerceTable5 = CommerceTable1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceTableMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceTable1 | string | number | boolean>;
+
 /**
  * current occupancy
  */
@@ -65,6 +79,16 @@ export type CommerceTable = {
    * reference to a commerce_location (the restaurant/site) (reference to CommerceLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceTable1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   /**
    * display label of the table, e.g. "Table 1" or "Patio 4"
@@ -94,6 +118,79 @@ export type CommerceTable = {
 };
 
 /** @internal */
+export const CommerceTable1$inboundSchema: z.ZodType<
+  CommerceTable1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceTable1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceTable1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceTable1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceTable1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceTable5$inboundSchema: z.ZodType<
+  CommerceTable5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceTable1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceTable5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceTable5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceTable5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceTable5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceTableMapped$inboundSchema: z.ZodType<
+  CommerceTableMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceTable1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceTableMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceTableMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceTableMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceTableMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CommerceTableStatus$inboundSchema: z.ZodType<
   CommerceTableStatus,
   z.ZodTypeDef,
@@ -121,6 +218,20 @@ export const CommerceTable$inboundSchema: z.ZodType<
     is_active: z.boolean().optional(),
     layout: PropertyCommerceTableLayout$inboundSchema.optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceTable1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),

@@ -18,6 +18,20 @@ import {
   PaymentPayoutLineitem$inboundSchema,
 } from "./paymentpayoutlineitem.js";
 
+export type PaymentPayout1 = {};
+
+export type PaymentPayout5 = PaymentPayout1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PaymentPayoutMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentPayout1 | string | number | boolean>;
+
 export const PaymentPayoutStatus = {
   Succeeded: "SUCCEEDED",
   Pending: "PENDING",
@@ -49,6 +63,16 @@ export type PaymentPayout = {
    * The transactions included in this payout
    */
   lineitems?: Array<PaymentPayoutLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentPayout1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata> | undefined;
   /**
    * total_amount minus fee_amount
@@ -63,6 +87,79 @@ export type PaymentPayout = {
    */
   updatedAt?: string | undefined;
 };
+
+/** @internal */
+export const PaymentPayout1$inboundSchema: z.ZodType<
+  PaymentPayout1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function paymentPayout1FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPayout1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPayout1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPayout1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentPayout5$inboundSchema: z.ZodType<
+  PaymentPayout5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentPayout1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function paymentPayout5FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPayout5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPayout5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPayout5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentPayoutMapped$inboundSchema: z.ZodType<
+  PaymentPayoutMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentPayout1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function paymentPayoutMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPayoutMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPayoutMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPayoutMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PaymentPayoutStatus$inboundSchema: z.ZodType<
@@ -89,6 +186,20 @@ export const PaymentPayout$inboundSchema: z.ZodType<
     fee_amount: z.number().optional(),
     id: z.string().optional(),
     lineitems: z.array(PaymentPayoutLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentPayout1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$inboundSchema).optional(),
     net_amount: z.number().optional(),
     notes: z.string().optional(),

@@ -18,6 +18,7 @@ export const GetCalendarLocationQueryParamFields = {
   Timezone: "timezone",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCalendarLocationQueryParamFields = ClosedEnum<
   typeof GetCalendarLocationQueryParamFields

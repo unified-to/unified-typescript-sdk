@@ -42,6 +42,7 @@ export const PatchDmsVehiclesaleQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDmsVehiclesaleQueryParamFields = ClosedEnum<
   typeof PatchDmsVehiclesaleQueryParamFields

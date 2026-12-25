@@ -8,6 +8,20 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type GenaiModel1 = {};
+
+export type GenaiModel5 = GenaiModel1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiModelMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiModel1 | string | number | boolean>;
+
 export type GenaiModel = {
   description?: string | undefined;
   /**
@@ -24,6 +38,16 @@ export type GenaiModel = {
   hasVision?: boolean | undefined;
   id?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiModel1 | string | number | boolean>
+    | undefined;
+  /**
    * The maximum number of tokens that the model can process in a single response. This limits ensures computational efficiency and resource management.
    */
   maxTokens?: number | undefined;
@@ -31,6 +55,79 @@ export type GenaiModel = {
   raw?: { [k: string]: any } | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const GenaiModel1$inboundSchema: z.ZodType<
+  GenaiModel1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiModel1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiModel1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiModel1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiModel1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiModel5$inboundSchema: z.ZodType<
+  GenaiModel5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiModel1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiModel5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiModel5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiModel5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiModel5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiModelMapped$inboundSchema: z.ZodType<
+  GenaiModelMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiModel1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiModelMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiModelMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiModelMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiModelMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const GenaiModel$inboundSchema: z.ZodType<
@@ -44,6 +141,20 @@ export const GenaiModel$inboundSchema: z.ZodType<
     has_temperature: z.boolean().optional(),
     has_vision: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiModel1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_tokens: z.number().optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

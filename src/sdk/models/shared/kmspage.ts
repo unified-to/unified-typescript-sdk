@@ -16,6 +16,20 @@ import {
   KmsPageMetadata$outboundSchema,
 } from "./kmspagemetadata.js";
 
+export type KmsPage1 = {};
+
+export type KmsPage5 = KmsPage1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type KmsPageMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsPage1 | string | number | boolean>;
+
 export const KmsPageType = {
   Html: "HTML",
   Markdown: "MARKDOWN",
@@ -37,6 +51,16 @@ export type KmsPage = {
   hasChildren?: boolean | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsPage1 | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata> | undefined;
   parentId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -59,6 +83,142 @@ export type KmsPage = {
   userId?: string | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const KmsPage1$inboundSchema: z.ZodType<
+  KmsPage1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type KmsPage1$Outbound = {};
+
+/** @internal */
+export const KmsPage1$outboundSchema: z.ZodType<
+  KmsPage1$Outbound,
+  z.ZodTypeDef,
+  KmsPage1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function kmsPage1ToJSON(kmsPage1: KmsPage1): string {
+  return JSON.stringify(KmsPage1$outboundSchema.parse(kmsPage1));
+}
+export function kmsPage1FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsPage1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsPage1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsPage1' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsPage5$inboundSchema: z.ZodType<
+  KmsPage5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsPage1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type KmsPage5$Outbound = KmsPage1$Outbound | string | number | boolean;
+
+/** @internal */
+export const KmsPage5$outboundSchema: z.ZodType<
+  KmsPage5$Outbound,
+  z.ZodTypeDef,
+  KmsPage5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsPage1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function kmsPage5ToJSON(kmsPage5: KmsPage5): string {
+  return JSON.stringify(KmsPage5$outboundSchema.parse(kmsPage5));
+}
+export function kmsPage5FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsPage5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsPage5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsPage5' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsPageMapped$inboundSchema: z.ZodType<
+  KmsPageMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsPage1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type KmsPageMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsPage1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const KmsPageMapped$outboundSchema: z.ZodType<
+  KmsPageMapped$Outbound,
+  z.ZodTypeDef,
+  KmsPageMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsPage1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function kmsPageMappedToJSON(kmsPageMapped: KmsPageMapped): string {
+  return JSON.stringify(KmsPageMapped$outboundSchema.parse(kmsPageMapped));
+}
+export function kmsPageMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<KmsPageMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsPageMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsPageMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const KmsPageType$inboundSchema: z.ZodType<
@@ -85,6 +245,20 @@ export const KmsPage$inboundSchema: z.ZodType<KmsPage, z.ZodTypeDef, unknown> =
       has_children: z.boolean().optional(),
       id: z.string().optional(),
       is_active: z.boolean().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => KmsPage1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       metadata: z.array(KmsPageMetadata$inboundSchema).optional(),
       parent_id: z.string().optional(),
       raw: z.record(z.any()).optional(),
@@ -118,6 +292,13 @@ export type KmsPage$Outbound = {
   has_children?: boolean | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsPage1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata$Outbound> | undefined;
   parent_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -142,6 +323,20 @@ export const KmsPage$outboundSchema: z.ZodType<
     hasChildren: z.boolean().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => KmsPage1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(KmsPageMetadata$outboundSchema).optional(),
     parentId: z.string().optional(),
     raw: z.record(z.any()).optional(),

@@ -28,6 +28,7 @@ export const UpdateCommerceReservationQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCommerceReservationQueryParamFields = ClosedEnum<
   typeof UpdateCommerceReservationQueryParamFields

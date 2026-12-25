@@ -39,6 +39,7 @@ export const UpdateAccountingExpenseQueryParamFields = {
   ExchangeRate: "exchange_rate",
   Type: "type",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingExpenseQueryParamFields = ClosedEnum<
   typeof UpdateAccountingExpenseQueryParamFields

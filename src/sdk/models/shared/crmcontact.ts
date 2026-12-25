@@ -32,6 +32,20 @@ import {
   PropertyCrmContactAddress$outboundSchema,
 } from "./propertycrmcontactaddress.js";
 
+export type CrmContact1 = {};
+
+export type CrmContact5 = CrmContact1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CrmContactMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmContact1 | string | number | boolean>;
+
 /**
  * A contact represents a person that optionally is associated with a deal and/or a company
  */
@@ -79,6 +93,16 @@ export type CrmContact = {
    * Additional URLs associated with the contact e.g., LinkedIn, website, etc
    */
   linkUrls?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmContact1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   /**
    * The name of the contact
@@ -107,6 +131,150 @@ export type CrmContact = {
 };
 
 /** @internal */
+export const CrmContact1$inboundSchema: z.ZodType<
+  CrmContact1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CrmContact1$Outbound = {};
+
+/** @internal */
+export const CrmContact1$outboundSchema: z.ZodType<
+  CrmContact1$Outbound,
+  z.ZodTypeDef,
+  CrmContact1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function crmContact1ToJSON(crmContact1: CrmContact1): string {
+  return JSON.stringify(CrmContact1$outboundSchema.parse(crmContact1));
+}
+export function crmContact1FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmContact1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmContact1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmContact1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmContact5$inboundSchema: z.ZodType<
+  CrmContact5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmContact1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CrmContact5$Outbound =
+  | CrmContact1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CrmContact5$outboundSchema: z.ZodType<
+  CrmContact5$Outbound,
+  z.ZodTypeDef,
+  CrmContact5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmContact1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function crmContact5ToJSON(crmContact5: CrmContact5): string {
+  return JSON.stringify(CrmContact5$outboundSchema.parse(crmContact5));
+}
+export function crmContact5FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmContact5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmContact5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmContact5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmContactMapped$inboundSchema: z.ZodType<
+  CrmContactMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmContact1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CrmContactMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmContact1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CrmContactMapped$outboundSchema: z.ZodType<
+  CrmContactMapped$Outbound,
+  z.ZodTypeDef,
+  CrmContactMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmContact1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function crmContactMappedToJSON(
+  crmContactMapped: CrmContactMapped,
+): string {
+  return JSON.stringify(
+    CrmContactMapped$outboundSchema.parse(crmContactMapped),
+  );
+}
+export function crmContactMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CrmContactMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmContactMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmContactMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CrmContact$inboundSchema: z.ZodType<
   CrmContact,
   z.ZodTypeDef,
@@ -128,6 +296,20 @@ export const CrmContact$inboundSchema: z.ZodType<
     image_url: z.string().optional(),
     last_name: z.string().optional(),
     link_urls: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmContact1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -167,6 +349,13 @@ export type CrmContact$Outbound = {
   image_url?: string | undefined;
   last_name?: string | undefined;
   link_urls?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmContact1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -196,6 +385,20 @@ export const CrmContact$outboundSchema: z.ZodType<
     imageUrl: z.string().optional(),
     lastName: z.string().optional(),
     linkUrls: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmContact1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

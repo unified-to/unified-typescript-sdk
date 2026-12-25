@@ -28,6 +28,20 @@ import {
   StorageReference$outboundSchema,
 } from "./storagereference.js";
 
+export type StorageFile1 = {};
+
+export type StorageFile5 = StorageFile1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type StorageFileMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<StorageFile1 | string | number | boolean>;
+
 /**
  * Whether this is a file or a folder
  */
@@ -56,6 +70,16 @@ export type StorageFile = {
   downloadUrl?: string | undefined;
   hash?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<StorageFile1 | string | number | boolean>
+    | undefined;
   metadata?: Array<StorageMetadata> | undefined;
   mimeType?: string | undefined;
   /**
@@ -91,6 +115,150 @@ export type StorageFile = {
 };
 
 /** @internal */
+export const StorageFile1$inboundSchema: z.ZodType<
+  StorageFile1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type StorageFile1$Outbound = {};
+
+/** @internal */
+export const StorageFile1$outboundSchema: z.ZodType<
+  StorageFile1$Outbound,
+  z.ZodTypeDef,
+  StorageFile1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function storageFile1ToJSON(storageFile1: StorageFile1): string {
+  return JSON.stringify(StorageFile1$outboundSchema.parse(storageFile1));
+}
+export function storageFile1FromJSON(
+  jsonString: string,
+): SafeParseResult<StorageFile1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => StorageFile1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'StorageFile1' from JSON`,
+  );
+}
+
+/** @internal */
+export const StorageFile5$inboundSchema: z.ZodType<
+  StorageFile5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => StorageFile1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type StorageFile5$Outbound =
+  | StorageFile1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const StorageFile5$outboundSchema: z.ZodType<
+  StorageFile5$Outbound,
+  z.ZodTypeDef,
+  StorageFile5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => StorageFile1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function storageFile5ToJSON(storageFile5: StorageFile5): string {
+  return JSON.stringify(StorageFile5$outboundSchema.parse(storageFile5));
+}
+export function storageFile5FromJSON(
+  jsonString: string,
+): SafeParseResult<StorageFile5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => StorageFile5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'StorageFile5' from JSON`,
+  );
+}
+
+/** @internal */
+export const StorageFileMapped$inboundSchema: z.ZodType<
+  StorageFileMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => StorageFile1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type StorageFileMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<StorageFile1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const StorageFileMapped$outboundSchema: z.ZodType<
+  StorageFileMapped$Outbound,
+  z.ZodTypeDef,
+  StorageFileMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => StorageFile1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function storageFileMappedToJSON(
+  storageFileMapped: StorageFileMapped,
+): string {
+  return JSON.stringify(
+    StorageFileMapped$outboundSchema.parse(storageFileMapped),
+  );
+}
+export function storageFileMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<StorageFileMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => StorageFileMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'StorageFileMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const StorageFileType$inboundSchema: z.ZodType<
   StorageFileType,
   z.ZodTypeDef,
@@ -120,6 +288,20 @@ export const StorageFile$inboundSchema: z.ZodType<
     download_url: z.string().optional(),
     hash: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => StorageFile1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(StorageMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
@@ -156,6 +338,13 @@ export type StorageFile$Outbound = {
   download_url?: string | undefined;
   hash?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<StorageFile1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<StorageMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
@@ -185,6 +374,20 @@ export const StorageFile$outboundSchema: z.ZodType<
     downloadUrl: z.string().optional(),
     hash: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => StorageFile1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(StorageMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),

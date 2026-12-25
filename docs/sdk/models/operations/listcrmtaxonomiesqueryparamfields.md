@@ -11,5 +11,5 @@ let value: ListCrmTaxonomiesQueryParamFields = "label";
 ## Values
 
 ```typescript
-"id" | "name" | "label" | "type" | "metadata" | "raw"
+"id" | "name" | "label" | "type" | "metadata" | "raw" | "mapped"
 ```

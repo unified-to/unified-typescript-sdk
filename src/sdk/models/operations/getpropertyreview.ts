@@ -26,6 +26,7 @@ export const GetPropertyReviewQueryParamFields = {
   IsPublic: "is_public",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyReviewQueryParamFields = ClosedEnum<
   typeof GetPropertyReviewQueryParamFields

@@ -77,6 +77,24 @@ export type PropertyHrisPayslipDeductionGarnishmentType = OpenEnum<
   typeof PropertyHrisPayslipDeductionGarnishmentType
 >;
 
+export type PropertyHrisPayslipDeduction1 = {};
+
+export type PropertyHrisPayslipDeduction5 =
+  | PropertyHrisPayslipDeduction1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyHrisPayslipDeductionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyHrisPayslipDeduction1 | string | number | boolean>;
+
 export const PropertyHrisPayslipDeductionType = {
   Fixed: "FIXED",
   Percentage: "PERCENTAGE",
@@ -129,6 +147,16 @@ export type PropertyHrisPayslipDeduction = {
    * the payroll system's identifier for the retirement-plan loan this deduction repays
    */
   loanIdentifier?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyHrisPayslipDeduction1 | string | number | boolean>
+    | undefined;
   /**
    * annual maximum employee amount (always money)
    */
@@ -193,6 +221,80 @@ export const PropertyHrisPayslipDeductionGarnishmentType$inboundSchema:
   );
 
 /** @internal */
+export const PropertyHrisPayslipDeduction1$inboundSchema: z.ZodType<
+  PropertyHrisPayslipDeduction1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyHrisPayslipDeduction1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyHrisPayslipDeduction1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyHrisPayslipDeduction1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyHrisPayslipDeduction1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyHrisPayslipDeduction5$inboundSchema: z.ZodType<
+  PropertyHrisPayslipDeduction5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyHrisPayslipDeduction1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyHrisPayslipDeduction5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyHrisPayslipDeduction5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyHrisPayslipDeduction5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyHrisPayslipDeduction5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyHrisPayslipDeductionMapped$inboundSchema: z.ZodType<
+  PropertyHrisPayslipDeductionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyHrisPayslipDeduction1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyHrisPayslipDeductionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyHrisPayslipDeductionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyHrisPayslipDeductionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyHrisPayslipDeductionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyHrisPayslipDeductionType$inboundSchema: z.ZodType<
   PropertyHrisPayslipDeductionType,
   z.ZodTypeDef,
@@ -227,6 +329,20 @@ export const PropertyHrisPayslipDeduction$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     loan_identifier: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyHrisPayslipDeduction1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_amount: z.number().optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     notes: z.string().optional(),

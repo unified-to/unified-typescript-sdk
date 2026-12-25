@@ -50,6 +50,20 @@ import {
   PropertyMessagingMessageAuthorMember$outboundSchema,
 } from "./propertymessagingmessageauthormember.js";
 
+export type MessagingMessage1 = {};
+
+export type MessagingMessage5 = MessagingMessage1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MessagingMessageMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingMessage1 | string | number | boolean>;
+
 export type MessagingMessage = {
   attachments?: Array<MessagingAttachment> | undefined;
   /**
@@ -76,6 +90,16 @@ export type MessagingMessage = {
   hiddenMembers?: Array<MessagingMember> | undefined;
   id?: string | undefined;
   isUnread?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingMessage1 | string | number | boolean>
+    | undefined;
   /**
    * for email systems, this field represents the CC value
    */
@@ -110,6 +134,158 @@ export type MessagingMessage = {
 };
 
 /** @internal */
+export const MessagingMessage1$inboundSchema: z.ZodType<
+  MessagingMessage1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MessagingMessage1$Outbound = {};
+
+/** @internal */
+export const MessagingMessage1$outboundSchema: z.ZodType<
+  MessagingMessage1$Outbound,
+  z.ZodTypeDef,
+  MessagingMessage1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function messagingMessage1ToJSON(
+  messagingMessage1: MessagingMessage1,
+): string {
+  return JSON.stringify(
+    MessagingMessage1$outboundSchema.parse(messagingMessage1),
+  );
+}
+export function messagingMessage1FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingMessage1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingMessage1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingMessage1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingMessage5$inboundSchema: z.ZodType<
+  MessagingMessage5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingMessage1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MessagingMessage5$Outbound =
+  | MessagingMessage1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MessagingMessage5$outboundSchema: z.ZodType<
+  MessagingMessage5$Outbound,
+  z.ZodTypeDef,
+  MessagingMessage5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingMessage1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function messagingMessage5ToJSON(
+  messagingMessage5: MessagingMessage5,
+): string {
+  return JSON.stringify(
+    MessagingMessage5$outboundSchema.parse(messagingMessage5),
+  );
+}
+export function messagingMessage5FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingMessage5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingMessage5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingMessage5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingMessageMapped$inboundSchema: z.ZodType<
+  MessagingMessageMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingMessage1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MessagingMessageMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingMessage1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MessagingMessageMapped$outboundSchema: z.ZodType<
+  MessagingMessageMapped$Outbound,
+  z.ZodTypeDef,
+  MessagingMessageMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingMessage1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function messagingMessageMappedToJSON(
+  messagingMessageMapped: MessagingMessageMapped,
+): string {
+  return JSON.stringify(
+    MessagingMessageMapped$outboundSchema.parse(messagingMessageMapped),
+  );
+}
+export function messagingMessageMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingMessageMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingMessageMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingMessageMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MessagingMessage$inboundSchema: z.ZodType<
   MessagingMessage,
   z.ZodTypeDef,
@@ -129,6 +305,20 @@ export const MessagingMessage$inboundSchema: z.ZodType<
     hidden_members: z.array(MessagingMember$inboundSchema).optional(),
     id: z.string().optional(),
     is_unread: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingMessage1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     mentioned_members: z.array(MessagingMember$inboundSchema).optional(),
     message: z.string().optional(),
     message_html: z.string().optional(),
@@ -174,6 +364,13 @@ export type MessagingMessage$Outbound = {
   hidden_members?: Array<MessagingMember$Outbound> | undefined;
   id?: string | undefined;
   is_unread?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingMessage1$Outbound | string | number | boolean>
+    | undefined;
   mentioned_members?: Array<MessagingMember$Outbound> | undefined;
   message?: string | undefined;
   message_html?: string | undefined;
@@ -207,6 +404,20 @@ export const MessagingMessage$outboundSchema: z.ZodType<
     hiddenMembers: z.array(MessagingMember$outboundSchema).optional(),
     id: z.string().optional(),
     isUnread: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingMessage1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     mentionedMembers: z.array(MessagingMember$outboundSchema).optional(),
     message: z.string().optional(),
     messageHtml: z.string().optional(),

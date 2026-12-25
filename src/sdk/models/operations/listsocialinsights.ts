@@ -18,6 +18,7 @@ export const ListSocialInsightsQueryParamFields = {
   Value: "value",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListSocialInsightsQueryParamFields = ClosedEnum<
   typeof ListSocialInsightsQueryParamFields

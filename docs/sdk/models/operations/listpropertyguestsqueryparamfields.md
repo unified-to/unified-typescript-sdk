@@ -11,5 +11,5 @@ let value: ListPropertyGuestsQueryParamFields = "updated_at";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "first_name" | "last_name" | "emails" | "telephones" | "address" | "language" | "nationality" | "company_name" | "image_url" | "notes" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "first_name" | "last_name" | "emails" | "telephones" | "address" | "language" | "nationality" | "company_name" | "image_url" | "notes" | "metadata" | "raw" | "mapped"
 ```

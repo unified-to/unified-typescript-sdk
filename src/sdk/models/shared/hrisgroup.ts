@@ -16,6 +16,20 @@ import {
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
 
+export type HrisGroup1 = {};
+
+export type HrisGroup5 = HrisGroup1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisGroupMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisGroup1 | string | number | boolean>;
+
 /**
  * pay cycle when type is PAY_GROUP
  */
@@ -61,6 +75,16 @@ export type HrisGroup = {
   id?: string | undefined;
   isActive?: boolean | undefined;
   managerIds?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisGroup1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * The name of the group (e.g. a team or department)
@@ -83,6 +107,148 @@ export type HrisGroup = {
   updatedAt?: Date | undefined;
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const HrisGroup1$inboundSchema: z.ZodType<
+  HrisGroup1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisGroup1$Outbound = {};
+
+/** @internal */
+export const HrisGroup1$outboundSchema: z.ZodType<
+  HrisGroup1$Outbound,
+  z.ZodTypeDef,
+  HrisGroup1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisGroup1ToJSON(hrisGroup1: HrisGroup1): string {
+  return JSON.stringify(HrisGroup1$outboundSchema.parse(hrisGroup1));
+}
+export function hrisGroup1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisGroup1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisGroup1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisGroup1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisGroup5$inboundSchema: z.ZodType<
+  HrisGroup5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisGroup1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisGroup5$Outbound =
+  | HrisGroup1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisGroup5$outboundSchema: z.ZodType<
+  HrisGroup5$Outbound,
+  z.ZodTypeDef,
+  HrisGroup5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisGroup1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisGroup5ToJSON(hrisGroup5: HrisGroup5): string {
+  return JSON.stringify(HrisGroup5$outboundSchema.parse(hrisGroup5));
+}
+export function hrisGroup5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisGroup5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisGroup5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisGroup5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisGroupMapped$inboundSchema: z.ZodType<
+  HrisGroupMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisGroup1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisGroupMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisGroup1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisGroupMapped$outboundSchema: z.ZodType<
+  HrisGroupMapped$Outbound,
+  z.ZodTypeDef,
+  HrisGroupMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisGroup1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisGroupMappedToJSON(
+  hrisGroupMapped: HrisGroupMapped,
+): string {
+  return JSON.stringify(HrisGroupMapped$outboundSchema.parse(hrisGroupMapped));
+}
+export function hrisGroupMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisGroupMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisGroupMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisGroupMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisGroupPayFrequency$inboundSchema: z.ZodType<
@@ -129,6 +295,20 @@ export const HrisGroup$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     manager_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisGroup1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     next_paid_at: z.string().datetime({ offset: true }).transform(v =>
@@ -164,6 +344,13 @@ export type HrisGroup$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   manager_ids?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisGroup1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   next_paid_at?: string | undefined;
@@ -188,6 +375,20 @@ export const HrisGroup$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     managerIds: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisGroup1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     nextPaidAt: z.date().transform(v => v.toISOString()).optional(),

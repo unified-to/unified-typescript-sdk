@@ -19,6 +19,7 @@ export const GetTaskCommentQueryParamFields = {
   HasChildren: "has_children",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetTaskCommentQueryParamFields = ClosedEnum<
   typeof GetTaskCommentQueryParamFields

@@ -21,6 +21,7 @@ export const CreateAdsOrganizationQueryParamFields = {
   Managers: "managers",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAdsOrganizationQueryParamFields = ClosedEnum<
   typeof CreateAdsOrganizationQueryParamFields

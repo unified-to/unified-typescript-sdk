@@ -24,6 +24,7 @@ export const CreateUcFaxQueryParamFields = {
   ErrorMessage: "error_message",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateUcFaxQueryParamFields = ClosedEnum<
   typeof CreateUcFaxQueryParamFields

@@ -19,6 +19,7 @@ export const UpdateCrmPipelineQueryParamFields = {
   Stages: "stages",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCrmPipelineQueryParamFields = ClosedEnum<
   typeof UpdateCrmPipelineQueryParamFields

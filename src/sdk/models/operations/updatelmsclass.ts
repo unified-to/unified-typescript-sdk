@@ -21,6 +21,7 @@ export const UpdateLmsClassQueryParamFields = {
   Students: "students",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateLmsClassQueryParamFields = ClosedEnum<
   typeof UpdateLmsClassQueryParamFields

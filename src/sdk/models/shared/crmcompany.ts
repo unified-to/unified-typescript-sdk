@@ -32,6 +32,20 @@ import {
   PropertyCrmCompanyAddress$outboundSchema,
 } from "./propertycrmcompanyaddress.js";
 
+export type CrmCompany1 = {};
+
+export type CrmCompany5 = CrmCompany1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CrmCompanyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmCompany1 | string | number | boolean>;
+
 /**
  * A company represents an organization that optionally is associated with a deal and/or contacts
  */
@@ -67,6 +81,16 @@ export type CrmCompany = {
    * The URL of the company's logo
    */
   logoUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmCompany1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   /**
    * The name of the company
@@ -91,6 +115,150 @@ export type CrmCompany = {
 };
 
 /** @internal */
+export const CrmCompany1$inboundSchema: z.ZodType<
+  CrmCompany1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CrmCompany1$Outbound = {};
+
+/** @internal */
+export const CrmCompany1$outboundSchema: z.ZodType<
+  CrmCompany1$Outbound,
+  z.ZodTypeDef,
+  CrmCompany1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function crmCompany1ToJSON(crmCompany1: CrmCompany1): string {
+  return JSON.stringify(CrmCompany1$outboundSchema.parse(crmCompany1));
+}
+export function crmCompany1FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmCompany1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmCompany1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmCompany1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmCompany5$inboundSchema: z.ZodType<
+  CrmCompany5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmCompany1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CrmCompany5$Outbound =
+  | CrmCompany1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CrmCompany5$outboundSchema: z.ZodType<
+  CrmCompany5$Outbound,
+  z.ZodTypeDef,
+  CrmCompany5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmCompany1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function crmCompany5ToJSON(crmCompany5: CrmCompany5): string {
+  return JSON.stringify(CrmCompany5$outboundSchema.parse(crmCompany5));
+}
+export function crmCompany5FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmCompany5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmCompany5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmCompany5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmCompanyMapped$inboundSchema: z.ZodType<
+  CrmCompanyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmCompany1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CrmCompanyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmCompany1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CrmCompanyMapped$outboundSchema: z.ZodType<
+  CrmCompanyMapped$Outbound,
+  z.ZodTypeDef,
+  CrmCompanyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmCompany1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function crmCompanyMappedToJSON(
+  crmCompanyMapped: CrmCompanyMapped,
+): string {
+  return JSON.stringify(
+    CrmCompanyMapped$outboundSchema.parse(crmCompanyMapped),
+  );
+}
+export function crmCompanyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CrmCompanyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmCompanyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmCompanyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CrmCompany$inboundSchema: z.ZodType<
   CrmCompany,
   z.ZodTypeDef,
@@ -112,6 +280,20 @@ export const CrmCompany$inboundSchema: z.ZodType<
     is_active: z.boolean().optional(),
     link_urls: z.array(z.string()).optional(),
     logo_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmCompany1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -151,6 +333,13 @@ export type CrmCompany$Outbound = {
   is_active?: boolean | undefined;
   link_urls?: Array<string> | undefined;
   logo_url?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmCompany1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -182,6 +371,20 @@ export const CrmCompany$outboundSchema: z.ZodType<
     isActive: z.boolean().optional(),
     linkUrls: z.array(z.string()).optional(),
     logoUrl: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmCompany1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

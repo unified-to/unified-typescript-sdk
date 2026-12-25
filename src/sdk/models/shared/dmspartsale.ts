@@ -28,6 +28,20 @@ import {
   PropertyDmsPartsaleShippingAddress$outboundSchema,
 } from "./propertydmspartsaleshippingaddress.js";
 
+export type DmsPartsale1 = {};
+
+export type DmsPartsale5 = DmsPartsale1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsPartsaleMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsPartsale1 | string | number | boolean>;
+
 export const DmsPartsalePayType = {
   Customer: "CUSTOMER",
   Warranty: "WARRANTY",
@@ -87,6 +101,16 @@ export type DmsPartsale = {
   freightAmount?: number | undefined;
   id?: string | undefined;
   lines?: Array<DmsPartline> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsPartsale1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   notes?: string | undefined;
   /**
@@ -128,6 +152,150 @@ export type DmsPartsale = {
    */
   vehicleId?: string | undefined;
 };
+
+/** @internal */
+export const DmsPartsale1$inboundSchema: z.ZodType<
+  DmsPartsale1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsPartsale1$Outbound = {};
+
+/** @internal */
+export const DmsPartsale1$outboundSchema: z.ZodType<
+  DmsPartsale1$Outbound,
+  z.ZodTypeDef,
+  DmsPartsale1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsPartsale1ToJSON(dmsPartsale1: DmsPartsale1): string {
+  return JSON.stringify(DmsPartsale1$outboundSchema.parse(dmsPartsale1));
+}
+export function dmsPartsale1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPartsale1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPartsale1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPartsale1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsPartsale5$inboundSchema: z.ZodType<
+  DmsPartsale5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsPartsale1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsPartsale5$Outbound =
+  | DmsPartsale1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsPartsale5$outboundSchema: z.ZodType<
+  DmsPartsale5$Outbound,
+  z.ZodTypeDef,
+  DmsPartsale5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsPartsale1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsPartsale5ToJSON(dmsPartsale5: DmsPartsale5): string {
+  return JSON.stringify(DmsPartsale5$outboundSchema.parse(dmsPartsale5));
+}
+export function dmsPartsale5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPartsale5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPartsale5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPartsale5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsPartsaleMapped$inboundSchema: z.ZodType<
+  DmsPartsaleMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsPartsale1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsPartsaleMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsPartsale1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsPartsaleMapped$outboundSchema: z.ZodType<
+  DmsPartsaleMapped$Outbound,
+  z.ZodTypeDef,
+  DmsPartsaleMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsPartsale1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsPartsaleMappedToJSON(
+  dmsPartsaleMapped: DmsPartsaleMapped,
+): string {
+  return JSON.stringify(
+    DmsPartsaleMapped$outboundSchema.parse(dmsPartsaleMapped),
+  );
+}
+export function dmsPartsaleMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPartsaleMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPartsaleMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPartsaleMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const DmsPartsalePayType$inboundSchema: z.ZodType<
@@ -197,6 +365,20 @@ export const DmsPartsale$inboundSchema: z.ZodType<
     freight_amount: z.number().optional(),
     id: z.string().optional(),
     lines: z.array(DmsPartline$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsPartsale1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),
@@ -250,6 +432,13 @@ export type DmsPartsale$Outbound = {
   freight_amount?: number | undefined;
   id?: string | undefined;
   lines?: Array<DmsPartline$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsPartsale1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   notes?: string | undefined;
   number?: string | undefined;
@@ -284,6 +473,20 @@ export const DmsPartsale$outboundSchema: z.ZodType<
     freightAmount: z.number().optional(),
     id: z.string().optional(),
     lines: z.array(DmsPartline$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsPartsale1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),

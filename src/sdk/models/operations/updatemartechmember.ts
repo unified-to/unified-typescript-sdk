@@ -22,6 +22,7 @@ export const UpdateMartechMemberQueryParamFields = {
   Status: "status",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type UpdateMartechMemberQueryParamFields = ClosedEnum<

@@ -19,6 +19,20 @@ import {
   PropertyHrisPayslipDeduction$inboundSchema,
 } from "./propertyhrispayslipdeduction.js";
 
+export type HrisPayslip1 = {};
+
+export type HrisPayslip5 = HrisPayslip1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisPayslipMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisPayslip1 | string | number | boolean>;
+
 export const PaymentType = {
   Direct: "DIRECT",
   Cheque: "CHEQUE",
@@ -85,6 +99,16 @@ export type HrisPayslip = {
    */
   hours?: number | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisPayslip1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   netAmount?: number | undefined;
   /**
@@ -120,6 +144,79 @@ export type HrisPayslip = {
    */
   ytdHours?: number | undefined;
 };
+
+/** @internal */
+export const HrisPayslip1$inboundSchema: z.ZodType<
+  HrisPayslip1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisPayslip1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayslip1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayslip1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayslip1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPayslip5$inboundSchema: z.ZodType<
+  HrisPayslip5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisPayslip1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisPayslip5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayslip5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayslip5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayslip5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPayslipMapped$inboundSchema: z.ZodType<
+  HrisPayslipMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisPayslip1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisPayslipMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayslipMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayslipMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayslipMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PaymentType$inboundSchema: z.ZodType<
@@ -160,6 +257,20 @@ export const HrisPayslip$inboundSchema: z.ZodType<
     group_id: z.string().optional(),
     hours: z.number().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisPayslip1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     net_amount: z.number().optional(),
     net_ytd_amount: z.number().optional(),

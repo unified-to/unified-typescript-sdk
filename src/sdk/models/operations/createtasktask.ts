@@ -38,6 +38,7 @@ export const CreateTaskTaskQueryParamFields = {
   StoryPoints: "story_points",
   OriginalStatus: "original_status",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateTaskTaskQueryParamFields = ClosedEnum<
   typeof CreateTaskTaskQueryParamFields

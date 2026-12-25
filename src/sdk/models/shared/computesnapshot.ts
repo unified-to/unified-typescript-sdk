@@ -16,6 +16,20 @@ import {
   ComputeMetadata$outboundSchema,
 } from "./computemetadata.js";
 
+export type ComputeSnapshot1 = {};
+
+export type ComputeSnapshot5 = ComputeSnapshot1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeSnapshotMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeSnapshot1 | string | number | boolean>;
+
 /**
  * Normalized snapshot status
  */
@@ -62,6 +76,16 @@ export type ComputeSnapshot = {
    */
   instanceId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeSnapshot1 | string | number | boolean>
+    | undefined;
+  /**
    * Vendor labels, tags and metadata
    */
   metadata?: Array<ComputeMetadata> | undefined;
@@ -94,6 +118,158 @@ export type ComputeSnapshot = {
    */
   volumeId?: string | undefined;
 };
+
+/** @internal */
+export const ComputeSnapshot1$inboundSchema: z.ZodType<
+  ComputeSnapshot1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeSnapshot1$Outbound = {};
+
+/** @internal */
+export const ComputeSnapshot1$outboundSchema: z.ZodType<
+  ComputeSnapshot1$Outbound,
+  z.ZodTypeDef,
+  ComputeSnapshot1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeSnapshot1ToJSON(
+  computeSnapshot1: ComputeSnapshot1,
+): string {
+  return JSON.stringify(
+    ComputeSnapshot1$outboundSchema.parse(computeSnapshot1),
+  );
+}
+export function computeSnapshot1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeSnapshot1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeSnapshot1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeSnapshot1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeSnapshot5$inboundSchema: z.ZodType<
+  ComputeSnapshot5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeSnapshot1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeSnapshot5$Outbound =
+  | ComputeSnapshot1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeSnapshot5$outboundSchema: z.ZodType<
+  ComputeSnapshot5$Outbound,
+  z.ZodTypeDef,
+  ComputeSnapshot5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeSnapshot1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeSnapshot5ToJSON(
+  computeSnapshot5: ComputeSnapshot5,
+): string {
+  return JSON.stringify(
+    ComputeSnapshot5$outboundSchema.parse(computeSnapshot5),
+  );
+}
+export function computeSnapshot5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeSnapshot5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeSnapshot5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeSnapshot5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeSnapshotMapped$inboundSchema: z.ZodType<
+  ComputeSnapshotMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeSnapshot1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeSnapshotMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeSnapshot1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeSnapshotMapped$outboundSchema: z.ZodType<
+  ComputeSnapshotMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeSnapshotMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeSnapshot1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeSnapshotMappedToJSON(
+  computeSnapshotMapped: ComputeSnapshotMapped,
+): string {
+  return JSON.stringify(
+    ComputeSnapshotMapped$outboundSchema.parse(computeSnapshotMapped),
+  );
+}
+export function computeSnapshotMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeSnapshotMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeSnapshotMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeSnapshotMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const ComputeSnapshotStatus$inboundSchema: z.ZodType<
@@ -144,6 +320,20 @@ export const ComputeSnapshot$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     instance_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeSnapshot1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -171,6 +361,13 @@ export type ComputeSnapshot$Outbound = {
   expires_at?: string | undefined;
   id?: string | undefined;
   instance_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeSnapshot1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -192,6 +389,20 @@ export const ComputeSnapshot$outboundSchema: z.ZodType<
     expiresAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     instanceId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeSnapshot1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

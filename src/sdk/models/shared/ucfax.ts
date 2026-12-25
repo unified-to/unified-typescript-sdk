@@ -16,6 +16,20 @@ import {
   UcMetadata$outboundSchema,
 } from "./ucmetadata.js";
 
+export type UcFax1 = {};
+
+export type UcFax5 = UcFax1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcFaxMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcFax1 | string | number | boolean>;
+
 /**
  * The current or final status of the fax
  */
@@ -75,6 +89,16 @@ export type UcFax = {
    */
   id?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcFax1 | string | number | boolean>
+    | undefined;
+  /**
    * URL of the fax document (PDF); on create, a public URL of the document to send
    */
   mediaUrl?: string | undefined;
@@ -108,6 +132,136 @@ export type UcFax = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const UcFax1$inboundSchema: z.ZodType<UcFax1, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UcFax1$Outbound = {};
+
+/** @internal */
+export const UcFax1$outboundSchema: z.ZodType<
+  UcFax1$Outbound,
+  z.ZodTypeDef,
+  UcFax1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucFax1ToJSON(ucFax1: UcFax1): string {
+  return JSON.stringify(UcFax1$outboundSchema.parse(ucFax1));
+}
+export function ucFax1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcFax1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcFax1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcFax1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcFax5$inboundSchema: z.ZodType<UcFax5, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => UcFax1$inboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+/** @internal */
+export type UcFax5$Outbound = UcFax1$Outbound | string | number | boolean;
+
+/** @internal */
+export const UcFax5$outboundSchema: z.ZodType<
+  UcFax5$Outbound,
+  z.ZodTypeDef,
+  UcFax5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcFax1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucFax5ToJSON(ucFax5: UcFax5): string {
+  return JSON.stringify(UcFax5$outboundSchema.parse(ucFax5));
+}
+export function ucFax5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcFax5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcFax5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcFax5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcFaxMapped$inboundSchema: z.ZodType<
+  UcFaxMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcFax1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type UcFaxMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcFax1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const UcFaxMapped$outboundSchema: z.ZodType<
+  UcFaxMapped$Outbound,
+  z.ZodTypeDef,
+  UcFaxMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcFax1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucFaxMappedToJSON(ucFaxMapped: UcFaxMapped): string {
+  return JSON.stringify(UcFaxMapped$outboundSchema.parse(ucFaxMapped));
+}
+export function ucFaxMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcFaxMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcFaxMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcFaxMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const UcFaxStatus$inboundSchema: z.ZodType<
@@ -147,6 +301,20 @@ export const UcFax$inboundSchema: z.ZodType<UcFax, z.ZodTypeDef, unknown> =
       error_message: z.string().optional(),
       from_telephone: z.string().optional(),
       id: z.string().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => UcFax1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       media_url: z.string().optional(),
       metadata: z.array(UcMetadata$inboundSchema).optional(),
       pages: z.number().optional(),
@@ -179,6 +347,13 @@ export type UcFax$Outbound = {
   error_message?: string | undefined;
   from_telephone?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcFax1$Outbound | string | number | boolean>
+    | undefined;
   media_url?: string | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
   pages?: number | undefined;
@@ -203,6 +378,20 @@ export const UcFax$outboundSchema: z.ZodType<
     errorMessage: z.string().optional(),
     fromTelephone: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcFax1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     mediaUrl: z.string().optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
     pages: z.number().optional(),

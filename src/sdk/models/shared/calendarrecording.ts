@@ -16,6 +16,20 @@ import {
   CalendarRecordingMedia$inboundSchema,
 } from "./calendarrecordingmedia.js";
 
+export type CalendarRecording1 = {};
+
+export type CalendarRecording5 = CalendarRecording1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarRecordingMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarRecording1 | string | number | boolean>;
+
 export type CalendarRecording = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -34,6 +48,16 @@ export type CalendarRecording = {
    */
   expiresAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarRecording1 | string | number | boolean>
+    | undefined;
   media?: Array<CalendarRecordingMedia> | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -47,6 +71,79 @@ export type CalendarRecording = {
   updatedAt?: Date | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const CalendarRecording1$inboundSchema: z.ZodType<
+  CalendarRecording1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarRecording1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRecording1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRecording1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRecording1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarRecording5$inboundSchema: z.ZodType<
+  CalendarRecording5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarRecording1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarRecording5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRecording5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRecording5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRecording5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarRecordingMapped$inboundSchema: z.ZodType<
+  CalendarRecordingMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarRecording1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarRecordingMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarRecordingMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarRecordingMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarRecordingMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarRecording$inboundSchema: z.ZodType<
@@ -65,6 +162,20 @@ export const CalendarRecording$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarRecording1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(CalendarRecordingMedia$inboundSchema).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),

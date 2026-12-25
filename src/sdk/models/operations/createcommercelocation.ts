@@ -31,6 +31,7 @@ export const CreateCommerceLocationQueryParamFields = {
   Media: "media",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   Categories: "categories",
 } as const;
 export type CreateCommerceLocationQueryParamFields = ClosedEnum<

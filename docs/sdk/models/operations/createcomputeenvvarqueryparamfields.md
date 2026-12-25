@@ -11,5 +11,5 @@ let value: CreateComputeEnvvarQueryParamFields = "service_id";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "service_id" | "name" | "value" | "environments" | "is_secret" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "service_id" | "name" | "value" | "environments" | "is_secret" | "metadata" | "raw" | "mapped"
 ```

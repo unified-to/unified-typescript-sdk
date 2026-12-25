@@ -28,6 +28,7 @@ export const PatchHealthcareAppointmentQueryParamFields = {
   MeetingUrl: "meeting_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHealthcareAppointmentQueryParamFields = ClosedEnum<
   typeof PatchHealthcareAppointmentQueryParamFields

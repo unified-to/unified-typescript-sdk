@@ -34,6 +34,24 @@ import {
   AccountingReference$outboundSchema,
 } from "./accountingreference.js";
 
+export type AccountingExpensereport1 = {};
+
+export type AccountingExpensereport5 =
+  | AccountingExpensereport1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingExpensereportMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingExpensereport1 | string | number | boolean>;
+
 export const AccountingExpensereportStatus = {
   Draft: "DRAFT",
   Submitted: "SUBMITTED",
@@ -69,6 +87,16 @@ export type AccountingExpensereport = {
   externalNumber?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingExpensereport1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -99,6 +127,160 @@ export type AccountingExpensereport = {
   userId?: string | undefined;
   users?: Array<AccountingReference> | undefined;
 };
+
+/** @internal */
+export const AccountingExpensereport1$inboundSchema: z.ZodType<
+  AccountingExpensereport1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingExpensereport1$Outbound = {};
+
+/** @internal */
+export const AccountingExpensereport1$outboundSchema: z.ZodType<
+  AccountingExpensereport1$Outbound,
+  z.ZodTypeDef,
+  AccountingExpensereport1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingExpensereport1ToJSON(
+  accountingExpensereport1: AccountingExpensereport1,
+): string {
+  return JSON.stringify(
+    AccountingExpensereport1$outboundSchema.parse(accountingExpensereport1),
+  );
+}
+export function accountingExpensereport1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingExpensereport1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingExpensereport1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingExpensereport1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingExpensereport5$inboundSchema: z.ZodType<
+  AccountingExpensereport5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingExpensereport1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingExpensereport5$Outbound =
+  | AccountingExpensereport1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingExpensereport5$outboundSchema: z.ZodType<
+  AccountingExpensereport5$Outbound,
+  z.ZodTypeDef,
+  AccountingExpensereport5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingExpensereport1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingExpensereport5ToJSON(
+  accountingExpensereport5: AccountingExpensereport5,
+): string {
+  return JSON.stringify(
+    AccountingExpensereport5$outboundSchema.parse(accountingExpensereport5),
+  );
+}
+export function accountingExpensereport5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingExpensereport5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingExpensereport5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingExpensereport5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingExpensereportMapped$inboundSchema: z.ZodType<
+  AccountingExpensereportMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingExpensereport1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingExpensereportMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingExpensereport1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingExpensereportMapped$outboundSchema: z.ZodType<
+  AccountingExpensereportMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingExpensereportMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingExpensereport1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingExpensereportMappedToJSON(
+  accountingExpensereportMapped: AccountingExpensereportMapped,
+): string {
+  return JSON.stringify(
+    AccountingExpensereportMapped$outboundSchema.parse(
+      accountingExpensereportMapped,
+    ),
+  );
+}
+export function accountingExpensereportMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingExpensereportMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingExpensereportMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingExpensereportMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingExpensereportStatus$inboundSchema: z.ZodType<
@@ -138,6 +320,20 @@ export const AccountingExpensereport$inboundSchema: z.ZodType<
     external_number: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingExpensereport1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -189,6 +385,13 @@ export type AccountingExpensereport$Outbound = {
   external_number?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingExpensereport1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -222,6 +425,20 @@ export const AccountingExpensereport$outboundSchema: z.ZodType<
     externalNumber: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingExpensereport1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

@@ -16,6 +16,20 @@ import {
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
 
+export type HrisDocument1 = {};
+
+export type HrisDocument5 = HrisDocument1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisDocumentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDocument1 | string | number | boolean>;
+
 /**
  * unified, normalized document type (OTHER when unmappable)
  */
@@ -59,6 +73,16 @@ export type HrisDocument = {
   documentUrl?: string | undefined;
   filename?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDocument1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -74,6 +98,150 @@ export type HrisDocument = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const HrisDocument1$inboundSchema: z.ZodType<
+  HrisDocument1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisDocument1$Outbound = {};
+
+/** @internal */
+export const HrisDocument1$outboundSchema: z.ZodType<
+  HrisDocument1$Outbound,
+  z.ZodTypeDef,
+  HrisDocument1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisDocument1ToJSON(hrisDocument1: HrisDocument1): string {
+  return JSON.stringify(HrisDocument1$outboundSchema.parse(hrisDocument1));
+}
+export function hrisDocument1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDocument1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDocument1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDocument1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDocument5$inboundSchema: z.ZodType<
+  HrisDocument5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDocument1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisDocument5$Outbound =
+  | HrisDocument1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisDocument5$outboundSchema: z.ZodType<
+  HrisDocument5$Outbound,
+  z.ZodTypeDef,
+  HrisDocument5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDocument1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisDocument5ToJSON(hrisDocument5: HrisDocument5): string {
+  return JSON.stringify(HrisDocument5$outboundSchema.parse(hrisDocument5));
+}
+export function hrisDocument5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDocument5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDocument5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDocument5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDocumentMapped$inboundSchema: z.ZodType<
+  HrisDocumentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDocument1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisDocumentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDocument1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisDocumentMapped$outboundSchema: z.ZodType<
+  HrisDocumentMapped$Outbound,
+  z.ZodTypeDef,
+  HrisDocumentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDocument1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisDocumentMappedToJSON(
+  hrisDocumentMapped: HrisDocumentMapped,
+): string {
+  return JSON.stringify(
+    HrisDocumentMapped$outboundSchema.parse(hrisDocumentMapped),
+  );
+}
+export function hrisDocumentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDocumentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDocumentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDocumentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisDocumentType$inboundSchema: z.ZodType<
@@ -107,6 +275,20 @@ export const HrisDocument$inboundSchema: z.ZodType<
     document_url: z.string().optional(),
     filename: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDocument1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     type: HrisDocumentType$inboundSchema.optional(),
@@ -133,6 +315,13 @@ export type HrisDocument$Outbound = {
   document_url?: string | undefined;
   filename?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDocument1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   type?: string | undefined;
@@ -153,6 +342,20 @@ export const HrisDocument$outboundSchema: z.ZodType<
     documentUrl: z.string().optional(),
     filename: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDocument1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     type: HrisDocumentType$outboundSchema.optional(),

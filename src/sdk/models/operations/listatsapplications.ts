@@ -27,6 +27,7 @@ export const ListAtsApplicationsQueryParamFields = {
   OriginalSubstatus: "original_substatus",
   Summary: "summary",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAtsApplicationsQueryParamFields = ClosedEnum<
   typeof ListAtsApplicationsQueryParamFields

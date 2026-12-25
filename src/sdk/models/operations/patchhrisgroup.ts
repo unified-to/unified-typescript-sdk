@@ -24,6 +24,7 @@ export const PatchHrisGroupQueryParamFields = {
   NextPaidAt: "next_paid_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisGroupQueryParamFields = ClosedEnum<
   typeof PatchHrisGroupQueryParamFields

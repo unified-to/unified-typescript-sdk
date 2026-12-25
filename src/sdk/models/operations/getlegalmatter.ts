@@ -33,6 +33,7 @@ export const GetLegalMatterQueryParamFields = {
   StatuteOfLimitationsAt: "statute_of_limitations_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetLegalMatterQueryParamFields = ClosedEnum<
   typeof GetLegalMatterQueryParamFields

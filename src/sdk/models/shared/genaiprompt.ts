@@ -14,6 +14,20 @@ import {
   GenaiContent$outboundSchema,
 } from "./genaicontent.js";
 
+export type GenaiPrompt1 = {};
+
+export type GenaiPrompt5 = GenaiPrompt1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiPromptMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiPrompt1 | string | number | boolean>;
+
 export type GenaiPrompt = {
   /**
    * Ask the LLM API to keep this conversation so that a later prompt can continue it with parent_id (eg. Anthropic message threads, which are kept for about 5 minutes).
@@ -23,6 +37,16 @@ export type GenaiPrompt = {
    * The id of this prompt, returned by the LLM API. Send it as parent_id on the next prompt to continue the conversation.
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiPrompt1 | string | number | boolean>
+    | undefined;
   /**
    * a float between 0-1
    */
@@ -62,6 +86,150 @@ export type GenaiPrompt = {
 };
 
 /** @internal */
+export const GenaiPrompt1$inboundSchema: z.ZodType<
+  GenaiPrompt1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiPrompt1$Outbound = {};
+
+/** @internal */
+export const GenaiPrompt1$outboundSchema: z.ZodType<
+  GenaiPrompt1$Outbound,
+  z.ZodTypeDef,
+  GenaiPrompt1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiPrompt1ToJSON(genaiPrompt1: GenaiPrompt1): string {
+  return JSON.stringify(GenaiPrompt1$outboundSchema.parse(genaiPrompt1));
+}
+export function genaiPrompt1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiPrompt1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiPrompt1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiPrompt1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiPrompt5$inboundSchema: z.ZodType<
+  GenaiPrompt5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiPrompt1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiPrompt5$Outbound =
+  | GenaiPrompt1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiPrompt5$outboundSchema: z.ZodType<
+  GenaiPrompt5$Outbound,
+  z.ZodTypeDef,
+  GenaiPrompt5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiPrompt1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiPrompt5ToJSON(genaiPrompt5: GenaiPrompt5): string {
+  return JSON.stringify(GenaiPrompt5$outboundSchema.parse(genaiPrompt5));
+}
+export function genaiPrompt5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiPrompt5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiPrompt5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiPrompt5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiPromptMapped$inboundSchema: z.ZodType<
+  GenaiPromptMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiPrompt1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiPromptMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiPrompt1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiPromptMapped$outboundSchema: z.ZodType<
+  GenaiPromptMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiPromptMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiPrompt1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiPromptMappedToJSON(
+  genaiPromptMapped: GenaiPromptMapped,
+): string {
+  return JSON.stringify(
+    GenaiPromptMapped$outboundSchema.parse(genaiPromptMapped),
+  );
+}
+export function genaiPromptMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiPromptMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiPromptMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiPromptMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiPrompt$inboundSchema: z.ZodType<
   GenaiPrompt,
   z.ZodTypeDef,
@@ -70,6 +238,20 @@ export const GenaiPrompt$inboundSchema: z.ZodType<
   z.object({
     has_thread: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiPrompt1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_tokens: z.number().optional(),
     mcp_authorization_token: z.string().optional(),
     mcp_deferred_tools: z.array(z.string()).optional(),
@@ -100,6 +282,13 @@ export const GenaiPrompt$inboundSchema: z.ZodType<
 export type GenaiPrompt$Outbound = {
   has_thread?: boolean | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiPrompt1$Outbound | string | number | boolean>
+    | undefined;
   max_tokens?: number | undefined;
   mcp_authorization_token?: string | undefined;
   mcp_deferred_tools?: Array<string> | undefined;
@@ -123,6 +312,20 @@ export const GenaiPrompt$outboundSchema: z.ZodType<
   z.object({
     hasThread: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiPrompt1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxTokens: z.number().optional(),
     mcpAuthorizationToken: z.string().optional(),
     mcpDeferredTools: z.array(z.string()).optional(),

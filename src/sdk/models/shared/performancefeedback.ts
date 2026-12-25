@@ -16,6 +16,24 @@ import {
   PerformanceMetadata$outboundSchema,
 } from "./performancemetadata.js";
 
+export type PerformanceFeedback1 = {};
+
+export type PerformanceFeedback5 =
+  | PerformanceFeedback1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PerformanceFeedbackMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceFeedback1 | string | number | boolean>;
+
 /**
  * praise/recognition, constructive feedback, or a response to a feedback request
  */
@@ -44,6 +62,16 @@ export type PerformanceFeedback = {
    * true when publicly visible (e.g. praise wall); false when private or manager-only
    */
   isVisible?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceFeedback1 | string | number | boolean>
+    | undefined;
   message?: string | undefined;
   metadata?: Array<PerformanceMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -64,6 +92,158 @@ export type PerformanceFeedback = {
    */
   userId: string;
 };
+
+/** @internal */
+export const PerformanceFeedback1$inboundSchema: z.ZodType<
+  PerformanceFeedback1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PerformanceFeedback1$Outbound = {};
+
+/** @internal */
+export const PerformanceFeedback1$outboundSchema: z.ZodType<
+  PerformanceFeedback1$Outbound,
+  z.ZodTypeDef,
+  PerformanceFeedback1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function performanceFeedback1ToJSON(
+  performanceFeedback1: PerformanceFeedback1,
+): string {
+  return JSON.stringify(
+    PerformanceFeedback1$outboundSchema.parse(performanceFeedback1),
+  );
+}
+export function performanceFeedback1FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceFeedback1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceFeedback1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceFeedback1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceFeedback5$inboundSchema: z.ZodType<
+  PerformanceFeedback5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceFeedback1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PerformanceFeedback5$Outbound =
+  | PerformanceFeedback1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PerformanceFeedback5$outboundSchema: z.ZodType<
+  PerformanceFeedback5$Outbound,
+  z.ZodTypeDef,
+  PerformanceFeedback5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceFeedback1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function performanceFeedback5ToJSON(
+  performanceFeedback5: PerformanceFeedback5,
+): string {
+  return JSON.stringify(
+    PerformanceFeedback5$outboundSchema.parse(performanceFeedback5),
+  );
+}
+export function performanceFeedback5FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceFeedback5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceFeedback5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceFeedback5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceFeedbackMapped$inboundSchema: z.ZodType<
+  PerformanceFeedbackMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceFeedback1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PerformanceFeedbackMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceFeedback1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PerformanceFeedbackMapped$outboundSchema: z.ZodType<
+  PerformanceFeedbackMapped$Outbound,
+  z.ZodTypeDef,
+  PerformanceFeedbackMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceFeedback1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function performanceFeedbackMappedToJSON(
+  performanceFeedbackMapped: PerformanceFeedbackMapped,
+): string {
+  return JSON.stringify(
+    PerformanceFeedbackMapped$outboundSchema.parse(performanceFeedbackMapped),
+  );
+}
+export function performanceFeedbackMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceFeedbackMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceFeedbackMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceFeedbackMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PerformanceFeedbackType$inboundSchema: z.ZodType<
@@ -95,6 +275,20 @@ export const PerformanceFeedback$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     is_visible: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceFeedback1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: z.string().optional(),
     metadata: z.array(PerformanceMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -120,6 +314,13 @@ export type PerformanceFeedback$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   is_visible?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceFeedback1$Outbound | string | number | boolean>
+    | undefined;
   message?: string | undefined;
   metadata?: Array<PerformanceMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -140,6 +341,20 @@ export const PerformanceFeedback$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isVisible: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceFeedback1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: z.string().optional(),
     metadata: z.array(PerformanceMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

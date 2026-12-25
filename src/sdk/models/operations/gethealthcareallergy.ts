@@ -25,6 +25,7 @@ export const GetHealthcareAllergyQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHealthcareAllergyQueryParamFields = ClosedEnum<
   typeof GetHealthcareAllergyQueryParamFields

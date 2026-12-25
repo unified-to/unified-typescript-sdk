@@ -20,6 +20,7 @@ export const GetCalendarLinkQueryParamFields = {
   PriceCurrency: "price_currency",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCalendarLinkQueryParamFields = ClosedEnum<
   typeof GetCalendarLinkQueryParamFields

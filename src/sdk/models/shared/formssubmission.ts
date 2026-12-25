@@ -10,6 +10,20 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { FormAnswer, FormAnswer$inboundSchema } from "./formanswer.js";
 import { FormsMetadata, FormsMetadata$inboundSchema } from "./formsmetadata.js";
 
+export type FormsSubmission1 = {};
+
+export type FormsSubmission5 = FormsSubmission1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type FormsSubmissionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<FormsSubmission1 | string | number | boolean>;
+
 export type FormsSubmission = {
   answers: Array<FormAnswer>;
   /**
@@ -18,6 +32,16 @@ export type FormsSubmission = {
   createdAt?: Date | undefined;
   formId: string;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<FormsSubmission1 | string | number | boolean>
+    | undefined;
   metadata?: Array<FormsMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   respondentEmail?: string | undefined;
@@ -27,6 +51,79 @@ export type FormsSubmission = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const FormsSubmission1$inboundSchema: z.ZodType<
+  FormsSubmission1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function formsSubmission1FromJSON(
+  jsonString: string,
+): SafeParseResult<FormsSubmission1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsSubmission1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsSubmission1' from JSON`,
+  );
+}
+
+/** @internal */
+export const FormsSubmission5$inboundSchema: z.ZodType<
+  FormsSubmission5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => FormsSubmission1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function formsSubmission5FromJSON(
+  jsonString: string,
+): SafeParseResult<FormsSubmission5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsSubmission5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsSubmission5' from JSON`,
+  );
+}
+
+/** @internal */
+export const FormsSubmissionMapped$inboundSchema: z.ZodType<
+  FormsSubmissionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => FormsSubmission1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function formsSubmissionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<FormsSubmissionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsSubmissionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsSubmissionMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const FormsSubmission$inboundSchema: z.ZodType<
@@ -41,6 +138,20 @@ export const FormsSubmission$inboundSchema: z.ZodType<
     ).optional(),
     form_id: z.string(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => FormsSubmission1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(FormsMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     respondent_email: z.string().optional(),

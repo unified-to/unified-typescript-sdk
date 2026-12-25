@@ -24,6 +24,20 @@ export type HrisBankaccountAccountType = OpenEnum<
   typeof HrisBankaccountAccountType
 >;
 
+export type HrisBankaccount1 = {};
+
+export type HrisBankaccount5 = HrisBankaccount1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisBankaccountMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisBankaccount1 | string | number | boolean>;
+
 /**
  * how net pay is split into this account when an employee has several accounts
  */
@@ -75,6 +89,16 @@ export type HrisBankaccount = {
    * primary for direct deposit
    */
   isPrimary?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisBankaccount1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * account nickname (e.g. "BoA Checking")
@@ -125,6 +149,158 @@ export const HrisBankaccountAccountType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisBankaccount1$inboundSchema: z.ZodType<
+  HrisBankaccount1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisBankaccount1$Outbound = {};
+
+/** @internal */
+export const HrisBankaccount1$outboundSchema: z.ZodType<
+  HrisBankaccount1$Outbound,
+  z.ZodTypeDef,
+  HrisBankaccount1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisBankaccount1ToJSON(
+  hrisBankaccount1: HrisBankaccount1,
+): string {
+  return JSON.stringify(
+    HrisBankaccount1$outboundSchema.parse(hrisBankaccount1),
+  );
+}
+export function hrisBankaccount1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBankaccount1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBankaccount1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBankaccount1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisBankaccount5$inboundSchema: z.ZodType<
+  HrisBankaccount5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisBankaccount1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisBankaccount5$Outbound =
+  | HrisBankaccount1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisBankaccount5$outboundSchema: z.ZodType<
+  HrisBankaccount5$Outbound,
+  z.ZodTypeDef,
+  HrisBankaccount5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisBankaccount1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisBankaccount5ToJSON(
+  hrisBankaccount5: HrisBankaccount5,
+): string {
+  return JSON.stringify(
+    HrisBankaccount5$outboundSchema.parse(hrisBankaccount5),
+  );
+}
+export function hrisBankaccount5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBankaccount5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBankaccount5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBankaccount5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisBankaccountMapped$inboundSchema: z.ZodType<
+  HrisBankaccountMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisBankaccount1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisBankaccountMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisBankaccount1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisBankaccountMapped$outboundSchema: z.ZodType<
+  HrisBankaccountMapped$Outbound,
+  z.ZodTypeDef,
+  HrisBankaccountMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisBankaccount1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisBankaccountMappedToJSON(
+  hrisBankaccountMapped: HrisBankaccountMapped,
+): string {
+  return JSON.stringify(
+    HrisBankaccountMapped$outboundSchema.parse(hrisBankaccountMapped),
+  );
+}
+export function hrisBankaccountMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBankaccountMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBankaccountMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBankaccountMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const SplitType$inboundSchema: z.ZodType<
   SplitType,
   z.ZodTypeDef,
@@ -159,6 +335,20 @@ export const HrisBankaccount$inboundSchema: z.ZodType<
     iban: z.string().optional(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisBankaccount1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     priority: z.number().optional(),
@@ -204,6 +394,13 @@ export type HrisBankaccount$Outbound = {
   iban?: string | undefined;
   id?: string | undefined;
   is_primary?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisBankaccount1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   priority?: number | undefined;
@@ -235,6 +432,20 @@ export const HrisBankaccount$outboundSchema: z.ZodType<
     iban: z.string().optional(),
     id: z.string().optional(),
     isPrimary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisBankaccount1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     priority: z.number().optional(),

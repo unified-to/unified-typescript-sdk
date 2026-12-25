@@ -18,6 +18,7 @@ export const CreateGenaiAgentQueryParamFields = {
   ModelId: "model_id",
   IsActive: "is_active",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateGenaiAgentQueryParamFields = ClosedEnum<
   typeof CreateGenaiAgentQueryParamFields

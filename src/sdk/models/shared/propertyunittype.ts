@@ -12,6 +12,20 @@ import {
   PropertyMetadata$inboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyUnittype1 = {};
+
+export type PropertyUnittype5 = PropertyUnittype1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyUnittypeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyUnittype1 | string | number | boolean>;
+
 export type PropertyUnittype = {
   /**
    * the amenity names
@@ -62,6 +76,16 @@ export type PropertyUnittype = {
    */
   listingId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyUnittype1 | string | number | boolean>
+    | undefined;
+  /**
    * maximum length of stay, in nights
    */
   maxNights?: number | undefined;
@@ -100,6 +124,79 @@ export type PropertyUnittype = {
 };
 
 /** @internal */
+export const PropertyUnittype1$inboundSchema: z.ZodType<
+  PropertyUnittype1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyUnittype1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyUnittype1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyUnittype1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyUnittype1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyUnittype5$inboundSchema: z.ZodType<
+  PropertyUnittype5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyUnittype1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyUnittype5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyUnittype5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyUnittype5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyUnittype5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyUnittypeMapped$inboundSchema: z.ZodType<
+  PropertyUnittypeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyUnittype1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyUnittypeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyUnittypeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyUnittypeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyUnittypeMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyUnittype$inboundSchema: z.ZodType<
   PropertyUnittype,
   z.ZodTypeDef,
@@ -120,6 +217,20 @@ export const PropertyUnittype$inboundSchema: z.ZodType<
     id: z.string().optional(),
     image_urls: z.array(z.string()).optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyUnittype1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_nights: z.number().optional(),
     max_occupancy: z.number().optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),

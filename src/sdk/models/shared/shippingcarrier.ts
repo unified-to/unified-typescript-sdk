@@ -12,6 +12,20 @@ import {
   ShippingMetadata$inboundSchema,
 } from "./shippingmetadata.js";
 
+export type ShippingCarrier1 = {};
+
+export type ShippingCarrier5 = ShippingCarrier1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ShippingCarrierMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingCarrier1 | string | number | boolean>;
+
 export type ShippingCarrier = {
   /**
    * Carrier code (e.g., "usps", "fedex", "ups")
@@ -33,6 +47,16 @@ export type ShippingCarrier = {
    * Carrier logo URL
    */
   logoUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingCarrier1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata> | undefined;
   /**
    * The name of the carrier
@@ -53,6 +77,79 @@ export type ShippingCarrier = {
 };
 
 /** @internal */
+export const ShippingCarrier1$inboundSchema: z.ZodType<
+  ShippingCarrier1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function shippingCarrier1FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingCarrier1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingCarrier1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingCarrier1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingCarrier5$inboundSchema: z.ZodType<
+  ShippingCarrier5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingCarrier1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function shippingCarrier5FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingCarrier5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingCarrier5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingCarrier5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingCarrierMapped$inboundSchema: z.ZodType<
+  ShippingCarrierMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingCarrier1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function shippingCarrierMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingCarrierMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingCarrierMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingCarrierMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ShippingCarrier$inboundSchema: z.ZodType<
   ShippingCarrier,
   z.ZodTypeDef,
@@ -66,6 +163,20 @@ export const ShippingCarrier$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     logo_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingCarrier1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

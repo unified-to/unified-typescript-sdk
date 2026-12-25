@@ -34,6 +34,7 @@ export const CreateLmsContentQueryParamFields = {
   PublishedAt: "published_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateLmsContentQueryParamFields = ClosedEnum<
   typeof CreateLmsContentQueryParamFields

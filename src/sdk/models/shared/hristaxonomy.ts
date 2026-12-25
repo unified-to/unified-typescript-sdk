@@ -16,6 +16,20 @@ import {
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
 
+export type HrisTaxonomy1 = {};
+
+export type HrisTaxonomy5 = HrisTaxonomy1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisTaxonomyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTaxonomy1 | string | number | boolean>;
+
 /**
  * the kind of taxonomy item: skill, knowledge, competence, ability, certification or role/occupation
  */
@@ -54,6 +68,16 @@ export type HrisTaxonomy = {
   domain?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTaxonomy1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * the preferred label of the skill/role
@@ -85,6 +109,150 @@ export type HrisTaxonomy = {
    */
   url?: string | undefined;
 };
+
+/** @internal */
+export const HrisTaxonomy1$inboundSchema: z.ZodType<
+  HrisTaxonomy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisTaxonomy1$Outbound = {};
+
+/** @internal */
+export const HrisTaxonomy1$outboundSchema: z.ZodType<
+  HrisTaxonomy1$Outbound,
+  z.ZodTypeDef,
+  HrisTaxonomy1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisTaxonomy1ToJSON(hrisTaxonomy1: HrisTaxonomy1): string {
+  return JSON.stringify(HrisTaxonomy1$outboundSchema.parse(hrisTaxonomy1));
+}
+export function hrisTaxonomy1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxonomy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxonomy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxonomy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTaxonomy5$inboundSchema: z.ZodType<
+  HrisTaxonomy5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTaxonomy1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisTaxonomy5$Outbound =
+  | HrisTaxonomy1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisTaxonomy5$outboundSchema: z.ZodType<
+  HrisTaxonomy5$Outbound,
+  z.ZodTypeDef,
+  HrisTaxonomy5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTaxonomy1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisTaxonomy5ToJSON(hrisTaxonomy5: HrisTaxonomy5): string {
+  return JSON.stringify(HrisTaxonomy5$outboundSchema.parse(hrisTaxonomy5));
+}
+export function hrisTaxonomy5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxonomy5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxonomy5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxonomy5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTaxonomyMapped$inboundSchema: z.ZodType<
+  HrisTaxonomyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTaxonomy1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisTaxonomyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTaxonomy1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisTaxonomyMapped$outboundSchema: z.ZodType<
+  HrisTaxonomyMapped$Outbound,
+  z.ZodTypeDef,
+  HrisTaxonomyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTaxonomy1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisTaxonomyMappedToJSON(
+  hrisTaxonomyMapped: HrisTaxonomyMapped,
+): string {
+  return JSON.stringify(
+    HrisTaxonomyMapped$outboundSchema.parse(hrisTaxonomyMapped),
+  );
+}
+export function hrisTaxonomyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxonomyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxonomyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxonomyMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisTaxonomyType$inboundSchema: z.ZodType<
@@ -119,6 +287,20 @@ export const HrisTaxonomy$inboundSchema: z.ZodType<
     domain: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTaxonomy1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -150,6 +332,13 @@ export type HrisTaxonomy$Outbound = {
   domain?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTaxonomy1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -175,6 +364,20 @@ export const HrisTaxonomy$outboundSchema: z.ZodType<
     domain: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTaxonomy1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

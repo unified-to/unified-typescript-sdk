@@ -20,6 +20,20 @@ import {
   DatastoreMetadata$outboundSchema,
 } from "./datastoremetadata.js";
 
+export type DatastoreRecord1 = {};
+
+export type DatastoreRecord5 = DatastoreRecord1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DatastoreRecordMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreRecord1 | string | number | boolean>;
+
 export type DatastoreRecord = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -34,6 +48,16 @@ export type DatastoreRecord = {
    */
   fields: { [k: string]: DatastoreFieldValue };
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreRecord1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   rowNumber?: number | undefined;
@@ -48,6 +72,158 @@ export type DatastoreRecord = {
 };
 
 /** @internal */
+export const DatastoreRecord1$inboundSchema: z.ZodType<
+  DatastoreRecord1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DatastoreRecord1$Outbound = {};
+
+/** @internal */
+export const DatastoreRecord1$outboundSchema: z.ZodType<
+  DatastoreRecord1$Outbound,
+  z.ZodTypeDef,
+  DatastoreRecord1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function datastoreRecord1ToJSON(
+  datastoreRecord1: DatastoreRecord1,
+): string {
+  return JSON.stringify(
+    DatastoreRecord1$outboundSchema.parse(datastoreRecord1),
+  );
+}
+export function datastoreRecord1FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreRecord1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreRecord1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreRecord1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreRecord5$inboundSchema: z.ZodType<
+  DatastoreRecord5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreRecord1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DatastoreRecord5$Outbound =
+  | DatastoreRecord1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DatastoreRecord5$outboundSchema: z.ZodType<
+  DatastoreRecord5$Outbound,
+  z.ZodTypeDef,
+  DatastoreRecord5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreRecord1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function datastoreRecord5ToJSON(
+  datastoreRecord5: DatastoreRecord5,
+): string {
+  return JSON.stringify(
+    DatastoreRecord5$outboundSchema.parse(datastoreRecord5),
+  );
+}
+export function datastoreRecord5FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreRecord5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreRecord5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreRecord5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreRecordMapped$inboundSchema: z.ZodType<
+  DatastoreRecordMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreRecord1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DatastoreRecordMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreRecord1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DatastoreRecordMapped$outboundSchema: z.ZodType<
+  DatastoreRecordMapped$Outbound,
+  z.ZodTypeDef,
+  DatastoreRecordMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreRecord1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function datastoreRecordMappedToJSON(
+  datastoreRecordMapped: DatastoreRecordMapped,
+): string {
+  return JSON.stringify(
+    DatastoreRecordMapped$outboundSchema.parse(datastoreRecordMapped),
+  );
+}
+export function datastoreRecordMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreRecordMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreRecordMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreRecordMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DatastoreRecord$inboundSchema: z.ZodType<
   DatastoreRecord,
   z.ZodTypeDef,
@@ -60,6 +236,20 @@ export const DatastoreRecord$inboundSchema: z.ZodType<
     database_id: z.string().optional(),
     fields: z.record(DatastoreFieldValue$inboundSchema),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreRecord1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     row_number: z.number().optional(),
@@ -83,6 +273,13 @@ export type DatastoreRecord$Outbound = {
   database_id?: string | undefined;
   fields: { [k: string]: DatastoreFieldValue$Outbound };
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreRecord1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   row_number?: number | undefined;
@@ -101,6 +298,20 @@ export const DatastoreRecord$outboundSchema: z.ZodType<
     databaseId: z.string().optional(),
     fields: z.record(DatastoreFieldValue$outboundSchema),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreRecord1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     rowNumber: z.number().optional(),

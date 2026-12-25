@@ -24,6 +24,7 @@ export const CreateComputeKeyQueryParamFields = {
   ExpiresAt: "expires_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateComputeKeyQueryParamFields = ClosedEnum<
   typeof CreateComputeKeyQueryParamFields

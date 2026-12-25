@@ -31,6 +31,7 @@ export const CreatePropertyUnitQueryParamFields = {
   ImageUrls: "image_urls",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePropertyUnitQueryParamFields = ClosedEnum<
   typeof CreatePropertyUnitQueryParamFields

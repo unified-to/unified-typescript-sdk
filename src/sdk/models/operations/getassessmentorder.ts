@@ -50,6 +50,7 @@ export const GetAssessmentOrderQueryParamFields = {
   ResponseAttributes: "response_attributes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAssessmentOrderQueryParamFields = ClosedEnum<
   typeof GetAssessmentOrderQueryParamFields

@@ -34,6 +34,24 @@ import {
   VerificationResponseDetail$outboundSchema,
 } from "./verificationresponsedetail.js";
 
+export type VerificationRequest1 = {};
+
+export type VerificationRequest5 =
+  | VerificationRequest1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type VerificationRequestMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<VerificationRequest1 | string | number | boolean>;
+
 export const VerificationRequestProfileGender = {
   Male: "MALE",
   Female: "FEMALE",
@@ -71,6 +89,16 @@ export type VerificationRequest = {
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<VerificationRequest1 | string | number | boolean>
+    | undefined;
   metadata?: Array<VerificationMetadata> | undefined;
   /**
    * The ID of the verification package (the check) to run (a VerificationPackage ID)
@@ -136,6 +164,158 @@ export type VerificationRequest = {
 };
 
 /** @internal */
+export const VerificationRequest1$inboundSchema: z.ZodType<
+  VerificationRequest1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type VerificationRequest1$Outbound = {};
+
+/** @internal */
+export const VerificationRequest1$outboundSchema: z.ZodType<
+  VerificationRequest1$Outbound,
+  z.ZodTypeDef,
+  VerificationRequest1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function verificationRequest1ToJSON(
+  verificationRequest1: VerificationRequest1,
+): string {
+  return JSON.stringify(
+    VerificationRequest1$outboundSchema.parse(verificationRequest1),
+  );
+}
+export function verificationRequest1FromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationRequest1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationRequest1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationRequest1' from JSON`,
+  );
+}
+
+/** @internal */
+export const VerificationRequest5$inboundSchema: z.ZodType<
+  VerificationRequest5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => VerificationRequest1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type VerificationRequest5$Outbound =
+  | VerificationRequest1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const VerificationRequest5$outboundSchema: z.ZodType<
+  VerificationRequest5$Outbound,
+  z.ZodTypeDef,
+  VerificationRequest5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => VerificationRequest1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function verificationRequest5ToJSON(
+  verificationRequest5: VerificationRequest5,
+): string {
+  return JSON.stringify(
+    VerificationRequest5$outboundSchema.parse(verificationRequest5),
+  );
+}
+export function verificationRequest5FromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationRequest5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationRequest5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationRequest5' from JSON`,
+  );
+}
+
+/** @internal */
+export const VerificationRequestMapped$inboundSchema: z.ZodType<
+  VerificationRequestMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => VerificationRequest1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type VerificationRequestMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<VerificationRequest1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const VerificationRequestMapped$outboundSchema: z.ZodType<
+  VerificationRequestMapped$Outbound,
+  z.ZodTypeDef,
+  VerificationRequestMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => VerificationRequest1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function verificationRequestMappedToJSON(
+  verificationRequestMapped: VerificationRequestMapped,
+): string {
+  return JSON.stringify(
+    VerificationRequestMapped$outboundSchema.parse(verificationRequestMapped),
+  );
+}
+export function verificationRequestMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationRequestMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationRequestMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationRequestMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const VerificationRequestProfileGender$inboundSchema: z.ZodType<
   VerificationRequestProfileGender,
   z.ZodTypeDef,
@@ -181,6 +361,20 @@ export const VerificationRequest$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => VerificationRequest1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(VerificationMetadata$inboundSchema).optional(),
     package_id: z.string().optional(),
     parameters: z.array(VerificationParameterInput$inboundSchema).optional(),
@@ -245,6 +439,13 @@ export type VerificationRequest$Outbound = {
   candidate_id?: string | undefined;
   created_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<VerificationRequest1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<VerificationMetadata$Outbound> | undefined;
   package_id?: string | undefined;
   parameters?: Array<VerificationParameterInput$Outbound> | undefined;
@@ -280,6 +481,20 @@ export const VerificationRequest$outboundSchema: z.ZodType<
     candidateId: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => VerificationRequest1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(VerificationMetadata$outboundSchema).optional(),
     packageId: z.string().optional(),
     parameters: z.array(VerificationParameterInput$outboundSchema).optional(),

@@ -12,6 +12,24 @@ import {
   CommerceMetadata$inboundSchema,
 } from "./commercemetadata.js";
 
+export type CommerceAvailability1 = {};
+
+export type CommerceAvailability5 =
+  | CommerceAvailability1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceAvailabilityMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceAvailability1 | string | number | boolean>;
+
 export type CommerceAvailability = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -25,6 +43,16 @@ export type CommerceAvailability = {
    * (reference to CommerceLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceAvailability1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   size?: number | undefined;
@@ -39,6 +67,79 @@ export type CommerceAvailability = {
 };
 
 /** @internal */
+export const CommerceAvailability1$inboundSchema: z.ZodType<
+  CommerceAvailability1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceAvailability1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceAvailability1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceAvailability1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceAvailability1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceAvailability5$inboundSchema: z.ZodType<
+  CommerceAvailability5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceAvailability1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceAvailability5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceAvailability5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceAvailability5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceAvailability5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceAvailabilityMapped$inboundSchema: z.ZodType<
+  CommerceAvailabilityMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceAvailability1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceAvailabilityMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceAvailabilityMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceAvailabilityMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceAvailabilityMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CommerceAvailability$inboundSchema: z.ZodType<
   CommerceAvailability,
   z.ZodTypeDef,
@@ -49,6 +150,20 @@ export const CommerceAvailability$inboundSchema: z.ZodType<
       .optional(),
     item_id: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceAvailability1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     size: z.number().optional(),

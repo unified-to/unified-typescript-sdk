@@ -34,6 +34,7 @@ export const UpdateGenaiTaskQueryParamFields = {
   AgentId: "agent_id",
   OrganizationId: "organization_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateGenaiTaskQueryParamFields = ClosedEnum<
   typeof UpdateGenaiTaskQueryParamFields

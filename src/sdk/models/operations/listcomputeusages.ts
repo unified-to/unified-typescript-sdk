@@ -21,6 +21,7 @@ export const ListComputeUsagesQueryParamFields = {
   Currency: "currency",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListComputeUsagesQueryParamFields = ClosedEnum<
   typeof ListComputeUsagesQueryParamFields

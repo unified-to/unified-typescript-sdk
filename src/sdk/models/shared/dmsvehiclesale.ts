@@ -61,6 +61,20 @@ export const FinanceType = {
 } as const;
 export type FinanceType = OpenEnum<typeof FinanceType>;
 
+export type DmsVehiclesale1 = {};
+
+export type DmsVehiclesale5 = DmsVehiclesale1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsVehiclesaleMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsVehiclesale1 | string | number | boolean>;
+
 export const DmsVehiclesaleStatus = {
   Quote: "QUOTE",
   Pending: "PENDING",
@@ -138,6 +152,16 @@ export type DmsVehiclesale = {
    * The CRM Lead this sale came from (reference to CrmLead)
    */
   leadId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsVehiclesale1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   notes?: string | undefined;
   /**
@@ -215,6 +239,154 @@ export const FinanceType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(FinanceType));
 
 /** @internal */
+export const DmsVehiclesale1$inboundSchema: z.ZodType<
+  DmsVehiclesale1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsVehiclesale1$Outbound = {};
+
+/** @internal */
+export const DmsVehiclesale1$outboundSchema: z.ZodType<
+  DmsVehiclesale1$Outbound,
+  z.ZodTypeDef,
+  DmsVehiclesale1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsVehiclesale1ToJSON(
+  dmsVehiclesale1: DmsVehiclesale1,
+): string {
+  return JSON.stringify(DmsVehiclesale1$outboundSchema.parse(dmsVehiclesale1));
+}
+export function dmsVehiclesale1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehiclesale1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehiclesale1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehiclesale1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsVehiclesale5$inboundSchema: z.ZodType<
+  DmsVehiclesale5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsVehiclesale1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsVehiclesale5$Outbound =
+  | DmsVehiclesale1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsVehiclesale5$outboundSchema: z.ZodType<
+  DmsVehiclesale5$Outbound,
+  z.ZodTypeDef,
+  DmsVehiclesale5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsVehiclesale1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsVehiclesale5ToJSON(
+  dmsVehiclesale5: DmsVehiclesale5,
+): string {
+  return JSON.stringify(DmsVehiclesale5$outboundSchema.parse(dmsVehiclesale5));
+}
+export function dmsVehiclesale5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehiclesale5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehiclesale5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehiclesale5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsVehiclesaleMapped$inboundSchema: z.ZodType<
+  DmsVehiclesaleMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsVehiclesale1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsVehiclesaleMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsVehiclesale1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsVehiclesaleMapped$outboundSchema: z.ZodType<
+  DmsVehiclesaleMapped$Outbound,
+  z.ZodTypeDef,
+  DmsVehiclesaleMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsVehiclesale1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsVehiclesaleMappedToJSON(
+  dmsVehiclesaleMapped: DmsVehiclesaleMapped,
+): string {
+  return JSON.stringify(
+    DmsVehiclesaleMapped$outboundSchema.parse(dmsVehiclesaleMapped),
+  );
+}
+export function dmsVehiclesaleMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehiclesaleMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehiclesaleMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehiclesaleMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DmsVehiclesaleStatus$inboundSchema: z.ZodType<
   DmsVehiclesaleStatus,
   z.ZodTypeDef,
@@ -273,6 +445,20 @@ export const DmsVehiclesale$inboundSchema: z.ZodType<
     front_gross_amount: z.number().optional(),
     id: z.string().optional(),
     lead_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsVehiclesale1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),
@@ -336,6 +522,13 @@ export type DmsVehiclesale$Outbound = {
   front_gross_amount?: number | undefined;
   id?: string | undefined;
   lead_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsVehiclesale1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   notes?: string | undefined;
   number?: string | undefined;
@@ -378,6 +571,20 @@ export const DmsVehiclesale$outboundSchema: z.ZodType<
     frontGrossAmount: z.number().optional(),
     id: z.string().optional(),
     leadId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsVehiclesale1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),

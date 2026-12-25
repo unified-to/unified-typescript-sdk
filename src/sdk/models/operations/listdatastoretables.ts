@@ -20,6 +20,7 @@ export const ListDatastoreTablesQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListDatastoreTablesQueryParamFields = ClosedEnum<
   typeof ListDatastoreTablesQueryParamFields

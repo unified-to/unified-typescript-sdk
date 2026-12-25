@@ -18,6 +18,7 @@ export const PatchDatastoreRecordQueryParamFields = {
   RowNumber: "row_number",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDatastoreRecordQueryParamFields = ClosedEnum<
   typeof PatchDatastoreRecordQueryParamFields

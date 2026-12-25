@@ -28,6 +28,20 @@ import {
   PropertyHrisAttendanceAddress$outboundSchema,
 } from "./propertyhrisattendanceaddress.js";
 
+export type HrisAttendance1 = {};
+
+export type HrisAttendance5 = HrisAttendance1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisAttendanceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisAttendance1 | string | number | boolean>;
+
 export const HrisAttendanceStatus = {
   Open: "OPEN",
   Closed: "CLOSED",
@@ -88,6 +102,16 @@ export type HrisAttendance = {
    * (reference to HrisLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisAttendance1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * card/non-cash tips attributed to this attendance record
@@ -109,6 +133,154 @@ export type HrisAttendance = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const HrisAttendance1$inboundSchema: z.ZodType<
+  HrisAttendance1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisAttendance1$Outbound = {};
+
+/** @internal */
+export const HrisAttendance1$outboundSchema: z.ZodType<
+  HrisAttendance1$Outbound,
+  z.ZodTypeDef,
+  HrisAttendance1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisAttendance1ToJSON(
+  hrisAttendance1: HrisAttendance1,
+): string {
+  return JSON.stringify(HrisAttendance1$outboundSchema.parse(hrisAttendance1));
+}
+export function hrisAttendance1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisAttendance1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisAttendance1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisAttendance1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisAttendance5$inboundSchema: z.ZodType<
+  HrisAttendance5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisAttendance1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisAttendance5$Outbound =
+  | HrisAttendance1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisAttendance5$outboundSchema: z.ZodType<
+  HrisAttendance5$Outbound,
+  z.ZodTypeDef,
+  HrisAttendance5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisAttendance1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisAttendance5ToJSON(
+  hrisAttendance5: HrisAttendance5,
+): string {
+  return JSON.stringify(HrisAttendance5$outboundSchema.parse(hrisAttendance5));
+}
+export function hrisAttendance5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisAttendance5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisAttendance5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisAttendance5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisAttendanceMapped$inboundSchema: z.ZodType<
+  HrisAttendanceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisAttendance1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisAttendanceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisAttendance1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisAttendanceMapped$outboundSchema: z.ZodType<
+  HrisAttendanceMapped$Outbound,
+  z.ZodTypeDef,
+  HrisAttendanceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisAttendance1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisAttendanceMappedToJSON(
+  hrisAttendanceMapped: HrisAttendanceMapped,
+): string {
+  return JSON.stringify(
+    HrisAttendanceMapped$outboundSchema.parse(hrisAttendanceMapped),
+  );
+}
+export function hrisAttendanceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisAttendanceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisAttendanceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisAttendanceMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisAttendanceStatus$inboundSchema: z.ZodType<
@@ -154,6 +326,20 @@ export const HrisAttendance$inboundSchema: z.ZodType<
     id: z.string().optional(),
     job_name: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisAttendance1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     non_cash_tips_amount: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -202,6 +388,13 @@ export type HrisAttendance$Outbound = {
   id?: string | undefined;
   job_name?: string | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisAttendance1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   non_cash_tips_amount?: number | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -235,6 +428,20 @@ export const HrisAttendance$outboundSchema: z.ZodType<
     id: z.string().optional(),
     jobName: z.string().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisAttendance1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     nonCashTipsAmount: z.number().optional(),
     raw: z.record(z.any()).optional(),

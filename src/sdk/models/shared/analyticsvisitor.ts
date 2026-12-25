@@ -25,6 +25,20 @@ export const Gender = {
 } as const;
 export type Gender = OpenEnum<typeof Gender>;
 
+export type AnalyticsVisitor1 = {};
+
+export type AnalyticsVisitor5 = AnalyticsVisitor1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AnalyticsVisitorMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsVisitor1 | string | number | boolean>;
+
 export type AnalyticsVisitor = {
   age?: number | undefined;
   city?: string | undefined;
@@ -48,6 +62,16 @@ export type AnalyticsVisitor = {
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   lastSeenAt?: Date | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsVisitor1 | string | number | boolean>
+    | undefined;
   metadata?: { [k: string]: PropertyAnalyticsVisitorMetadata } | undefined;
   name?: string | undefined;
   /**
@@ -71,6 +95,158 @@ export const Gender$inboundSchema: z.ZodType<Gender, z.ZodTypeDef, unknown> =
 /** @internal */
 export const Gender$outboundSchema: z.ZodType<string, z.ZodTypeDef, Gender> =
   /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Gender));
+
+/** @internal */
+export const AnalyticsVisitor1$inboundSchema: z.ZodType<
+  AnalyticsVisitor1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AnalyticsVisitor1$Outbound = {};
+
+/** @internal */
+export const AnalyticsVisitor1$outboundSchema: z.ZodType<
+  AnalyticsVisitor1$Outbound,
+  z.ZodTypeDef,
+  AnalyticsVisitor1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function analyticsVisitor1ToJSON(
+  analyticsVisitor1: AnalyticsVisitor1,
+): string {
+  return JSON.stringify(
+    AnalyticsVisitor1$outboundSchema.parse(analyticsVisitor1),
+  );
+}
+export function analyticsVisitor1FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsVisitor1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsVisitor1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsVisitor1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsVisitor5$inboundSchema: z.ZodType<
+  AnalyticsVisitor5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsVisitor1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AnalyticsVisitor5$Outbound =
+  | AnalyticsVisitor1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AnalyticsVisitor5$outboundSchema: z.ZodType<
+  AnalyticsVisitor5$Outbound,
+  z.ZodTypeDef,
+  AnalyticsVisitor5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsVisitor1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function analyticsVisitor5ToJSON(
+  analyticsVisitor5: AnalyticsVisitor5,
+): string {
+  return JSON.stringify(
+    AnalyticsVisitor5$outboundSchema.parse(analyticsVisitor5),
+  );
+}
+export function analyticsVisitor5FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsVisitor5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsVisitor5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsVisitor5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsVisitorMapped$inboundSchema: z.ZodType<
+  AnalyticsVisitorMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsVisitor1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AnalyticsVisitorMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsVisitor1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AnalyticsVisitorMapped$outboundSchema: z.ZodType<
+  AnalyticsVisitorMapped$Outbound,
+  z.ZodTypeDef,
+  AnalyticsVisitorMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsVisitor1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function analyticsVisitorMappedToJSON(
+  analyticsVisitorMapped: AnalyticsVisitorMapped,
+): string {
+  return JSON.stringify(
+    AnalyticsVisitorMapped$outboundSchema.parse(analyticsVisitorMapped),
+  );
+}
+export function analyticsVisitorMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsVisitorMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsVisitorMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsVisitorMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AnalyticsVisitor$inboundSchema: z.ZodType<
@@ -98,6 +274,20 @@ export const AnalyticsVisitor$inboundSchema: z.ZodType<
     last_seen_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsVisitor1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.record(PropertyAnalyticsVisitorMetadata$inboundSchema)
       .optional(),
     name: z.string().optional(),
@@ -141,6 +331,13 @@ export type AnalyticsVisitor$Outbound = {
   language?: string | undefined;
   last_name?: string | undefined;
   last_seen_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsVisitor1$Outbound | string | number | boolean>
+    | undefined;
   metadata?:
     | { [k: string]: PropertyAnalyticsVisitorMetadata$Outbound }
     | undefined;
@@ -174,6 +371,20 @@ export const AnalyticsVisitor$outboundSchema: z.ZodType<
     language: z.string().optional(),
     lastName: z.string().optional(),
     lastSeenAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsVisitor1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.record(PropertyAnalyticsVisitorMetadata$outboundSchema)
       .optional(),
     name: z.string().optional(),

@@ -28,6 +28,7 @@ export const CreateHealthcareAppointmentQueryParamFields = {
   MeetingUrl: "meeting_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHealthcareAppointmentQueryParamFields = ClosedEnum<
   typeof CreateHealthcareAppointmentQueryParamFields

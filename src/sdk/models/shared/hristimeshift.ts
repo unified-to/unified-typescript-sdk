@@ -20,6 +20,20 @@ import {
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
 
+export type HrisTimeshift1 = {};
+
+export type HrisTimeshift5 = HrisTimeshift1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisTimeshiftMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTimeshift1 | string | number | boolean>;
+
 export type HrisTimeshift = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -57,6 +71,16 @@ export type HrisTimeshift = {
    * (reference to HrisLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTimeshift1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -68,6 +92,150 @@ export type HrisTimeshift = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const HrisTimeshift1$inboundSchema: z.ZodType<
+  HrisTimeshift1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisTimeshift1$Outbound = {};
+
+/** @internal */
+export const HrisTimeshift1$outboundSchema: z.ZodType<
+  HrisTimeshift1$Outbound,
+  z.ZodTypeDef,
+  HrisTimeshift1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisTimeshift1ToJSON(hrisTimeshift1: HrisTimeshift1): string {
+  return JSON.stringify(HrisTimeshift1$outboundSchema.parse(hrisTimeshift1));
+}
+export function hrisTimeshift1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeshift1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeshift1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeshift1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTimeshift5$inboundSchema: z.ZodType<
+  HrisTimeshift5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTimeshift1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisTimeshift5$Outbound =
+  | HrisTimeshift1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisTimeshift5$outboundSchema: z.ZodType<
+  HrisTimeshift5$Outbound,
+  z.ZodTypeDef,
+  HrisTimeshift5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTimeshift1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisTimeshift5ToJSON(hrisTimeshift5: HrisTimeshift5): string {
+  return JSON.stringify(HrisTimeshift5$outboundSchema.parse(hrisTimeshift5));
+}
+export function hrisTimeshift5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeshift5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeshift5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeshift5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTimeshiftMapped$inboundSchema: z.ZodType<
+  HrisTimeshiftMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTimeshift1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisTimeshiftMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTimeshift1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisTimeshiftMapped$outboundSchema: z.ZodType<
+  HrisTimeshiftMapped$Outbound,
+  z.ZodTypeDef,
+  HrisTimeshiftMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTimeshift1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisTimeshiftMappedToJSON(
+  hrisTimeshiftMapped: HrisTimeshiftMapped,
+): string {
+  return JSON.stringify(
+    HrisTimeshiftMapped$outboundSchema.parse(hrisTimeshiftMapped),
+  );
+}
+export function hrisTimeshiftMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeshiftMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeshiftMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeshiftMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisTimeshift$inboundSchema: z.ZodType<
@@ -93,6 +261,20 @@ export const HrisTimeshift$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_approved: z.boolean().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTimeshift1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -130,6 +312,13 @@ export type HrisTimeshift$Outbound = {
   id?: string | undefined;
   is_approved?: boolean | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTimeshift1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   start_at?: string | undefined;
@@ -155,6 +344,20 @@ export const HrisTimeshift$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isApproved: z.boolean().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTimeshift1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     startAt: z.date().transform(v => v.toISOString()).optional(),

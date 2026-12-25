@@ -20,6 +20,20 @@ import {
   PropertyMarketingListAddress$outboundSchema,
 } from "./propertymarketinglistaddress.js";
 
+export type MarketingList1 = {};
+
+export type MarketingList5 = MarketingList1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MarketingListMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingList1 | string | number | boolean>;
+
 /**
  * Mailing List
  */
@@ -40,6 +54,16 @@ export type MarketingList = {
   id?: string | undefined;
   isActive?: boolean | undefined;
   language?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingList1 | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata> | undefined;
   /**
    * The list's name
@@ -69,6 +93,150 @@ export type MarketingList = {
 };
 
 /** @internal */
+export const MarketingList1$inboundSchema: z.ZodType<
+  MarketingList1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MarketingList1$Outbound = {};
+
+/** @internal */
+export const MarketingList1$outboundSchema: z.ZodType<
+  MarketingList1$Outbound,
+  z.ZodTypeDef,
+  MarketingList1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function marketingList1ToJSON(marketingList1: MarketingList1): string {
+  return JSON.stringify(MarketingList1$outboundSchema.parse(marketingList1));
+}
+export function marketingList1FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingList1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingList1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingList1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingList5$inboundSchema: z.ZodType<
+  MarketingList5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingList1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MarketingList5$Outbound =
+  | MarketingList1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MarketingList5$outboundSchema: z.ZodType<
+  MarketingList5$Outbound,
+  z.ZodTypeDef,
+  MarketingList5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingList1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function marketingList5ToJSON(marketingList5: MarketingList5): string {
+  return JSON.stringify(MarketingList5$outboundSchema.parse(marketingList5));
+}
+export function marketingList5FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingList5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingList5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingList5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingListMapped$inboundSchema: z.ZodType<
+  MarketingListMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingList1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MarketingListMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingList1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MarketingListMapped$outboundSchema: z.ZodType<
+  MarketingListMapped$Outbound,
+  z.ZodTypeDef,
+  MarketingListMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingList1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function marketingListMappedToJSON(
+  marketingListMapped: MarketingListMapped,
+): string {
+  return JSON.stringify(
+    MarketingListMapped$outboundSchema.parse(marketingListMapped),
+  );
+}
+export function marketingListMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingListMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingListMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingListMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MarketingList$inboundSchema: z.ZodType<
   MarketingList,
   z.ZodTypeDef,
@@ -85,6 +253,20 @@ export const MarketingList$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingList1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -123,6 +305,13 @@ export type MarketingList$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   language?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingList1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -150,6 +339,20 @@ export const MarketingList$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingList1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

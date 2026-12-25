@@ -14,6 +14,20 @@ import {
   HrisMetadata$outboundSchema,
 } from "./hrismetadata.js";
 
+export type HrisDevice1 = {};
+
+export type HrisDevice5 = HrisDevice1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisDeviceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDevice1 | string | number | boolean>;
+
 export type HrisDevice = {
   adminUserIds?: Array<string> | undefined;
   assetTag?: string | undefined;
@@ -36,6 +50,16 @@ export type HrisDevice = {
    * device manufacturer
    */
   manufacturer?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDevice1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * device model
@@ -63,6 +87,150 @@ export type HrisDevice = {
 };
 
 /** @internal */
+export const HrisDevice1$inboundSchema: z.ZodType<
+  HrisDevice1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisDevice1$Outbound = {};
+
+/** @internal */
+export const HrisDevice1$outboundSchema: z.ZodType<
+  HrisDevice1$Outbound,
+  z.ZodTypeDef,
+  HrisDevice1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisDevice1ToJSON(hrisDevice1: HrisDevice1): string {
+  return JSON.stringify(HrisDevice1$outboundSchema.parse(hrisDevice1));
+}
+export function hrisDevice1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDevice1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDevice1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDevice1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDevice5$inboundSchema: z.ZodType<
+  HrisDevice5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDevice1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisDevice5$Outbound =
+  | HrisDevice1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisDevice5$outboundSchema: z.ZodType<
+  HrisDevice5$Outbound,
+  z.ZodTypeDef,
+  HrisDevice5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDevice1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisDevice5ToJSON(hrisDevice5: HrisDevice5): string {
+  return JSON.stringify(HrisDevice5$outboundSchema.parse(hrisDevice5));
+}
+export function hrisDevice5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDevice5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDevice5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDevice5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDeviceMapped$inboundSchema: z.ZodType<
+  HrisDeviceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDevice1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisDeviceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDevice1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisDeviceMapped$outboundSchema: z.ZodType<
+  HrisDeviceMapped$Outbound,
+  z.ZodTypeDef,
+  HrisDeviceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDevice1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisDeviceMappedToJSON(
+  hrisDeviceMapped: HrisDeviceMapped,
+): string {
+  return JSON.stringify(
+    HrisDeviceMapped$outboundSchema.parse(hrisDeviceMapped),
+  );
+}
+export function hrisDeviceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDeviceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDeviceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDeviceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HrisDevice$inboundSchema: z.ZodType<
   HrisDevice,
   z.ZodTypeDef,
@@ -83,6 +251,20 @@ export const HrisDevice$inboundSchema: z.ZodType<
     is_missing: z.boolean().optional(),
     location_id: z.string().optional(),
     manufacturer: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDevice1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     model: z.string().optional(),
     name: z.string().optional(),
@@ -126,6 +308,13 @@ export type HrisDevice$Outbound = {
   is_missing?: boolean | undefined;
   location_id?: string | undefined;
   manufacturer?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDevice1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   model?: string | undefined;
   name?: string | undefined;
@@ -156,6 +345,20 @@ export const HrisDevice$outboundSchema: z.ZodType<
     isMissing: z.boolean().optional(),
     locationId: z.string().optional(),
     manufacturer: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDevice1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     model: z.string().optional(),
     name: z.string().optional(),

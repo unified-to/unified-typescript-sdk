@@ -41,6 +41,7 @@ export const CreateAdsAdQueryParamFields = {
   AdStrength: "ad_strength",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   EffectiveStatus: "effective_status",
 } as const;
 export type CreateAdsAdQueryParamFields = ClosedEnum<

@@ -26,6 +26,7 @@ export const CreateComputeDeploymentQueryParamFields = {
   Error: "error",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateComputeDeploymentQueryParamFields = ClosedEnum<
   typeof CreateComputeDeploymentQueryParamFields

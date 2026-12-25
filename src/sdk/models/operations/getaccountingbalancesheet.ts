@@ -21,6 +21,7 @@ export const GetAccountingBalancesheetQueryParamFields = {
   Equity: "equity",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAccountingBalancesheetQueryParamFields = ClosedEnum<
   typeof GetAccountingBalancesheetQueryParamFields

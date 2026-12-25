@@ -29,6 +29,7 @@ export const ListHrisDevicesQueryParamFields = {
   IsMissing: "is_missing",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHrisDevicesQueryParamFields = ClosedEnum<
   typeof ListHrisDevicesQueryParamFields

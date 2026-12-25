@@ -20,6 +20,20 @@ import {
   MessagingMetadata$outboundSchema,
 } from "./messagingmetadata.js";
 
+export type MessagingChannel1 = {};
+
+export type MessagingChannel5 = MessagingChannel1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MessagingChannelMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingChannel1 | string | number | boolean>;
+
 export type MessagingChannel = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -30,6 +44,16 @@ export type MessagingChannel = {
   id?: string | undefined;
   isActive?: boolean | undefined;
   isPrivate?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingChannel1 | string | number | boolean>
+    | undefined;
   members?: Array<MessagingMember> | undefined;
   metadata?: Array<MessagingMetadata> | undefined;
   name?: string | undefined;
@@ -41,6 +65,158 @@ export type MessagingChannel = {
   updatedAt?: Date | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const MessagingChannel1$inboundSchema: z.ZodType<
+  MessagingChannel1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MessagingChannel1$Outbound = {};
+
+/** @internal */
+export const MessagingChannel1$outboundSchema: z.ZodType<
+  MessagingChannel1$Outbound,
+  z.ZodTypeDef,
+  MessagingChannel1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function messagingChannel1ToJSON(
+  messagingChannel1: MessagingChannel1,
+): string {
+  return JSON.stringify(
+    MessagingChannel1$outboundSchema.parse(messagingChannel1),
+  );
+}
+export function messagingChannel1FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingChannel1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingChannel1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingChannel1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingChannel5$inboundSchema: z.ZodType<
+  MessagingChannel5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingChannel1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MessagingChannel5$Outbound =
+  | MessagingChannel1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MessagingChannel5$outboundSchema: z.ZodType<
+  MessagingChannel5$Outbound,
+  z.ZodTypeDef,
+  MessagingChannel5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingChannel1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function messagingChannel5ToJSON(
+  messagingChannel5: MessagingChannel5,
+): string {
+  return JSON.stringify(
+    MessagingChannel5$outboundSchema.parse(messagingChannel5),
+  );
+}
+export function messagingChannel5FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingChannel5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingChannel5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingChannel5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingChannelMapped$inboundSchema: z.ZodType<
+  MessagingChannelMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingChannel1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MessagingChannelMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingChannel1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MessagingChannelMapped$outboundSchema: z.ZodType<
+  MessagingChannelMapped$Outbound,
+  z.ZodTypeDef,
+  MessagingChannelMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingChannel1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function messagingChannelMappedToJSON(
+  messagingChannelMapped: MessagingChannelMapped,
+): string {
+  return JSON.stringify(
+    MessagingChannelMapped$outboundSchema.parse(messagingChannelMapped),
+  );
+}
+export function messagingChannelMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingChannelMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingChannelMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingChannelMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const MessagingChannel$inboundSchema: z.ZodType<
@@ -57,6 +233,20 @@ export const MessagingChannel$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     is_private: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingChannel1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     members: z.array(MessagingMember$inboundSchema).optional(),
     metadata: z.array(MessagingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -86,6 +276,13 @@ export type MessagingChannel$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   is_private?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingChannel1$Outbound | string | number | boolean>
+    | undefined;
   members?: Array<MessagingMember$Outbound> | undefined;
   metadata?: Array<MessagingMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -108,6 +305,20 @@ export const MessagingChannel$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     isPrivate: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingChannel1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     members: z.array(MessagingMember$outboundSchema).optional(),
     metadata: z.array(MessagingMetadata$outboundSchema).optional(),
     name: z.string().optional(),

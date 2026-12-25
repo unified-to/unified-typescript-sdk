@@ -16,6 +16,20 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyLease1 = {};
+
+export type PropertyLease5 = PropertyLease1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyLeaseMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyLease1 | string | number | boolean>;
+
 /**
  * the lease status
  */
@@ -67,6 +81,16 @@ export type PropertyLease = {
    * whether the lease is month-to-month
    */
   isMonthToMonth?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyLease1 | string | number | boolean>
+    | undefined;
   /**
    * custom field values
    */
@@ -122,6 +146,150 @@ export type PropertyLease = {
 };
 
 /** @internal */
+export const PropertyLease1$inboundSchema: z.ZodType<
+  PropertyLease1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyLease1$Outbound = {};
+
+/** @internal */
+export const PropertyLease1$outboundSchema: z.ZodType<
+  PropertyLease1$Outbound,
+  z.ZodTypeDef,
+  PropertyLease1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyLease1ToJSON(propertyLease1: PropertyLease1): string {
+  return JSON.stringify(PropertyLease1$outboundSchema.parse(propertyLease1));
+}
+export function propertyLease1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyLease1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyLease1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyLease1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyLease5$inboundSchema: z.ZodType<
+  PropertyLease5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyLease1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyLease5$Outbound =
+  | PropertyLease1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyLease5$outboundSchema: z.ZodType<
+  PropertyLease5$Outbound,
+  z.ZodTypeDef,
+  PropertyLease5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyLease1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyLease5ToJSON(propertyLease5: PropertyLease5): string {
+  return JSON.stringify(PropertyLease5$outboundSchema.parse(propertyLease5));
+}
+export function propertyLease5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyLease5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyLease5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyLease5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyLeaseMapped$inboundSchema: z.ZodType<
+  PropertyLeaseMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyLease1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyLeaseMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyLease1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyLeaseMapped$outboundSchema: z.ZodType<
+  PropertyLeaseMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyLeaseMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyLease1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyLeaseMappedToJSON(
+  propertyLeaseMapped: PropertyLeaseMapped,
+): string {
+  return JSON.stringify(
+    PropertyLeaseMapped$outboundSchema.parse(propertyLeaseMapped),
+  );
+}
+export function propertyLeaseMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyLeaseMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyLeaseMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyLeaseMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyLeaseStatus$inboundSchema: z.ZodType<
   PropertyLeaseStatus,
   z.ZodTypeDef,
@@ -156,6 +324,20 @@ export const PropertyLease$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     is_month_to_month: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyLease1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     move_in_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -208,6 +390,13 @@ export type PropertyLease$Outbound = {
   end_at?: string | undefined;
   id?: string | undefined;
   is_month_to_month?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyLease1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   move_in_at?: string | undefined;
   move_out_at?: string | undefined;
@@ -238,6 +427,20 @@ export const PropertyLease$outboundSchema: z.ZodType<
     endAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isMonthToMonth: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyLease1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     moveInAt: z.date().transform(v => v.toISOString()).optional(),
     moveOutAt: z.date().transform(v => v.toISOString()).optional(),

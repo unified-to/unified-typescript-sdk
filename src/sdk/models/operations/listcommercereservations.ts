@@ -27,6 +27,7 @@ export const ListCommerceReservationsQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCommerceReservationsQueryParamFields = ClosedEnum<
   typeof ListCommerceReservationsQueryParamFields

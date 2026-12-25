@@ -16,6 +16,20 @@ import {
   MarketingReportLink$inboundSchema,
 } from "./marketingreportlink.js";
 
+export type MarketingReport1 = {};
+
+export type MarketingReport5 = MarketingReport1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MarketingReportMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingReport1 | string | number | boolean>;
+
 export type MarketingReport = {
   /**
    * Number of abuse reports
@@ -85,6 +99,16 @@ export type MarketingReport = {
    * Associated list ID
    */
   listId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingReport1 | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata> | undefined;
   /**
    * Open rate (decimal)
@@ -133,6 +157,79 @@ export type MarketingReport = {
 };
 
 /** @internal */
+export const MarketingReport1$inboundSchema: z.ZodType<
+  MarketingReport1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function marketingReport1FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingReport1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingReport1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingReport1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingReport5$inboundSchema: z.ZodType<
+  MarketingReport5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingReport1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function marketingReport5FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingReport5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingReport5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingReport5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingReportMapped$inboundSchema: z.ZodType<
+  MarketingReportMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingReport1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function marketingReportMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingReportMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingReportMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingReportMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MarketingReport$inboundSchema: z.ZodType<
   MarketingReport,
   z.ZodTypeDef,
@@ -161,6 +258,20 @@ export const MarketingReport$inboundSchema: z.ZodType<
     ).optional(),
     links: z.array(MarketingReportLink$inboundSchema).optional(),
     list_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingReport1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$inboundSchema).optional(),
     open_rate: z.number().optional(),
     opens_total: z.number().optional(),

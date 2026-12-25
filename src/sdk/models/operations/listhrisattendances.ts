@@ -32,6 +32,7 @@ export const ListHrisAttendancesQueryParamFields = {
   ApprovedAt: "approved_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHrisAttendancesQueryParamFields = ClosedEnum<
   typeof ListHrisAttendancesQueryParamFields

@@ -32,6 +32,7 @@ export const PatchAccountingVendorcreditQueryParamFields = {
   ServiceStartAt: "service_start_at",
   ServiceEndAt: "service_end_at",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingVendorcreditQueryParamFields = ClosedEnum<
   typeof PatchAccountingVendorcreditQueryParamFields

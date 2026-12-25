@@ -28,6 +28,7 @@ export const CreatePlmChangeQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePlmChangeQueryParamFields = ClosedEnum<
   typeof CreatePlmChangeQueryParamFields

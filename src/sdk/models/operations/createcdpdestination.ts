@@ -19,6 +19,7 @@ export const CreateCdpDestinationQueryParamFields = {
   IsEnabled: "is_enabled",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateCdpDestinationQueryParamFields = ClosedEnum<
   typeof CreateCdpDestinationQueryParamFields

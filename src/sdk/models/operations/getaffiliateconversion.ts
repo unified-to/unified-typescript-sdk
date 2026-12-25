@@ -32,6 +32,7 @@ export const GetAffiliateConversionQueryParamFields = {
   DeliveredAt: "delivered_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAffiliateConversionQueryParamFields = ClosedEnum<
   typeof GetAffiliateConversionQueryParamFields

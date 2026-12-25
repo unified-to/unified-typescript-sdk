@@ -32,6 +32,20 @@ import {
   PropertyLmsStudentAddress$outboundSchema,
 } from "./propertylmsstudentaddress.js";
 
+export type LmsStudent1 = {};
+
+export type LmsStudent5 = LmsStudent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LmsStudentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsStudent1 | string | number | boolean>;
+
 export type LmsStudent = {
   /**
    * Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
@@ -47,6 +61,16 @@ export type LmsStudent = {
   id?: string | undefined;
   imageUrl?: string | undefined;
   lastName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsStudent1 | string | number | boolean>
+    | undefined;
   metadata?: Array<LmsMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -56,6 +80,150 @@ export type LmsStudent = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const LmsStudent1$inboundSchema: z.ZodType<
+  LmsStudent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LmsStudent1$Outbound = {};
+
+/** @internal */
+export const LmsStudent1$outboundSchema: z.ZodType<
+  LmsStudent1$Outbound,
+  z.ZodTypeDef,
+  LmsStudent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function lmsStudent1ToJSON(lmsStudent1: LmsStudent1): string {
+  return JSON.stringify(LmsStudent1$outboundSchema.parse(lmsStudent1));
+}
+export function lmsStudent1FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsStudent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsStudent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsStudent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsStudent5$inboundSchema: z.ZodType<
+  LmsStudent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsStudent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LmsStudent5$Outbound =
+  | LmsStudent1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LmsStudent5$outboundSchema: z.ZodType<
+  LmsStudent5$Outbound,
+  z.ZodTypeDef,
+  LmsStudent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsStudent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function lmsStudent5ToJSON(lmsStudent5: LmsStudent5): string {
+  return JSON.stringify(LmsStudent5$outboundSchema.parse(lmsStudent5));
+}
+export function lmsStudent5FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsStudent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsStudent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsStudent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsStudentMapped$inboundSchema: z.ZodType<
+  LmsStudentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsStudent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LmsStudentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsStudent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LmsStudentMapped$outboundSchema: z.ZodType<
+  LmsStudentMapped$Outbound,
+  z.ZodTypeDef,
+  LmsStudentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsStudent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function lmsStudentMappedToJSON(
+  lmsStudentMapped: LmsStudentMapped,
+): string {
+  return JSON.stringify(
+    LmsStudentMapped$outboundSchema.parse(lmsStudentMapped),
+  );
+}
+export function lmsStudentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LmsStudentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsStudentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsStudentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const LmsStudent$inboundSchema: z.ZodType<
@@ -74,6 +242,20 @@ export const LmsStudent$inboundSchema: z.ZodType<
     id: z.string().optional(),
     image_url: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsStudent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LmsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -102,6 +284,13 @@ export type LmsStudent$Outbound = {
   id?: string | undefined;
   image_url?: string | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsStudent1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<LmsMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -124,6 +313,20 @@ export const LmsStudent$outboundSchema: z.ZodType<
     id: z.string().optional(),
     imageUrl: z.string().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsStudent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LmsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

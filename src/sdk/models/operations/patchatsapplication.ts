@@ -28,6 +28,7 @@ export const PatchAtsApplicationQueryParamFields = {
   OriginalSubstatus: "original_substatus",
   Summary: "summary",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsApplicationQueryParamFields = ClosedEnum<
   typeof PatchAtsApplicationQueryParamFields

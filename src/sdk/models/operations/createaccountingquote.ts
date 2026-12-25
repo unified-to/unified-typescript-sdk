@@ -43,6 +43,7 @@ export const CreateAccountingQuoteQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAccountingQuoteQueryParamFields = ClosedEnum<
   typeof CreateAccountingQuoteQueryParamFields

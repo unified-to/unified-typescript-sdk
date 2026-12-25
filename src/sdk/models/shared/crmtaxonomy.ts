@@ -10,6 +10,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CrmMetadata, CrmMetadata$inboundSchema } from "./crmmetadata.js";
 
+export type CrmTaxonomy1 = {};
+
+export type CrmTaxonomy5 = CrmTaxonomy1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CrmTaxonomyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmTaxonomy1 | string | number | boolean>;
+
 export const CrmTaxonomyType = {
   Industry: "INDUSTRY",
 } as const;
@@ -18,11 +32,94 @@ export type CrmTaxonomyType = OpenEnum<typeof CrmTaxonomyType>;
 export type CrmTaxonomy = {
   id: string;
   label?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmTaxonomy1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   type?: CrmTaxonomyType | undefined;
 };
+
+/** @internal */
+export const CrmTaxonomy1$inboundSchema: z.ZodType<
+  CrmTaxonomy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function crmTaxonomy1FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmTaxonomy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmTaxonomy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmTaxonomy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmTaxonomy5$inboundSchema: z.ZodType<
+  CrmTaxonomy5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmTaxonomy1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function crmTaxonomy5FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmTaxonomy5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmTaxonomy5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmTaxonomy5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmTaxonomyMapped$inboundSchema: z.ZodType<
+  CrmTaxonomyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmTaxonomy1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function crmTaxonomyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CrmTaxonomyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmTaxonomyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmTaxonomyMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CrmTaxonomyType$inboundSchema: z.ZodType<
@@ -40,6 +137,20 @@ export const CrmTaxonomy$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     label: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmTaxonomy1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

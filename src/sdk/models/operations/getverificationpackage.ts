@@ -28,6 +28,7 @@ export const GetVerificationPackageQueryParamFields = {
   ValidRegions: "valid_regions",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetVerificationPackageQueryParamFields = ClosedEnum<
   typeof GetVerificationPackageQueryParamFields

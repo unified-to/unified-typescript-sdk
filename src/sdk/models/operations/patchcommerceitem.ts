@@ -39,6 +39,7 @@ export const PatchCommerceItemQueryParamFields = {
   LocationId: "location_id",
   Duration: "duration",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCommerceItemQueryParamFields = ClosedEnum<
   typeof PatchCommerceItemQueryParamFields

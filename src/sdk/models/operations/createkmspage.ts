@@ -23,6 +23,7 @@ export const CreateKmsPageQueryParamFields = {
   HasChildren: "has_children",
   WebUrl: "web_url",
   Raw: "raw",
+  Mapped: "mapped",
   Content: "content",
 } as const;
 export type CreateKmsPageQueryParamFields = ClosedEnum<

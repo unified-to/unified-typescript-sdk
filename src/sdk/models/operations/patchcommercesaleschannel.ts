@@ -18,6 +18,7 @@ export const PatchCommerceSaleschannelQueryParamFields = {
   Collections: "collections",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCommerceSaleschannelQueryParamFields = ClosedEnum<
   typeof PatchCommerceSaleschannelQueryParamFields

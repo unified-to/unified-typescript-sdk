@@ -26,6 +26,7 @@ export const ListPrintingOrdersQueryParamFields = {
   Shipments: "shipments",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPrintingOrdersQueryParamFields = ClosedEnum<
   typeof ListPrintingOrdersQueryParamFields

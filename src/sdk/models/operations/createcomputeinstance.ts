@@ -50,6 +50,7 @@ export const CreateComputeInstanceQueryParamFields = {
   TerminatedAt: "terminated_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateComputeInstanceQueryParamFields = ClosedEnum<
   typeof CreateComputeInstanceQueryParamFields

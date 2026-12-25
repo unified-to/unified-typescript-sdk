@@ -20,6 +20,7 @@ export const ListAffiliatePartnersQueryParamFields = {
   Metrics: "metrics",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAffiliatePartnersQueryParamFields = ClosedEnum<
   typeof ListAffiliatePartnersQueryParamFields

@@ -21,6 +21,7 @@ export const PatchSigningSignatoryQueryParamFields = {
   SignedAt: "signed_at",
   DeclineReason: "decline_reason",
   Raw: "raw",
+  Mapped: "mapped",
   Metadata: "metadata",
 } as const;
 export type PatchSigningSignatoryQueryParamFields = ClosedEnum<

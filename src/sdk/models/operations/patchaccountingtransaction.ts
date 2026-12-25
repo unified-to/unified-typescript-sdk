@@ -35,6 +35,7 @@ export const PatchAccountingTransactionQueryParamFields = {
   Metadata: "metadata",
   ReconcileStatus: "reconcile_status",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingTransactionQueryParamFields = ClosedEnum<
   typeof PatchAccountingTransactionQueryParamFields

@@ -33,6 +33,7 @@ export const CreateAdsAudiencememberQueryParamFields = {
   AdPersonalizationConsent: "ad_personalization_consent",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAdsAudiencememberQueryParamFields = ClosedEnum<
   typeof CreateAdsAudiencememberQueryParamFields

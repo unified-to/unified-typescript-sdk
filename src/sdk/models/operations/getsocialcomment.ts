@@ -24,6 +24,7 @@ export const GetSocialCommentQueryParamFields = {
   IsFromProfile: "is_from_profile",
   Metrics: "metrics",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetSocialCommentQueryParamFields = ClosedEnum<
   typeof GetSocialCommentQueryParamFields

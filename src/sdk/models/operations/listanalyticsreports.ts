@@ -17,6 +17,7 @@ export const ListAnalyticsReportsQueryParamFields = {
   Metrics: "metrics",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAnalyticsReportsQueryParamFields = ClosedEnum<
   typeof ListAnalyticsReportsQueryParamFields

@@ -86,6 +86,24 @@ export const ClickIdentifierType = {
 } as const;
 export type ClickIdentifierType = OpenEnum<typeof ClickIdentifierType>;
 
+export type AdsConversionevent1 = {};
+
+export type AdsConversionevent5 =
+  | AdsConversionevent1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsConversioneventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsConversionevent1 | string | number | boolean>;
+
 /**
  * Where the conversion happened (Meta action_source)
  */
@@ -197,6 +215,16 @@ export type AdsConversionevent = {
    * Platform lead-form response the conversion came from (LinkedIn leadGenFormResponse, Meta lead_id) (reference to CrmLead)
    */
   leadIdentifier?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsConversionevent1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * Platform event name, for custom events or when no category fits (e.g. Meta custom event name); overrides category
@@ -305,6 +333,158 @@ export const ClickIdentifierType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const AdsConversionevent1$inboundSchema: z.ZodType<
+  AdsConversionevent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsConversionevent1$Outbound = {};
+
+/** @internal */
+export const AdsConversionevent1$outboundSchema: z.ZodType<
+  AdsConversionevent1$Outbound,
+  z.ZodTypeDef,
+  AdsConversionevent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsConversionevent1ToJSON(
+  adsConversionevent1: AdsConversionevent1,
+): string {
+  return JSON.stringify(
+    AdsConversionevent1$outboundSchema.parse(adsConversionevent1),
+  );
+}
+export function adsConversionevent1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversionevent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversionevent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversionevent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsConversionevent5$inboundSchema: z.ZodType<
+  AdsConversionevent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsConversionevent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsConversionevent5$Outbound =
+  | AdsConversionevent1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsConversionevent5$outboundSchema: z.ZodType<
+  AdsConversionevent5$Outbound,
+  z.ZodTypeDef,
+  AdsConversionevent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsConversionevent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsConversionevent5ToJSON(
+  adsConversionevent5: AdsConversionevent5,
+): string {
+  return JSON.stringify(
+    AdsConversionevent5$outboundSchema.parse(adsConversionevent5),
+  );
+}
+export function adsConversionevent5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversionevent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversionevent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversionevent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsConversioneventMapped$inboundSchema: z.ZodType<
+  AdsConversioneventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsConversionevent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsConversioneventMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsConversionevent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsConversioneventMapped$outboundSchema: z.ZodType<
+  AdsConversioneventMapped$Outbound,
+  z.ZodTypeDef,
+  AdsConversioneventMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsConversionevent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsConversioneventMappedToJSON(
+  adsConversioneventMapped: AdsConversioneventMapped,
+): string {
+  return JSON.stringify(
+    AdsConversioneventMapped$outboundSchema.parse(adsConversioneventMapped),
+  );
+}
+export function adsConversioneventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsConversioneventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsConversioneventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsConversioneventMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const Source$inboundSchema: z.ZodType<Source, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Source));
 /** @internal */
@@ -363,6 +543,20 @@ export const AdsConversionevent$inboundSchema: z.ZodType<
     job_title: z.string().optional(),
     last_name: z.string().optional(),
     lead_identifier: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsConversionevent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     occurred_at: z.string().datetime({ offset: true }).transform(v =>
@@ -434,6 +628,13 @@ export type AdsConversionevent$Outbound = {
   job_title?: string | undefined;
   last_name?: string | undefined;
   lead_identifier?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsConversionevent1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   occurred_at?: string | undefined;
@@ -481,6 +682,20 @@ export const AdsConversionevent$outboundSchema: z.ZodType<
     jobTitle: z.string().optional(),
     lastName: z.string().optional(),
     leadIdentifier: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsConversionevent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     occurredAt: z.date().transform(v => v.toISOString()).optional(),

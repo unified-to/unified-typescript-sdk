@@ -20,6 +20,20 @@ import {
   FormsMetadata$outboundSchema,
 } from "./formsmetadata.js";
 
+export type FormsForm1 = {};
+
+export type FormsForm5 = FormsForm1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type FormsFormMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<FormsForm1 | string | number | boolean>;
+
 export type FormsForm = {
   confirmationMessage?: string | undefined;
   confirmationRedirectUrl?: string | undefined;
@@ -34,6 +48,16 @@ export type FormsForm = {
   hasShuffleQuestions?: boolean | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<FormsForm1 | string | number | boolean>
+    | undefined;
   metadata?: Array<FormsMetadata> | undefined;
   name?: string | undefined;
   publishedUrl?: string | undefined;
@@ -44,6 +68,148 @@ export type FormsForm = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const FormsForm1$inboundSchema: z.ZodType<
+  FormsForm1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type FormsForm1$Outbound = {};
+
+/** @internal */
+export const FormsForm1$outboundSchema: z.ZodType<
+  FormsForm1$Outbound,
+  z.ZodTypeDef,
+  FormsForm1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function formsForm1ToJSON(formsForm1: FormsForm1): string {
+  return JSON.stringify(FormsForm1$outboundSchema.parse(formsForm1));
+}
+export function formsForm1FromJSON(
+  jsonString: string,
+): SafeParseResult<FormsForm1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsForm1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsForm1' from JSON`,
+  );
+}
+
+/** @internal */
+export const FormsForm5$inboundSchema: z.ZodType<
+  FormsForm5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => FormsForm1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type FormsForm5$Outbound =
+  | FormsForm1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const FormsForm5$outboundSchema: z.ZodType<
+  FormsForm5$Outbound,
+  z.ZodTypeDef,
+  FormsForm5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => FormsForm1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function formsForm5ToJSON(formsForm5: FormsForm5): string {
+  return JSON.stringify(FormsForm5$outboundSchema.parse(formsForm5));
+}
+export function formsForm5FromJSON(
+  jsonString: string,
+): SafeParseResult<FormsForm5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsForm5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsForm5' from JSON`,
+  );
+}
+
+/** @internal */
+export const FormsFormMapped$inboundSchema: z.ZodType<
+  FormsFormMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => FormsForm1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type FormsFormMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<FormsForm1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const FormsFormMapped$outboundSchema: z.ZodType<
+  FormsFormMapped$Outbound,
+  z.ZodTypeDef,
+  FormsFormMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => FormsForm1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function formsFormMappedToJSON(
+  formsFormMapped: FormsFormMapped,
+): string {
+  return JSON.stringify(FormsFormMapped$outboundSchema.parse(formsFormMapped));
+}
+export function formsFormMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<FormsFormMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FormsFormMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FormsFormMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const FormsForm$inboundSchema: z.ZodType<
@@ -64,6 +230,20 @@ export const FormsForm$inboundSchema: z.ZodType<
     has_shuffle_questions: z.boolean().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => FormsForm1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(FormsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     published_url: z.string().optional(),
@@ -99,6 +279,13 @@ export type FormsForm$Outbound = {
   has_shuffle_questions?: boolean | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<FormsForm1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<FormsMetadata$Outbound> | undefined;
   name?: string | undefined;
   published_url?: string | undefined;
@@ -124,6 +311,20 @@ export const FormsForm$outboundSchema: z.ZodType<
     hasShuffleQuestions: z.boolean().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => FormsForm1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(FormsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     publishedUrl: z.string().optional(),

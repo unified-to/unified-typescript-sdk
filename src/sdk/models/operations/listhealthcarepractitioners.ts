@@ -28,6 +28,7 @@ export const ListHealthcarePractitionersQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type ListHealthcarePractitionersQueryParamFields = ClosedEnum<

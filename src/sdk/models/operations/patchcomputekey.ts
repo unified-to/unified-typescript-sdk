@@ -24,6 +24,7 @@ export const PatchComputeKeyQueryParamFields = {
   ExpiresAt: "expires_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeKeyQueryParamFields = ClosedEnum<
   typeof PatchComputeKeyQueryParamFields

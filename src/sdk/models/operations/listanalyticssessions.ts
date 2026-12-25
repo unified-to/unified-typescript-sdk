@@ -32,6 +32,7 @@ export const ListAnalyticsSessionsQueryParamFields = {
   IsConversion: "is_conversion",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAnalyticsSessionsQueryParamFields = ClosedEnum<
   typeof ListAnalyticsSessionsQueryParamFields

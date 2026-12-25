@@ -29,6 +29,7 @@ export const PatchStorageFileQueryParamFields = {
   Tags: "tags",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchStorageFileQueryParamFields = ClosedEnum<
   typeof PatchStorageFileQueryParamFields

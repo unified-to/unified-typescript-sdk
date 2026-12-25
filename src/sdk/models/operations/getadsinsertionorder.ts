@@ -24,6 +24,7 @@ export const GetAdsInsertionorderQueryParamFields = {
   Reference: "reference",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAdsInsertionorderQueryParamFields = ClosedEnum<
   typeof GetAdsInsertionorderQueryParamFields

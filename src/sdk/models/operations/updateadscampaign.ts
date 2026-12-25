@@ -41,6 +41,7 @@ export const UpdateAdsCampaignQueryParamFields = {
   OptimizationScore: "optimization_score",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAdsCampaignQueryParamFields = ClosedEnum<
   typeof UpdateAdsCampaignQueryParamFields

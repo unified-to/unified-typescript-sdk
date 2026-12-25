@@ -22,6 +22,20 @@ import {
   AtsScorecardQuestion$outboundSchema,
 } from "./atsscorecardquestion.js";
 
+export type AtsScorecard1 = {};
+
+export type AtsScorecard5 = AtsScorecard1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsScorecardMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsScorecard1 | string | number | boolean>;
+
 export const Recommendation = {
   DefinitelyNo: "DEFINITELY_NO",
   No: "NO",
@@ -42,6 +56,16 @@ export type AtsScorecard = {
   interviewId?: string | undefined;
   interviewerId?: string | undefined;
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsScorecard1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   questions?: Array<AtsScorecardQuestion> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -51,6 +75,150 @@ export type AtsScorecard = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AtsScorecard1$inboundSchema: z.ZodType<
+  AtsScorecard1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsScorecard1$Outbound = {};
+
+/** @internal */
+export const AtsScorecard1$outboundSchema: z.ZodType<
+  AtsScorecard1$Outbound,
+  z.ZodTypeDef,
+  AtsScorecard1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsScorecard1ToJSON(atsScorecard1: AtsScorecard1): string {
+  return JSON.stringify(AtsScorecard1$outboundSchema.parse(atsScorecard1));
+}
+export function atsScorecard1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsScorecard1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsScorecard1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsScorecard1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsScorecard5$inboundSchema: z.ZodType<
+  AtsScorecard5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsScorecard1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsScorecard5$Outbound =
+  | AtsScorecard1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsScorecard5$outboundSchema: z.ZodType<
+  AtsScorecard5$Outbound,
+  z.ZodTypeDef,
+  AtsScorecard5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsScorecard1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsScorecard5ToJSON(atsScorecard5: AtsScorecard5): string {
+  return JSON.stringify(AtsScorecard5$outboundSchema.parse(atsScorecard5));
+}
+export function atsScorecard5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsScorecard5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsScorecard5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsScorecard5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsScorecardMapped$inboundSchema: z.ZodType<
+  AtsScorecardMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsScorecard1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsScorecardMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsScorecard1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsScorecardMapped$outboundSchema: z.ZodType<
+  AtsScorecardMapped$Outbound,
+  z.ZodTypeDef,
+  AtsScorecardMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsScorecard1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsScorecardMappedToJSON(
+  atsScorecardMapped: AtsScorecardMapped,
+): string {
+  return JSON.stringify(
+    AtsScorecardMapped$outboundSchema.parse(atsScorecardMapped),
+  );
+}
+export function atsScorecardMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsScorecardMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsScorecardMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsScorecardMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Recommendation$inboundSchema: z.ZodType<
@@ -82,6 +250,20 @@ export const AtsScorecard$inboundSchema: z.ZodType<
     interview_id: z.string().optional(),
     interviewer_id: z.string().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsScorecard1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     questions: z.array(AtsScorecardQuestion$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -111,6 +293,13 @@ export type AtsScorecard$Outbound = {
   interview_id?: string | undefined;
   interviewer_id?: string | undefined;
   job_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsScorecard1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   questions?: Array<AtsScorecardQuestion$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -133,6 +322,20 @@ export const AtsScorecard$outboundSchema: z.ZodType<
     interviewId: z.string().optional(),
     interviewerId: z.string().optional(),
     jobId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsScorecard1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     questions: z.array(AtsScorecardQuestion$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

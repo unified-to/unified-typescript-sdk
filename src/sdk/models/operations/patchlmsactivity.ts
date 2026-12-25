@@ -23,6 +23,7 @@ export const PatchLmsActivityQueryParamFields = {
   CompletedAt: "completed_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLmsActivityQueryParamFields = ClosedEnum<
   typeof PatchLmsActivityQueryParamFields

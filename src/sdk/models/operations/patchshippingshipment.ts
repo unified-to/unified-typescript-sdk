@@ -50,6 +50,7 @@ export const PatchShippingShipmentQueryParamFields = {
   Lineitems: "lineitems",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchShippingShipmentQueryParamFields = ClosedEnum<
   typeof PatchShippingShipmentQueryParamFields

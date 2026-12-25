@@ -26,6 +26,20 @@ export const EncodingFormat = {
 } as const;
 export type EncodingFormat = OpenEnum<typeof EncodingFormat>;
 
+export type GenaiEmbedding1 = {};
+
+export type GenaiEmbedding5 = GenaiEmbedding1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiEmbeddingMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiEmbedding1 | string | number | boolean>;
+
 export type GenaiEmbedding = {
   /**
    * The texts to create embeddings for
@@ -41,6 +55,16 @@ export type GenaiEmbedding = {
   embeddings?: string | undefined;
   encodingFormat?: EncodingFormat | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiEmbedding1 | string | number | boolean>
+    | undefined;
   maxTokens?: number | undefined;
   modelId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -65,6 +89,154 @@ export const EncodingFormat$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(EncodingFormat));
 
 /** @internal */
+export const GenaiEmbedding1$inboundSchema: z.ZodType<
+  GenaiEmbedding1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiEmbedding1$Outbound = {};
+
+/** @internal */
+export const GenaiEmbedding1$outboundSchema: z.ZodType<
+  GenaiEmbedding1$Outbound,
+  z.ZodTypeDef,
+  GenaiEmbedding1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiEmbedding1ToJSON(
+  genaiEmbedding1: GenaiEmbedding1,
+): string {
+  return JSON.stringify(GenaiEmbedding1$outboundSchema.parse(genaiEmbedding1));
+}
+export function genaiEmbedding1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiEmbedding1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiEmbedding1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiEmbedding1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiEmbedding5$inboundSchema: z.ZodType<
+  GenaiEmbedding5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiEmbedding1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiEmbedding5$Outbound =
+  | GenaiEmbedding1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiEmbedding5$outboundSchema: z.ZodType<
+  GenaiEmbedding5$Outbound,
+  z.ZodTypeDef,
+  GenaiEmbedding5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiEmbedding1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiEmbedding5ToJSON(
+  genaiEmbedding5: GenaiEmbedding5,
+): string {
+  return JSON.stringify(GenaiEmbedding5$outboundSchema.parse(genaiEmbedding5));
+}
+export function genaiEmbedding5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiEmbedding5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiEmbedding5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiEmbedding5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiEmbeddingMapped$inboundSchema: z.ZodType<
+  GenaiEmbeddingMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiEmbedding1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiEmbeddingMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiEmbedding1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiEmbeddingMapped$outboundSchema: z.ZodType<
+  GenaiEmbeddingMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiEmbeddingMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiEmbedding1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiEmbeddingMappedToJSON(
+  genaiEmbeddingMapped: GenaiEmbeddingMapped,
+): string {
+  return JSON.stringify(
+    GenaiEmbeddingMapped$outboundSchema.parse(genaiEmbeddingMapped),
+  );
+}
+export function genaiEmbeddingMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiEmbeddingMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiEmbeddingMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiEmbeddingMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiEmbedding$inboundSchema: z.ZodType<
   GenaiEmbedding,
   z.ZodTypeDef,
@@ -76,6 +248,20 @@ export const GenaiEmbedding$inboundSchema: z.ZodType<
     embeddings: z.string().optional(),
     encoding_format: EncodingFormat$inboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiEmbedding1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_tokens: z.number().optional(),
     model_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -97,6 +283,13 @@ export type GenaiEmbedding$Outbound = {
   embeddings?: string | undefined;
   encoding_format?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiEmbedding1$Outbound | string | number | boolean>
+    | undefined;
   max_tokens?: number | undefined;
   model_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -116,6 +309,20 @@ export const GenaiEmbedding$outboundSchema: z.ZodType<
     embeddings: z.string().optional(),
     encodingFormat: EncodingFormat$outboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiEmbedding1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxTokens: z.number().optional(),
     modelId: z.string().optional(),
     raw: z.record(z.any()).optional(),

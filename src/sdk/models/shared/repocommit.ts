@@ -14,6 +14,20 @@ import {
   RepoMetadata$outboundSchema,
 } from "./repometadata.js";
 
+export type RepoCommit1 = {};
+
+export type RepoCommit5 = RepoCommit1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type RepoCommitMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoCommit1 | string | number | boolean>;
+
 export type RepoCommit = {
   /**
    * (reference to RepoBranch)
@@ -27,6 +41,16 @@ export type RepoCommit = {
   linesAdded?: number | undefined;
   linesChanged?: number | undefined;
   linesDeleted?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoCommit1 | string | number | boolean>
+    | undefined;
   message?: string | undefined;
   metadata?: Array<RepoMetadata> | undefined;
   pullrequestIds?: Array<string> | undefined;
@@ -46,6 +70,150 @@ export type RepoCommit = {
 };
 
 /** @internal */
+export const RepoCommit1$inboundSchema: z.ZodType<
+  RepoCommit1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RepoCommit1$Outbound = {};
+
+/** @internal */
+export const RepoCommit1$outboundSchema: z.ZodType<
+  RepoCommit1$Outbound,
+  z.ZodTypeDef,
+  RepoCommit1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function repoCommit1ToJSON(repoCommit1: RepoCommit1): string {
+  return JSON.stringify(RepoCommit1$outboundSchema.parse(repoCommit1));
+}
+export function repoCommit1FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoCommit1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoCommit1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoCommit1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoCommit5$inboundSchema: z.ZodType<
+  RepoCommit5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoCommit1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type RepoCommit5$Outbound =
+  | RepoCommit1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const RepoCommit5$outboundSchema: z.ZodType<
+  RepoCommit5$Outbound,
+  z.ZodTypeDef,
+  RepoCommit5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoCommit1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function repoCommit5ToJSON(repoCommit5: RepoCommit5): string {
+  return JSON.stringify(RepoCommit5$outboundSchema.parse(repoCommit5));
+}
+export function repoCommit5FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoCommit5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoCommit5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoCommit5' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoCommitMapped$inboundSchema: z.ZodType<
+  RepoCommitMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoCommit1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type RepoCommitMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoCommit1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const RepoCommitMapped$outboundSchema: z.ZodType<
+  RepoCommitMapped$Outbound,
+  z.ZodTypeDef,
+  RepoCommitMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoCommit1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function repoCommitMappedToJSON(
+  repoCommitMapped: RepoCommitMapped,
+): string {
+  return JSON.stringify(
+    RepoCommitMapped$outboundSchema.parse(repoCommitMapped),
+  );
+}
+export function repoCommitMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<RepoCommitMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoCommitMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoCommitMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const RepoCommit$inboundSchema: z.ZodType<
   RepoCommit,
   z.ZodTypeDef,
@@ -60,6 +228,20 @@ export const RepoCommit$inboundSchema: z.ZodType<
     lines_added: z.number().optional(),
     lines_changed: z.number().optional(),
     lines_deleted: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoCommit1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: z.string().optional(),
     metadata: z.array(RepoMetadata$inboundSchema).optional(),
     pullrequest_ids: z.array(z.string()).optional(),
@@ -91,6 +273,13 @@ export type RepoCommit$Outbound = {
   lines_added?: number | undefined;
   lines_changed?: number | undefined;
   lines_deleted?: number | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoCommit1$Outbound | string | number | boolean>
+    | undefined;
   message?: string | undefined;
   metadata?: Array<RepoMetadata$Outbound> | undefined;
   pullrequest_ids?: Array<string> | undefined;
@@ -113,6 +302,20 @@ export const RepoCommit$outboundSchema: z.ZodType<
     linesAdded: z.number().optional(),
     linesChanged: z.number().optional(),
     linesDeleted: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoCommit1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: z.string().optional(),
     metadata: z.array(RepoMetadata$outboundSchema).optional(),
     pullrequestIds: z.array(z.string()).optional(),

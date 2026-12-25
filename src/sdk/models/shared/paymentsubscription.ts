@@ -30,6 +30,24 @@ export const IntervalUnit = {
 } as const;
 export type IntervalUnit = OpenEnum<typeof IntervalUnit>;
 
+export type PaymentSubscription1 = {};
+
+export type PaymentSubscription5 =
+  | PaymentSubscription1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PaymentSubscriptionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentSubscription1 | string | number | boolean>;
+
 export const PaymentSubscriptionStatus = {
   Active: "ACTIVE",
   Inactive: "INACTIVE",
@@ -86,6 +104,16 @@ export type PaymentSubscription = {
    */
   invoiceId?: string | undefined;
   lineitems?: Array<PaymentLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentSubscription1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata> | undefined;
   /**
    * the month on which to charge a customer (1-12). Only applies when the interval_unit is YEAR.
@@ -116,6 +144,158 @@ export const IntervalUnit$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   IntervalUnit
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(IntervalUnit));
+
+/** @internal */
+export const PaymentSubscription1$inboundSchema: z.ZodType<
+  PaymentSubscription1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PaymentSubscription1$Outbound = {};
+
+/** @internal */
+export const PaymentSubscription1$outboundSchema: z.ZodType<
+  PaymentSubscription1$Outbound,
+  z.ZodTypeDef,
+  PaymentSubscription1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function paymentSubscription1ToJSON(
+  paymentSubscription1: PaymentSubscription1,
+): string {
+  return JSON.stringify(
+    PaymentSubscription1$outboundSchema.parse(paymentSubscription1),
+  );
+}
+export function paymentSubscription1FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentSubscription1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentSubscription1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentSubscription1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentSubscription5$inboundSchema: z.ZodType<
+  PaymentSubscription5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentSubscription1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PaymentSubscription5$Outbound =
+  | PaymentSubscription1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PaymentSubscription5$outboundSchema: z.ZodType<
+  PaymentSubscription5$Outbound,
+  z.ZodTypeDef,
+  PaymentSubscription5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentSubscription1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function paymentSubscription5ToJSON(
+  paymentSubscription5: PaymentSubscription5,
+): string {
+  return JSON.stringify(
+    PaymentSubscription5$outboundSchema.parse(paymentSubscription5),
+  );
+}
+export function paymentSubscription5FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentSubscription5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentSubscription5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentSubscription5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentSubscriptionMapped$inboundSchema: z.ZodType<
+  PaymentSubscriptionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentSubscription1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PaymentSubscriptionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentSubscription1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PaymentSubscriptionMapped$outboundSchema: z.ZodType<
+  PaymentSubscriptionMapped$Outbound,
+  z.ZodTypeDef,
+  PaymentSubscriptionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentSubscription1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function paymentSubscriptionMappedToJSON(
+  paymentSubscriptionMapped: PaymentSubscriptionMapped,
+): string {
+  return JSON.stringify(
+    PaymentSubscriptionMapped$outboundSchema.parse(paymentSubscriptionMapped),
+  );
+}
+export function paymentSubscriptionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentSubscriptionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentSubscriptionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentSubscriptionMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PaymentSubscriptionStatus$inboundSchema: z.ZodType<
@@ -165,6 +345,20 @@ export const PaymentSubscription$inboundSchema: z.ZodType<
     interval_unit: IntervalUnit$inboundSchema.optional(),
     invoice_id: z.string().optional(),
     lineitems: z.array(PaymentLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentSubscription1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$inboundSchema).optional(),
     month: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -210,6 +404,13 @@ export type PaymentSubscription$Outbound = {
   interval_unit?: string | undefined;
   invoice_id?: string | undefined;
   lineitems?: Array<PaymentLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentSubscription1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata$Outbound> | undefined;
   month?: number | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -241,6 +442,20 @@ export const PaymentSubscription$outboundSchema: z.ZodType<
     intervalUnit: IntervalUnit$outboundSchema.optional(),
     invoiceId: z.string().optional(),
     lineitems: z.array(PaymentLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentSubscription1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$outboundSchema).optional(),
     month: z.number().optional(),
     raw: z.record(z.any()).optional(),

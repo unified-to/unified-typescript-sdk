@@ -31,13 +31,13 @@ async function run() {
   const result = await unifiedTo.snapshot.createComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "31a8f551-5da1-4b5f-893f-c7b6f6f2335c",
+      id: "c310bbd8-58a1-44cd-a832-e3f12dab858b",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.876Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.372Z"),
     },
     connectionId: "<id>",
   });
@@ -68,13 +68,13 @@ async function run() {
   const res = await computeCreateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "31a8f551-5da1-4b5f-893f-c7b6f6f2335c",
+      id: "c310bbd8-58a1-44cd-a832-e3f12dab858b",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.876Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.372Z"),
     },
     connectionId: "<id>",
   });
@@ -284,13 +284,13 @@ async function run() {
   const result = await unifiedTo.snapshot.patchComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "4ab69205-8496-450d-af30-3a25f725f1e9",
+      id: "c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.878Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -322,13 +322,13 @@ async function run() {
   const res = await computePatchComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "4ab69205-8496-450d-af30-3a25f725f1e9",
+      id: "c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.878Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -462,13 +462,13 @@ async function run() {
   const result = await unifiedTo.snapshot.updateComputeSnapshot({
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "4ab69205-8496-450d-af30-3a25f725f1e9",
+      id: "c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.878Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -500,13 +500,13 @@ async function run() {
   const res = await computeUpdateComputeSnapshot(unifiedTo, {
     computeSnapshot: {
       createdAt: new Date("2021-09-24T14:40:06.110Z"),
-      id: "4ab69205-8496-450d-af30-3a25f725f1e9",
+      id: "c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6",
       metadata: [],
       name: "snap-cito",
       sizeMb: 169984,
       status: "DELETING",
       type: "DISK",
-      updatedAt: new Date("2026-05-26T19:22:30.878Z"),
+      updatedAt: new Date("2026-05-27T15:50:33.377Z"),
     },
     connectionId: "<id>",
     id: "<id>",

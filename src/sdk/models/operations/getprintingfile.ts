@@ -22,6 +22,7 @@ export const GetPrintingFileQueryParamFields = {
   Status: "status",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPrintingFileQueryParamFields = ClosedEnum<
   typeof GetPrintingFileQueryParamFields

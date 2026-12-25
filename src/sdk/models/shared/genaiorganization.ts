@@ -8,6 +8,20 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type GenaiOrganization1 = {};
+
+export type GenaiOrganization5 = GenaiOrganization1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiOrganizationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiOrganization1 | string | number | boolean>;
+
 export type GenaiOrganization = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -16,6 +30,16 @@ export type GenaiOrganization = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiOrganization1 | string | number | boolean>
+    | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -23,6 +47,158 @@ export type GenaiOrganization = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const GenaiOrganization1$inboundSchema: z.ZodType<
+  GenaiOrganization1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiOrganization1$Outbound = {};
+
+/** @internal */
+export const GenaiOrganization1$outboundSchema: z.ZodType<
+  GenaiOrganization1$Outbound,
+  z.ZodTypeDef,
+  GenaiOrganization1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiOrganization1ToJSON(
+  genaiOrganization1: GenaiOrganization1,
+): string {
+  return JSON.stringify(
+    GenaiOrganization1$outboundSchema.parse(genaiOrganization1),
+  );
+}
+export function genaiOrganization1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiOrganization1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiOrganization1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiOrganization1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiOrganization5$inboundSchema: z.ZodType<
+  GenaiOrganization5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiOrganization1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiOrganization5$Outbound =
+  | GenaiOrganization1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiOrganization5$outboundSchema: z.ZodType<
+  GenaiOrganization5$Outbound,
+  z.ZodTypeDef,
+  GenaiOrganization5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiOrganization1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiOrganization5ToJSON(
+  genaiOrganization5: GenaiOrganization5,
+): string {
+  return JSON.stringify(
+    GenaiOrganization5$outboundSchema.parse(genaiOrganization5),
+  );
+}
+export function genaiOrganization5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiOrganization5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiOrganization5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiOrganization5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiOrganizationMapped$inboundSchema: z.ZodType<
+  GenaiOrganizationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiOrganization1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiOrganizationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiOrganization1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiOrganizationMapped$outboundSchema: z.ZodType<
+  GenaiOrganizationMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiOrganizationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiOrganization1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiOrganizationMappedToJSON(
+  genaiOrganizationMapped: GenaiOrganizationMapped,
+): string {
+  return JSON.stringify(
+    GenaiOrganizationMapped$outboundSchema.parse(genaiOrganizationMapped),
+  );
+}
+export function genaiOrganizationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiOrganizationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiOrganizationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiOrganizationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const GenaiOrganization$inboundSchema: z.ZodType<
@@ -37,6 +213,20 @@ export const GenaiOrganization$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiOrganization1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -56,6 +246,13 @@ export type GenaiOrganization$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiOrganization1$Outbound | string | number | boolean>
+    | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   updated_at?: string | undefined;
@@ -72,6 +269,20 @@ export const GenaiOrganization$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiOrganization1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),

@@ -16,6 +16,24 @@ import {
   AccountingMetadata$inboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingCashflow1 = {};
+
+export type AccountingCashflow5 =
+  | AccountingCashflow1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingCashflowMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingCashflow1 | string | number | boolean>;
+
 /**
  * Sections
  */
@@ -48,6 +66,16 @@ export type AccountingCashflow = {
   financingSections?: Array<AccountingCashflowSection> | undefined;
   id?: string | undefined;
   investingSections?: Array<AccountingCashflowSection> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingCashflow1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * e.g. "Cash Flow Statement Q1 2020"
@@ -73,6 +101,79 @@ export type AccountingCashflow = {
 };
 
 /** @internal */
+export const AccountingCashflow1$inboundSchema: z.ZodType<
+  AccountingCashflow1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingCashflow1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCashflow1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCashflow1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCashflow1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCashflow5$inboundSchema: z.ZodType<
+  AccountingCashflow5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingCashflow1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingCashflow5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCashflow5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCashflow5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCashflow5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCashflowMapped$inboundSchema: z.ZodType<
+  AccountingCashflowMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingCashflow1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingCashflowMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCashflowMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCashflowMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCashflowMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AccountingCashflow$inboundSchema: z.ZodType<
   AccountingCashflow,
   z.ZodTypeDef,
@@ -94,6 +195,20 @@ export const AccountingCashflow$inboundSchema: z.ZodType<
     id: z.string().optional(),
     investing_sections: z.array(AccountingCashflowSection$inboundSchema)
       .optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingCashflow1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     net_change_in_cash_amount: z.number().optional(),

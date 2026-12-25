@@ -17,6 +17,7 @@ export const GetAdsTargetQueryParamFields = {
   AudienceCountMax: "audience_count_max",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAdsTargetQueryParamFields = ClosedEnum<
   typeof GetAdsTargetQueryParamFields

@@ -22,6 +22,20 @@ import {
   MarketingMetadata$outboundSchema,
 } from "./marketingmetadata.js";
 
+export type MarketingMember1 = {};
+
+export type MarketingMember5 = MarketingMember1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MarketingMemberMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingMember1 | string | number | boolean>;
+
 export const MarketingMemberStatus = {
   Subscribed: "SUBSCRIBED",
   Unsubscribed: "UNSUBSCRIBED",
@@ -61,6 +75,16 @@ export type MarketingMember = {
    * An array of list IDs associated with this member
    */
   listIds?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingMember1 | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata> | undefined;
   /**
    * The name of the member
@@ -80,6 +104,158 @@ export type MarketingMember = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const MarketingMember1$inboundSchema: z.ZodType<
+  MarketingMember1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MarketingMember1$Outbound = {};
+
+/** @internal */
+export const MarketingMember1$outboundSchema: z.ZodType<
+  MarketingMember1$Outbound,
+  z.ZodTypeDef,
+  MarketingMember1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function marketingMember1ToJSON(
+  marketingMember1: MarketingMember1,
+): string {
+  return JSON.stringify(
+    MarketingMember1$outboundSchema.parse(marketingMember1),
+  );
+}
+export function marketingMember1FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingMember1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingMember1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingMember1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingMember5$inboundSchema: z.ZodType<
+  MarketingMember5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingMember1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MarketingMember5$Outbound =
+  | MarketingMember1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MarketingMember5$outboundSchema: z.ZodType<
+  MarketingMember5$Outbound,
+  z.ZodTypeDef,
+  MarketingMember5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingMember1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function marketingMember5ToJSON(
+  marketingMember5: MarketingMember5,
+): string {
+  return JSON.stringify(
+    MarketingMember5$outboundSchema.parse(marketingMember5),
+  );
+}
+export function marketingMember5FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingMember5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingMember5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingMember5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingMemberMapped$inboundSchema: z.ZodType<
+  MarketingMemberMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingMember1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MarketingMemberMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingMember1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MarketingMemberMapped$outboundSchema: z.ZodType<
+  MarketingMemberMapped$Outbound,
+  z.ZodTypeDef,
+  MarketingMemberMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingMember1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function marketingMemberMappedToJSON(
+  marketingMemberMapped: MarketingMemberMapped,
+): string {
+  return JSON.stringify(
+    MarketingMemberMapped$outboundSchema.parse(marketingMemberMapped),
+  );
+}
+export function marketingMemberMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingMemberMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingMemberMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingMemberMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const MarketingMemberStatus$inboundSchema: z.ZodType<
@@ -115,6 +291,20 @@ export const MarketingMember$inboundSchema: z.ZodType<
     id: z.string().optional(),
     last_name: z.string().optional(),
     list_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingMember1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -144,6 +334,13 @@ export type MarketingMember$Outbound = {
   id?: string | undefined;
   last_name?: string | undefined;
   list_ids?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingMember1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -167,6 +364,20 @@ export const MarketingMember$outboundSchema: z.ZodType<
     id: z.string().optional(),
     lastName: z.string().optional(),
     listIds: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingMember1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

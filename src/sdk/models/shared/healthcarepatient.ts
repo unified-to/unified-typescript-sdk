@@ -66,6 +66,20 @@ export const HealthcarePatientGender = {
  */
 export type HealthcarePatientGender = OpenEnum<typeof HealthcarePatientGender>;
 
+export type HealthcarePatient1 = {};
+
+export type HealthcarePatient5 = HealthcarePatient1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcarePatientMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcarePatient1 | string | number | boolean>;
+
 /**
  * Marital status of the patient
  */
@@ -151,6 +165,16 @@ export type HealthcarePatient = {
    */
   lastName?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcarePatient1 | string | number | boolean>
+    | undefined;
+  /**
    * Marital status of the patient
    */
   maritalStatus?: MaritalStatus | undefined;
@@ -202,6 +226,158 @@ export const HealthcarePatientGender$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HealthcarePatient1$inboundSchema: z.ZodType<
+  HealthcarePatient1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HealthcarePatient1$Outbound = {};
+
+/** @internal */
+export const HealthcarePatient1$outboundSchema: z.ZodType<
+  HealthcarePatient1$Outbound,
+  z.ZodTypeDef,
+  HealthcarePatient1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcarePatient1ToJSON(
+  healthcarePatient1: HealthcarePatient1,
+): string {
+  return JSON.stringify(
+    HealthcarePatient1$outboundSchema.parse(healthcarePatient1),
+  );
+}
+export function healthcarePatient1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePatient1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePatient1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePatient1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcarePatient5$inboundSchema: z.ZodType<
+  HealthcarePatient5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcarePatient1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HealthcarePatient5$Outbound =
+  | HealthcarePatient1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HealthcarePatient5$outboundSchema: z.ZodType<
+  HealthcarePatient5$Outbound,
+  z.ZodTypeDef,
+  HealthcarePatient5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcarePatient1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcarePatient5ToJSON(
+  healthcarePatient5: HealthcarePatient5,
+): string {
+  return JSON.stringify(
+    HealthcarePatient5$outboundSchema.parse(healthcarePatient5),
+  );
+}
+export function healthcarePatient5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePatient5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePatient5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePatient5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcarePatientMapped$inboundSchema: z.ZodType<
+  HealthcarePatientMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcarePatient1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HealthcarePatientMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcarePatient1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HealthcarePatientMapped$outboundSchema: z.ZodType<
+  HealthcarePatientMapped$Outbound,
+  z.ZodTypeDef,
+  HealthcarePatientMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcarePatient1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcarePatientMappedToJSON(
+  healthcarePatientMapped: HealthcarePatientMapped,
+): string {
+  return JSON.stringify(
+    HealthcarePatientMapped$outboundSchema.parse(healthcarePatientMapped),
+  );
+}
+export function healthcarePatientMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePatientMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePatientMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePatientMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MaritalStatus$inboundSchema: z.ZodType<
   MaritalStatus,
   z.ZodTypeDef,
@@ -241,6 +417,20 @@ export const HealthcarePatient$inboundSchema: z.ZodType<
     is_deceased: z.boolean().optional(),
     language: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcarePatient1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     marital_status: MaritalStatus$inboundSchema.optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -284,6 +474,13 @@ export type HealthcarePatient$Outbound = {
   is_deceased?: boolean | undefined;
   language?: string | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcarePatient1$Outbound | string | number | boolean>
+    | undefined;
   marital_status?: string | undefined;
   metadata?: Array<HealthcareMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -317,6 +514,20 @@ export const HealthcarePatient$outboundSchema: z.ZodType<
     isDeceased: z.boolean().optional(),
     language: z.string().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcarePatient1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maritalStatus: MaritalStatus$outboundSchema.optional(),
     metadata: z.array(HealthcareMetadata$outboundSchema).optional(),
     name: z.string().optional(),

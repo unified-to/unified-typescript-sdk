@@ -19,6 +19,20 @@ import {
   PropertyComputeEnvvarEnvironments$outboundSchema,
 } from "./propertycomputeenvvarenvironments.js";
 
+export type ComputeEnvvar1 = {};
+
+export type ComputeEnvvar5 = ComputeEnvvar1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeEnvvarMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeEnvvar1 | string | number | boolean>;
+
 export type ComputeEnvvar = {
   /**
    * When the variable was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -36,6 +50,16 @@ export type ComputeEnvvar = {
    * Whether the vendor stores the value as a secret
    */
   isSecret?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeEnvvar1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata> | undefined;
   /**
    * Variable name
@@ -60,6 +84,150 @@ export type ComputeEnvvar = {
 };
 
 /** @internal */
+export const ComputeEnvvar1$inboundSchema: z.ZodType<
+  ComputeEnvvar1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeEnvvar1$Outbound = {};
+
+/** @internal */
+export const ComputeEnvvar1$outboundSchema: z.ZodType<
+  ComputeEnvvar1$Outbound,
+  z.ZodTypeDef,
+  ComputeEnvvar1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeEnvvar1ToJSON(computeEnvvar1: ComputeEnvvar1): string {
+  return JSON.stringify(ComputeEnvvar1$outboundSchema.parse(computeEnvvar1));
+}
+export function computeEnvvar1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeEnvvar1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeEnvvar1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeEnvvar1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeEnvvar5$inboundSchema: z.ZodType<
+  ComputeEnvvar5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeEnvvar1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeEnvvar5$Outbound =
+  | ComputeEnvvar1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeEnvvar5$outboundSchema: z.ZodType<
+  ComputeEnvvar5$Outbound,
+  z.ZodTypeDef,
+  ComputeEnvvar5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeEnvvar1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeEnvvar5ToJSON(computeEnvvar5: ComputeEnvvar5): string {
+  return JSON.stringify(ComputeEnvvar5$outboundSchema.parse(computeEnvvar5));
+}
+export function computeEnvvar5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeEnvvar5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeEnvvar5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeEnvvar5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeEnvvarMapped$inboundSchema: z.ZodType<
+  ComputeEnvvarMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeEnvvar1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeEnvvarMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeEnvvar1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeEnvvarMapped$outboundSchema: z.ZodType<
+  ComputeEnvvarMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeEnvvarMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeEnvvar1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeEnvvarMappedToJSON(
+  computeEnvvarMapped: ComputeEnvvarMapped,
+): string {
+  return JSON.stringify(
+    ComputeEnvvarMapped$outboundSchema.parse(computeEnvvarMapped),
+  );
+}
+export function computeEnvvarMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeEnvvarMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeEnvvarMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeEnvvarMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeEnvvar$inboundSchema: z.ZodType<
   ComputeEnvvar,
   z.ZodTypeDef,
@@ -73,6 +241,20 @@ export const ComputeEnvvar$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     is_secret: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeEnvvar1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -96,6 +278,13 @@ export type ComputeEnvvar$Outbound = {
   environments?: Array<string> | undefined;
   id?: string | undefined;
   is_secret?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeEnvvar1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -116,6 +305,20 @@ export const ComputeEnvvar$outboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     isSecret: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeEnvvar1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

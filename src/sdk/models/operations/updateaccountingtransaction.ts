@@ -35,6 +35,7 @@ export const UpdateAccountingTransactionQueryParamFields = {
   Metadata: "metadata",
   ReconcileStatus: "reconcile_status",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingTransactionQueryParamFields = ClosedEnum<
   typeof UpdateAccountingTransactionQueryParamFields

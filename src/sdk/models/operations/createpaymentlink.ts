@@ -24,6 +24,7 @@ export const CreatePaymentLinkQueryParamFields = {
   SuccessUrl: "success_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   ContactName: "contact_name",
   ContactEmail: "contact_email",
   ContactPhone: "contact_phone",

@@ -44,6 +44,7 @@ export const ListPropertyListingsQueryParamFields = {
   WebUrl: "web_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPropertyListingsQueryParamFields = ClosedEnum<
   typeof ListPropertyListingsQueryParamFields

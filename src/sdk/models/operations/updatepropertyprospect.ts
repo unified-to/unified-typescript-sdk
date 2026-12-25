@@ -30,6 +30,7 @@ export const UpdatePropertyProspectQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdatePropertyProspectQueryParamFields = ClosedEnum<
   typeof UpdatePropertyProspectQueryParamFields

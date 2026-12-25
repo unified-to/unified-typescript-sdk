@@ -20,6 +20,7 @@ export const ListAccountingTrialbalancesQueryParamFields = {
   SubItems: "sub_items",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAccountingTrialbalancesQueryParamFields = ClosedEnum<
   typeof ListAccountingTrialbalancesQueryParamFields

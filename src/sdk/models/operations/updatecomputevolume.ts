@@ -22,6 +22,7 @@ export const UpdateComputeVolumeQueryParamFields = {
   InstanceIds: "instance_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateComputeVolumeQueryParamFields = ClosedEnum<
   typeof UpdateComputeVolumeQueryParamFields

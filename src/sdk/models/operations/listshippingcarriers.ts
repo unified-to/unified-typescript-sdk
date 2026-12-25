@@ -18,6 +18,7 @@ export const ListShippingCarriersQueryParamFields = {
   WebsiteUrl: "website_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListShippingCarriersQueryParamFields = ClosedEnum<
   typeof ListShippingCarriersQueryParamFields

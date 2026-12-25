@@ -54,6 +54,20 @@ export const HrisJobEmploymentType = {
 } as const;
 export type HrisJobEmploymentType = OpenEnum<typeof HrisJobEmploymentType>;
 
+export type HrisJob1 = {};
+
+export type HrisJob5 = HrisJob1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisJobMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisJob1 | string | number | boolean>;
+
 export type HrisJob = {
   /**
    * the integration's job code or position number, when it differs from id
@@ -87,6 +101,16 @@ export type HrisJob = {
    * where this job is worked. May not have all of the Location fields present, but should have id and name
    */
   locations?: Array<HrisLocation> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisJob1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * the job or position title
@@ -125,6 +149,142 @@ export const HrisJobEmploymentType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisJob1$inboundSchema: z.ZodType<
+  HrisJob1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisJob1$Outbound = {};
+
+/** @internal */
+export const HrisJob1$outboundSchema: z.ZodType<
+  HrisJob1$Outbound,
+  z.ZodTypeDef,
+  HrisJob1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisJob1ToJSON(hrisJob1: HrisJob1): string {
+  return JSON.stringify(HrisJob1$outboundSchema.parse(hrisJob1));
+}
+export function hrisJob1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisJob1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisJob1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisJob1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisJob5$inboundSchema: z.ZodType<
+  HrisJob5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisJob1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisJob5$Outbound = HrisJob1$Outbound | string | number | boolean;
+
+/** @internal */
+export const HrisJob5$outboundSchema: z.ZodType<
+  HrisJob5$Outbound,
+  z.ZodTypeDef,
+  HrisJob5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisJob1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisJob5ToJSON(hrisJob5: HrisJob5): string {
+  return JSON.stringify(HrisJob5$outboundSchema.parse(hrisJob5));
+}
+export function hrisJob5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisJob5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisJob5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisJob5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisJobMapped$inboundSchema: z.ZodType<
+  HrisJobMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisJob1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisJobMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisJob1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisJobMapped$outboundSchema: z.ZodType<
+  HrisJobMapped$Outbound,
+  z.ZodTypeDef,
+  HrisJobMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisJob1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisJobMappedToJSON(hrisJobMapped: HrisJobMapped): string {
+  return JSON.stringify(HrisJobMapped$outboundSchema.parse(hrisJobMapped));
+}
+export function hrisJobMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisJobMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisJobMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisJobMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HrisJob$inboundSchema: z.ZodType<HrisJob, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -141,6 +301,20 @@ export const HrisJob$inboundSchema: z.ZodType<HrisJob, z.ZodTypeDef, unknown> =
       is_active: z.boolean().optional(),
       job_level: z.string().optional(),
       locations: z.array(HrisLocation$inboundSchema).optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => HrisJob1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       metadata: z.array(HrisMetadata$inboundSchema).optional(),
       name: z.string().optional(),
       parent_id: z.string().optional(),
@@ -174,6 +348,13 @@ export type HrisJob$Outbound = {
   is_active?: boolean | undefined;
   job_level?: string | undefined;
   locations?: Array<HrisLocation$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisJob1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -200,6 +381,20 @@ export const HrisJob$outboundSchema: z.ZodType<
     isActive: z.boolean().optional(),
     jobLevel: z.string().optional(),
     locations: z.array(HrisLocation$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisJob1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

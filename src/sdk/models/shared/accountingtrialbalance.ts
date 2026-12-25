@@ -16,6 +16,24 @@ import {
   AccountingTrialbalanceSubItem$inboundSchema,
 } from "./accountingtrialbalancesubitem.js";
 
+export type AccountingTrialbalance1 = {};
+
+export type AccountingTrialbalance5 =
+  | AccountingTrialbalance1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingTrialbalanceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingTrialbalance1 | string | number | boolean>;
+
 export type AccountingTrialbalance = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -27,6 +45,16 @@ export type AccountingTrialbalance = {
    */
   endAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingTrialbalance1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -44,6 +72,79 @@ export type AccountingTrialbalance = {
 };
 
 /** @internal */
+export const AccountingTrialbalance1$inboundSchema: z.ZodType<
+  AccountingTrialbalance1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingTrialbalance1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTrialbalance1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTrialbalance1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTrialbalance1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingTrialbalance5$inboundSchema: z.ZodType<
+  AccountingTrialbalance5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingTrialbalance1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingTrialbalance5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTrialbalance5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTrialbalance5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTrialbalance5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingTrialbalanceMapped$inboundSchema: z.ZodType<
+  AccountingTrialbalanceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingTrialbalance1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingTrialbalanceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTrialbalanceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTrialbalanceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTrialbalanceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AccountingTrialbalance$inboundSchema: z.ZodType<
   AccountingTrialbalance,
   z.ZodTypeDef,
@@ -57,6 +158,20 @@ export const AccountingTrialbalance$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingTrialbalance1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

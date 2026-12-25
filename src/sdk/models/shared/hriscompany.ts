@@ -20,6 +20,20 @@ import {
   PropertyHrisCompanyAddress$outboundSchema,
 } from "./propertyhriscompanyaddress.js";
 
+export type HrisCompany1 = {};
+
+export type HrisCompany5 = HrisCompany1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisCompanyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisCompany1 | string | number | boolean>;
+
 export type HrisCompany = {
   address?: PropertyHrisCompanyAddress | undefined;
   /**
@@ -28,6 +42,16 @@ export type HrisCompany = {
   createdAt?: Date | undefined;
   id?: string | undefined;
   legalName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisCompany1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -36,6 +60,150 @@ export type HrisCompany = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const HrisCompany1$inboundSchema: z.ZodType<
+  HrisCompany1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisCompany1$Outbound = {};
+
+/** @internal */
+export const HrisCompany1$outboundSchema: z.ZodType<
+  HrisCompany1$Outbound,
+  z.ZodTypeDef,
+  HrisCompany1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisCompany1ToJSON(hrisCompany1: HrisCompany1): string {
+  return JSON.stringify(HrisCompany1$outboundSchema.parse(hrisCompany1));
+}
+export function hrisCompany1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisCompany1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisCompany1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisCompany1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisCompany5$inboundSchema: z.ZodType<
+  HrisCompany5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisCompany1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisCompany5$Outbound =
+  | HrisCompany1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisCompany5$outboundSchema: z.ZodType<
+  HrisCompany5$Outbound,
+  z.ZodTypeDef,
+  HrisCompany5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisCompany1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisCompany5ToJSON(hrisCompany5: HrisCompany5): string {
+  return JSON.stringify(HrisCompany5$outboundSchema.parse(hrisCompany5));
+}
+export function hrisCompany5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisCompany5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisCompany5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisCompany5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisCompanyMapped$inboundSchema: z.ZodType<
+  HrisCompanyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisCompany1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisCompanyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisCompany1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisCompanyMapped$outboundSchema: z.ZodType<
+  HrisCompanyMapped$Outbound,
+  z.ZodTypeDef,
+  HrisCompanyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisCompany1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisCompanyMappedToJSON(
+  hrisCompanyMapped: HrisCompanyMapped,
+): string {
+  return JSON.stringify(
+    HrisCompanyMapped$outboundSchema.parse(hrisCompanyMapped),
+  );
+}
+export function hrisCompanyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisCompanyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisCompanyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisCompanyMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisCompany$inboundSchema: z.ZodType<
@@ -50,6 +218,20 @@ export const HrisCompany$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     legal_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisCompany1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -70,6 +252,13 @@ export type HrisCompany$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   legal_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisCompany1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -87,6 +276,20 @@ export const HrisCompany$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     legalName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisCompany1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

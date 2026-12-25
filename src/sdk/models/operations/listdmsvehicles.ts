@@ -53,6 +53,7 @@ export const ListDmsVehiclesQueryParamFields = {
   Metadata: "metadata",
   VinDecoded: "vin_decoded",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListDmsVehiclesQueryParamFields = ClosedEnum<
   typeof ListDmsVehiclesQueryParamFields

@@ -35,6 +35,20 @@ export const HrisEarningFrequency = {
  */
 export type HrisEarningFrequency = OpenEnum<typeof HrisEarningFrequency>;
 
+export type HrisEarning1 = {};
+
+export type HrisEarning5 = HrisEarning1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisEarningMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisEarning1 | string | number | boolean>;
+
 export const HrisEarningStatus = {
   Pending: "PENDING",
   Active: "ACTIVE",
@@ -69,6 +83,16 @@ export type HrisEarning = {
   frequency?: HrisEarningFrequency | undefined;
   hours?: number | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisEarning1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   notes?: string | undefined;
   /**
@@ -121,6 +145,150 @@ export const HrisEarningFrequency$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisEarning1$inboundSchema: z.ZodType<
+  HrisEarning1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisEarning1$Outbound = {};
+
+/** @internal */
+export const HrisEarning1$outboundSchema: z.ZodType<
+  HrisEarning1$Outbound,
+  z.ZodTypeDef,
+  HrisEarning1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisEarning1ToJSON(hrisEarning1: HrisEarning1): string {
+  return JSON.stringify(HrisEarning1$outboundSchema.parse(hrisEarning1));
+}
+export function hrisEarning1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEarning1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEarning1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEarning1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisEarning5$inboundSchema: z.ZodType<
+  HrisEarning5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisEarning1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisEarning5$Outbound =
+  | HrisEarning1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisEarning5$outboundSchema: z.ZodType<
+  HrisEarning5$Outbound,
+  z.ZodTypeDef,
+  HrisEarning5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisEarning1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisEarning5ToJSON(hrisEarning5: HrisEarning5): string {
+  return JSON.stringify(HrisEarning5$outboundSchema.parse(hrisEarning5));
+}
+export function hrisEarning5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEarning5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEarning5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEarning5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisEarningMapped$inboundSchema: z.ZodType<
+  HrisEarningMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisEarning1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisEarningMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisEarning1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisEarningMapped$outboundSchema: z.ZodType<
+  HrisEarningMapped$Outbound,
+  z.ZodTypeDef,
+  HrisEarningMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisEarning1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisEarningMappedToJSON(
+  hrisEarningMapped: HrisEarningMapped,
+): string {
+  return JSON.stringify(
+    HrisEarningMapped$outboundSchema.parse(hrisEarningMapped),
+  );
+}
+export function hrisEarningMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEarningMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEarningMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEarningMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HrisEarningStatus$inboundSchema: z.ZodType<
   HrisEarningStatus,
   z.ZodTypeDef,
@@ -155,6 +323,20 @@ export const HrisEarning$inboundSchema: z.ZodType<
     frequency: HrisEarningFrequency$inboundSchema.optional(),
     hours: z.number().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisEarning1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     paycode_id: z.string().optional(),
@@ -194,6 +376,13 @@ export type HrisEarning$Outbound = {
   frequency?: string | undefined;
   hours?: number | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisEarning1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   notes?: string | undefined;
   paycode_id?: string | undefined;
@@ -222,6 +411,20 @@ export const HrisEarning$outboundSchema: z.ZodType<
     frequency: HrisEarningFrequency$outboundSchema.optional(),
     hours: z.number().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisEarning1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     paycodeId: z.string().optional(),

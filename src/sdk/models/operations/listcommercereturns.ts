@@ -22,6 +22,7 @@ export const ListCommerceReturnsQueryParamFields = {
   Lineitems: "lineitems",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCommerceReturnsQueryParamFields = ClosedEnum<
   typeof ListCommerceReturnsQueryParamFields

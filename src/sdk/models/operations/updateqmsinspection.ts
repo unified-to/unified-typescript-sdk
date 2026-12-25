@@ -37,6 +37,7 @@ export const UpdateQmsInspectionQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateQmsInspectionQueryParamFields = ClosedEnum<
   typeof UpdateQmsInspectionQueryParamFields

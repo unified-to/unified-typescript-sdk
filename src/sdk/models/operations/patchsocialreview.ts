@@ -23,6 +23,7 @@ export const PatchSocialReviewQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchSocialReviewQueryParamFields = ClosedEnum<
   typeof PatchSocialReviewQueryParamFields

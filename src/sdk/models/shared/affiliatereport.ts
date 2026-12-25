@@ -16,6 +16,20 @@ import {
   AffiliateMetric$inboundSchema,
 } from "./affiliatemetric.js";
 
+export type AffiliateReport1 = {};
+
+export type AffiliateReport5 = AffiliateReport1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AffiliateReportMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AffiliateReport1 | string | number | boolean>;
+
 /**
  * Performance metrics of a partner, program or product over a period
  */
@@ -34,6 +48,16 @@ export type AffiliateReport = {
    * (reference to CommerceItem)
    */
   itemId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AffiliateReport1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AffiliateMetadata> | undefined;
   /**
    * e.g. videos, lives, commission rate
@@ -56,6 +80,79 @@ export type AffiliateReport = {
 };
 
 /** @internal */
+export const AffiliateReport1$inboundSchema: z.ZodType<
+  AffiliateReport1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function affiliateReport1FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateReport1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateReport1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateReport1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliateReport5$inboundSchema: z.ZodType<
+  AffiliateReport5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AffiliateReport1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function affiliateReport5FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateReport5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateReport5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateReport5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliateReportMapped$inboundSchema: z.ZodType<
+  AffiliateReportMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AffiliateReport1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function affiliateReportMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateReportMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateReportMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateReportMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AffiliateReport$inboundSchema: z.ZodType<
   AffiliateReport,
   z.ZodTypeDef,
@@ -70,6 +167,20 @@ export const AffiliateReport$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     item_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AffiliateReport1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AffiliateMetadata$inboundSchema).optional(),
     metrics: z.array(AffiliateMetric$inboundSchema).optional(),
     partner_id: z.string().optional(),

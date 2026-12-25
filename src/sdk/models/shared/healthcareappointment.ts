@@ -22,6 +22,24 @@ import {
   HealthcareMetadata$outboundSchema,
 } from "./healthcaremetadata.js";
 
+export type HealthcareAppointment1 = {};
+
+export type HealthcareAppointment5 =
+  | HealthcareAppointment1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareAppointmentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareAppointment1 | string | number | boolean>;
+
 /**
  * Status of the appointment
  */
@@ -75,6 +93,16 @@ export type HealthcareAppointment = {
    */
   locationId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareAppointment1 | string | number | boolean>
+    | undefined;
+  /**
    * Join link for a telehealth/virtual visit
    */
   meetingUrl?: string | undefined;
@@ -125,6 +153,160 @@ export type HealthcareAppointment = {
 };
 
 /** @internal */
+export const HealthcareAppointment1$inboundSchema: z.ZodType<
+  HealthcareAppointment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HealthcareAppointment1$Outbound = {};
+
+/** @internal */
+export const HealthcareAppointment1$outboundSchema: z.ZodType<
+  HealthcareAppointment1$Outbound,
+  z.ZodTypeDef,
+  HealthcareAppointment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareAppointment1ToJSON(
+  healthcareAppointment1: HealthcareAppointment1,
+): string {
+  return JSON.stringify(
+    HealthcareAppointment1$outboundSchema.parse(healthcareAppointment1),
+  );
+}
+export function healthcareAppointment1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAppointment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAppointment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAppointment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareAppointment5$inboundSchema: z.ZodType<
+  HealthcareAppointment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareAppointment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HealthcareAppointment5$Outbound =
+  | HealthcareAppointment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HealthcareAppointment5$outboundSchema: z.ZodType<
+  HealthcareAppointment5$Outbound,
+  z.ZodTypeDef,
+  HealthcareAppointment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareAppointment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareAppointment5ToJSON(
+  healthcareAppointment5: HealthcareAppointment5,
+): string {
+  return JSON.stringify(
+    HealthcareAppointment5$outboundSchema.parse(healthcareAppointment5),
+  );
+}
+export function healthcareAppointment5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAppointment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAppointment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAppointment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareAppointmentMapped$inboundSchema: z.ZodType<
+  HealthcareAppointmentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareAppointment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HealthcareAppointmentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareAppointment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HealthcareAppointmentMapped$outboundSchema: z.ZodType<
+  HealthcareAppointmentMapped$Outbound,
+  z.ZodTypeDef,
+  HealthcareAppointmentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareAppointment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareAppointmentMappedToJSON(
+  healthcareAppointmentMapped: HealthcareAppointmentMapped,
+): string {
+  return JSON.stringify(
+    HealthcareAppointmentMapped$outboundSchema.parse(
+      healthcareAppointmentMapped,
+    ),
+  );
+}
+export function healthcareAppointmentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAppointmentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAppointmentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAppointmentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareAppointmentStatus$inboundSchema: z.ZodType<
   HealthcareAppointmentStatus,
   z.ZodTypeDef,
@@ -158,6 +340,20 @@ export const HealthcareAppointment$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_virtual: z.boolean().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareAppointment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meeting_url: z.string().optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
@@ -199,6 +395,13 @@ export type HealthcareAppointment$Outbound = {
   id?: string | undefined;
   is_virtual?: boolean | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareAppointment1$Outbound | string | number | boolean>
+    | undefined;
   meeting_url?: string | undefined;
   metadata?: Array<HealthcareMetadata$Outbound> | undefined;
   notes?: string | undefined;
@@ -227,6 +430,20 @@ export const HealthcareAppointment$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isVirtual: z.boolean().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareAppointment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meetingUrl: z.string().optional(),
     metadata: z.array(HealthcareMetadata$outboundSchema).optional(),
     notes: z.string().optional(),

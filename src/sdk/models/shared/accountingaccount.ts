@@ -22,6 +22,20 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type One = {};
+
+export type Five = One | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type Mapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<One | string | number | boolean>;
+
 /**
  * Account status, such as ACTIVE or ARCHIVED
  */
@@ -86,6 +100,16 @@ export type AccountingAccount = {
    * True if the account is an “accounts payable” account
    */
   isPayable?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<One | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * Account name
@@ -114,6 +138,127 @@ export type AccountingAccount = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const One$inboundSchema: z.ZodType<One, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type One$Outbound = {};
+
+/** @internal */
+export const One$outboundSchema: z.ZodType<One$Outbound, z.ZodTypeDef, One> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function oneToJSON(one: One): string {
+  return JSON.stringify(One$outboundSchema.parse(one));
+}
+export function oneFromJSON(
+  jsonString: string,
+): SafeParseResult<One, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => One$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'One' from JSON`,
+  );
+}
+
+/** @internal */
+export const Five$inboundSchema: z.ZodType<Five, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => One$inboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+/** @internal */
+export type Five$Outbound = One$Outbound | string | number | boolean;
+
+/** @internal */
+export const Five$outboundSchema: z.ZodType<Five$Outbound, z.ZodTypeDef, Five> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => One$outboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+
+export function fiveToJSON(five: Five): string {
+  return JSON.stringify(Five$outboundSchema.parse(five));
+}
+export function fiveFromJSON(
+  jsonString: string,
+): SafeParseResult<Five, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Five$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Five' from JSON`,
+  );
+}
+
+/** @internal */
+export const Mapped$inboundSchema: z.ZodType<Mapped, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => One$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ])
+  );
+/** @internal */
+export type Mapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<One$Outbound | string | number | boolean>;
+
+/** @internal */
+export const Mapped$outboundSchema: z.ZodType<
+  Mapped$Outbound,
+  z.ZodTypeDef,
+  Mapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => One$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function mappedToJSON(mapped: Mapped): string {
+  return JSON.stringify(Mapped$outboundSchema.parse(mapped));
+}
+export function mappedFromJSON(
+  jsonString: string,
+): SafeParseResult<Mapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Mapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Mapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Status$inboundSchema: z.ZodType<Status, z.ZodTypeDef, unknown> =
@@ -145,6 +290,20 @@ export const AccountingAccount$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_payable: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => One$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -176,6 +335,13 @@ export type AccountingAccount$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_payable?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<One$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -201,6 +367,20 @@ export const AccountingAccount$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isPayable: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => One$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

@@ -66,6 +66,7 @@ export const ListHrisEmployeesQueryParamFields = {
   Certifications: "certifications",
   Ethnicity: "ethnicity",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type ListHrisEmployeesQueryParamFields = ClosedEnum<

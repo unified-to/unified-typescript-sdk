@@ -22,6 +22,20 @@ import {
   DmsPartline$outboundSchema,
 } from "./dmspartline.js";
 
+export type DmsOpcode1 = {};
+
+export type DmsOpcode5 = DmsOpcode1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsOpcodeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsOpcode1 | string | number | boolean>;
+
 /**
  * Default pay type
  */
@@ -84,6 +98,16 @@ export type DmsOpcode = {
    * Vehicle make the operation applies to
    */
   make?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsOpcode1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   /**
    * Manufacturer labor operation code
@@ -115,6 +139,148 @@ export type DmsOpcode = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const DmsOpcode1$inboundSchema: z.ZodType<
+  DmsOpcode1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsOpcode1$Outbound = {};
+
+/** @internal */
+export const DmsOpcode1$outboundSchema: z.ZodType<
+  DmsOpcode1$Outbound,
+  z.ZodTypeDef,
+  DmsOpcode1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsOpcode1ToJSON(dmsOpcode1: DmsOpcode1): string {
+  return JSON.stringify(DmsOpcode1$outboundSchema.parse(dmsOpcode1));
+}
+export function dmsOpcode1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsOpcode1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsOpcode1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsOpcode1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsOpcode5$inboundSchema: z.ZodType<
+  DmsOpcode5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsOpcode1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsOpcode5$Outbound =
+  | DmsOpcode1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsOpcode5$outboundSchema: z.ZodType<
+  DmsOpcode5$Outbound,
+  z.ZodTypeDef,
+  DmsOpcode5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsOpcode1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsOpcode5ToJSON(dmsOpcode5: DmsOpcode5): string {
+  return JSON.stringify(DmsOpcode5$outboundSchema.parse(dmsOpcode5));
+}
+export function dmsOpcode5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsOpcode5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsOpcode5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsOpcode5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsOpcodeMapped$inboundSchema: z.ZodType<
+  DmsOpcodeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsOpcode1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsOpcodeMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsOpcode1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsOpcodeMapped$outboundSchema: z.ZodType<
+  DmsOpcodeMapped$Outbound,
+  z.ZodTypeDef,
+  DmsOpcodeMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsOpcode1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsOpcodeMappedToJSON(
+  dmsOpcodeMapped: DmsOpcodeMapped,
+): string {
+  return JSON.stringify(DmsOpcodeMapped$outboundSchema.parse(dmsOpcodeMapped));
+}
+export function dmsOpcodeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsOpcodeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsOpcodeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsOpcodeMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const DmsOpcodePayType$inboundSchema: z.ZodType<
@@ -166,6 +332,20 @@ export const DmsOpcode$inboundSchema: z.ZodType<
     is_active: z.boolean().optional(),
     labor_rate_amount: z.number().optional(),
     make: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsOpcode1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     oem_code: z.string().optional(),
     parts: z.array(DmsPartline$inboundSchema).optional(),
@@ -205,6 +385,13 @@ export type DmsOpcode$Outbound = {
   is_active?: boolean | undefined;
   labor_rate_amount?: number | undefined;
   make?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsOpcode1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   oem_code?: string | undefined;
   parts?: Array<DmsPartline$Outbound> | undefined;
@@ -234,6 +421,20 @@ export const DmsOpcode$outboundSchema: z.ZodType<
     isActive: z.boolean().optional(),
     laborRateAmount: z.number().optional(),
     make: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsOpcode1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     oemCode: z.string().optional(),
     parts: z.array(DmsPartline$outboundSchema).optional(),

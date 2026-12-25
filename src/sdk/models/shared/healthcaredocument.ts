@@ -22,6 +22,24 @@ import {
   HealthcareMetadata$outboundSchema,
 } from "./healthcaremetadata.js";
 
+export type HealthcareDocument1 = {};
+
+export type HealthcareDocument5 =
+  | HealthcareDocument1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareDocumentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareDocument1 | string | number | boolean>;
+
 /**
  * Status of the document
  */
@@ -101,6 +119,16 @@ export type HealthcareDocument = {
    */
   isDraft?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareDocument1 | string | number | boolean>
+    | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -141,6 +169,158 @@ export type HealthcareDocument = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const HealthcareDocument1$inboundSchema: z.ZodType<
+  HealthcareDocument1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HealthcareDocument1$Outbound = {};
+
+/** @internal */
+export const HealthcareDocument1$outboundSchema: z.ZodType<
+  HealthcareDocument1$Outbound,
+  z.ZodTypeDef,
+  HealthcareDocument1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareDocument1ToJSON(
+  healthcareDocument1: HealthcareDocument1,
+): string {
+  return JSON.stringify(
+    HealthcareDocument1$outboundSchema.parse(healthcareDocument1),
+  );
+}
+export function healthcareDocument1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareDocument1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareDocument1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareDocument1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareDocument5$inboundSchema: z.ZodType<
+  HealthcareDocument5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareDocument1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HealthcareDocument5$Outbound =
+  | HealthcareDocument1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HealthcareDocument5$outboundSchema: z.ZodType<
+  HealthcareDocument5$Outbound,
+  z.ZodTypeDef,
+  HealthcareDocument5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareDocument1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareDocument5ToJSON(
+  healthcareDocument5: HealthcareDocument5,
+): string {
+  return JSON.stringify(
+    HealthcareDocument5$outboundSchema.parse(healthcareDocument5),
+  );
+}
+export function healthcareDocument5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareDocument5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareDocument5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareDocument5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareDocumentMapped$inboundSchema: z.ZodType<
+  HealthcareDocumentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareDocument1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HealthcareDocumentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareDocument1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HealthcareDocumentMapped$outboundSchema: z.ZodType<
+  HealthcareDocumentMapped$Outbound,
+  z.ZodTypeDef,
+  HealthcareDocumentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareDocument1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareDocumentMappedToJSON(
+  healthcareDocumentMapped: HealthcareDocumentMapped,
+): string {
+  return JSON.stringify(
+    HealthcareDocumentMapped$outboundSchema.parse(healthcareDocumentMapped),
+  );
+}
+export function healthcareDocumentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareDocumentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareDocumentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareDocumentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HealthcareDocumentStatus$inboundSchema: z.ZodType<
@@ -197,6 +377,20 @@ export const HealthcareDocument$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_ai_generated: z.boolean().optional(),
     is_draft: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareDocument1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
@@ -237,6 +431,13 @@ export type HealthcareDocument$Outbound = {
   id?: string | undefined;
   is_ai_generated?: boolean | undefined;
   is_draft?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareDocument1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HealthcareMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
@@ -266,6 +467,20 @@ export const HealthcareDocument$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isAiGenerated: z.boolean().optional(),
     isDraft: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareDocument1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),

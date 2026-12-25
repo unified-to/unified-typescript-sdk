@@ -36,6 +36,20 @@ export const BillingMethod = {
  */
 export type BillingMethod = OpenEnum<typeof BillingMethod>;
 
+export type LegalMatter1 = {};
+
+export type LegalMatter5 = LegalMatter1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LegalMatterMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalMatter1 | string | number | boolean>;
+
 /**
  * the matter status
  */
@@ -91,6 +105,16 @@ export type LegalMatter = {
    * whether the matter is billable
    */
   isBillable?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalMatter1 | string | number | boolean>
+    | undefined;
   /**
    * custom field values
    */
@@ -167,6 +191,150 @@ export const BillingMethod$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(BillingMethod));
 
 /** @internal */
+export const LegalMatter1$inboundSchema: z.ZodType<
+  LegalMatter1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LegalMatter1$Outbound = {};
+
+/** @internal */
+export const LegalMatter1$outboundSchema: z.ZodType<
+  LegalMatter1$Outbound,
+  z.ZodTypeDef,
+  LegalMatter1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function legalMatter1ToJSON(legalMatter1: LegalMatter1): string {
+  return JSON.stringify(LegalMatter1$outboundSchema.parse(legalMatter1));
+}
+export function legalMatter1FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalMatter1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalMatter1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalMatter1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalMatter5$inboundSchema: z.ZodType<
+  LegalMatter5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalMatter1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LegalMatter5$Outbound =
+  | LegalMatter1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LegalMatter5$outboundSchema: z.ZodType<
+  LegalMatter5$Outbound,
+  z.ZodTypeDef,
+  LegalMatter5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalMatter1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function legalMatter5ToJSON(legalMatter5: LegalMatter5): string {
+  return JSON.stringify(LegalMatter5$outboundSchema.parse(legalMatter5));
+}
+export function legalMatter5FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalMatter5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalMatter5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalMatter5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalMatterMapped$inboundSchema: z.ZodType<
+  LegalMatterMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalMatter1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LegalMatterMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalMatter1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LegalMatterMapped$outboundSchema: z.ZodType<
+  LegalMatterMapped$Outbound,
+  z.ZodTypeDef,
+  LegalMatterMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalMatter1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function legalMatterMappedToJSON(
+  legalMatterMapped: LegalMatterMapped,
+): string {
+  return JSON.stringify(
+    LegalMatterMapped$outboundSchema.parse(legalMatterMapped),
+  );
+}
+export function legalMatterMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LegalMatterMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalMatterMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalMatterMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const LegalMatterStatus$inboundSchema: z.ZodType<
   LegalMatterStatus,
   z.ZodTypeDef,
@@ -203,6 +371,20 @@ export const LegalMatter$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_billable: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalMatter1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LegalMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),
@@ -257,6 +439,13 @@ export type LegalMatter$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_billable?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalMatter1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<LegalMetadata$Outbound> | undefined;
   name?: string | undefined;
   number?: string | undefined;
@@ -291,6 +480,20 @@ export const LegalMatter$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isBillable: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalMatter1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LegalMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),

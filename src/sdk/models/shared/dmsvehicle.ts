@@ -48,6 +48,20 @@ export const FuelType = {
 } as const;
 export type FuelType = OpenEnum<typeof FuelType>;
 
+export type DmsVehicle1 = {};
+
+export type DmsVehicle5 = DmsVehicle1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsVehicleMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsVehicle1 | string | number | boolean>;
+
 export const DmsVehicleOdometerUnit = {
   Miles: "MILES",
   Kilometers: "KILOMETERS",
@@ -161,6 +175,16 @@ export type DmsVehicle = {
   lastServiceAt?: Date | undefined;
   licensePlate?: string | undefined;
   make?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsVehicle1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   model?: string | undefined;
   /**
@@ -262,6 +286,150 @@ export const FuelType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(FuelType));
 
 /** @internal */
+export const DmsVehicle1$inboundSchema: z.ZodType<
+  DmsVehicle1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsVehicle1$Outbound = {};
+
+/** @internal */
+export const DmsVehicle1$outboundSchema: z.ZodType<
+  DmsVehicle1$Outbound,
+  z.ZodTypeDef,
+  DmsVehicle1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsVehicle1ToJSON(dmsVehicle1: DmsVehicle1): string {
+  return JSON.stringify(DmsVehicle1$outboundSchema.parse(dmsVehicle1));
+}
+export function dmsVehicle1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehicle1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehicle1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehicle1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsVehicle5$inboundSchema: z.ZodType<
+  DmsVehicle5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsVehicle1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsVehicle5$Outbound =
+  | DmsVehicle1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsVehicle5$outboundSchema: z.ZodType<
+  DmsVehicle5$Outbound,
+  z.ZodTypeDef,
+  DmsVehicle5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsVehicle1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsVehicle5ToJSON(dmsVehicle5: DmsVehicle5): string {
+  return JSON.stringify(DmsVehicle5$outboundSchema.parse(dmsVehicle5));
+}
+export function dmsVehicle5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehicle5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehicle5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehicle5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsVehicleMapped$inboundSchema: z.ZodType<
+  DmsVehicleMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsVehicle1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsVehicleMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsVehicle1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsVehicleMapped$outboundSchema: z.ZodType<
+  DmsVehicleMapped$Outbound,
+  z.ZodTypeDef,
+  DmsVehicleMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsVehicle1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsVehicleMappedToJSON(
+  dmsVehicleMapped: DmsVehicleMapped,
+): string {
+  return JSON.stringify(
+    DmsVehicleMapped$outboundSchema.parse(dmsVehicleMapped),
+  );
+}
+export function dmsVehicleMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsVehicleMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsVehicleMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsVehicleMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DmsVehicleOdometerUnit$inboundSchema: z.ZodType<
   DmsVehicleOdometerUnit,
   z.ZodTypeDef,
@@ -347,6 +515,20 @@ export const DmsVehicle$inboundSchema: z.ZodType<
     ).optional(),
     license_plate: z.string().optional(),
     make: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsVehicle1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     model: z.string().optional(),
     model_code: z.string().optional(),
@@ -435,6 +617,13 @@ export type DmsVehicle$Outbound = {
   last_service_at?: string | undefined;
   license_plate?: string | undefined;
   make?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsVehicle1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   model?: string | undefined;
   model_code?: string | undefined;
@@ -489,6 +678,20 @@ export const DmsVehicle$outboundSchema: z.ZodType<
     lastServiceAt: z.date().transform(v => v.toISOString()).optional(),
     licensePlate: z.string().optional(),
     make: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsVehicle1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     model: z.string().optional(),
     modelCode: z.string().optional(),

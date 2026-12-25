@@ -18,6 +18,24 @@ import {
   HealthcareMetadata$inboundSchema,
 } from "./healthcaremetadata.js";
 
+export type HealthcareProcedure1 = {};
+
+export type HealthcareProcedure5 =
+  | HealthcareProcedure1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareProcedureMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareProcedure1 | string | number | boolean>;
+
 /**
  * Status of the procedure
  */
@@ -73,6 +91,16 @@ export type HealthcareProcedure = {
    */
   locationId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareProcedure1 | string | number | boolean>
+    | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -115,6 +143,79 @@ export type HealthcareProcedure = {
 };
 
 /** @internal */
+export const HealthcareProcedure1$inboundSchema: z.ZodType<
+  HealthcareProcedure1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareProcedure1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareProcedure1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareProcedure1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareProcedure1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareProcedure5$inboundSchema: z.ZodType<
+  HealthcareProcedure5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareProcedure1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareProcedure5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareProcedure5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareProcedure5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareProcedure5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareProcedureMapped$inboundSchema: z.ZodType<
+  HealthcareProcedureMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareProcedure1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareProcedureMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareProcedureMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareProcedureMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareProcedureMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareProcedureStatus$inboundSchema: z.ZodType<
   HealthcareProcedureStatus,
   z.ZodTypeDef,
@@ -141,6 +242,20 @@ export const HealthcareProcedure$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareProcedure1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

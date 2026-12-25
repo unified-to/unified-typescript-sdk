@@ -21,6 +21,7 @@ export const GetAccountingAgedreceivableQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAccountingAgedreceivableQueryParamFields = ClosedEnum<
   typeof GetAccountingAgedreceivableQueryParamFields

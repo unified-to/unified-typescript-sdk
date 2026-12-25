@@ -21,6 +21,7 @@ export const UpdateMetadataMetadataQueryParamFields = {
   Objects: "objects",
   IsRequired: "is_required",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateMetadataMetadataQueryParamFields = ClosedEnum<
   typeof UpdateMetadataMetadataQueryParamFields

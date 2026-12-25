@@ -11,5 +11,5 @@ let value: GetGenaiSkillQueryParamFields = "id";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "description" | "version" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "description" | "version" | "raw" | "mapped"
 ```

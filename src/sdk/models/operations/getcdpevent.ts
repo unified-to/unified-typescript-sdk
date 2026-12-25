@@ -19,6 +19,7 @@ export const GetCdpEventQueryParamFields = {
   Source: "source",
   SourceId: "source_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCdpEventQueryParamFields = ClosedEnum<
   typeof GetCdpEventQueryParamFields

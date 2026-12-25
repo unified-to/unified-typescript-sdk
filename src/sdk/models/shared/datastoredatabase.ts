@@ -14,6 +14,20 @@ import {
   DatastoreMetadata$outboundSchema,
 } from "./datastoremetadata.js";
 
+export type DatastoreDatabase1 = {};
+
+export type DatastoreDatabase5 = DatastoreDatabase1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DatastoreDatabaseMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreDatabase1 | string | number | boolean>;
+
 export type DatastoreDatabase = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -22,6 +36,16 @@ export type DatastoreDatabase = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreDatabase1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata> | undefined;
   /**
    * The database's name
@@ -38,6 +62,158 @@ export type DatastoreDatabase = {
 };
 
 /** @internal */
+export const DatastoreDatabase1$inboundSchema: z.ZodType<
+  DatastoreDatabase1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DatastoreDatabase1$Outbound = {};
+
+/** @internal */
+export const DatastoreDatabase1$outboundSchema: z.ZodType<
+  DatastoreDatabase1$Outbound,
+  z.ZodTypeDef,
+  DatastoreDatabase1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function datastoreDatabase1ToJSON(
+  datastoreDatabase1: DatastoreDatabase1,
+): string {
+  return JSON.stringify(
+    DatastoreDatabase1$outboundSchema.parse(datastoreDatabase1),
+  );
+}
+export function datastoreDatabase1FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreDatabase1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreDatabase1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreDatabase1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreDatabase5$inboundSchema: z.ZodType<
+  DatastoreDatabase5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreDatabase1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DatastoreDatabase5$Outbound =
+  | DatastoreDatabase1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DatastoreDatabase5$outboundSchema: z.ZodType<
+  DatastoreDatabase5$Outbound,
+  z.ZodTypeDef,
+  DatastoreDatabase5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreDatabase1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function datastoreDatabase5ToJSON(
+  datastoreDatabase5: DatastoreDatabase5,
+): string {
+  return JSON.stringify(
+    DatastoreDatabase5$outboundSchema.parse(datastoreDatabase5),
+  );
+}
+export function datastoreDatabase5FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreDatabase5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreDatabase5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreDatabase5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreDatabaseMapped$inboundSchema: z.ZodType<
+  DatastoreDatabaseMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreDatabase1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DatastoreDatabaseMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreDatabase1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DatastoreDatabaseMapped$outboundSchema: z.ZodType<
+  DatastoreDatabaseMapped$Outbound,
+  z.ZodTypeDef,
+  DatastoreDatabaseMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreDatabase1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function datastoreDatabaseMappedToJSON(
+  datastoreDatabaseMapped: DatastoreDatabaseMapped,
+): string {
+  return JSON.stringify(
+    DatastoreDatabaseMapped$outboundSchema.parse(datastoreDatabaseMapped),
+  );
+}
+export function datastoreDatabaseMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreDatabaseMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreDatabaseMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreDatabaseMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DatastoreDatabase$inboundSchema: z.ZodType<
   DatastoreDatabase,
   z.ZodTypeDef,
@@ -50,6 +226,20 @@ export const DatastoreDatabase$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreDatabase1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     password: z.string().optional(),
@@ -74,6 +264,13 @@ export type DatastoreDatabase$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreDatabase1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata$Outbound> | undefined;
   name?: string | undefined;
   password?: string | undefined;
@@ -94,6 +291,20 @@ export const DatastoreDatabase$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreDatabase1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     password: z.string().optional(),

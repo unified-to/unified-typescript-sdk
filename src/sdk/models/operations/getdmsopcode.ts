@@ -28,6 +28,7 @@ export const GetDmsOpcodeQueryParamFields = {
   Parts: "parts",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetDmsOpcodeQueryParamFields = ClosedEnum<
   typeof GetDmsOpcodeQueryParamFields

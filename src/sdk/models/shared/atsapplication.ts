@@ -28,6 +28,20 @@ import {
   AtsOffer$outboundSchema,
 } from "./atsoffer.js";
 
+export type AtsApplication1 = {};
+
+export type AtsApplication5 = AtsApplication1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsApplicationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsApplication1 | string | number | boolean>;
+
 export const AtsApplicationStatus = {
   New: "NEW",
   Reviewing: "REVIEWING",
@@ -69,6 +83,16 @@ export type AtsApplication = {
    * The ID of the job being applied to (an AtsJob ID)
    */
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsApplication1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   offers?: Array<AtsOffer> | undefined;
   /**
@@ -100,6 +124,154 @@ export type AtsApplication = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const AtsApplication1$inboundSchema: z.ZodType<
+  AtsApplication1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsApplication1$Outbound = {};
+
+/** @internal */
+export const AtsApplication1$outboundSchema: z.ZodType<
+  AtsApplication1$Outbound,
+  z.ZodTypeDef,
+  AtsApplication1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsApplication1ToJSON(
+  atsApplication1: AtsApplication1,
+): string {
+  return JSON.stringify(AtsApplication1$outboundSchema.parse(atsApplication1));
+}
+export function atsApplication1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsApplication1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsApplication1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsApplication1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsApplication5$inboundSchema: z.ZodType<
+  AtsApplication5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsApplication1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsApplication5$Outbound =
+  | AtsApplication1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsApplication5$outboundSchema: z.ZodType<
+  AtsApplication5$Outbound,
+  z.ZodTypeDef,
+  AtsApplication5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsApplication1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsApplication5ToJSON(
+  atsApplication5: AtsApplication5,
+): string {
+  return JSON.stringify(AtsApplication5$outboundSchema.parse(atsApplication5));
+}
+export function atsApplication5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsApplication5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsApplication5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsApplication5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsApplicationMapped$inboundSchema: z.ZodType<
+  AtsApplicationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsApplication1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsApplicationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsApplication1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsApplicationMapped$outboundSchema: z.ZodType<
+  AtsApplicationMapped$Outbound,
+  z.ZodTypeDef,
+  AtsApplicationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsApplication1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsApplicationMappedToJSON(
+  atsApplicationMapped: AtsApplicationMapped,
+): string {
+  return JSON.stringify(
+    AtsApplicationMapped$outboundSchema.parse(atsApplicationMapped),
+  );
+}
+export function atsApplicationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsApplicationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsApplicationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsApplicationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AtsApplicationStatus$inboundSchema: z.ZodType<
@@ -137,6 +309,20 @@ export const AtsApplication$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsApplication1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     offers: z.array(AtsOffer$inboundSchema).optional(),
     original_status: z.string().optional(),
@@ -178,6 +364,13 @@ export type AtsApplication$Outbound = {
   hired_at?: string | undefined;
   id?: string | undefined;
   job_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsApplication1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   offers?: Array<AtsOffer$Outbound> | undefined;
   original_status?: string | undefined;
@@ -206,6 +399,20 @@ export const AtsApplication$outboundSchema: z.ZodType<
     hiredAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     jobId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsApplication1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     offers: z.array(AtsOffer$outboundSchema).optional(),
     originalStatus: z.string().optional(),

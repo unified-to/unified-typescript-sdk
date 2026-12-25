@@ -19,6 +19,7 @@ export const GetKmsCommentQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetKmsCommentQueryParamFields = ClosedEnum<
   typeof GetKmsCommentQueryParamFields

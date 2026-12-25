@@ -14,6 +14,20 @@ import {
   AnalyticsMetadata$outboundSchema,
 } from "./analyticsmetadata.js";
 
+export type AnalyticsProperty1 = {};
+
+export type AnalyticsProperty5 = AnalyticsProperty1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AnalyticsPropertyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsProperty1 | string | number | boolean>;
+
 export type AnalyticsProperty = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -22,6 +36,16 @@ export type AnalyticsProperty = {
   currency?: string | undefined;
   id?: string | undefined;
   industry?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsProperty1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AnalyticsMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -37,6 +61,158 @@ export type AnalyticsProperty = {
 };
 
 /** @internal */
+export const AnalyticsProperty1$inboundSchema: z.ZodType<
+  AnalyticsProperty1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AnalyticsProperty1$Outbound = {};
+
+/** @internal */
+export const AnalyticsProperty1$outboundSchema: z.ZodType<
+  AnalyticsProperty1$Outbound,
+  z.ZodTypeDef,
+  AnalyticsProperty1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function analyticsProperty1ToJSON(
+  analyticsProperty1: AnalyticsProperty1,
+): string {
+  return JSON.stringify(
+    AnalyticsProperty1$outboundSchema.parse(analyticsProperty1),
+  );
+}
+export function analyticsProperty1FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsProperty1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsProperty1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsProperty1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsProperty5$inboundSchema: z.ZodType<
+  AnalyticsProperty5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsProperty1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AnalyticsProperty5$Outbound =
+  | AnalyticsProperty1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AnalyticsProperty5$outboundSchema: z.ZodType<
+  AnalyticsProperty5$Outbound,
+  z.ZodTypeDef,
+  AnalyticsProperty5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsProperty1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function analyticsProperty5ToJSON(
+  analyticsProperty5: AnalyticsProperty5,
+): string {
+  return JSON.stringify(
+    AnalyticsProperty5$outboundSchema.parse(analyticsProperty5),
+  );
+}
+export function analyticsProperty5FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsProperty5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsProperty5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsProperty5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsPropertyMapped$inboundSchema: z.ZodType<
+  AnalyticsPropertyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsProperty1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AnalyticsPropertyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsProperty1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AnalyticsPropertyMapped$outboundSchema: z.ZodType<
+  AnalyticsPropertyMapped$Outbound,
+  z.ZodTypeDef,
+  AnalyticsPropertyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsProperty1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function analyticsPropertyMappedToJSON(
+  analyticsPropertyMapped: AnalyticsPropertyMapped,
+): string {
+  return JSON.stringify(
+    AnalyticsPropertyMapped$outboundSchema.parse(analyticsPropertyMapped),
+  );
+}
+export function analyticsPropertyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsPropertyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsPropertyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsPropertyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AnalyticsProperty$inboundSchema: z.ZodType<
   AnalyticsProperty,
   z.ZodTypeDef,
@@ -49,6 +225,20 @@ export const AnalyticsProperty$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     industry: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsProperty1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AnalyticsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -71,6 +261,13 @@ export type AnalyticsProperty$Outbound = {
   currency?: string | undefined;
   id?: string | undefined;
   industry?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsProperty1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AnalyticsMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -90,6 +287,20 @@ export const AnalyticsProperty$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     industry: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsProperty1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AnalyticsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

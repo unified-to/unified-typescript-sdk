@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AdsMetadata, AdsMetadata$inboundSchema } from "./adsmetadata.js";
 
+export type AdsTarget1 = {};
+
+export type AdsTarget5 = AdsTarget1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsTargetMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsTarget1 | string | number | boolean>;
+
 /**
  * Targeting search types for ads_target list endpoint (Meta: adinterest, adbehavior, adlocale, adgeolocation; Google: geoTargetConstants, user_interest, topic_constant, language_constant)
  */
@@ -50,6 +64,16 @@ export type AdsTarget = {
   audienceCountMin?: number | undefined;
   id: string;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsTarget1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   parentId?: string | undefined;
@@ -59,6 +83,79 @@ export type AdsTarget = {
    */
   type?: AdsTargetType | undefined;
 };
+
+/** @internal */
+export const AdsTarget1$inboundSchema: z.ZodType<
+  AdsTarget1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsTarget1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsTarget1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsTarget1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsTarget1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsTarget5$inboundSchema: z.ZodType<
+  AdsTarget5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsTarget1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsTarget5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsTarget5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsTarget5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsTarget5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsTargetMapped$inboundSchema: z.ZodType<
+  AdsTargetMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsTarget1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsTargetMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsTargetMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsTargetMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsTargetMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsTargetType$inboundSchema: z.ZodType<
@@ -78,6 +175,20 @@ export const AdsTarget$inboundSchema: z.ZodType<
     audience_count_min: z.number().optional(),
     id: z.string(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsTarget1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),

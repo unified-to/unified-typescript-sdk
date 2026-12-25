@@ -30,6 +30,7 @@ export const CreatePropertyResidentQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePropertyResidentQueryParamFields = ClosedEnum<
   typeof CreatePropertyResidentQueryParamFields

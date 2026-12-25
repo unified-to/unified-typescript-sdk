@@ -20,6 +20,7 @@ export const PatchHrisDocumentQueryParamFields = {
   CompanyId: "company_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisDocumentQueryParamFields = ClosedEnum<
   typeof PatchHrisDocumentQueryParamFields

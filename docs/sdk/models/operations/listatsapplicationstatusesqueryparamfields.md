@@ -5,11 +5,11 @@
 ```typescript
 import { ListAtsApplicationstatusesQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: ListAtsApplicationstatusesQueryParamFields = "original_status";
+let value: ListAtsApplicationstatusesQueryParamFields = "description";
 ```
 
 ## Values
 
 ```typescript
-"id" | "job_id" | "status" | "original_status" | "description" | "metadata" | "raw"
+"id" | "job_id" | "status" | "original_status" | "description" | "metadata" | "raw" | "mapped"
 ```

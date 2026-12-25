@@ -16,6 +16,20 @@ import {
   AtsMetadata$outboundSchema,
 } from "./atsmetadata.js";
 
+export type AtsDocument1 = {};
+
+export type AtsDocument5 = AtsDocument1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsDocumentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsDocument1 | string | number | boolean>;
+
 /**
  * The kind of document
  */
@@ -56,6 +70,16 @@ export type AtsDocument = {
   filename?: string | undefined;
   id?: string | undefined;
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsDocument1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -71,6 +95,150 @@ export type AtsDocument = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const AtsDocument1$inboundSchema: z.ZodType<
+  AtsDocument1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsDocument1$Outbound = {};
+
+/** @internal */
+export const AtsDocument1$outboundSchema: z.ZodType<
+  AtsDocument1$Outbound,
+  z.ZodTypeDef,
+  AtsDocument1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsDocument1ToJSON(atsDocument1: AtsDocument1): string {
+  return JSON.stringify(AtsDocument1$outboundSchema.parse(atsDocument1));
+}
+export function atsDocument1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsDocument1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsDocument1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsDocument1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsDocument5$inboundSchema: z.ZodType<
+  AtsDocument5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsDocument1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsDocument5$Outbound =
+  | AtsDocument1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsDocument5$outboundSchema: z.ZodType<
+  AtsDocument5$Outbound,
+  z.ZodTypeDef,
+  AtsDocument5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsDocument1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsDocument5ToJSON(atsDocument5: AtsDocument5): string {
+  return JSON.stringify(AtsDocument5$outboundSchema.parse(atsDocument5));
+}
+export function atsDocument5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsDocument5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsDocument5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsDocument5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsDocumentMapped$inboundSchema: z.ZodType<
+  AtsDocumentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsDocument1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsDocumentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsDocument1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsDocumentMapped$outboundSchema: z.ZodType<
+  AtsDocumentMapped$Outbound,
+  z.ZodTypeDef,
+  AtsDocumentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsDocument1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsDocumentMappedToJSON(
+  atsDocumentMapped: AtsDocumentMapped,
+): string {
+  return JSON.stringify(
+    AtsDocumentMapped$outboundSchema.parse(atsDocumentMapped),
+  );
+}
+export function atsDocumentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsDocumentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsDocumentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsDocumentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AtsDocumentType$inboundSchema: z.ZodType<
@@ -104,6 +272,20 @@ export const AtsDocument$inboundSchema: z.ZodType<
     filename: z.string().optional(),
     id: z.string().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsDocument1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     type: AtsDocumentType$inboundSchema.optional(),
@@ -134,6 +316,13 @@ export type AtsDocument$Outbound = {
   filename?: string | undefined;
   id?: string | undefined;
   job_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsDocument1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   type?: string | undefined;
@@ -156,6 +345,20 @@ export const AtsDocument$outboundSchema: z.ZodType<
     filename: z.string().optional(),
     id: z.string().optional(),
     jobId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsDocument1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     type: AtsDocumentType$outboundSchema.optional(),

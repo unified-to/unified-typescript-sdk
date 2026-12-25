@@ -10,6 +10,20 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { GenaiContent, GenaiContent$inboundSchema } from "./genaicontent.js";
 import { GenaiMetadata, GenaiMetadata$inboundSchema } from "./genaimetadata.js";
 
+export type GenaiConversation1 = {};
+
+export type GenaiConversation5 = GenaiConversation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiConversationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiConversation1 | string | number | boolean>;
+
 export type GenaiConversation = {
   /**
    * id of the genai_agent that the conversation was held with.
@@ -20,6 +34,16 @@ export type GenaiConversation = {
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiConversation1 | string | number | boolean>
+    | undefined;
   /**
    * The prompts and responses, oldest first. Tool calls and their results are left out.
    */
@@ -45,6 +69,79 @@ export type GenaiConversation = {
 };
 
 /** @internal */
+export const GenaiConversation1$inboundSchema: z.ZodType<
+  GenaiConversation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiConversation1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiConversation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiConversation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiConversation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiConversation5$inboundSchema: z.ZodType<
+  GenaiConversation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiConversation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiConversation5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiConversation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiConversation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiConversation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiConversationMapped$inboundSchema: z.ZodType<
+  GenaiConversationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiConversation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiConversationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiConversationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiConversationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiConversationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiConversation$inboundSchema: z.ZodType<
   GenaiConversation,
   z.ZodTypeDef,
@@ -56,6 +153,20 @@ export const GenaiConversation$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiConversation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(GenaiContent$inboundSchema).optional(),
     metadata: z.array(GenaiMetadata$inboundSchema).optional(),
     model_id: z.string().optional(),

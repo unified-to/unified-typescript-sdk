@@ -11,5 +11,5 @@ let value: GetLegalPracticeareaQueryParamFields = "updated_at";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "type" | "code" | "is_active" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "type" | "code" | "is_active" | "metadata" | "raw" | "mapped"
 ```

@@ -21,6 +21,7 @@ export const CreateTaskProjectQueryParamFields = {
   HasChildren: "has_children",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateTaskProjectQueryParamFields = ClosedEnum<
   typeof CreateTaskProjectQueryParamFields

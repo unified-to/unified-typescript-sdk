@@ -18,6 +18,7 @@ export const CreateGenaiEmbeddingQueryParamFields = {
   Embeddings: "embeddings",
   TokensUsed: "tokens_used",
   Raw: "raw",
+  Mapped: "mapped",
   Id: "id",
 } as const;
 export type CreateGenaiEmbeddingQueryParamFields = ClosedEnum<

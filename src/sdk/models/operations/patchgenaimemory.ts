@@ -20,6 +20,7 @@ export const PatchGenaiMemoryQueryParamFields = {
   Description: "description",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchGenaiMemoryQueryParamFields = ClosedEnum<
   typeof PatchGenaiMemoryQueryParamFields

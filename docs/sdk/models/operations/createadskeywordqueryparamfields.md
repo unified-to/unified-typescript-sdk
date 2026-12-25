@@ -5,11 +5,11 @@
 ```typescript
 import { CreateAdsKeywordQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: CreateAdsKeywordQueryParamFields = "quality_score";
+let value: CreateAdsKeywordQueryParamFields = "final_url";
 ```
 
 ## Values
 
 ```typescript
-"text" | "match_type" | "id" | "created_at" | "updated_at" | "organization_id" | "campaign_id" | "group_id" | "is_negative" | "status" | "effective_status" | "bid_amount" | "approval_status" | "quality_score" | "final_url" | "metadata" | "raw"
+"text" | "match_type" | "id" | "created_at" | "updated_at" | "organization_id" | "campaign_id" | "group_id" | "is_negative" | "status" | "effective_status" | "bid_amount" | "approval_status" | "quality_score" | "final_url" | "metadata" | "raw" | "mapped"
 ```

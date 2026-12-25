@@ -25,6 +25,7 @@ export const GetHrisJobQueryParamFields = {
   Metadata: "metadata",
   JobLevel: "job_level",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHrisJobQueryParamFields = ClosedEnum<
   typeof GetHrisJobQueryParamFields

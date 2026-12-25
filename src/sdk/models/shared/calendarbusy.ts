@@ -12,6 +12,20 @@ import {
   CalendarMetadata$inboundSchema,
 } from "./calendarmetadata.js";
 
+export type CalendarBusy1 = {};
+
+export type CalendarBusy5 = CalendarBusy1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarBusyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarBusy1 | string | number | boolean>;
+
 export type CalendarBusy = {
   description?: string | undefined;
   /**
@@ -19,6 +33,16 @@ export type CalendarBusy = {
    */
   endAt: Date;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarBusy1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -27,6 +51,79 @@ export type CalendarBusy = {
   startAt: Date;
   timezone?: string | undefined;
 };
+
+/** @internal */
+export const CalendarBusy1$inboundSchema: z.ZodType<
+  CalendarBusy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarBusy1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBusy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBusy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBusy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarBusy5$inboundSchema: z.ZodType<
+  CalendarBusy5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarBusy1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarBusy5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBusy5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBusy5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBusy5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarBusyMapped$inboundSchema: z.ZodType<
+  CalendarBusyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarBusy1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarBusyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBusyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBusyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBusyMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarBusy$inboundSchema: z.ZodType<
@@ -38,6 +135,20 @@ export const CalendarBusy$inboundSchema: z.ZodType<
     description: z.string().optional(),
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarBusy1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     start_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),

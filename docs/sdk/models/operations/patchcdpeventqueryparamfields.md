@@ -11,5 +11,5 @@ let value: PatchCdpEventQueryParamFields = "created_at";
 ## Values
 
 ```typescript
-"id" | "created_at" | "name" | "type" | "occurred_at" | "profile_id" | "identifiers" | "metadata" | "source" | "source_id" | "raw"
+"id" | "created_at" | "name" | "type" | "occurred_at" | "profile_id" | "identifiers" | "metadata" | "source" | "source_id" | "raw" | "mapped"
 ```

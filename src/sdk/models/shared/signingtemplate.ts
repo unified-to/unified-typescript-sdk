@@ -12,6 +12,20 @@ import {
   SigningMetadata$inboundSchema,
 } from "./signingmetadata.js";
 
+export type SigningTemplate1 = {};
+
+export type SigningTemplate5 = SigningTemplate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SigningTemplateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SigningTemplate1 | string | number | boolean>;
+
 export type SigningTemplate = {
   /**
    * The date that this template was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -33,6 +47,16 @@ export type SigningTemplate = {
    * Whether the template is active/available
    */
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SigningTemplate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<SigningMetadata> | undefined;
   /**
    * Template name
@@ -49,6 +73,79 @@ export type SigningTemplate = {
 };
 
 /** @internal */
+export const SigningTemplate1$inboundSchema: z.ZodType<
+  SigningTemplate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function signingTemplate1FromJSON(
+  jsonString: string,
+): SafeParseResult<SigningTemplate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningTemplate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningTemplate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SigningTemplate5$inboundSchema: z.ZodType<
+  SigningTemplate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SigningTemplate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function signingTemplate5FromJSON(
+  jsonString: string,
+): SafeParseResult<SigningTemplate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningTemplate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningTemplate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SigningTemplateMapped$inboundSchema: z.ZodType<
+  SigningTemplateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SigningTemplate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function signingTemplateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SigningTemplateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningTemplateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningTemplateMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const SigningTemplate$inboundSchema: z.ZodType<
   SigningTemplate,
   z.ZodTypeDef,
@@ -62,6 +159,20 @@ export const SigningTemplate$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SigningTemplate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SigningMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

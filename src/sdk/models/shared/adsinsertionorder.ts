@@ -55,6 +55,20 @@ export type AdsInsertionorderBudgetUnit = OpenEnum<
   typeof AdsInsertionorderBudgetUnit
 >;
 
+export type AdsInsertionorder1 = {};
+
+export type AdsInsertionorder5 = AdsInsertionorder1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsInsertionorderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsInsertionorder1 | string | number | boolean>;
+
 export const AdsInsertionorderStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -82,6 +96,16 @@ export type AdsInsertionorder = {
   frequencyCap?: PropertyAdsInsertionorderFrequencyCap | undefined;
   id?: string | undefined;
   kpi?: PropertyAdsInsertionorderKpi | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsInsertionorder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -114,6 +138,158 @@ export const AdsInsertionorderBudgetUnit$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.outboundSchema(AdsInsertionorderBudgetUnit)
 );
+
+/** @internal */
+export const AdsInsertionorder1$inboundSchema: z.ZodType<
+  AdsInsertionorder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsInsertionorder1$Outbound = {};
+
+/** @internal */
+export const AdsInsertionorder1$outboundSchema: z.ZodType<
+  AdsInsertionorder1$Outbound,
+  z.ZodTypeDef,
+  AdsInsertionorder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsInsertionorder1ToJSON(
+  adsInsertionorder1: AdsInsertionorder1,
+): string {
+  return JSON.stringify(
+    AdsInsertionorder1$outboundSchema.parse(adsInsertionorder1),
+  );
+}
+export function adsInsertionorder1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInsertionorder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInsertionorder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInsertionorder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsInsertionorder5$inboundSchema: z.ZodType<
+  AdsInsertionorder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsInsertionorder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsInsertionorder5$Outbound =
+  | AdsInsertionorder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsInsertionorder5$outboundSchema: z.ZodType<
+  AdsInsertionorder5$Outbound,
+  z.ZodTypeDef,
+  AdsInsertionorder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsInsertionorder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsInsertionorder5ToJSON(
+  adsInsertionorder5: AdsInsertionorder5,
+): string {
+  return JSON.stringify(
+    AdsInsertionorder5$outboundSchema.parse(adsInsertionorder5),
+  );
+}
+export function adsInsertionorder5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInsertionorder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInsertionorder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInsertionorder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsInsertionorderMapped$inboundSchema: z.ZodType<
+  AdsInsertionorderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsInsertionorder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsInsertionorderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsInsertionorder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsInsertionorderMapped$outboundSchema: z.ZodType<
+  AdsInsertionorderMapped$Outbound,
+  z.ZodTypeDef,
+  AdsInsertionorderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsInsertionorder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsInsertionorderMappedToJSON(
+  adsInsertionorderMapped: AdsInsertionorderMapped,
+): string {
+  return JSON.stringify(
+    AdsInsertionorderMapped$outboundSchema.parse(adsInsertionorderMapped),
+  );
+}
+export function adsInsertionorderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInsertionorderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInsertionorderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInsertionorderMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsInsertionorderStatus$inboundSchema: z.ZodType<
@@ -151,6 +327,20 @@ export const AdsInsertionorder$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     kpi: PropertyAdsInsertionorderKpi$inboundSchema.optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsInsertionorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -184,6 +374,13 @@ export type AdsInsertionorder$Outbound = {
   frequency_cap?: PropertyAdsInsertionorderFrequencyCap$Outbound | undefined;
   id?: string | undefined;
   kpi?: PropertyAdsInsertionorderKpi$Outbound | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsInsertionorder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -211,6 +408,20 @@ export const AdsInsertionorder$outboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     kpi: PropertyAdsInsertionorderKpi$outboundSchema.optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsInsertionorder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

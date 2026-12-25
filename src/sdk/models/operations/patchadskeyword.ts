@@ -26,6 +26,7 @@ export const PatchAdsKeywordQueryParamFields = {
   FinalUrl: "final_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAdsKeywordQueryParamFields = ClosedEnum<
   typeof PatchAdsKeywordQueryParamFields

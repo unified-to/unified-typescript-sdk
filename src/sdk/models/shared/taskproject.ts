@@ -14,6 +14,20 @@ import {
   TaskMetadata$outboundSchema,
 } from "./taskmetadata.js";
 
+export type TaskProject1 = {};
+
+export type TaskProject5 = TaskProject1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TaskProjectMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskProject1 | string | number | boolean>;
+
 export type TaskProject = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -30,6 +44,16 @@ export type TaskProject = {
    */
   hasTasks?: boolean | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskProject1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata> | undefined;
   /**
    * The project's name
@@ -43,6 +67,150 @@ export type TaskProject = {
   updatedAt?: Date | undefined;
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const TaskProject1$inboundSchema: z.ZodType<
+  TaskProject1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TaskProject1$Outbound = {};
+
+/** @internal */
+export const TaskProject1$outboundSchema: z.ZodType<
+  TaskProject1$Outbound,
+  z.ZodTypeDef,
+  TaskProject1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function taskProject1ToJSON(taskProject1: TaskProject1): string {
+  return JSON.stringify(TaskProject1$outboundSchema.parse(taskProject1));
+}
+export function taskProject1FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskProject1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskProject1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskProject1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskProject5$inboundSchema: z.ZodType<
+  TaskProject5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskProject1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TaskProject5$Outbound =
+  | TaskProject1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const TaskProject5$outboundSchema: z.ZodType<
+  TaskProject5$Outbound,
+  z.ZodTypeDef,
+  TaskProject5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskProject1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function taskProject5ToJSON(taskProject5: TaskProject5): string {
+  return JSON.stringify(TaskProject5$outboundSchema.parse(taskProject5));
+}
+export function taskProject5FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskProject5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskProject5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskProject5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskProjectMapped$inboundSchema: z.ZodType<
+  TaskProjectMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskProject1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TaskProjectMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskProject1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TaskProjectMapped$outboundSchema: z.ZodType<
+  TaskProjectMapped$Outbound,
+  z.ZodTypeDef,
+  TaskProjectMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskProject1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function taskProjectMappedToJSON(
+  taskProjectMapped: TaskProjectMapped,
+): string {
+  return JSON.stringify(
+    TaskProjectMapped$outboundSchema.parse(taskProjectMapped),
+  );
+}
+export function taskProjectMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TaskProjectMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskProjectMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskProjectMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const TaskProject$inboundSchema: z.ZodType<
@@ -59,6 +227,20 @@ export const TaskProject$inboundSchema: z.ZodType<
     has_children: z.boolean().optional(),
     has_tasks: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskProject1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -87,6 +269,13 @@ export type TaskProject$Outbound = {
   has_children?: boolean | undefined;
   has_tasks?: boolean | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskProject1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -108,6 +297,20 @@ export const TaskProject$outboundSchema: z.ZodType<
     hasChildren: z.boolean().optional(),
     hasTasks: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskProject1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

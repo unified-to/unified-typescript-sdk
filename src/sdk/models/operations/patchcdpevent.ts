@@ -20,6 +20,7 @@ export const PatchCdpEventQueryParamFields = {
   Source: "source",
   SourceId: "source_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCdpEventQueryParamFields = ClosedEnum<
   typeof PatchCdpEventQueryParamFields

@@ -11,5 +11,5 @@ let value: GetPlmCategoryQueryParamFields = "type";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "description" | "type" | "is_active" | "parent_id" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "description" | "type" | "is_active" | "parent_id" | "metadata" | "raw" | "mapped"
 ```

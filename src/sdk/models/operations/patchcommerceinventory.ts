@@ -18,6 +18,7 @@ export const PatchCommerceInventoryQueryParamFields = {
   Available: "available",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCommerceInventoryQueryParamFields = ClosedEnum<
   typeof PatchCommerceInventoryQueryParamFields

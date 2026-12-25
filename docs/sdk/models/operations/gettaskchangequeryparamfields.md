@@ -5,11 +5,11 @@
 ```typescript
 import { GetTaskChangeQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: GetTaskChangeQueryParamFields = "created_at";
+let value: GetTaskChangeQueryParamFields = "updated_at";
 ```
 
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "task_id" | "user_id" | "items" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "task_id" | "user_id" | "items" | "metadata" | "raw" | "mapped"
 ```

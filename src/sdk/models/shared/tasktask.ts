@@ -16,6 +16,20 @@ import {
   TaskMetadata$outboundSchema,
 } from "./taskmetadata.js";
 
+export type TaskTask1 = {};
+
+export type TaskTask5 = TaskTask1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TaskTaskMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskTask1 | string | number | boolean>;
+
 export const TaskTaskStatus = {
   Opened: "OPENED",
   InProgress: "IN_PROGRESS",
@@ -53,6 +67,16 @@ export type TaskTask = {
   groupIds?: Array<string> | undefined;
   hasChildren?: boolean | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskTask1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata> | undefined;
   /**
    * The task's title
@@ -95,6 +119,142 @@ export type TaskTask = {
 };
 
 /** @internal */
+export const TaskTask1$inboundSchema: z.ZodType<
+  TaskTask1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TaskTask1$Outbound = {};
+
+/** @internal */
+export const TaskTask1$outboundSchema: z.ZodType<
+  TaskTask1$Outbound,
+  z.ZodTypeDef,
+  TaskTask1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function taskTask1ToJSON(taskTask1: TaskTask1): string {
+  return JSON.stringify(TaskTask1$outboundSchema.parse(taskTask1));
+}
+export function taskTask1FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskTask1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskTask1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskTask1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskTask5$inboundSchema: z.ZodType<
+  TaskTask5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskTask1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TaskTask5$Outbound = TaskTask1$Outbound | string | number | boolean;
+
+/** @internal */
+export const TaskTask5$outboundSchema: z.ZodType<
+  TaskTask5$Outbound,
+  z.ZodTypeDef,
+  TaskTask5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskTask1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function taskTask5ToJSON(taskTask5: TaskTask5): string {
+  return JSON.stringify(TaskTask5$outboundSchema.parse(taskTask5));
+}
+export function taskTask5FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskTask5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskTask5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskTask5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskTaskMapped$inboundSchema: z.ZodType<
+  TaskTaskMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskTask1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TaskTaskMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskTask1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TaskTaskMapped$outboundSchema: z.ZodType<
+  TaskTaskMapped$Outbound,
+  z.ZodTypeDef,
+  TaskTaskMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskTask1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function taskTaskMappedToJSON(taskTaskMapped: TaskTaskMapped): string {
+  return JSON.stringify(TaskTaskMapped$outboundSchema.parse(taskTaskMapped));
+}
+export function taskTaskMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TaskTaskMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskTaskMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskTaskMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const TaskTaskStatus$inboundSchema: z.ZodType<
   TaskTaskStatus,
   z.ZodTypeDef,
@@ -131,6 +291,20 @@ export const TaskTask$inboundSchema: z.ZodType<
     group_ids: z.array(z.string()).optional(),
     has_children: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskTask1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),
@@ -188,6 +362,13 @@ export type TaskTask$Outbound = {
   group_ids?: Array<string> | undefined;
   has_children?: boolean | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskTask1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata$Outbound> | undefined;
   name?: string | undefined;
   notes?: string | undefined;
@@ -226,6 +407,20 @@ export const TaskTask$outboundSchema: z.ZodType<
     groupIds: z.array(z.string()).optional(),
     hasChildren: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskTask1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

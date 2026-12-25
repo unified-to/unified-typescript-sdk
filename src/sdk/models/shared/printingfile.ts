@@ -16,6 +16,20 @@ import {
   PrintingMetadata$outboundSchema,
 } from "./printingmetadata.js";
 
+export type PrintingFile1 = {};
+
+export type PrintingFile5 = PrintingFile1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PrintingFileMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingFile1 | string | number | boolean>;
+
 /**
  * Processing status of the file
  */
@@ -47,6 +61,16 @@ export type PrintingFile = {
    */
   height?: number | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingFile1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata> | undefined;
   mimeType?: string | undefined;
   /**
@@ -84,6 +108,150 @@ export type PrintingFile = {
 };
 
 /** @internal */
+export const PrintingFile1$inboundSchema: z.ZodType<
+  PrintingFile1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PrintingFile1$Outbound = {};
+
+/** @internal */
+export const PrintingFile1$outboundSchema: z.ZodType<
+  PrintingFile1$Outbound,
+  z.ZodTypeDef,
+  PrintingFile1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function printingFile1ToJSON(printingFile1: PrintingFile1): string {
+  return JSON.stringify(PrintingFile1$outboundSchema.parse(printingFile1));
+}
+export function printingFile1FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingFile1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingFile1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingFile1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingFile5$inboundSchema: z.ZodType<
+  PrintingFile5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingFile1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PrintingFile5$Outbound =
+  | PrintingFile1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PrintingFile5$outboundSchema: z.ZodType<
+  PrintingFile5$Outbound,
+  z.ZodTypeDef,
+  PrintingFile5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingFile1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function printingFile5ToJSON(printingFile5: PrintingFile5): string {
+  return JSON.stringify(PrintingFile5$outboundSchema.parse(printingFile5));
+}
+export function printingFile5FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingFile5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingFile5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingFile5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingFileMapped$inboundSchema: z.ZodType<
+  PrintingFileMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingFile1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PrintingFileMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingFile1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PrintingFileMapped$outboundSchema: z.ZodType<
+  PrintingFileMapped$Outbound,
+  z.ZodTypeDef,
+  PrintingFileMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingFile1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function printingFileMappedToJSON(
+  printingFileMapped: PrintingFileMapped,
+): string {
+  return JSON.stringify(
+    PrintingFileMapped$outboundSchema.parse(printingFileMapped),
+  );
+}
+export function printingFileMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingFileMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingFileMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingFileMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PrintingFileStatus$inboundSchema: z.ZodType<
   PrintingFileStatus,
   z.ZodTypeDef,
@@ -113,6 +281,20 @@ export const PrintingFile$inboundSchema: z.ZodType<
     dpi: z.number().optional(),
     height: z.number().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingFile1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
@@ -140,6 +322,13 @@ export type PrintingFile$Outbound = {
   dpi?: number | undefined;
   height?: number | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingFile1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
@@ -163,6 +352,20 @@ export const PrintingFile$outboundSchema: z.ZodType<
     dpi: z.number().optional(),
     height: z.number().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingFile1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),

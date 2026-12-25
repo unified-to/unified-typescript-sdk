@@ -16,6 +16,24 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingBankfeedtransaction1 = {};
+
+export type AccountingBankfeedtransaction5 =
+  | AccountingBankfeedtransaction1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingBankfeedtransactionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingBankfeedtransaction1 | string | number | boolean>;
+
 /**
  * direction: DEBIT, CREDIT
  */
@@ -73,6 +91,16 @@ export type AccountingBankfeedtransaction = {
    */
   isPending?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingBankfeedtransaction1 | string | number | boolean>
+    | undefined;
+  /**
    * counterparty as reported by the bank
    */
   merchantName?: string | undefined;
@@ -106,6 +134,165 @@ export type AccountingBankfeedtransaction = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingBankfeedtransaction1$inboundSchema: z.ZodType<
+  AccountingBankfeedtransaction1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingBankfeedtransaction1$Outbound = {};
+
+/** @internal */
+export const AccountingBankfeedtransaction1$outboundSchema: z.ZodType<
+  AccountingBankfeedtransaction1$Outbound,
+  z.ZodTypeDef,
+  AccountingBankfeedtransaction1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingBankfeedtransaction1ToJSON(
+  accountingBankfeedtransaction1: AccountingBankfeedtransaction1,
+): string {
+  return JSON.stringify(
+    AccountingBankfeedtransaction1$outboundSchema.parse(
+      accountingBankfeedtransaction1,
+    ),
+  );
+}
+export function accountingBankfeedtransaction1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBankfeedtransaction1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBankfeedtransaction1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBankfeedtransaction1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBankfeedtransaction5$inboundSchema: z.ZodType<
+  AccountingBankfeedtransaction5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingBankfeedtransaction1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingBankfeedtransaction5$Outbound =
+  | AccountingBankfeedtransaction1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingBankfeedtransaction5$outboundSchema: z.ZodType<
+  AccountingBankfeedtransaction5$Outbound,
+  z.ZodTypeDef,
+  AccountingBankfeedtransaction5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingBankfeedtransaction1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingBankfeedtransaction5ToJSON(
+  accountingBankfeedtransaction5: AccountingBankfeedtransaction5,
+): string {
+  return JSON.stringify(
+    AccountingBankfeedtransaction5$outboundSchema.parse(
+      accountingBankfeedtransaction5,
+    ),
+  );
+}
+export function accountingBankfeedtransaction5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBankfeedtransaction5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingBankfeedtransaction5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBankfeedtransaction5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingBankfeedtransactionMapped$inboundSchema: z.ZodType<
+  AccountingBankfeedtransactionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingBankfeedtransaction1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingBankfeedtransactionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingBankfeedtransaction1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingBankfeedtransactionMapped$outboundSchema: z.ZodType<
+  AccountingBankfeedtransactionMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingBankfeedtransactionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingBankfeedtransaction1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingBankfeedtransactionMappedToJSON(
+  accountingBankfeedtransactionMapped: AccountingBankfeedtransactionMapped,
+): string {
+  return JSON.stringify(
+    AccountingBankfeedtransactionMapped$outboundSchema.parse(
+      accountingBankfeedtransactionMapped,
+    ),
+  );
+}
+export function accountingBankfeedtransactionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingBankfeedtransactionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      AccountingBankfeedtransactionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingBankfeedtransactionMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingBankfeedtransactionType$inboundSchema: z.ZodType<
@@ -144,6 +331,20 @@ export const AccountingBankfeedtransaction$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_pending: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingBankfeedtransaction1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     merchant_name: z.string().optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
@@ -188,6 +389,13 @@ export type AccountingBankfeedtransaction$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_pending?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingBankfeedtransaction1$Outbound | string | number | boolean>
+    | undefined;
   merchant_name?: string | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   organization_id?: string | undefined;
@@ -217,6 +425,20 @@ export const AccountingBankfeedtransaction$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isPending: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingBankfeedtransaction1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     merchantName: z.string().optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     organizationId: z.string().optional(),

@@ -42,6 +42,7 @@ export const PatchPropertyReservationQueryParamFields = {
   RateplanIds: "rateplan_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyReservationQueryParamFields = ClosedEnum<
   typeof PatchPropertyReservationQueryParamFields

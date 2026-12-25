@@ -51,6 +51,7 @@ export const PatchAssessmentOrderQueryParamFields = {
   ResponseAttributes: "response_attributes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAssessmentOrderQueryParamFields = ClosedEnum<
   typeof PatchAssessmentOrderQueryParamFields

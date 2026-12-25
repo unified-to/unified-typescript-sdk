@@ -27,6 +27,7 @@ export const PatchPrintingOrderQueryParamFields = {
   Shipments: "shipments",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPrintingOrderQueryParamFields = ClosedEnum<
   typeof PatchPrintingOrderQueryParamFields

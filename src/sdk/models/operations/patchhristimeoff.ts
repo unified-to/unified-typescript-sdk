@@ -29,6 +29,7 @@ export const PatchHrisTimeoffQueryParamFields = {
   Attachments: "attachments",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisTimeoffQueryParamFields = ClosedEnum<
   typeof PatchHrisTimeoffQueryParamFields

@@ -22,6 +22,7 @@ export const PatchCdpActivationQueryParamFields = {
   IsEnabled: "is_enabled",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCdpActivationQueryParamFields = ClosedEnum<
   typeof PatchCdpActivationQueryParamFields

@@ -25,6 +25,7 @@ export const CreateAffiliateProgramQueryParamFields = {
   Metrics: "metrics",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAffiliateProgramQueryParamFields = ClosedEnum<
   typeof CreateAffiliateProgramQueryParamFields

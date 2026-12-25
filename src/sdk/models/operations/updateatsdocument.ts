@@ -22,6 +22,7 @@ export const UpdateAtsDocumentQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAtsDocumentQueryParamFields = ClosedEnum<
   typeof UpdateAtsDocumentQueryParamFields

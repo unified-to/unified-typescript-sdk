@@ -25,6 +25,7 @@ export const GetAccountingPurchaseorderQueryParamFields = {
   Metadata: "metadata",
   Attachments: "attachments",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAccountingPurchaseorderQueryParamFields = ClosedEnum<
   typeof GetAccountingPurchaseorderQueryParamFields

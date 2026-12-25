@@ -20,6 +20,7 @@ export const ListClubsMembersQueryParamFields = {
   MembershipStatus: "membership_status",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   Emails: "emails",
   Telephones: "telephones",
   Address: "address",

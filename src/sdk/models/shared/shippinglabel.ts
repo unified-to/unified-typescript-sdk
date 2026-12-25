@@ -34,6 +34,20 @@ export const LabelFormat = {
  */
 export type LabelFormat = OpenEnum<typeof LabelFormat>;
 
+export type ShippingLabel1 = {};
+
+export type ShippingLabel5 = ShippingLabel1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ShippingLabelMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingLabel1 | string | number | boolean>;
+
 /**
  * Status of the label
  */
@@ -84,6 +98,16 @@ export type ShippingLabel = {
    * URL to download the label
    */
   labelUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingLabel1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata> | undefined;
   /**
    * Rate used for this label; points to ShippingRate
@@ -129,6 +153,150 @@ export const LabelFormat$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(LabelFormat));
 
 /** @internal */
+export const ShippingLabel1$inboundSchema: z.ZodType<
+  ShippingLabel1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ShippingLabel1$Outbound = {};
+
+/** @internal */
+export const ShippingLabel1$outboundSchema: z.ZodType<
+  ShippingLabel1$Outbound,
+  z.ZodTypeDef,
+  ShippingLabel1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function shippingLabel1ToJSON(shippingLabel1: ShippingLabel1): string {
+  return JSON.stringify(ShippingLabel1$outboundSchema.parse(shippingLabel1));
+}
+export function shippingLabel1FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingLabel1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingLabel1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingLabel1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingLabel5$inboundSchema: z.ZodType<
+  ShippingLabel5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingLabel1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ShippingLabel5$Outbound =
+  | ShippingLabel1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ShippingLabel5$outboundSchema: z.ZodType<
+  ShippingLabel5$Outbound,
+  z.ZodTypeDef,
+  ShippingLabel5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingLabel1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function shippingLabel5ToJSON(shippingLabel5: ShippingLabel5): string {
+  return JSON.stringify(ShippingLabel5$outboundSchema.parse(shippingLabel5));
+}
+export function shippingLabel5FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingLabel5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingLabel5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingLabel5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingLabelMapped$inboundSchema: z.ZodType<
+  ShippingLabelMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingLabel1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ShippingLabelMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingLabel1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ShippingLabelMapped$outboundSchema: z.ZodType<
+  ShippingLabelMapped$Outbound,
+  z.ZodTypeDef,
+  ShippingLabelMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingLabel1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function shippingLabelMappedToJSON(
+  shippingLabelMapped: ShippingLabelMapped,
+): string {
+  return JSON.stringify(
+    ShippingLabelMapped$outboundSchema.parse(shippingLabelMapped),
+  );
+}
+export function shippingLabelMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingLabelMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingLabelMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingLabelMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ShippingLabelStatus$inboundSchema: z.ZodType<
   ShippingLabelStatus,
   z.ZodTypeDef,
@@ -161,6 +329,20 @@ export const ShippingLabel$inboundSchema: z.ZodType<
     label_cost_currency: z.string().optional(),
     label_format: LabelFormat$inboundSchema.optional(),
     label_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingLabel1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$inboundSchema).optional(),
     rate_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -196,6 +378,13 @@ export type ShippingLabel$Outbound = {
   label_cost_currency?: string | undefined;
   label_format?: string | undefined;
   label_url?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingLabel1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata$Outbound> | undefined;
   rate_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -220,6 +409,20 @@ export const ShippingLabel$outboundSchema: z.ZodType<
     labelCostCurrency: z.string().optional(),
     labelFormat: LabelFormat$outboundSchema.optional(),
     labelUrl: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingLabel1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$outboundSchema).optional(),
     rateId: z.string().optional(),
     raw: z.record(z.any()).optional(),

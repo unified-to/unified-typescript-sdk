@@ -14,6 +14,20 @@ import {
   PropertyMetadata$inboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyRateplan1 = {};
+
+export type PropertyRateplan5 = PropertyRateplan1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyRateplanMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyRateplan1 | string | number | boolean>;
+
 /**
  * the meals included in the rate
  */
@@ -64,6 +78,16 @@ export type PropertyRateplan = {
    */
   listingId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyRateplan1 | string | number | boolean>
+    | undefined;
+  /**
    * maximum length of stay, in nights
    */
   maxNights?: number | undefined;
@@ -106,6 +130,79 @@ export type PropertyRateplan = {
 };
 
 /** @internal */
+export const PropertyRateplan1$inboundSchema: z.ZodType<
+  PropertyRateplan1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyRateplan1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyRateplan1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyRateplan1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyRateplan1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyRateplan5$inboundSchema: z.ZodType<
+  PropertyRateplan5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyRateplan1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyRateplan5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyRateplan5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyRateplan5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyRateplan5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyRateplanMapped$inboundSchema: z.ZodType<
+  PropertyRateplanMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyRateplan1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyRateplanMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyRateplanMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyRateplanMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyRateplanMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MealPlan$inboundSchema: z.ZodType<
   MealPlan,
   z.ZodTypeDef,
@@ -129,6 +226,20 @@ export const PropertyRateplan$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyRateplan1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_nights: z.number().optional(),
     meal_plan: MealPlan$inboundSchema.optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),

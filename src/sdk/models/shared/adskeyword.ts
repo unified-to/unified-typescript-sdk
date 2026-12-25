@@ -43,6 +43,20 @@ export type AdsKeywordEffectiveStatus = OpenEnum<
   typeof AdsKeywordEffectiveStatus
 >;
 
+export type AdsKeyword1 = {};
+
+export type AdsKeyword5 = AdsKeyword1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsKeywordMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsKeyword1 | string | number | boolean>;
+
 export const AdsKeywordMatchType = {
   Broad: "BROAD",
   Phrase: "PHRASE",
@@ -90,6 +104,16 @@ export type AdsKeyword = {
    */
   id?: string | undefined;
   isNegative?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsKeyword1 | string | number | boolean>
+    | undefined;
   matchType?: AdsKeywordMatchType | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   organizationId?: string | undefined;
@@ -139,6 +163,150 @@ export const AdsKeywordEffectiveStatus$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.outboundSchema(AdsKeywordEffectiveStatus)
 );
+
+/** @internal */
+export const AdsKeyword1$inboundSchema: z.ZodType<
+  AdsKeyword1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsKeyword1$Outbound = {};
+
+/** @internal */
+export const AdsKeyword1$outboundSchema: z.ZodType<
+  AdsKeyword1$Outbound,
+  z.ZodTypeDef,
+  AdsKeyword1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsKeyword1ToJSON(adsKeyword1: AdsKeyword1): string {
+  return JSON.stringify(AdsKeyword1$outboundSchema.parse(adsKeyword1));
+}
+export function adsKeyword1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsKeyword1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsKeyword1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsKeyword1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsKeyword5$inboundSchema: z.ZodType<
+  AdsKeyword5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsKeyword1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsKeyword5$Outbound =
+  | AdsKeyword1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsKeyword5$outboundSchema: z.ZodType<
+  AdsKeyword5$Outbound,
+  z.ZodTypeDef,
+  AdsKeyword5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsKeyword1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsKeyword5ToJSON(adsKeyword5: AdsKeyword5): string {
+  return JSON.stringify(AdsKeyword5$outboundSchema.parse(adsKeyword5));
+}
+export function adsKeyword5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsKeyword5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsKeyword5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsKeyword5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsKeywordMapped$inboundSchema: z.ZodType<
+  AdsKeywordMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsKeyword1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsKeywordMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsKeyword1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsKeywordMapped$outboundSchema: z.ZodType<
+  AdsKeywordMapped$Outbound,
+  z.ZodTypeDef,
+  AdsKeywordMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsKeyword1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsKeywordMappedToJSON(
+  adsKeywordMapped: AdsKeywordMapped,
+): string {
+  return JSON.stringify(
+    AdsKeywordMapped$outboundSchema.parse(adsKeywordMapped),
+  );
+}
+export function adsKeywordMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsKeywordMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsKeywordMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsKeywordMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsKeywordMatchType$inboundSchema: z.ZodType<
@@ -192,6 +360,20 @@ export const AdsKeyword$inboundSchema: z.ZodType<
     group_id: z.string().optional(),
     id: z.string().optional(),
     is_negative: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsKeyword1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     match_type: AdsKeywordMatchType$inboundSchema.optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
@@ -230,6 +412,13 @@ export type AdsKeyword$Outbound = {
   group_id?: string | undefined;
   id?: string | undefined;
   is_negative?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsKeyword1$Outbound | string | number | boolean>
+    | undefined;
   match_type?: string | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   organization_id?: string | undefined;
@@ -256,6 +445,20 @@ export const AdsKeyword$outboundSchema: z.ZodType<
     groupId: z.string().optional(),
     id: z.string().optional(),
     isNegative: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsKeyword1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matchType: AdsKeywordMatchType$outboundSchema.optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     organizationId: z.string().optional(),

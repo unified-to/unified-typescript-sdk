@@ -17,6 +17,7 @@ export const ListFormsSubmissionsQueryParamFields = {
   Answers: "answers",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListFormsSubmissionsQueryParamFields = ClosedEnum<
   typeof ListFormsSubmissionsQueryParamFields

@@ -16,6 +16,7 @@ export const GetUcCommentQueryParamFields = {
   CallId: "call_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetUcCommentQueryParamFields = ClosedEnum<
   typeof GetUcCommentQueryParamFields

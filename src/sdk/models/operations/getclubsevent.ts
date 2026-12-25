@@ -34,6 +34,7 @@ export const GetClubsEventQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetClubsEventQueryParamFields = ClosedEnum<
   typeof GetClubsEventQueryParamFields

@@ -28,6 +28,20 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingJournal1 = {};
+
+export type AccountingJournal5 = AccountingJournal1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingJournalMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingJournal1 | string | number | boolean>;
+
 /**
  * Posting state of the journal entry
  */
@@ -64,6 +78,16 @@ export type AccountingJournal = {
    * new field name
    */
   lineitems?: Array<AccountingJournalLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingJournal1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   organizationId?: string | undefined;
   /**
@@ -92,6 +116,158 @@ export type AccountingJournal = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingJournal1$inboundSchema: z.ZodType<
+  AccountingJournal1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingJournal1$Outbound = {};
+
+/** @internal */
+export const AccountingJournal1$outboundSchema: z.ZodType<
+  AccountingJournal1$Outbound,
+  z.ZodTypeDef,
+  AccountingJournal1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingJournal1ToJSON(
+  accountingJournal1: AccountingJournal1,
+): string {
+  return JSON.stringify(
+    AccountingJournal1$outboundSchema.parse(accountingJournal1),
+  );
+}
+export function accountingJournal1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingJournal1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingJournal1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingJournal1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingJournal5$inboundSchema: z.ZodType<
+  AccountingJournal5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingJournal1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingJournal5$Outbound =
+  | AccountingJournal1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingJournal5$outboundSchema: z.ZodType<
+  AccountingJournal5$Outbound,
+  z.ZodTypeDef,
+  AccountingJournal5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingJournal1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingJournal5ToJSON(
+  accountingJournal5: AccountingJournal5,
+): string {
+  return JSON.stringify(
+    AccountingJournal5$outboundSchema.parse(accountingJournal5),
+  );
+}
+export function accountingJournal5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingJournal5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingJournal5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingJournal5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingJournalMapped$inboundSchema: z.ZodType<
+  AccountingJournalMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingJournal1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingJournalMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingJournal1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingJournalMapped$outboundSchema: z.ZodType<
+  AccountingJournalMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingJournalMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingJournal1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingJournalMappedToJSON(
+  accountingJournalMapped: AccountingJournalMapped,
+): string {
+  return JSON.stringify(
+    AccountingJournalMapped$outboundSchema.parse(accountingJournalMapped),
+  );
+}
+export function accountingJournalMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingJournalMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingJournalMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingJournalMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingJournalStatus$inboundSchema: z.ZodType<
@@ -128,6 +304,20 @@ export const AccountingJournal$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_inclusive_of_tax: z.boolean().optional(),
     lineitems: z.array(AccountingJournalLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingJournal1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
     posted_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -170,6 +360,13 @@ export type AccountingJournal$Outbound = {
   id?: string | undefined;
   is_inclusive_of_tax?: boolean | undefined;
   lineitems?: Array<AccountingJournalLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingJournal1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   organization_id?: string | undefined;
   posted_at?: string | undefined;
@@ -200,6 +397,20 @@ export const AccountingJournal$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isInclusiveOfTax: z.boolean().optional(),
     lineitems: z.array(AccountingJournalLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingJournal1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     organizationId: z.string().optional(),
     postedAt: z.date().transform(v => v.toISOString()).optional(),

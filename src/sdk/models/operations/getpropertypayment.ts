@@ -25,6 +25,7 @@ export const GetPropertyPaymentQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyPaymentQueryParamFields = ClosedEnum<
   typeof GetPropertyPaymentQueryParamFields

@@ -37,6 +37,7 @@ export const PatchCommerceItemvariantQueryParamFields = {
   Metadata: "metadata",
   Items: "items",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCommerceItemvariantQueryParamFields = ClosedEnum<
   typeof PatchCommerceItemvariantQueryParamFields

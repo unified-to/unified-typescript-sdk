@@ -14,6 +14,20 @@ import {
   PropertySocialCommentMetrics$outboundSchema,
 } from "./propertysocialcommentmetrics.js";
 
+export type SocialComment1 = {};
+
+export type SocialComment5 = SocialComment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SocialCommentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialComment1 | string | number | boolean>;
+
 export type SocialComment = {
   /**
    * Avatar URL of the commenter
@@ -55,6 +69,16 @@ export type SocialComment = {
    * True if the comment is hidden or held for moderation
    */
   isHidden?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialComment1 | string | number | boolean>
+    | undefined;
   metrics?: PropertySocialCommentMetrics | undefined;
   /**
    * Set when this comment is a reply; the id of the comment being replied to
@@ -79,6 +103,150 @@ export type SocialComment = {
 };
 
 /** @internal */
+export const SocialComment1$inboundSchema: z.ZodType<
+  SocialComment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type SocialComment1$Outbound = {};
+
+/** @internal */
+export const SocialComment1$outboundSchema: z.ZodType<
+  SocialComment1$Outbound,
+  z.ZodTypeDef,
+  SocialComment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function socialComment1ToJSON(socialComment1: SocialComment1): string {
+  return JSON.stringify(SocialComment1$outboundSchema.parse(socialComment1));
+}
+export function socialComment1FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialComment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialComment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialComment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialComment5$inboundSchema: z.ZodType<
+  SocialComment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialComment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type SocialComment5$Outbound =
+  | SocialComment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const SocialComment5$outboundSchema: z.ZodType<
+  SocialComment5$Outbound,
+  z.ZodTypeDef,
+  SocialComment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialComment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function socialComment5ToJSON(socialComment5: SocialComment5): string {
+  return JSON.stringify(SocialComment5$outboundSchema.parse(socialComment5));
+}
+export function socialComment5FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialComment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialComment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialComment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialCommentMapped$inboundSchema: z.ZodType<
+  SocialCommentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialComment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type SocialCommentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialComment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const SocialCommentMapped$outboundSchema: z.ZodType<
+  SocialCommentMapped$Outbound,
+  z.ZodTypeDef,
+  SocialCommentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialComment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function socialCommentMappedToJSON(
+  socialCommentMapped: SocialCommentMapped,
+): string {
+  return JSON.stringify(
+    SocialCommentMapped$outboundSchema.parse(socialCommentMapped),
+  );
+}
+export function socialCommentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SocialCommentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialCommentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialCommentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const SocialComment$inboundSchema: z.ZodType<
   SocialComment,
   z.ZodTypeDef,
@@ -97,6 +265,20 @@ export const SocialComment$inboundSchema: z.ZodType<
     is_deleted: z.boolean().optional(),
     is_from_profile: z.boolean().optional(),
     is_hidden: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialComment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metrics: PropertySocialCommentMetrics$inboundSchema.optional(),
     parent_id: z.string().optional(),
     post_id: z.string().optional(),
@@ -133,6 +315,13 @@ export type SocialComment$Outbound = {
   is_deleted?: boolean | undefined;
   is_from_profile?: boolean | undefined;
   is_hidden?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialComment1$Outbound | string | number | boolean>
+    | undefined;
   metrics?: PropertySocialCommentMetrics$Outbound | undefined;
   parent_id?: string | undefined;
   post_id?: string | undefined;
@@ -158,6 +347,20 @@ export const SocialComment$outboundSchema: z.ZodType<
     isDeleted: z.boolean().optional(),
     isFromProfile: z.boolean().optional(),
     isHidden: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialComment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metrics: PropertySocialCommentMetrics$outboundSchema.optional(),
     parentId: z.string().optional(),
     postId: z.string().optional(),

@@ -16,6 +16,20 @@ import {
   SigningMetadata$outboundSchema,
 } from "./signingmetadata.js";
 
+export type SigningSignatory1 = {};
+
+export type SigningSignatory5 = SigningSignatory1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SigningSignatoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SigningSignatory1 | string | number | boolean>;
+
 /**
  * Role of the signatory
  */
@@ -68,6 +82,16 @@ export type SigningSignatory = {
    * Unique identifier for this signatory
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SigningSignatory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<SigningMetadata> | undefined;
   /**
    * Full name of the signatory
@@ -98,6 +122,158 @@ export type SigningSignatory = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const SigningSignatory1$inboundSchema: z.ZodType<
+  SigningSignatory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type SigningSignatory1$Outbound = {};
+
+/** @internal */
+export const SigningSignatory1$outboundSchema: z.ZodType<
+  SigningSignatory1$Outbound,
+  z.ZodTypeDef,
+  SigningSignatory1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function signingSignatory1ToJSON(
+  signingSignatory1: SigningSignatory1,
+): string {
+  return JSON.stringify(
+    SigningSignatory1$outboundSchema.parse(signingSignatory1),
+  );
+}
+export function signingSignatory1FromJSON(
+  jsonString: string,
+): SafeParseResult<SigningSignatory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningSignatory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningSignatory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SigningSignatory5$inboundSchema: z.ZodType<
+  SigningSignatory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SigningSignatory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type SigningSignatory5$Outbound =
+  | SigningSignatory1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const SigningSignatory5$outboundSchema: z.ZodType<
+  SigningSignatory5$Outbound,
+  z.ZodTypeDef,
+  SigningSignatory5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SigningSignatory1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function signingSignatory5ToJSON(
+  signingSignatory5: SigningSignatory5,
+): string {
+  return JSON.stringify(
+    SigningSignatory5$outboundSchema.parse(signingSignatory5),
+  );
+}
+export function signingSignatory5FromJSON(
+  jsonString: string,
+): SafeParseResult<SigningSignatory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningSignatory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningSignatory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SigningSignatoryMapped$inboundSchema: z.ZodType<
+  SigningSignatoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SigningSignatory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type SigningSignatoryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SigningSignatory1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const SigningSignatoryMapped$outboundSchema: z.ZodType<
+  SigningSignatoryMapped$Outbound,
+  z.ZodTypeDef,
+  SigningSignatoryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SigningSignatory1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function signingSignatoryMappedToJSON(
+  signingSignatoryMapped: SigningSignatoryMapped,
+): string {
+  return JSON.stringify(
+    SigningSignatoryMapped$outboundSchema.parse(signingSignatoryMapped),
+  );
+}
+export function signingSignatoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SigningSignatoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SigningSignatoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SigningSignatoryMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const SigningSignatoryRole$inboundSchema: z.ZodType<
@@ -147,6 +323,20 @@ export const SigningSignatory$inboundSchema: z.ZodType<
     document_id: z.string().optional(),
     email: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SigningSignatory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SigningMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     order: z.number().optional(),
@@ -175,6 +365,13 @@ export type SigningSignatory$Outbound = {
   document_id?: string | undefined;
   email?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SigningSignatory1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<SigningMetadata$Outbound> | undefined;
   name?: string | undefined;
   order?: number | undefined;
@@ -197,6 +394,20 @@ export const SigningSignatory$outboundSchema: z.ZodType<
     documentId: z.string().optional(),
     email: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SigningSignatory1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SigningMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     order: z.number().optional(),

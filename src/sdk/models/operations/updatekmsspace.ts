@@ -20,6 +20,7 @@ export const UpdateKmsSpaceQueryParamFields = {
   ParentPageId: "parent_page_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateKmsSpaceQueryParamFields = ClosedEnum<
   typeof UpdateKmsSpaceQueryParamFields

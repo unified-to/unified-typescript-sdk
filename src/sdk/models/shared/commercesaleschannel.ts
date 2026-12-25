@@ -20,6 +20,24 @@ import {
   CommerceReference$outboundSchema,
 } from "./commercereference.js";
 
+export type CommerceSaleschannel1 = {};
+
+export type CommerceSaleschannel5 =
+  | CommerceSaleschannel1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceSaleschannelMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceSaleschannel1 | string | number | boolean>;
+
 export type CommerceSaleschannel = {
   /**
    * points to a CommerceCollection
@@ -32,6 +50,16 @@ export type CommerceSaleschannel = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceSaleschannel1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -43,6 +71,158 @@ export type CommerceSaleschannel = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CommerceSaleschannel1$inboundSchema: z.ZodType<
+  CommerceSaleschannel1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CommerceSaleschannel1$Outbound = {};
+
+/** @internal */
+export const CommerceSaleschannel1$outboundSchema: z.ZodType<
+  CommerceSaleschannel1$Outbound,
+  z.ZodTypeDef,
+  CommerceSaleschannel1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceSaleschannel1ToJSON(
+  commerceSaleschannel1: CommerceSaleschannel1,
+): string {
+  return JSON.stringify(
+    CommerceSaleschannel1$outboundSchema.parse(commerceSaleschannel1),
+  );
+}
+export function commerceSaleschannel1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceSaleschannel1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceSaleschannel1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceSaleschannel1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceSaleschannel5$inboundSchema: z.ZodType<
+  CommerceSaleschannel5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceSaleschannel1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CommerceSaleschannel5$Outbound =
+  | CommerceSaleschannel1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CommerceSaleschannel5$outboundSchema: z.ZodType<
+  CommerceSaleschannel5$Outbound,
+  z.ZodTypeDef,
+  CommerceSaleschannel5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceSaleschannel1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceSaleschannel5ToJSON(
+  commerceSaleschannel5: CommerceSaleschannel5,
+): string {
+  return JSON.stringify(
+    CommerceSaleschannel5$outboundSchema.parse(commerceSaleschannel5),
+  );
+}
+export function commerceSaleschannel5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceSaleschannel5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceSaleschannel5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceSaleschannel5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceSaleschannelMapped$inboundSchema: z.ZodType<
+  CommerceSaleschannelMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceSaleschannel1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CommerceSaleschannelMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceSaleschannel1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CommerceSaleschannelMapped$outboundSchema: z.ZodType<
+  CommerceSaleschannelMapped$Outbound,
+  z.ZodTypeDef,
+  CommerceSaleschannelMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceSaleschannel1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceSaleschannelMappedToJSON(
+  commerceSaleschannelMapped: CommerceSaleschannelMapped,
+): string {
+  return JSON.stringify(
+    CommerceSaleschannelMapped$outboundSchema.parse(commerceSaleschannelMapped),
+  );
+}
+export function commerceSaleschannelMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceSaleschannelMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceSaleschannelMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceSaleschannelMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CommerceSaleschannel$inboundSchema: z.ZodType<
@@ -58,6 +238,20 @@ export const CommerceSaleschannel$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceSaleschannel1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     slug: z.string().optional(),
@@ -79,6 +273,13 @@ export type CommerceSaleschannel$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceSaleschannel1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   slug?: string | undefined;
@@ -97,6 +298,20 @@ export const CommerceSaleschannel$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceSaleschannel1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     slug: z.string().optional(),

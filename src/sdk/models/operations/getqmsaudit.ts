@@ -31,6 +31,7 @@ export const GetQmsAuditQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetQmsAuditQueryParamFields = ClosedEnum<
   typeof GetQmsAuditQueryParamFields

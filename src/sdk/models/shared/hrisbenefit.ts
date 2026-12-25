@@ -73,6 +73,20 @@ export const HrisBenefitFrequency = {
  */
 export type HrisBenefitFrequency = OpenEnum<typeof HrisBenefitFrequency>;
 
+export type HrisBenefit1 = {};
+
+export type HrisBenefit5 = HrisBenefit1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisBenefitMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisBenefit1 | string | number | boolean>;
+
 /**
  * the retirement plan this benefit belongs to (for RETIREMENT* types)
  */
@@ -177,6 +191,16 @@ export type HrisBenefit = {
   frequency?: HrisBenefitFrequency | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisBenefit1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * e.g. "401(k) Plan"
@@ -263,6 +287,150 @@ export const HrisBenefitFrequency$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisBenefit1$inboundSchema: z.ZodType<
+  HrisBenefit1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisBenefit1$Outbound = {};
+
+/** @internal */
+export const HrisBenefit1$outboundSchema: z.ZodType<
+  HrisBenefit1$Outbound,
+  z.ZodTypeDef,
+  HrisBenefit1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisBenefit1ToJSON(hrisBenefit1: HrisBenefit1): string {
+  return JSON.stringify(HrisBenefit1$outboundSchema.parse(hrisBenefit1));
+}
+export function hrisBenefit1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBenefit1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBenefit1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBenefit1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisBenefit5$inboundSchema: z.ZodType<
+  HrisBenefit5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisBenefit1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisBenefit5$Outbound =
+  | HrisBenefit1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisBenefit5$outboundSchema: z.ZodType<
+  HrisBenefit5$Outbound,
+  z.ZodTypeDef,
+  HrisBenefit5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisBenefit1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisBenefit5ToJSON(hrisBenefit5: HrisBenefit5): string {
+  return JSON.stringify(HrisBenefit5$outboundSchema.parse(hrisBenefit5));
+}
+export function hrisBenefit5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBenefit5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBenefit5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBenefit5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisBenefitMapped$inboundSchema: z.ZodType<
+  HrisBenefitMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisBenefit1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisBenefitMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisBenefit1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisBenefitMapped$outboundSchema: z.ZodType<
+  HrisBenefitMapped$Outbound,
+  z.ZodTypeDef,
+  HrisBenefitMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisBenefit1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisBenefitMappedToJSON(
+  hrisBenefitMapped: HrisBenefitMapped,
+): string {
+  return JSON.stringify(
+    HrisBenefitMapped$outboundSchema.parse(hrisBenefitMapped),
+  );
+}
+export function hrisBenefitMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisBenefitMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisBenefitMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisBenefitMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const RetirementPlanType$inboundSchema: z.ZodType<
   RetirementPlanType,
   z.ZodTypeDef,
@@ -325,6 +493,20 @@ export const HrisBenefit$inboundSchema: z.ZodType<
     frequency: HrisBenefitFrequency$inboundSchema.optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisBenefit1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -364,6 +546,13 @@ export type HrisBenefit$Outbound = {
   frequency?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisBenefit1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -395,6 +584,20 @@ export const HrisBenefit$outboundSchema: z.ZodType<
     frequency: HrisBenefitFrequency$outboundSchema.optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisBenefit1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

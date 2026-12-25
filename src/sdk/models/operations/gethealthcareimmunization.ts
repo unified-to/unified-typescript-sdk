@@ -24,6 +24,7 @@ export const GetHealthcareImmunizationQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHealthcareImmunizationQueryParamFields = ClosedEnum<
   typeof GetHealthcareImmunizationQueryParamFields

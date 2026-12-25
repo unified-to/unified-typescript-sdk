@@ -28,6 +28,7 @@ export const ListSocialProfilesQueryParamFields = {
   Platform: "platform",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListSocialProfilesQueryParamFields = ClosedEnum<
   typeof ListSocialProfilesQueryParamFields

@@ -22,6 +22,20 @@ import {
   CdpMetadata$outboundSchema,
 } from "./cdpmetadata.js";
 
+export type CdpEvent1 = {};
+
+export type CdpEvent5 = CdpEvent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CdpEventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpEvent1 | string | number | boolean>;
+
 /**
  * The unified structural category of the event
  */
@@ -51,6 +65,16 @@ export type CdpEvent = {
    * The identifiers that link this event to a profile
    */
   identifiers?: Array<CdpIdentifier> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpEvent1 | string | number | boolean>
+    | undefined;
   /**
    * The event payload/properties
    */
@@ -86,6 +110,142 @@ export type CdpEvent = {
 };
 
 /** @internal */
+export const CdpEvent1$inboundSchema: z.ZodType<
+  CdpEvent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CdpEvent1$Outbound = {};
+
+/** @internal */
+export const CdpEvent1$outboundSchema: z.ZodType<
+  CdpEvent1$Outbound,
+  z.ZodTypeDef,
+  CdpEvent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdpEvent1ToJSON(cdpEvent1: CdpEvent1): string {
+  return JSON.stringify(CdpEvent1$outboundSchema.parse(cdpEvent1));
+}
+export function cdpEvent1FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpEvent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpEvent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpEvent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpEvent5$inboundSchema: z.ZodType<
+  CdpEvent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpEvent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CdpEvent5$Outbound = CdpEvent1$Outbound | string | number | boolean;
+
+/** @internal */
+export const CdpEvent5$outboundSchema: z.ZodType<
+  CdpEvent5$Outbound,
+  z.ZodTypeDef,
+  CdpEvent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpEvent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function cdpEvent5ToJSON(cdpEvent5: CdpEvent5): string {
+  return JSON.stringify(CdpEvent5$outboundSchema.parse(cdpEvent5));
+}
+export function cdpEvent5FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpEvent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpEvent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpEvent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpEventMapped$inboundSchema: z.ZodType<
+  CdpEventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpEvent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CdpEventMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpEvent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CdpEventMapped$outboundSchema: z.ZodType<
+  CdpEventMapped$Outbound,
+  z.ZodTypeDef,
+  CdpEventMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpEvent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function cdpEventMappedToJSON(cdpEventMapped: CdpEventMapped): string {
+  return JSON.stringify(CdpEventMapped$outboundSchema.parse(cdpEventMapped));
+}
+export function cdpEventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CdpEventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpEventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpEventMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CdpEventType$inboundSchema: z.ZodType<
   CdpEventType,
   z.ZodTypeDef,
@@ -110,6 +270,20 @@ export const CdpEvent$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     identifiers: z.array(CdpIdentifier$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpEvent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     occurred_at: z.string().datetime({ offset: true }).transform(v =>
@@ -134,6 +308,13 @@ export type CdpEvent$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   identifiers?: Array<CdpIdentifier$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpEvent1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata$Outbound> | undefined;
   name?: string | undefined;
   occurred_at?: string | undefined;
@@ -154,6 +335,20 @@ export const CdpEvent$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     identifiers: z.array(CdpIdentifier$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpEvent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     occurredAt: z.date().transform(v => v.toISOString()).optional(),

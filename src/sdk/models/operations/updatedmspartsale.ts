@@ -34,6 +34,7 @@ export const UpdateDmsPartsaleQueryParamFields = {
   Lines: "lines",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateDmsPartsaleQueryParamFields = ClosedEnum<
   typeof UpdateDmsPartsaleQueryParamFields

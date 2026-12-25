@@ -11,5 +11,5 @@ let value: GetPerformanceFeedbackQueryParamFields = "tags";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "user_id" | "author_user_id" | "type" | "message" | "tags" | "is_visible" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "user_id" | "author_user_id" | "type" | "message" | "tags" | "is_visible" | "metadata" | "raw" | "mapped"
 ```

@@ -24,6 +24,20 @@ export const KmsCommentContentType = {
 } as const;
 export type KmsCommentContentType = OpenEnum<typeof KmsCommentContentType>;
 
+export type KmsComment1 = {};
+
+export type KmsComment5 = KmsComment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type KmsCommentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsComment1 | string | number | boolean>;
+
 export const KmsCommentType = {
   PageInline: "PAGE_INLINE",
   Page: "PAGE",
@@ -38,6 +52,16 @@ export type KmsComment = {
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsComment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata> | undefined;
   /**
    * (reference to KmsPage)
@@ -74,6 +98,150 @@ export const KmsCommentContentType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const KmsComment1$inboundSchema: z.ZodType<
+  KmsComment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type KmsComment1$Outbound = {};
+
+/** @internal */
+export const KmsComment1$outboundSchema: z.ZodType<
+  KmsComment1$Outbound,
+  z.ZodTypeDef,
+  KmsComment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function kmsComment1ToJSON(kmsComment1: KmsComment1): string {
+  return JSON.stringify(KmsComment1$outboundSchema.parse(kmsComment1));
+}
+export function kmsComment1FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsComment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsComment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsComment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsComment5$inboundSchema: z.ZodType<
+  KmsComment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsComment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type KmsComment5$Outbound =
+  | KmsComment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const KmsComment5$outboundSchema: z.ZodType<
+  KmsComment5$Outbound,
+  z.ZodTypeDef,
+  KmsComment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsComment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function kmsComment5ToJSON(kmsComment5: KmsComment5): string {
+  return JSON.stringify(KmsComment5$outboundSchema.parse(kmsComment5));
+}
+export function kmsComment5FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsComment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsComment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsComment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsCommentMapped$inboundSchema: z.ZodType<
+  KmsCommentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsComment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type KmsCommentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsComment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const KmsCommentMapped$outboundSchema: z.ZodType<
+  KmsCommentMapped$Outbound,
+  z.ZodTypeDef,
+  KmsCommentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsComment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function kmsCommentMappedToJSON(
+  kmsCommentMapped: KmsCommentMapped,
+): string {
+  return JSON.stringify(
+    KmsCommentMapped$outboundSchema.parse(kmsCommentMapped),
+  );
+}
+export function kmsCommentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<KmsCommentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsCommentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsCommentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const KmsCommentType$inboundSchema: z.ZodType<
   KmsCommentType,
   z.ZodTypeDef,
@@ -99,6 +267,20 @@ export const KmsComment$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => KmsComment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(KmsPageMetadata$inboundSchema).optional(),
     page_id: z.string().optional(),
     parent_id: z.string().optional(),
@@ -125,6 +307,13 @@ export type KmsComment$Outbound = {
   content_type?: string | undefined;
   created_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsComment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata$Outbound> | undefined;
   page_id?: string | undefined;
   parent_id?: string | undefined;
@@ -145,6 +334,20 @@ export const KmsComment$outboundSchema: z.ZodType<
     contentType: KmsCommentContentType$outboundSchema.optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => KmsComment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(KmsPageMetadata$outboundSchema).optional(),
     pageId: z.string().optional(),
     parentId: z.string().optional(),

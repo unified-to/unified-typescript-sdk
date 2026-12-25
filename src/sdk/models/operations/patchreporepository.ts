@@ -20,6 +20,7 @@ export const PatchRepoRepositoryQueryParamFields = {
   OrgId: "org_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchRepoRepositoryQueryParamFields = ClosedEnum<
   typeof PatchRepoRepositoryQueryParamFields

@@ -30,6 +30,7 @@ export const ListPlmPartsQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPlmPartsQueryParamFields = ClosedEnum<
   typeof ListPlmPartsQueryParamFields

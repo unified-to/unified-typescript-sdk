@@ -21,6 +21,7 @@ export const UpdateComputeSnapshotQueryParamFields = {
   ExpiresAt: "expires_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateComputeSnapshotQueryParamFields = ClosedEnum<
   typeof UpdateComputeSnapshotQueryParamFields

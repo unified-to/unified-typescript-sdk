@@ -11,5 +11,5 @@ let value: GetPlmPartQueryParamFields = "master_identifier";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "master_identifier" | "number" | "name" | "description" | "revision" | "status" | "lifecycle_state" | "type" | "original_type" | "category_id" | "source" | "unit_of_measure" | "is_assembly" | "user_id" | "document_ids" | "file_ids" | "url" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "master_identifier" | "number" | "name" | "description" | "revision" | "status" | "lifecycle_state" | "type" | "original_type" | "category_id" | "source" | "unit_of_measure" | "is_assembly" | "user_id" | "document_ids" | "file_ids" | "url" | "metadata" | "raw" | "mapped"
 ```

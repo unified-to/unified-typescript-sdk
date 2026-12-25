@@ -17,6 +17,7 @@ export const ListCalendarCalendarsQueryParamFields = {
   IsPrimary: "is_primary",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCalendarCalendarsQueryParamFields = ClosedEnum<
   typeof ListCalendarCalendarsQueryParamFields

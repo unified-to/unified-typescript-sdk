@@ -20,6 +20,20 @@ import {
   LmsMetadata$outboundSchema,
 } from "./lmsmetadata.js";
 
+export type LmsCollection1 = {};
+
+export type LmsCollection5 = LmsCollection1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LmsCollectionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsCollection1 | string | number | boolean>;
+
 export type LmsCollection = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -28,6 +42,16 @@ export type LmsCollection = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsCollection1 | string | number | boolean>
+    | undefined;
   media?: Array<LmsMedia> | undefined;
   metadata?: Array<LmsMetadata> | undefined;
   name?: string | undefined;
@@ -38,6 +62,150 @@ export type LmsCollection = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const LmsCollection1$inboundSchema: z.ZodType<
+  LmsCollection1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LmsCollection1$Outbound = {};
+
+/** @internal */
+export const LmsCollection1$outboundSchema: z.ZodType<
+  LmsCollection1$Outbound,
+  z.ZodTypeDef,
+  LmsCollection1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function lmsCollection1ToJSON(lmsCollection1: LmsCollection1): string {
+  return JSON.stringify(LmsCollection1$outboundSchema.parse(lmsCollection1));
+}
+export function lmsCollection1FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsCollection1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsCollection1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsCollection1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsCollection5$inboundSchema: z.ZodType<
+  LmsCollection5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsCollection1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LmsCollection5$Outbound =
+  | LmsCollection1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LmsCollection5$outboundSchema: z.ZodType<
+  LmsCollection5$Outbound,
+  z.ZodTypeDef,
+  LmsCollection5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsCollection1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function lmsCollection5ToJSON(lmsCollection5: LmsCollection5): string {
+  return JSON.stringify(LmsCollection5$outboundSchema.parse(lmsCollection5));
+}
+export function lmsCollection5FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsCollection5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsCollection5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsCollection5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsCollectionMapped$inboundSchema: z.ZodType<
+  LmsCollectionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsCollection1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LmsCollectionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsCollection1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LmsCollectionMapped$outboundSchema: z.ZodType<
+  LmsCollectionMapped$Outbound,
+  z.ZodTypeDef,
+  LmsCollectionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsCollection1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function lmsCollectionMappedToJSON(
+  lmsCollectionMapped: LmsCollectionMapped,
+): string {
+  return JSON.stringify(
+    LmsCollectionMapped$outboundSchema.parse(lmsCollectionMapped),
+  );
+}
+export function lmsCollectionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LmsCollectionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsCollectionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsCollectionMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const LmsCollection$inboundSchema: z.ZodType<
@@ -52,6 +220,20 @@ export const LmsCollection$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsCollection1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(LmsMedia$inboundSchema).optional(),
     metadata: z.array(LmsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -75,6 +257,13 @@ export type LmsCollection$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsCollection1$Outbound | string | number | boolean>
+    | undefined;
   media?: Array<LmsMedia$Outbound> | undefined;
   metadata?: Array<LmsMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -94,6 +283,20 @@ export const LmsCollection$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsCollection1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(LmsMedia$outboundSchema).optional(),
     metadata: z.array(LmsMetadata$outboundSchema).optional(),
     name: z.string().optional(),

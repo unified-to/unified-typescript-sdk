@@ -21,6 +21,7 @@ export const PatchMetadataMetadataQueryParamFields = {
   Objects: "objects",
   IsRequired: "is_required",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchMetadataMetadataQueryParamFields = ClosedEnum<
   typeof PatchMetadataMetadataQueryParamFields

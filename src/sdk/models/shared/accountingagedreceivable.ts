@@ -16,6 +16,24 @@ import {
   AccountingMetadata$inboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingAgedreceivable1 = {};
+
+export type AccountingAgedreceivable5 =
+  | AccountingAgedreceivable1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingAgedreceivableMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingAgedreceivable1 | string | number | boolean>;
+
 export type AccountingAgedreceivable = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -33,6 +51,16 @@ export type AccountingAgedreceivable = {
    * synthetic, one row per currency / date window
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingAgedreceivable1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   organizationId?: string | undefined;
   periods?: Array<AccountingAgedPeriod> | undefined;
@@ -57,6 +85,79 @@ export type AccountingAgedreceivable = {
 };
 
 /** @internal */
+export const AccountingAgedreceivable1$inboundSchema: z.ZodType<
+  AccountingAgedreceivable1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingAgedreceivable1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedreceivable1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedreceivable1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedreceivable1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingAgedreceivable5$inboundSchema: z.ZodType<
+  AccountingAgedreceivable5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingAgedreceivable1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingAgedreceivable5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedreceivable5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedreceivable5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedreceivable5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingAgedreceivableMapped$inboundSchema: z.ZodType<
+  AccountingAgedreceivableMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingAgedreceivable1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingAgedreceivableMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedreceivableMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedreceivableMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedreceivableMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AccountingAgedreceivable$inboundSchema: z.ZodType<
   AccountingAgedreceivable,
   z.ZodTypeDef,
@@ -70,6 +171,20 @@ export const AccountingAgedreceivable$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingAgedreceivable1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
     periods: z.array(AccountingAgedPeriod$inboundSchema).optional(),

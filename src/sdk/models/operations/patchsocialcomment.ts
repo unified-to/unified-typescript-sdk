@@ -25,6 +25,7 @@ export const PatchSocialCommentQueryParamFields = {
   IsFromProfile: "is_from_profile",
   Metrics: "metrics",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchSocialCommentQueryParamFields = ClosedEnum<
   typeof PatchSocialCommentQueryParamFields

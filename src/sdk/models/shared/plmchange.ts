@@ -22,6 +22,20 @@ import {
   PlmMetadata$outboundSchema,
 } from "./plmmetadata.js";
 
+export type PlmChange1 = {};
+
+export type PlmChange5 = PlmChange1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PlmChangeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmChange1 | string | number | boolean>;
+
 export const PlmChangeStatus = {
   Open: "OPEN",
   InReview: "IN_REVIEW",
@@ -72,6 +86,16 @@ export type PlmChange = {
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   implementedAt?: Date | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmChange1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PlmMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -98,6 +122,148 @@ export type PlmChange = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const PlmChange1$inboundSchema: z.ZodType<
+  PlmChange1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PlmChange1$Outbound = {};
+
+/** @internal */
+export const PlmChange1$outboundSchema: z.ZodType<
+  PlmChange1$Outbound,
+  z.ZodTypeDef,
+  PlmChange1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function plmChange1ToJSON(plmChange1: PlmChange1): string {
+  return JSON.stringify(PlmChange1$outboundSchema.parse(plmChange1));
+}
+export function plmChange1FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmChange1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmChange1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmChange1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmChange5$inboundSchema: z.ZodType<
+  PlmChange5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmChange1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PlmChange5$Outbound =
+  | PlmChange1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PlmChange5$outboundSchema: z.ZodType<
+  PlmChange5$Outbound,
+  z.ZodTypeDef,
+  PlmChange5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmChange1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function plmChange5ToJSON(plmChange5: PlmChange5): string {
+  return JSON.stringify(PlmChange5$outboundSchema.parse(plmChange5));
+}
+export function plmChange5FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmChange5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmChange5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmChange5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmChangeMapped$inboundSchema: z.ZodType<
+  PlmChangeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmChange1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PlmChangeMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmChange1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PlmChangeMapped$outboundSchema: z.ZodType<
+  PlmChangeMapped$Outbound,
+  z.ZodTypeDef,
+  PlmChangeMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmChange1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function plmChangeMappedToJSON(
+  plmChangeMapped: PlmChangeMapped,
+): string {
+  return JSON.stringify(PlmChangeMapped$outboundSchema.parse(plmChangeMapped));
+}
+export function plmChangeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PlmChangeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmChangeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmChangeMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PlmChangeStatus$inboundSchema: z.ZodType<
@@ -153,6 +319,20 @@ export const PlmChange$inboundSchema: z.ZodType<
     implemented_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmChange1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PlmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),
@@ -190,6 +370,13 @@ export type PlmChange$Outbound = {
   expires_at?: string | undefined;
   id?: string | undefined;
   implemented_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmChange1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PlmMetadata$Outbound> | undefined;
   name?: string | undefined;
   number?: string | undefined;
@@ -218,6 +405,20 @@ export const PlmChange$outboundSchema: z.ZodType<
     expiresAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     implementedAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmChange1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PlmMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),

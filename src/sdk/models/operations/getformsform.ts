@@ -24,6 +24,7 @@ export const GetFormsFormQueryParamFields = {
   ConfirmationRedirectUrl: "confirmation_redirect_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetFormsFormQueryParamFields = ClosedEnum<
   typeof GetFormsFormQueryParamFields

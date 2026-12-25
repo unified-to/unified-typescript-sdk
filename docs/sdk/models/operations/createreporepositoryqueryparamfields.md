@@ -5,11 +5,11 @@
 ```typescript
 import { CreateRepoRepositoryQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: CreateRepoRepositoryQueryParamFields = "metadata";
+let value: CreateRepoRepositoryQueryParamFields = "raw";
 ```
 
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "description" | "owner" | "is_private" | "web_url" | "org_id" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "description" | "owner" | "is_private" | "web_url" | "org_id" | "metadata" | "raw" | "mapped"
 ```

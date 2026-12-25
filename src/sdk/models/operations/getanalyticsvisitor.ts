@@ -30,6 +30,7 @@ export const GetAnalyticsVisitorQueryParamFields = {
   TotalEvents: "total_events",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAnalyticsVisitorQueryParamFields = ClosedEnum<
   typeof GetAnalyticsVisitorQueryParamFields

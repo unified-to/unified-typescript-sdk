@@ -30,6 +30,7 @@ export const UpdatePropertyWorkorderQueryParamFields = {
   CostAmount: "cost_amount",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdatePropertyWorkorderQueryParamFields = ClosedEnum<
   typeof UpdatePropertyWorkorderQueryParamFields

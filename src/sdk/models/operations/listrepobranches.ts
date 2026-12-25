@@ -15,6 +15,7 @@ export const ListRepoBranchesQueryParamFields = {
   RepoId: "repo_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListRepoBranchesQueryParamFields = ClosedEnum<
   typeof ListRepoBranchesQueryParamFields

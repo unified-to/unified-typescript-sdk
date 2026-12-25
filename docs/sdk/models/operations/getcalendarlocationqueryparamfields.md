@@ -11,5 +11,5 @@ let value: GetCalendarLocationQueryParamFields = "type";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "parent_id" | "type" | "address" | "timezone" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "parent_id" | "type" | "address" | "timezone" | "metadata" | "raw" | "mapped"
 ```

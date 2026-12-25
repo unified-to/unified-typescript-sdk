@@ -36,6 +36,7 @@ export const PatchQmsIssueQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchQmsIssueQueryParamFields = ClosedEnum<
   typeof PatchQmsIssueQueryParamFields

@@ -23,6 +23,7 @@ export const GetAtsInterviewQueryParamFields = {
   ExternalEventXref: "external_event_xref",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAtsInterviewQueryParamFields = ClosedEnum<
   typeof GetAtsInterviewQueryParamFields

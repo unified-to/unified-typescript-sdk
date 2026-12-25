@@ -43,6 +43,7 @@ export const UpdateAccountingProjectQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingProjectQueryParamFields = ClosedEnum<
   typeof UpdateAccountingProjectQueryParamFields

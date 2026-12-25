@@ -29,6 +29,7 @@ export const CreateHrisTimeoffQueryParamFields = {
   Attachments: "attachments",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisTimeoffQueryParamFields = ClosedEnum<
   typeof CreateHrisTimeoffQueryParamFields

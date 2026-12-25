@@ -32,6 +32,7 @@ export const CreateQmsActionQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateQmsActionQueryParamFields = ClosedEnum<
   typeof CreateQmsActionQueryParamFields

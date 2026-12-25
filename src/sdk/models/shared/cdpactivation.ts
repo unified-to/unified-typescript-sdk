@@ -16,6 +16,20 @@ import {
   CdpMetadata$outboundSchema,
 } from "./cdpmetadata.js";
 
+export type CdpActivation1 = {};
+
+export type CdpActivation5 = CdpActivation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CdpActivationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpActivation1 | string | number | boolean>;
+
 /**
  * The current status of the activation
  */
@@ -51,6 +65,16 @@ export type CdpActivation = {
    * When the activation last ran (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   lastRunAt?: Date | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpActivation1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata> | undefined;
   /**
    * The name of the activation/sync job
@@ -81,6 +105,150 @@ export type CdpActivation = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CdpActivation1$inboundSchema: z.ZodType<
+  CdpActivation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CdpActivation1$Outbound = {};
+
+/** @internal */
+export const CdpActivation1$outboundSchema: z.ZodType<
+  CdpActivation1$Outbound,
+  z.ZodTypeDef,
+  CdpActivation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdpActivation1ToJSON(cdpActivation1: CdpActivation1): string {
+  return JSON.stringify(CdpActivation1$outboundSchema.parse(cdpActivation1));
+}
+export function cdpActivation1FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpActivation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpActivation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpActivation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpActivation5$inboundSchema: z.ZodType<
+  CdpActivation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpActivation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CdpActivation5$Outbound =
+  | CdpActivation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CdpActivation5$outboundSchema: z.ZodType<
+  CdpActivation5$Outbound,
+  z.ZodTypeDef,
+  CdpActivation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpActivation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function cdpActivation5ToJSON(cdpActivation5: CdpActivation5): string {
+  return JSON.stringify(CdpActivation5$outboundSchema.parse(cdpActivation5));
+}
+export function cdpActivation5FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpActivation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpActivation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpActivation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpActivationMapped$inboundSchema: z.ZodType<
+  CdpActivationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpActivation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CdpActivationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpActivation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CdpActivationMapped$outboundSchema: z.ZodType<
+  CdpActivationMapped$Outbound,
+  z.ZodTypeDef,
+  CdpActivationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpActivation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function cdpActivationMappedToJSON(
+  cdpActivationMapped: CdpActivationMapped,
+): string {
+  return JSON.stringify(
+    CdpActivationMapped$outboundSchema.parse(cdpActivationMapped),
+  );
+}
+export function cdpActivationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CdpActivationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpActivationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpActivationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CdpActivationStatus$inboundSchema: z.ZodType<
@@ -115,6 +283,20 @@ export const CdpActivation$inboundSchema: z.ZodType<
     last_run_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpActivation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -144,6 +326,13 @@ export type CdpActivation$Outbound = {
   id?: string | undefined;
   is_enabled?: boolean | undefined;
   last_run_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpActivation1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -166,6 +355,20 @@ export const CdpActivation$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isEnabled: z.boolean().optional(),
     lastRunAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpActivation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

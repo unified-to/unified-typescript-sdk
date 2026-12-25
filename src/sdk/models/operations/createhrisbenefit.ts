@@ -29,6 +29,7 @@ export const CreateHrisBenefitQueryParamFields = {
   EmployerContributionCategory: "employer_contribution_category",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisBenefitQueryParamFields = ClosedEnum<
   typeof CreateHrisBenefitQueryParamFields

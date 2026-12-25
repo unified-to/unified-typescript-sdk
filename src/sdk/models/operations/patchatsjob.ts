@@ -40,6 +40,7 @@ export const PatchAtsJobQueryParamFields = {
   Summary: "summary",
   Fees: "fees",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsJobQueryParamFields = ClosedEnum<
   typeof PatchAtsJobQueryParamFields

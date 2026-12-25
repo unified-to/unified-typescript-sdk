@@ -13,6 +13,24 @@ import {
   UcScorecardtemplateQuestion$inboundSchema,
 } from "./ucscorecardtemplatequestion.js";
 
+export type UcScorecardtemplate1 = {};
+
+export type UcScorecardtemplate5 =
+  | UcScorecardtemplate1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcScorecardtemplateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcScorecardtemplate1 | string | number | boolean>;
+
 export type UcScorecardtemplate = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -21,6 +39,16 @@ export type UcScorecardtemplate = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcScorecardtemplate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata> | undefined;
   name?: string | undefined;
   questions?: Array<UcScorecardtemplateQuestion> | undefined;
@@ -30,6 +58,79 @@ export type UcScorecardtemplate = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const UcScorecardtemplate1$inboundSchema: z.ZodType<
+  UcScorecardtemplate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucScorecardtemplate1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcScorecardtemplate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcScorecardtemplate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcScorecardtemplate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcScorecardtemplate5$inboundSchema: z.ZodType<
+  UcScorecardtemplate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcScorecardtemplate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucScorecardtemplate5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcScorecardtemplate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcScorecardtemplate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcScorecardtemplate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcScorecardtemplateMapped$inboundSchema: z.ZodType<
+  UcScorecardtemplateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcScorecardtemplate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucScorecardtemplateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcScorecardtemplateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcScorecardtemplateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcScorecardtemplateMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const UcScorecardtemplate$inboundSchema: z.ZodType<
@@ -44,6 +145,20 @@ export const UcScorecardtemplate$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcScorecardtemplate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     questions: z.array(UcScorecardtemplateQuestion$inboundSchema).optional(),

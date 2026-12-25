@@ -36,6 +36,20 @@ export const EventType = {
 } as const;
 export type EventType = OpenEnum<typeof EventType>;
 
+export type AnalyticsEvent1 = {};
+
+export type AnalyticsEvent5 = AnalyticsEvent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AnalyticsEventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsEvent1 | string | number | boolean>;
+
 export type AnalyticsEvent = {
   browser?: string | undefined;
   city?: string | undefined;
@@ -49,6 +63,16 @@ export type AnalyticsEvent = {
   device?: string | undefined;
   eventType?: EventType | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsEvent1 | string | number | boolean>
+    | undefined;
   metadata?: { [k: string]: PropertyAnalyticsEventMetadata } | undefined;
   name?: string | undefined;
   os?: string | undefined;
@@ -95,6 +119,154 @@ export const EventType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(EventType));
 
 /** @internal */
+export const AnalyticsEvent1$inboundSchema: z.ZodType<
+  AnalyticsEvent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AnalyticsEvent1$Outbound = {};
+
+/** @internal */
+export const AnalyticsEvent1$outboundSchema: z.ZodType<
+  AnalyticsEvent1$Outbound,
+  z.ZodTypeDef,
+  AnalyticsEvent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function analyticsEvent1ToJSON(
+  analyticsEvent1: AnalyticsEvent1,
+): string {
+  return JSON.stringify(AnalyticsEvent1$outboundSchema.parse(analyticsEvent1));
+}
+export function analyticsEvent1FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsEvent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsEvent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsEvent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsEvent5$inboundSchema: z.ZodType<
+  AnalyticsEvent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsEvent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AnalyticsEvent5$Outbound =
+  | AnalyticsEvent1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AnalyticsEvent5$outboundSchema: z.ZodType<
+  AnalyticsEvent5$Outbound,
+  z.ZodTypeDef,
+  AnalyticsEvent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsEvent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function analyticsEvent5ToJSON(
+  analyticsEvent5: AnalyticsEvent5,
+): string {
+  return JSON.stringify(AnalyticsEvent5$outboundSchema.parse(analyticsEvent5));
+}
+export function analyticsEvent5FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsEvent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsEvent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsEvent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsEventMapped$inboundSchema: z.ZodType<
+  AnalyticsEventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsEvent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AnalyticsEventMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsEvent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AnalyticsEventMapped$outboundSchema: z.ZodType<
+  AnalyticsEventMapped$Outbound,
+  z.ZodTypeDef,
+  AnalyticsEventMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsEvent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function analyticsEventMappedToJSON(
+  analyticsEventMapped: AnalyticsEventMapped,
+): string {
+  return JSON.stringify(
+    AnalyticsEventMapped$outboundSchema.parse(analyticsEventMapped),
+  );
+}
+export function analyticsEventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsEventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsEventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsEventMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AnalyticsEvent$inboundSchema: z.ZodType<
   AnalyticsEvent,
   z.ZodTypeDef,
@@ -112,6 +284,20 @@ export const AnalyticsEvent$inboundSchema: z.ZodType<
     device: z.string().optional(),
     event_type: EventType$inboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsEvent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.record(PropertyAnalyticsEventMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     os: z.string().optional(),
@@ -163,6 +349,13 @@ export type AnalyticsEvent$Outbound = {
   device?: string | undefined;
   event_type?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsEvent1$Outbound | string | number | boolean>
+    | undefined;
   metadata?:
     | { [k: string]: PropertyAnalyticsEventMetadata$Outbound }
     | undefined;
@@ -201,6 +394,20 @@ export const AnalyticsEvent$outboundSchema: z.ZodType<
     device: z.string().optional(),
     eventType: EventType$outboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsEvent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.record(PropertyAnalyticsEventMetadata$outboundSchema)
       .optional(),
     name: z.string().optional(),

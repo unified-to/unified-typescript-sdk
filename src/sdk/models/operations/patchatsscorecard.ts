@@ -22,6 +22,7 @@ export const PatchAtsScorecardQueryParamFields = {
   Questions: "questions",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsScorecardQueryParamFields = ClosedEnum<
   typeof PatchAtsScorecardQueryParamFields

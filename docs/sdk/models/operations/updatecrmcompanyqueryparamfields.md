@@ -5,11 +5,11 @@
 ```typescript
 import { UpdateCrmCompanyQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: UpdateCrmCompanyQueryParamFields = "link_urls";
+let value: UpdateCrmCompanyQueryParamFields = "employees";
 ```
 
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "deal_ids" | "contact_ids" | "emails" | "telephones" | "websites" | "address" | "is_active" | "tags" | "description" | "industry" | "link_urls" | "employees" | "timezone" | "user_id" | "metadata" | "domains" | "logo_url" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "deal_ids" | "contact_ids" | "emails" | "telephones" | "websites" | "address" | "is_active" | "tags" | "description" | "industry" | "link_urls" | "employees" | "timezone" | "user_id" | "metadata" | "domains" | "logo_url" | "raw" | "mapped"
 ```

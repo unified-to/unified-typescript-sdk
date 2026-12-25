@@ -16,6 +16,20 @@ import {
   PrintingPlacement$inboundSchema,
 } from "./printingplacement.js";
 
+export type PrintingTemplate1 = {};
+
+export type PrintingTemplate5 = PrintingTemplate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PrintingTemplateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingTemplate1 | string | number | boolean>;
+
 /**
  * A saved design template: a blank product with artwork placed on it
  */
@@ -26,6 +40,16 @@ export type PrintingTemplate = {
   createdAt?: Date | undefined;
   description?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingTemplate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -55,6 +79,79 @@ export type PrintingTemplate = {
 };
 
 /** @internal */
+export const PrintingTemplate1$inboundSchema: z.ZodType<
+  PrintingTemplate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function printingTemplate1FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingTemplate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingTemplate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingTemplate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingTemplate5$inboundSchema: z.ZodType<
+  PrintingTemplate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingTemplate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function printingTemplate5FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingTemplate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingTemplate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingTemplate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingTemplateMapped$inboundSchema: z.ZodType<
+  PrintingTemplateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingTemplate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function printingTemplateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingTemplateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingTemplateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingTemplateMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PrintingTemplate$inboundSchema: z.ZodType<
   PrintingTemplate,
   z.ZodTypeDef,
@@ -66,6 +163,20 @@ export const PrintingTemplate$inboundSchema: z.ZodType<
     ).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingTemplate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     placements: z.array(PrintingPlacement$inboundSchema).optional(),

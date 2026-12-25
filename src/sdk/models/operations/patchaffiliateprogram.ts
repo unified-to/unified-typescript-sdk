@@ -25,6 +25,7 @@ export const PatchAffiliateProgramQueryParamFields = {
   Metrics: "metrics",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAffiliateProgramQueryParamFields = ClosedEnum<
   typeof PatchAffiliateProgramQueryParamFields

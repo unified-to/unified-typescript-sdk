@@ -16,6 +16,24 @@ import {
   AccountingMetadata$inboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingAgedpayable1 = {};
+
+export type AccountingAgedpayable5 =
+  | AccountingAgedpayable1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingAgedpayableMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingAgedpayable1 | string | number | boolean>;
+
 export type AccountingAgedpayable = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -33,6 +51,16 @@ export type AccountingAgedpayable = {
    * synthetic, one row per currency / date window
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingAgedpayable1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   organizationId?: string | undefined;
   periods?: Array<AccountingAgedPeriod> | undefined;
@@ -57,6 +85,79 @@ export type AccountingAgedpayable = {
 };
 
 /** @internal */
+export const AccountingAgedpayable1$inboundSchema: z.ZodType<
+  AccountingAgedpayable1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingAgedpayable1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedpayable1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedpayable1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedpayable1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingAgedpayable5$inboundSchema: z.ZodType<
+  AccountingAgedpayable5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingAgedpayable1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingAgedpayable5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedpayable5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedpayable5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedpayable5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingAgedpayableMapped$inboundSchema: z.ZodType<
+  AccountingAgedpayableMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingAgedpayable1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingAgedpayableMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingAgedpayableMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingAgedpayableMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingAgedpayableMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AccountingAgedpayable$inboundSchema: z.ZodType<
   AccountingAgedpayable,
   z.ZodTypeDef,
@@ -70,6 +171,20 @@ export const AccountingAgedpayable$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingAgedpayable1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
     periods: z.array(AccountingAgedPeriod$inboundSchema).optional(),

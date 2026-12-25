@@ -11,5 +11,5 @@ let value: GetUcScorecardQueryParamFields = "created_at";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "call_id" | "scorecardtemplate_id" | "name" | "user_id" | "reviewer_user_id" | "reviewed_at" | "score" | "questions" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "call_id" | "scorecardtemplate_id" | "name" | "user_id" | "reviewer_user_id" | "reviewed_at" | "score" | "questions" | "metadata" | "raw" | "mapped"
 ```

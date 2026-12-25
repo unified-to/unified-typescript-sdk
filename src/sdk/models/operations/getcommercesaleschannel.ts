@@ -17,6 +17,7 @@ export const GetCommerceSaleschannelQueryParamFields = {
   Collections: "collections",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCommerceSaleschannelQueryParamFields = ClosedEnum<
   typeof GetCommerceSaleschannelQueryParamFields

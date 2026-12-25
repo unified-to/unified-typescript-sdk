@@ -1,0 +1,14 @@
+# HrisTaxwithholding1
+
+## Example Usage
+
+```typescript
+import { HrisTaxwithholding1 } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: HrisTaxwithholding1 = {};
+```
+
+## Fields
+
+| Field       | Type        | Required    | Description |
+| ----------- | ----------- | ----------- | ----------- |

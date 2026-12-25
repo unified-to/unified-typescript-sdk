@@ -17,6 +17,7 @@ export const GetGenaiModelQueryParamFields = {
   HasQuestions: "has_questions",
   HasVision: "has_vision",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetGenaiModelQueryParamFields = ClosedEnum<
   typeof GetGenaiModelQueryParamFields

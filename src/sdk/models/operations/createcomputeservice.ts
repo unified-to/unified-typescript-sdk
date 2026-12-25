@@ -32,6 +32,7 @@ export const CreateComputeServiceQueryParamFields = {
   Env: "env",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateComputeServiceQueryParamFields = ClosedEnum<
   typeof CreateComputeServiceQueryParamFields

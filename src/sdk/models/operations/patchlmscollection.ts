@@ -19,6 +19,7 @@ export const PatchLmsCollectionQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLmsCollectionQueryParamFields = ClosedEnum<
   typeof PatchLmsCollectionQueryParamFields

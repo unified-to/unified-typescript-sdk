@@ -16,6 +16,20 @@ import {
   QmsMetadata$outboundSchema,
 } from "./qmsmetadata.js";
 
+export type QmsAudit1 = {};
+
+export type QmsAudit5 = QmsAudit1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type QmsAuditMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<QmsAudit1 | string | number | boolean>;
+
 export const QmsAuditStatus = {
   Open: "OPEN",
   InProgress: "IN_PROGRESS",
@@ -64,6 +78,16 @@ export type QmsAudit = {
    * Vendor's own state or workflow step name
    */
   lifecycleState?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<QmsAudit1 | string | number | boolean>
+    | undefined;
   metadata?: Array<QmsMetadata> | undefined;
   name?: string | undefined;
   number?: string | undefined;
@@ -104,6 +128,142 @@ export type QmsAudit = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const QmsAudit1$inboundSchema: z.ZodType<
+  QmsAudit1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type QmsAudit1$Outbound = {};
+
+/** @internal */
+export const QmsAudit1$outboundSchema: z.ZodType<
+  QmsAudit1$Outbound,
+  z.ZodTypeDef,
+  QmsAudit1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function qmsAudit1ToJSON(qmsAudit1: QmsAudit1): string {
+  return JSON.stringify(QmsAudit1$outboundSchema.parse(qmsAudit1));
+}
+export function qmsAudit1FromJSON(
+  jsonString: string,
+): SafeParseResult<QmsAudit1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsAudit1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsAudit1' from JSON`,
+  );
+}
+
+/** @internal */
+export const QmsAudit5$inboundSchema: z.ZodType<
+  QmsAudit5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => QmsAudit1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type QmsAudit5$Outbound = QmsAudit1$Outbound | string | number | boolean;
+
+/** @internal */
+export const QmsAudit5$outboundSchema: z.ZodType<
+  QmsAudit5$Outbound,
+  z.ZodTypeDef,
+  QmsAudit5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => QmsAudit1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function qmsAudit5ToJSON(qmsAudit5: QmsAudit5): string {
+  return JSON.stringify(QmsAudit5$outboundSchema.parse(qmsAudit5));
+}
+export function qmsAudit5FromJSON(
+  jsonString: string,
+): SafeParseResult<QmsAudit5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsAudit5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsAudit5' from JSON`,
+  );
+}
+
+/** @internal */
+export const QmsAuditMapped$inboundSchema: z.ZodType<
+  QmsAuditMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => QmsAudit1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type QmsAuditMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<QmsAudit1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const QmsAuditMapped$outboundSchema: z.ZodType<
+  QmsAuditMapped$Outbound,
+  z.ZodTypeDef,
+  QmsAuditMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => QmsAudit1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function qmsAuditMappedToJSON(qmsAuditMapped: QmsAuditMapped): string {
+  return JSON.stringify(QmsAuditMapped$outboundSchema.parse(qmsAuditMapped));
+}
+export function qmsAuditMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<QmsAuditMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsAuditMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsAuditMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const QmsAuditStatus$inboundSchema: z.ZodType<
@@ -150,6 +310,20 @@ export const QmsAudit$inboundSchema: z.ZodType<
     id: z.string().optional(),
     issue_ids: z.array(z.string()).optional(),
     lifecycle_state: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => QmsAudit1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(QmsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),
@@ -197,6 +371,13 @@ export type QmsAudit$Outbound = {
   id?: string | undefined;
   issue_ids?: Array<string> | undefined;
   lifecycle_state?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<QmsAudit1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<QmsMetadata$Outbound> | undefined;
   name?: string | undefined;
   number?: string | undefined;
@@ -229,6 +410,20 @@ export const QmsAudit$outboundSchema: z.ZodType<
     id: z.string().optional(),
     issueIds: z.array(z.string()).optional(),
     lifecycleState: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => QmsAudit1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(QmsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),

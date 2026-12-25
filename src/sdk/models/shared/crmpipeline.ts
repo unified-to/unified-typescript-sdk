@@ -20,6 +20,20 @@ import {
   CrmStage$outboundSchema,
 } from "./crmstage.js";
 
+export type CrmPipeline1 = {};
+
+export type CrmPipeline5 = CrmPipeline1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CrmPipelineMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmPipeline1 | string | number | boolean>;
+
 export type CrmPipeline = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -29,6 +43,16 @@ export type CrmPipeline = {
   displayOrder?: number | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmPipeline1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -38,6 +62,150 @@ export type CrmPipeline = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CrmPipeline1$inboundSchema: z.ZodType<
+  CrmPipeline1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CrmPipeline1$Outbound = {};
+
+/** @internal */
+export const CrmPipeline1$outboundSchema: z.ZodType<
+  CrmPipeline1$Outbound,
+  z.ZodTypeDef,
+  CrmPipeline1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function crmPipeline1ToJSON(crmPipeline1: CrmPipeline1): string {
+  return JSON.stringify(CrmPipeline1$outboundSchema.parse(crmPipeline1));
+}
+export function crmPipeline1FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmPipeline1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmPipeline1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmPipeline1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmPipeline5$inboundSchema: z.ZodType<
+  CrmPipeline5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmPipeline1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CrmPipeline5$Outbound =
+  | CrmPipeline1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CrmPipeline5$outboundSchema: z.ZodType<
+  CrmPipeline5$Outbound,
+  z.ZodTypeDef,
+  CrmPipeline5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmPipeline1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function crmPipeline5ToJSON(crmPipeline5: CrmPipeline5): string {
+  return JSON.stringify(CrmPipeline5$outboundSchema.parse(crmPipeline5));
+}
+export function crmPipeline5FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmPipeline5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmPipeline5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmPipeline5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmPipelineMapped$inboundSchema: z.ZodType<
+  CrmPipelineMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmPipeline1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CrmPipelineMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmPipeline1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CrmPipelineMapped$outboundSchema: z.ZodType<
+  CrmPipelineMapped$Outbound,
+  z.ZodTypeDef,
+  CrmPipelineMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmPipeline1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function crmPipelineMappedToJSON(
+  crmPipelineMapped: CrmPipelineMapped,
+): string {
+  return JSON.stringify(
+    CrmPipelineMapped$outboundSchema.parse(crmPipelineMapped),
+  );
+}
+export function crmPipelineMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CrmPipelineMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmPipelineMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmPipelineMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CrmPipeline$inboundSchema: z.ZodType<
@@ -53,6 +221,20 @@ export const CrmPipeline$inboundSchema: z.ZodType<
     display_order: z.number().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmPipeline1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -77,6 +259,13 @@ export type CrmPipeline$Outbound = {
   display_order?: number | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmPipeline1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CrmMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -96,6 +285,20 @@ export const CrmPipeline$outboundSchema: z.ZodType<
     displayOrder: z.number().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmPipeline1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CrmMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

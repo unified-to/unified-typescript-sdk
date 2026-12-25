@@ -28,6 +28,20 @@ import {
   PropertyTelephone$outboundSchema,
 } from "./propertytelephone.js";
 
+export type PropertyProspect1 = {};
+
+export type PropertyProspect5 = PropertyProspect1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyProspectMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyProspect1 | string | number | boolean>;
+
 /**
  * the prospect status in the leasing pipeline
  */
@@ -85,6 +99,16 @@ export type PropertyProspect = {
    */
   lastName?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyProspect1 | string | number | boolean>
+    | undefined;
+  /**
    * the maximum monthly rent
    */
   maxRentAmount?: number | undefined;
@@ -135,6 +159,158 @@ export type PropertyProspect = {
 };
 
 /** @internal */
+export const PropertyProspect1$inboundSchema: z.ZodType<
+  PropertyProspect1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyProspect1$Outbound = {};
+
+/** @internal */
+export const PropertyProspect1$outboundSchema: z.ZodType<
+  PropertyProspect1$Outbound,
+  z.ZodTypeDef,
+  PropertyProspect1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyProspect1ToJSON(
+  propertyProspect1: PropertyProspect1,
+): string {
+  return JSON.stringify(
+    PropertyProspect1$outboundSchema.parse(propertyProspect1),
+  );
+}
+export function propertyProspect1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyProspect1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyProspect1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyProspect1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyProspect5$inboundSchema: z.ZodType<
+  PropertyProspect5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyProspect1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyProspect5$Outbound =
+  | PropertyProspect1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyProspect5$outboundSchema: z.ZodType<
+  PropertyProspect5$Outbound,
+  z.ZodTypeDef,
+  PropertyProspect5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyProspect1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyProspect5ToJSON(
+  propertyProspect5: PropertyProspect5,
+): string {
+  return JSON.stringify(
+    PropertyProspect5$outboundSchema.parse(propertyProspect5),
+  );
+}
+export function propertyProspect5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyProspect5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyProspect5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyProspect5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyProspectMapped$inboundSchema: z.ZodType<
+  PropertyProspectMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyProspect1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyProspectMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyProspect1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyProspectMapped$outboundSchema: z.ZodType<
+  PropertyProspectMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyProspectMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyProspect1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyProspectMappedToJSON(
+  propertyProspectMapped: PropertyProspectMapped,
+): string {
+  return JSON.stringify(
+    PropertyProspectMapped$outboundSchema.parse(propertyProspectMapped),
+  );
+}
+export function propertyProspectMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyProspectMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyProspectMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyProspectMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyProspectStatus$inboundSchema: z.ZodType<
   PropertyProspectStatus,
   z.ZodTypeDef,
@@ -171,6 +347,20 @@ export const PropertyProspect$inboundSchema: z.ZodType<
     first_name: z.string().optional(),
     id: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyProspect1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_rent_amount: z.number().optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -211,6 +401,13 @@ export type PropertyProspect$Outbound = {
   first_name?: string | undefined;
   id?: string | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyProspect1$Outbound | string | number | boolean>
+    | undefined;
   max_rent_amount?: number | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -241,6 +438,20 @@ export const PropertyProspect$outboundSchema: z.ZodType<
     firstName: z.string().optional(),
     id: z.string().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyProspect1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxRentAmount: z.number().optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     name: z.string().optional(),

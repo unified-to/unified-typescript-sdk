@@ -28,6 +28,20 @@ import {
   PropertyAtsActivityFrom$outboundSchema,
 } from "./propertyatsactivityfrom.js";
 
+export type AtsActivity1 = {};
+
+export type AtsActivity5 = AtsActivity1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsActivityMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsActivity1 | string | number | boolean>;
+
 export const AtsActivityType = {
   Note: "NOTE",
   Task: "TASK",
@@ -64,6 +78,16 @@ export type AtsActivity = {
   interviewId?: string | undefined;
   isPrivate?: boolean | undefined;
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsActivity1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   subType?: string | undefined;
@@ -79,6 +103,150 @@ export type AtsActivity = {
    */
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const AtsActivity1$inboundSchema: z.ZodType<
+  AtsActivity1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsActivity1$Outbound = {};
+
+/** @internal */
+export const AtsActivity1$outboundSchema: z.ZodType<
+  AtsActivity1$Outbound,
+  z.ZodTypeDef,
+  AtsActivity1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsActivity1ToJSON(atsActivity1: AtsActivity1): string {
+  return JSON.stringify(AtsActivity1$outboundSchema.parse(atsActivity1));
+}
+export function atsActivity1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsActivity1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsActivity1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsActivity1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsActivity5$inboundSchema: z.ZodType<
+  AtsActivity5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsActivity1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsActivity5$Outbound =
+  | AtsActivity1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsActivity5$outboundSchema: z.ZodType<
+  AtsActivity5$Outbound,
+  z.ZodTypeDef,
+  AtsActivity5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsActivity1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsActivity5ToJSON(atsActivity5: AtsActivity5): string {
+  return JSON.stringify(AtsActivity5$outboundSchema.parse(atsActivity5));
+}
+export function atsActivity5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsActivity5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsActivity5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsActivity5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsActivityMapped$inboundSchema: z.ZodType<
+  AtsActivityMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsActivity1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsActivityMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsActivity1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsActivityMapped$outboundSchema: z.ZodType<
+  AtsActivityMapped$Outbound,
+  z.ZodTypeDef,
+  AtsActivityMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsActivity1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsActivityMappedToJSON(
+  atsActivityMapped: AtsActivityMapped,
+): string {
+  return JSON.stringify(
+    AtsActivityMapped$outboundSchema.parse(atsActivityMapped),
+  );
+}
+export function atsActivityMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsActivityMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsActivityMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsActivityMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AtsActivityType$inboundSchema: z.ZodType<
@@ -117,6 +285,20 @@ export const AtsActivity$inboundSchema: z.ZodType<
     interview_id: z.string().optional(),
     is_private: z.boolean().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsActivity1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     sub_type: z.string().optional(),
@@ -158,6 +340,13 @@ export type AtsActivity$Outbound = {
   interview_id?: string | undefined;
   is_private?: boolean | undefined;
   job_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsActivity1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   sub_type?: string | undefined;
@@ -188,6 +377,20 @@ export const AtsActivity$outboundSchema: z.ZodType<
     interviewId: z.string().optional(),
     isPrivate: z.boolean().optional(),
     jobId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsActivity1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     subType: z.string().optional(),

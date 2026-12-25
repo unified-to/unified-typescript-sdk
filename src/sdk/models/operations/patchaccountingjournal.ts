@@ -30,6 +30,7 @@ export const PatchAccountingJournalQueryParamFields = {
   IsInclusiveOfTax: "is_inclusive_of_tax",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingJournalQueryParamFields = ClosedEnum<
   typeof PatchAccountingJournalQueryParamFields

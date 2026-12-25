@@ -40,6 +40,7 @@ export const ListAdsCreativesQueryParamFields = {
   Labels: "labels",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   Headlines: "headlines",
   Descriptions: "descriptions",
   HasEndCard: "has_end_card",

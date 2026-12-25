@@ -26,8 +26,32 @@ import {
   PropertyDatastoreQueryResponse$outboundSchema,
 } from "./propertydatastorequeryresponse.js";
 
+export type DatastoreQuery1 = {};
+
+export type DatastoreQuery5 = DatastoreQuery1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DatastoreQueryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreQuery1 | string | number | boolean>;
+
 export type DatastoreQuery = {
   databaseId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreQuery1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata> | undefined;
   /**
    * What to run: a raw `sql` statement, or a structured query (select, filter, sort, limit/offset, aggregate)
@@ -39,6 +63,154 @@ export type DatastoreQuery = {
 };
 
 /** @internal */
+export const DatastoreQuery1$inboundSchema: z.ZodType<
+  DatastoreQuery1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DatastoreQuery1$Outbound = {};
+
+/** @internal */
+export const DatastoreQuery1$outboundSchema: z.ZodType<
+  DatastoreQuery1$Outbound,
+  z.ZodTypeDef,
+  DatastoreQuery1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function datastoreQuery1ToJSON(
+  datastoreQuery1: DatastoreQuery1,
+): string {
+  return JSON.stringify(DatastoreQuery1$outboundSchema.parse(datastoreQuery1));
+}
+export function datastoreQuery1FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreQuery1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreQuery1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreQuery1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreQuery5$inboundSchema: z.ZodType<
+  DatastoreQuery5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreQuery1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DatastoreQuery5$Outbound =
+  | DatastoreQuery1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DatastoreQuery5$outboundSchema: z.ZodType<
+  DatastoreQuery5$Outbound,
+  z.ZodTypeDef,
+  DatastoreQuery5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DatastoreQuery1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function datastoreQuery5ToJSON(
+  datastoreQuery5: DatastoreQuery5,
+): string {
+  return JSON.stringify(DatastoreQuery5$outboundSchema.parse(datastoreQuery5));
+}
+export function datastoreQuery5FromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreQuery5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreQuery5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreQuery5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DatastoreQueryMapped$inboundSchema: z.ZodType<
+  DatastoreQueryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreQuery1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DatastoreQueryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DatastoreQuery1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DatastoreQueryMapped$outboundSchema: z.ZodType<
+  DatastoreQueryMapped$Outbound,
+  z.ZodTypeDef,
+  DatastoreQueryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DatastoreQuery1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function datastoreQueryMappedToJSON(
+  datastoreQueryMapped: DatastoreQueryMapped,
+): string {
+  return JSON.stringify(
+    DatastoreQueryMapped$outboundSchema.parse(datastoreQueryMapped),
+  );
+}
+export function datastoreQueryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DatastoreQueryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DatastoreQueryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DatastoreQueryMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DatastoreQuery$inboundSchema: z.ZodType<
   DatastoreQuery,
   z.ZodTypeDef,
@@ -46,6 +218,20 @@ export const DatastoreQuery$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     database_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreQuery1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$inboundSchema).optional(),
     query: PropertyDatastoreQueryQuery$inboundSchema.optional(),
     raw: z.record(z.any()).optional(),
@@ -61,6 +247,13 @@ export const DatastoreQuery$inboundSchema: z.ZodType<
 /** @internal */
 export type DatastoreQuery$Outbound = {
   database_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DatastoreQuery1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DatastoreMetadata$Outbound> | undefined;
   query?: PropertyDatastoreQueryQuery$Outbound | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -76,6 +269,20 @@ export const DatastoreQuery$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     databaseId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DatastoreQuery1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DatastoreMetadata$outboundSchema).optional(),
     query: PropertyDatastoreQueryQuery$outboundSchema.optional(),
     raw: z.record(z.any()).optional(),

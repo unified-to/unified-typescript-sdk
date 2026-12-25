@@ -25,6 +25,7 @@ export const GetPrintingProductQueryParamFields = {
   Variants: "variants",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPrintingProductQueryParamFields = ClosedEnum<
   typeof GetPrintingProductQueryParamFields

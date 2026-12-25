@@ -20,6 +20,20 @@ import {
   SocialMetadata$outboundSchema,
 } from "./socialmetadata.js";
 
+export type SocialReview1 = {};
+
+export type SocialReview5 = SocialReview1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SocialReviewMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialReview1 | string | number | boolean>;
+
 export type SocialReview = {
   /**
    * Profile image URL of the reviewer
@@ -45,6 +59,16 @@ export type SocialReview = {
    * Unique identifier for the review
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialReview1 | string | number | boolean>
+    | undefined;
   metadata?: Array<SocialMetadata> | undefined;
   /**
    * The social profile (page/handle/listing) being reviewed
@@ -77,6 +101,150 @@ export type SocialReview = {
 };
 
 /** @internal */
+export const SocialReview1$inboundSchema: z.ZodType<
+  SocialReview1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type SocialReview1$Outbound = {};
+
+/** @internal */
+export const SocialReview1$outboundSchema: z.ZodType<
+  SocialReview1$Outbound,
+  z.ZodTypeDef,
+  SocialReview1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function socialReview1ToJSON(socialReview1: SocialReview1): string {
+  return JSON.stringify(SocialReview1$outboundSchema.parse(socialReview1));
+}
+export function socialReview1FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialReview1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialReview1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialReview1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialReview5$inboundSchema: z.ZodType<
+  SocialReview5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialReview1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type SocialReview5$Outbound =
+  | SocialReview1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const SocialReview5$outboundSchema: z.ZodType<
+  SocialReview5$Outbound,
+  z.ZodTypeDef,
+  SocialReview5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialReview1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function socialReview5ToJSON(socialReview5: SocialReview5): string {
+  return JSON.stringify(SocialReview5$outboundSchema.parse(socialReview5));
+}
+export function socialReview5FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialReview5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialReview5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialReview5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialReviewMapped$inboundSchema: z.ZodType<
+  SocialReviewMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialReview1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type SocialReviewMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialReview1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const SocialReviewMapped$outboundSchema: z.ZodType<
+  SocialReviewMapped$Outbound,
+  z.ZodTypeDef,
+  SocialReviewMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialReview1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function socialReviewMappedToJSON(
+  socialReviewMapped: SocialReviewMapped,
+): string {
+  return JSON.stringify(
+    SocialReviewMapped$outboundSchema.parse(socialReviewMapped),
+  );
+}
+export function socialReviewMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SocialReviewMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialReviewMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialReviewMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const SocialReview$inboundSchema: z.ZodType<
   SocialReview,
   z.ZodTypeDef,
@@ -91,6 +259,20 @@ export const SocialReview$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialReview1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SocialMetadata$inboundSchema).optional(),
     profile_id: z.string().optional(),
     rating: z.number().optional(),
@@ -120,6 +302,13 @@ export type SocialReview$Outbound = {
   content?: string | undefined;
   created_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialReview1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<SocialMetadata$Outbound> | undefined;
   profile_id?: string | undefined;
   rating?: number | undefined;
@@ -143,6 +332,20 @@ export const SocialReview$outboundSchema: z.ZodType<
     content: z.string().optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialReview1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SocialMetadata$outboundSchema).optional(),
     profileId: z.string().optional(),
     rating: z.number().optional(),

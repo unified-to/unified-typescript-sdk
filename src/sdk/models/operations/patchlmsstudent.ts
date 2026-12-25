@@ -21,6 +21,7 @@ export const PatchLmsStudentQueryParamFields = {
   ImageUrl: "image_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type PatchLmsStudentQueryParamFields = ClosedEnum<

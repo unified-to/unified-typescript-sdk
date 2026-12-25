@@ -30,6 +30,20 @@ export const ComputeUsageCategory = {
  */
 export type ComputeUsageCategory = OpenEnum<typeof ComputeUsageCategory>;
 
+export type ComputeUsage1 = {};
+
+export type ComputeUsage5 = ComputeUsage1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeUsageMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeUsage1 | string | number | boolean>;
+
 /**
  * Unit of quantity
  */
@@ -76,6 +90,16 @@ export type ComputeUsage = {
    * The instance the usage belongs to, when per-instance
    */
   instanceId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeUsage1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata> | undefined;
   /**
    * Amount consumed, in unit
@@ -109,6 +133,79 @@ export const ComputeUsageCategory$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ComputeUsage1$inboundSchema: z.ZodType<
+  ComputeUsage1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeUsage1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeUsage1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeUsage1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeUsage1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeUsage5$inboundSchema: z.ZodType<
+  ComputeUsage5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeUsage1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeUsage5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeUsage5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeUsage5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeUsage5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeUsageMapped$inboundSchema: z.ZodType<
+  ComputeUsageMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeUsage1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeUsageMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeUsageMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeUsageMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeUsageMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeUsageUnit$inboundSchema: z.ZodType<
   ComputeUsageUnit,
   z.ZodTypeDef,
@@ -134,6 +231,20 @@ export const ComputeUsage$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     instance_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeUsage1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     quantity: z.number().optional(),
     raw: z.record(z.any()).optional(),

@@ -10,6 +10,24 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type PropertyAvailability1 = {};
+
+export type PropertyAvailability5 =
+  | PropertyAvailability1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyAvailabilityMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyAvailability1 | string | number | boolean>;
+
 /**
  * whether the period is available, booked or blocked
  */
@@ -38,6 +56,16 @@ export type PropertyAvailability = {
    * pointer to the Property Listing
    */
   listingId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyAvailability1 | string | number | boolean>
+    | undefined;
   /**
    * maximum length of stay, in nights, for arrivals in this period
    */
@@ -81,6 +109,79 @@ export type PropertyAvailability = {
 };
 
 /** @internal */
+export const PropertyAvailability1$inboundSchema: z.ZodType<
+  PropertyAvailability1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyAvailability1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAvailability1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAvailability1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAvailability1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAvailability5$inboundSchema: z.ZodType<
+  PropertyAvailability5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyAvailability1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyAvailability5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAvailability5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAvailability5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAvailability5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAvailabilityMapped$inboundSchema: z.ZodType<
+  PropertyAvailabilityMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyAvailability1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyAvailabilityMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAvailabilityMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAvailabilityMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAvailabilityMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyAvailabilityStatus$inboundSchema: z.ZodType<
   PropertyAvailabilityStatus,
   z.ZodTypeDef,
@@ -100,6 +201,20 @@ export const PropertyAvailability$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAvailability1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_nights: z.number().optional(),
     min_nights: z.number().optional(),
     price_amount: z.number().optional(),

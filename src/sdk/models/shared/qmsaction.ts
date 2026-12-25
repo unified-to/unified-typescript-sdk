@@ -22,6 +22,20 @@ import {
   QmsMetadata$outboundSchema,
 } from "./qmsmetadata.js";
 
+export type QmsAction1 = {};
+
+export type QmsAction5 = QmsAction1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type QmsActionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<QmsAction1 | string | number | boolean>;
+
 export const QmsActionStatus = {
   Open: "OPEN",
   InProgress: "IN_PROGRESS",
@@ -70,6 +84,16 @@ export type QmsAction = {
    * Vendor's own state or workflow step name
    */
   lifecycleState?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<QmsAction1 | string | number | boolean>
+    | undefined;
   metadata?: Array<QmsMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -109,6 +133,148 @@ export type QmsAction = {
    */
   verifiedAt?: Date | undefined;
 };
+
+/** @internal */
+export const QmsAction1$inboundSchema: z.ZodType<
+  QmsAction1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type QmsAction1$Outbound = {};
+
+/** @internal */
+export const QmsAction1$outboundSchema: z.ZodType<
+  QmsAction1$Outbound,
+  z.ZodTypeDef,
+  QmsAction1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function qmsAction1ToJSON(qmsAction1: QmsAction1): string {
+  return JSON.stringify(QmsAction1$outboundSchema.parse(qmsAction1));
+}
+export function qmsAction1FromJSON(
+  jsonString: string,
+): SafeParseResult<QmsAction1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsAction1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsAction1' from JSON`,
+  );
+}
+
+/** @internal */
+export const QmsAction5$inboundSchema: z.ZodType<
+  QmsAction5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => QmsAction1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type QmsAction5$Outbound =
+  | QmsAction1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const QmsAction5$outboundSchema: z.ZodType<
+  QmsAction5$Outbound,
+  z.ZodTypeDef,
+  QmsAction5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => QmsAction1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function qmsAction5ToJSON(qmsAction5: QmsAction5): string {
+  return JSON.stringify(QmsAction5$outboundSchema.parse(qmsAction5));
+}
+export function qmsAction5FromJSON(
+  jsonString: string,
+): SafeParseResult<QmsAction5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsAction5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsAction5' from JSON`,
+  );
+}
+
+/** @internal */
+export const QmsActionMapped$inboundSchema: z.ZodType<
+  QmsActionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => QmsAction1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type QmsActionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<QmsAction1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const QmsActionMapped$outboundSchema: z.ZodType<
+  QmsActionMapped$Outbound,
+  z.ZodTypeDef,
+  QmsActionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => QmsAction1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function qmsActionMappedToJSON(
+  qmsActionMapped: QmsActionMapped,
+): string {
+  return JSON.stringify(QmsActionMapped$outboundSchema.parse(qmsActionMapped));
+}
+export function qmsActionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<QmsActionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => QmsActionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'QmsActionMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const QmsActionStatus$inboundSchema: z.ZodType<
@@ -158,6 +324,20 @@ export const QmsAction$inboundSchema: z.ZodType<
     id: z.string().optional(),
     issue_ids: z.array(z.string()).optional(),
     lifecycle_state: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => QmsAction1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(QmsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),
@@ -205,6 +385,13 @@ export type QmsAction$Outbound = {
   id?: string | undefined;
   issue_ids?: Array<string> | undefined;
   lifecycle_state?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<QmsAction1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<QmsMetadata$Outbound> | undefined;
   name?: string | undefined;
   number?: string | undefined;
@@ -237,6 +424,20 @@ export const QmsAction$outboundSchema: z.ZodType<
     id: z.string().optional(),
     issueIds: z.array(z.string()).optional(),
     lifecycleState: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => QmsAction1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(QmsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     number: z.string().optional(),

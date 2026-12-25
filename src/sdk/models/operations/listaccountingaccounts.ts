@@ -24,6 +24,7 @@ export const ListAccountingAccountsQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAccountingAccountsQueryParamFields = ClosedEnum<
   typeof ListAccountingAccountsQueryParamFields

@@ -25,6 +25,7 @@ export const PatchFormsFormQueryParamFields = {
   ConfirmationRedirectUrl: "confirmation_redirect_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchFormsFormQueryParamFields = ClosedEnum<
   typeof PatchFormsFormQueryParamFields

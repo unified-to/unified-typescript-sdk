@@ -16,6 +16,7 @@ export const PatchGenaiOrganizationQueryParamFields = {
   Description: "description",
   IsActive: "is_active",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchGenaiOrganizationQueryParamFields = ClosedEnum<
   typeof PatchGenaiOrganizationQueryParamFields

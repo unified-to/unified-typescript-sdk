@@ -19,6 +19,7 @@ export const UpdateComputeDomainQueryParamFields = {
   RedirectUrl: "redirect_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateComputeDomainQueryParamFields = ClosedEnum<
   typeof UpdateComputeDomainQueryParamFields

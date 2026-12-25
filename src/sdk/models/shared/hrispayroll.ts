@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { HrisMetadata, HrisMetadata$inboundSchema } from "./hrismetadata.js";
 
+export type HrisPayroll1 = {};
+
+export type HrisPayroll5 = HrisPayroll1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisPayrollMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisPayroll1 | string | number | boolean>;
+
 export const HrisPayrollStatus = {
   Draft: "DRAFT",
   Pending: "PENDING",
@@ -66,6 +80,16 @@ export type HrisPayroll = {
    */
   groupId?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisPayroll1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   netAmount?: number | undefined;
   /**
@@ -93,6 +117,79 @@ export type HrisPayroll = {
    */
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const HrisPayroll1$inboundSchema: z.ZodType<
+  HrisPayroll1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisPayroll1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayroll1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayroll1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayroll1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPayroll5$inboundSchema: z.ZodType<
+  HrisPayroll5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisPayroll1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisPayroll5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayroll5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayroll5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayroll5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPayrollMapped$inboundSchema: z.ZodType<
+  HrisPayrollMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisPayroll1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisPayrollMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPayrollMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPayrollMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPayrollMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisPayrollStatus$inboundSchema: z.ZodType<
@@ -134,6 +231,20 @@ export const HrisPayroll$inboundSchema: z.ZodType<
     gross_amount: z.number().optional(),
     group_id: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisPayroll1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     net_amount: z.number().optional(),
     paid_at: z.string().datetime({ offset: true }).transform(v => new Date(v))

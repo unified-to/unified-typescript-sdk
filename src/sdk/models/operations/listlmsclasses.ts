@@ -20,6 +20,7 @@ export const ListLmsClassesQueryParamFields = {
   Students: "students",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListLmsClassesQueryParamFields = ClosedEnum<
   typeof ListLmsClassesQueryParamFields

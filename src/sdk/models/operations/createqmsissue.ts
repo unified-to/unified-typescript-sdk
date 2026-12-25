@@ -36,6 +36,7 @@ export const CreateQmsIssueQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateQmsIssueQueryParamFields = ClosedEnum<
   typeof CreateQmsIssueQueryParamFields

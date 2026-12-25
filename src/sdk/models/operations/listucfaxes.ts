@@ -23,6 +23,7 @@ export const ListUcFaxesQueryParamFields = {
   ErrorMessage: "error_message",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListUcFaxesQueryParamFields = ClosedEnum<
   typeof ListUcFaxesQueryParamFields

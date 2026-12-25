@@ -45,6 +45,7 @@ export const UpdateAccountingSalesorderQueryParamFields = {
   PaidAmount: "paid_amount",
   BalanceAmount: "balance_amount",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingSalesorderQueryParamFields = ClosedEnum<
   typeof UpdateAccountingSalesorderQueryParamFields

@@ -31,6 +31,7 @@ export const GetHrisPayrollQueryParamFields = {
   PayslipIds: "payslip_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHrisPayrollQueryParamFields = ClosedEnum<
   typeof GetHrisPayrollQueryParamFields

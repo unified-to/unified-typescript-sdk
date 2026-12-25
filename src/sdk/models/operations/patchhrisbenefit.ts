@@ -29,6 +29,7 @@ export const PatchHrisBenefitQueryParamFields = {
   EmployerContributionCategory: "employer_contribution_category",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisBenefitQueryParamFields = ClosedEnum<
   typeof PatchHrisBenefitQueryParamFields

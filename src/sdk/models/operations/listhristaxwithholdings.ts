@@ -34,6 +34,7 @@ export const ListHrisTaxwithholdingsQueryParamFields = {
   EffectiveAt: "effective_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHrisTaxwithholdingsQueryParamFields = ClosedEnum<
   typeof ListHrisTaxwithholdingsQueryParamFields

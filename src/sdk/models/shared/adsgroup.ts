@@ -195,6 +195,20 @@ export const AdsGroupEffectiveStatus = {
 } as const;
 export type AdsGroupEffectiveStatus = OpenEnum<typeof AdsGroupEffectiveStatus>;
 
+export type AdsGroup1 = {};
+
+export type AdsGroup5 = AdsGroup1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsGroupMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsGroup1 | string | number | boolean>;
+
 /**
  * Optimization goals for ads_group (cross-platform; platform-specific values allowed as pass-through)
  */
@@ -324,6 +338,16 @@ export type AdsGroup = {
    * Language + region, ISO 639-1 with region (e.g. en-US); LinkedIn locale
    */
   languageLocale?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsGroup1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad group's name
@@ -499,6 +523,142 @@ export const AdsGroupEffectiveStatus$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const AdsGroup1$inboundSchema: z.ZodType<
+  AdsGroup1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsGroup1$Outbound = {};
+
+/** @internal */
+export const AdsGroup1$outboundSchema: z.ZodType<
+  AdsGroup1$Outbound,
+  z.ZodTypeDef,
+  AdsGroup1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsGroup1ToJSON(adsGroup1: AdsGroup1): string {
+  return JSON.stringify(AdsGroup1$outboundSchema.parse(adsGroup1));
+}
+export function adsGroup1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsGroup1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsGroup1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsGroup1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsGroup5$inboundSchema: z.ZodType<
+  AdsGroup5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsGroup1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsGroup5$Outbound = AdsGroup1$Outbound | string | number | boolean;
+
+/** @internal */
+export const AdsGroup5$outboundSchema: z.ZodType<
+  AdsGroup5$Outbound,
+  z.ZodTypeDef,
+  AdsGroup5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsGroup1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsGroup5ToJSON(adsGroup5: AdsGroup5): string {
+  return JSON.stringify(AdsGroup5$outboundSchema.parse(adsGroup5));
+}
+export function adsGroup5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsGroup5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsGroup5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsGroup5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsGroupMapped$inboundSchema: z.ZodType<
+  AdsGroupMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsGroup1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsGroupMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsGroup1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsGroupMapped$outboundSchema: z.ZodType<
+  AdsGroupMapped$Outbound,
+  z.ZodTypeDef,
+  AdsGroupMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsGroup1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsGroupMappedToJSON(adsGroupMapped: AdsGroupMapped): string {
+  return JSON.stringify(AdsGroupMapped$outboundSchema.parse(adsGroupMapped));
+}
+export function adsGroupMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsGroupMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsGroupMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsGroupMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const OptimizationGoal$inboundSchema: z.ZodType<
   OptimizationGoal,
   z.ZodTypeDef,
@@ -580,6 +740,20 @@ export const AdsGroup$inboundSchema: z.ZodType<
     id: z.string().optional(),
     insertionorder_id: z.string().optional(),
     language_locale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsGroup1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     optimization_goal: OptimizationGoal$inboundSchema.optional(),
@@ -665,6 +839,13 @@ export type AdsGroup$Outbound = {
   id?: string | undefined;
   insertionorder_id?: string | undefined;
   language_locale?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsGroup1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   optimization_goal?: string | undefined;
@@ -718,6 +899,20 @@ export const AdsGroup$outboundSchema: z.ZodType<
     id: z.string().optional(),
     insertionorderId: z.string().optional(),
     languageLocale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsGroup1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     optimizationGoal: OptimizationGoal$outboundSchema.optional(),

@@ -26,6 +26,7 @@ export const UpdateAccountingTaxrateQueryParamFields = {
   Country: "country",
   Region: "region",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingTaxrateQueryParamFields = ClosedEnum<
   typeof UpdateAccountingTaxrateQueryParamFields

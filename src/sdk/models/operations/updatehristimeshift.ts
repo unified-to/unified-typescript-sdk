@@ -25,6 +25,7 @@ export const UpdateHrisTimeshiftQueryParamFields = {
   IsApproved: "is_approved",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateHrisTimeshiftQueryParamFields = ClosedEnum<
   typeof UpdateHrisTimeshiftQueryParamFields

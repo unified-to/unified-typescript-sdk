@@ -20,6 +20,20 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyReview1 = {};
+
+export type PropertyReview5 = PropertyReview1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyReviewMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyReview1 | string | number | boolean>;
+
 export type PropertyReview = {
   /**
    * the reviewer name
@@ -53,6 +67,16 @@ export type PropertyReview = {
    * pointer to the Property Listing that was reviewed
    */
   listingId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyReview1 | string | number | boolean>
+    | undefined;
   /**
    * custom field values
    */
@@ -96,6 +120,154 @@ export type PropertyReview = {
 };
 
 /** @internal */
+export const PropertyReview1$inboundSchema: z.ZodType<
+  PropertyReview1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyReview1$Outbound = {};
+
+/** @internal */
+export const PropertyReview1$outboundSchema: z.ZodType<
+  PropertyReview1$Outbound,
+  z.ZodTypeDef,
+  PropertyReview1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyReview1ToJSON(
+  propertyReview1: PropertyReview1,
+): string {
+  return JSON.stringify(PropertyReview1$outboundSchema.parse(propertyReview1));
+}
+export function propertyReview1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReview1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReview1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReview1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyReview5$inboundSchema: z.ZodType<
+  PropertyReview5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyReview1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyReview5$Outbound =
+  | PropertyReview1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyReview5$outboundSchema: z.ZodType<
+  PropertyReview5$Outbound,
+  z.ZodTypeDef,
+  PropertyReview5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyReview1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyReview5ToJSON(
+  propertyReview5: PropertyReview5,
+): string {
+  return JSON.stringify(PropertyReview5$outboundSchema.parse(propertyReview5));
+}
+export function propertyReview5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReview5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReview5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReview5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyReviewMapped$inboundSchema: z.ZodType<
+  PropertyReviewMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyReview1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyReviewMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyReview1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyReviewMapped$outboundSchema: z.ZodType<
+  PropertyReviewMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyReviewMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyReview1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyReviewMappedToJSON(
+  propertyReviewMapped: PropertyReviewMapped,
+): string {
+  return JSON.stringify(
+    PropertyReviewMapped$outboundSchema.parse(propertyReviewMapped),
+  );
+}
+export function propertyReviewMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReviewMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReviewMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReviewMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyReview$inboundSchema: z.ZodType<
   PropertyReview,
   z.ZodTypeDef,
@@ -112,6 +284,20 @@ export const PropertyReview$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_public: z.boolean().optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyReview1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     private_feedback: z.string().optional(),
     rating: z.number().optional(),
@@ -151,6 +337,13 @@ export type PropertyReview$Outbound = {
   id?: string | undefined;
   is_public?: boolean | undefined;
   listing_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyReview1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   private_feedback?: string | undefined;
   rating?: number | undefined;
@@ -178,6 +371,20 @@ export const PropertyReview$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isPublic: z.boolean().optional(),
     listingId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyReview1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     privateFeedback: z.string().optional(),
     rating: z.number().optional(),

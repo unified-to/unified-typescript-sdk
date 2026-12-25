@@ -24,6 +24,7 @@ export const CreateHrisGroupQueryParamFields = {
   NextPaidAt: "next_paid_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisGroupQueryParamFields = ClosedEnum<
   typeof CreateHrisGroupQueryParamFields

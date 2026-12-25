@@ -31,6 +31,7 @@ export const CreateHrisDeductionQueryParamFields = {
   LoanIdentifier: "loan_identifier",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisDeductionQueryParamFields = ClosedEnum<
   typeof CreateHrisDeductionQueryParamFields

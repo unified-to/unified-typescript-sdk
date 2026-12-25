@@ -19,6 +19,7 @@ export const PatchComputeDomainQueryParamFields = {
   RedirectUrl: "redirect_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeDomainQueryParamFields = ClosedEnum<
   typeof PatchComputeDomainQueryParamFields

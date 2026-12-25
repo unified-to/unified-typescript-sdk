@@ -28,6 +28,20 @@ import {
   AssessmentParameter$outboundSchema,
 } from "./assessmentparameter.js";
 
+export type AssessmentPackage1 = {};
+
+export type AssessmentPackage5 = AssessmentPackage1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AssessmentPackageMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AssessmentPackage1 | string | number | boolean>;
+
 export const AssessmentPackageType = {
   SkillsTest: "SKILLS_TEST",
   BehavioralAssessment: "BEHAVIORAL_ASSESSMENT",
@@ -79,6 +93,16 @@ export type AssessmentPackage = {
    */
   integrationTypes?: Array<string> | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AssessmentPackage1 | string | number | boolean>
+    | undefined;
+  /**
    * Maximum possible score if this assessment returns a score
    */
   maxScore?: number | undefined;
@@ -111,6 +135,158 @@ export type AssessmentPackage = {
    */
   workspaceId?: string | undefined;
 };
+
+/** @internal */
+export const AssessmentPackage1$inboundSchema: z.ZodType<
+  AssessmentPackage1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AssessmentPackage1$Outbound = {};
+
+/** @internal */
+export const AssessmentPackage1$outboundSchema: z.ZodType<
+  AssessmentPackage1$Outbound,
+  z.ZodTypeDef,
+  AssessmentPackage1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function assessmentPackage1ToJSON(
+  assessmentPackage1: AssessmentPackage1,
+): string {
+  return JSON.stringify(
+    AssessmentPackage1$outboundSchema.parse(assessmentPackage1),
+  );
+}
+export function assessmentPackage1FromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentPackage1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentPackage1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentPackage1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AssessmentPackage5$inboundSchema: z.ZodType<
+  AssessmentPackage5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AssessmentPackage1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AssessmentPackage5$Outbound =
+  | AssessmentPackage1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AssessmentPackage5$outboundSchema: z.ZodType<
+  AssessmentPackage5$Outbound,
+  z.ZodTypeDef,
+  AssessmentPackage5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AssessmentPackage1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function assessmentPackage5ToJSON(
+  assessmentPackage5: AssessmentPackage5,
+): string {
+  return JSON.stringify(
+    AssessmentPackage5$outboundSchema.parse(assessmentPackage5),
+  );
+}
+export function assessmentPackage5FromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentPackage5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentPackage5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentPackage5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AssessmentPackageMapped$inboundSchema: z.ZodType<
+  AssessmentPackageMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AssessmentPackage1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AssessmentPackageMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AssessmentPackage1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AssessmentPackageMapped$outboundSchema: z.ZodType<
+  AssessmentPackageMapped$Outbound,
+  z.ZodTypeDef,
+  AssessmentPackageMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AssessmentPackage1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function assessmentPackageMappedToJSON(
+  assessmentPackageMapped: AssessmentPackageMapped,
+): string {
+  return JSON.stringify(
+    AssessmentPackageMapped$outboundSchema.parse(assessmentPackageMapped),
+  );
+}
+export function assessmentPackageMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentPackageMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentPackageMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentPackageMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AssessmentPackageType$inboundSchema: z.ZodType<
@@ -147,6 +323,20 @@ export const AssessmentPackage$inboundSchema: z.ZodType<
     id: z.string().optional(),
     info_url: z.string().optional(),
     integration_types: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AssessmentPackage1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_score: z.number().optional(),
     metadata: z.array(AssessmentMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -186,6 +376,13 @@ export type AssessmentPackage$Outbound = {
   id?: string | undefined;
   info_url?: string | undefined;
   integration_types?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AssessmentPackage1$Outbound | string | number | boolean>
+    | undefined;
   max_score?: number | undefined;
   metadata?: Array<AssessmentMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -215,6 +412,20 @@ export const AssessmentPackage$outboundSchema: z.ZodType<
     id: z.string().optional(),
     infoUrl: z.string().optional(),
     integrationTypes: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AssessmentPackage1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxScore: z.number().optional(),
     metadata: z.array(AssessmentMetadata$outboundSchema).optional(),
     name: z.string().optional(),

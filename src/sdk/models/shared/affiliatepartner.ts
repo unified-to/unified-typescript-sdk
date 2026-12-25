@@ -20,6 +20,20 @@ import {
   AffiliateMetric$outboundSchema,
 } from "./affiliatemetric.js";
 
+export type AffiliatePartner1 = {};
+
+export type AffiliatePartner5 = AffiliatePartner1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AffiliatePartnerMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AffiliatePartner1 | string | number | boolean>;
+
 /**
  * An affiliate, creator or influencer who promotes products for commission
  */
@@ -38,6 +52,16 @@ export type AffiliatePartner = {
    */
   hasCollaborated?: boolean | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AffiliatePartner1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AffiliateMetadata> | undefined;
   /**
    * Performance metrics, e.g. followers, revenue (GMV), units sold
@@ -66,6 +90,158 @@ export type AffiliatePartner = {
 };
 
 /** @internal */
+export const AffiliatePartner1$inboundSchema: z.ZodType<
+  AffiliatePartner1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AffiliatePartner1$Outbound = {};
+
+/** @internal */
+export const AffiliatePartner1$outboundSchema: z.ZodType<
+  AffiliatePartner1$Outbound,
+  z.ZodTypeDef,
+  AffiliatePartner1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function affiliatePartner1ToJSON(
+  affiliatePartner1: AffiliatePartner1,
+): string {
+  return JSON.stringify(
+    AffiliatePartner1$outboundSchema.parse(affiliatePartner1),
+  );
+}
+export function affiliatePartner1FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliatePartner1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliatePartner1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliatePartner1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliatePartner5$inboundSchema: z.ZodType<
+  AffiliatePartner5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AffiliatePartner1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AffiliatePartner5$Outbound =
+  | AffiliatePartner1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AffiliatePartner5$outboundSchema: z.ZodType<
+  AffiliatePartner5$Outbound,
+  z.ZodTypeDef,
+  AffiliatePartner5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AffiliatePartner1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function affiliatePartner5ToJSON(
+  affiliatePartner5: AffiliatePartner5,
+): string {
+  return JSON.stringify(
+    AffiliatePartner5$outboundSchema.parse(affiliatePartner5),
+  );
+}
+export function affiliatePartner5FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliatePartner5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliatePartner5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliatePartner5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliatePartnerMapped$inboundSchema: z.ZodType<
+  AffiliatePartnerMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AffiliatePartner1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AffiliatePartnerMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AffiliatePartner1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AffiliatePartnerMapped$outboundSchema: z.ZodType<
+  AffiliatePartnerMapped$Outbound,
+  z.ZodTypeDef,
+  AffiliatePartnerMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AffiliatePartner1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function affiliatePartnerMappedToJSON(
+  affiliatePartnerMapped: AffiliatePartnerMapped,
+): string {
+  return JSON.stringify(
+    AffiliatePartnerMapped$outboundSchema.parse(affiliatePartnerMapped),
+  );
+}
+export function affiliatePartnerMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliatePartnerMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliatePartnerMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliatePartnerMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AffiliatePartner$inboundSchema: z.ZodType<
   AffiliatePartner,
   z.ZodTypeDef,
@@ -79,6 +255,20 @@ export const AffiliatePartner$inboundSchema: z.ZodType<
     description: z.string().optional(),
     has_collaborated: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AffiliatePartner1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AffiliateMetadata$inboundSchema).optional(),
     metrics: z.array(AffiliateMetric$inboundSchema).optional(),
     name: z.string().optional(),
@@ -104,6 +294,13 @@ export type AffiliatePartner$Outbound = {
   description?: string | undefined;
   has_collaborated?: boolean | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AffiliatePartner1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AffiliateMetadata$Outbound> | undefined;
   metrics?: Array<AffiliateMetric$Outbound> | undefined;
   name?: string | undefined;
@@ -125,6 +322,20 @@ export const AffiliatePartner$outboundSchema: z.ZodType<
     description: z.string().optional(),
     hasCollaborated: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AffiliatePartner1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AffiliateMetadata$outboundSchema).optional(),
     metrics: z.array(AffiliateMetric$outboundSchema).optional(),
     name: z.string().optional(),

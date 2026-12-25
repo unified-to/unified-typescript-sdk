@@ -22,6 +22,7 @@ export const GetCdpSegmentQueryParamFields = {
   SourceId: "source_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCdpSegmentQueryParamFields = ClosedEnum<
   typeof GetCdpSegmentQueryParamFields

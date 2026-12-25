@@ -11,5 +11,5 @@ let value: CreateDatastoreTableQueryParamFields = "id";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "description" | "database_id" | "fields" | "relationships" | "web_url" | "parent_id" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "description" | "database_id" | "fields" | "relationships" | "web_url" | "parent_id" | "metadata" | "raw" | "mapped"
 ```

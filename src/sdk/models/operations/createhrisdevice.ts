@@ -30,6 +30,7 @@ export const CreateHrisDeviceQueryParamFields = {
   IsMissing: "is_missing",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisDeviceQueryParamFields = ClosedEnum<
   typeof CreateHrisDeviceQueryParamFields

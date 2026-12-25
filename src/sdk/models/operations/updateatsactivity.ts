@@ -30,6 +30,7 @@ export const UpdateAtsActivityQueryParamFields = {
   CompanyId: "company_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAtsActivityQueryParamFields = ClosedEnum<
   typeof UpdateAtsActivityQueryParamFields

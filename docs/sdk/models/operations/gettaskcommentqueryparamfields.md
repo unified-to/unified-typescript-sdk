@@ -5,11 +5,11 @@
 ```typescript
 import { GetTaskCommentQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: GetTaskCommentQueryParamFields = "raw";
+let value: GetTaskCommentQueryParamFields = "mapped";
 ```
 
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "text" | "user_id" | "user_name" | "task_id" | "parent_id" | "has_children" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "text" | "user_id" | "user_name" | "task_id" | "parent_id" | "has_children" | "metadata" | "raw" | "mapped"
 ```

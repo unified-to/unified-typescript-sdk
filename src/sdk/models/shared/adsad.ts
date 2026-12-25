@@ -99,6 +99,20 @@ export const EffectiveStatus = {
  */
 export type EffectiveStatus = OpenEnum<typeof EffectiveStatus>;
 
+export type AdsAd1 = {};
+
+export type AdsAd5 = AdsAd1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsAdMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAd1 | string | number | boolean>;
+
 export const AdsAdStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -159,6 +173,16 @@ export type AdsAd = {
   id?: string | undefined;
   logoCreativeId?: string | undefined;
   longHeadline?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAd1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad's name
@@ -229,6 +253,136 @@ export const EffectiveStatus$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const AdsAd1$inboundSchema: z.ZodType<AdsAd1, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsAd1$Outbound = {};
+
+/** @internal */
+export const AdsAd1$outboundSchema: z.ZodType<
+  AdsAd1$Outbound,
+  z.ZodTypeDef,
+  AdsAd1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsAd1ToJSON(adsAd1: AdsAd1): string {
+  return JSON.stringify(AdsAd1$outboundSchema.parse(adsAd1));
+}
+export function adsAd1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAd1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAd1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAd1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAd5$inboundSchema: z.ZodType<AdsAd5, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => AdsAd1$inboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+/** @internal */
+export type AdsAd5$Outbound = AdsAd1$Outbound | string | number | boolean;
+
+/** @internal */
+export const AdsAd5$outboundSchema: z.ZodType<
+  AdsAd5$Outbound,
+  z.ZodTypeDef,
+  AdsAd5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAd1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsAd5ToJSON(adsAd5: AdsAd5): string {
+  return JSON.stringify(AdsAd5$outboundSchema.parse(adsAd5));
+}
+export function adsAd5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAd5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAd5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAd5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAdMapped$inboundSchema: z.ZodType<
+  AdsAdMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAd1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsAdMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAd1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsAdMapped$outboundSchema: z.ZodType<
+  AdsAdMapped$Outbound,
+  z.ZodTypeDef,
+  AdsAdMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAd1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsAdMappedToJSON(adsAdMapped: AdsAdMapped): string {
+  return JSON.stringify(AdsAdMapped$outboundSchema.parse(adsAdMapped));
+}
+export function adsAdMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAdMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAdMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAdMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsAdStatus$inboundSchema: z.ZodType<
   AdsAdStatus,
   z.ZodTypeDef,
@@ -270,6 +424,20 @@ export const AdsAd$inboundSchema: z.ZodType<AdsAd, z.ZodTypeDef, unknown> =
       id: z.string().optional(),
       logo_creative_id: z.string().optional(),
       long_headline: z.string().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => AdsAd1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       metadata: z.array(AdsMetadata$inboundSchema).optional(),
       name: z.string().optional(),
       organization_id: z.string().optional(),
@@ -332,6 +500,13 @@ export type AdsAd$Outbound = {
   id?: string | undefined;
   logo_creative_id?: string | undefined;
   long_headline?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAd1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -374,6 +549,20 @@ export const AdsAd$outboundSchema: z.ZodType<
     id: z.string().optional(),
     logoCreativeId: z.string().optional(),
     longHeadline: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAd1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

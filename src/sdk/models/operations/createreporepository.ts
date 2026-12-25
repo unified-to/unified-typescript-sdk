@@ -20,6 +20,7 @@ export const CreateRepoRepositoryQueryParamFields = {
   OrgId: "org_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateRepoRepositoryQueryParamFields = ClosedEnum<
   typeof CreateRepoRepositoryQueryParamFields

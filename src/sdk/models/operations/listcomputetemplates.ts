@@ -28,6 +28,7 @@ export const ListComputeTemplatesQueryParamFields = {
   LastUsedAt: "last_used_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListComputeTemplatesQueryParamFields = ClosedEnum<
   typeof ListComputeTemplatesQueryParamFields

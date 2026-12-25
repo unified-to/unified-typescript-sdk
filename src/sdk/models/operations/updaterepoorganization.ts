@@ -19,6 +19,7 @@ export const UpdateRepoOrganizationQueryParamFields = {
   UserIds: "user_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateRepoOrganizationQueryParamFields = ClosedEnum<
   typeof UpdateRepoOrganizationQueryParamFields

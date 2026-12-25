@@ -26,11 +26,35 @@ import {
   GenaiQuestion$outboundSchema,
 } from "./genaiquestion.js";
 
+export type GenaiDecision1 = {};
+
+export type GenaiDecision5 = GenaiDecision1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiDecisionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiDecision1 | string | number | boolean>;
+
 export type GenaiDecision = {
   /**
    * One answer per question, matched by id.
    */
   answers?: Array<GenaiAnswer> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiDecision1 | string | number | boolean>
+    | undefined;
   /**
    * The state to evaluate the questions against, in order; each message has a role and its content
    */
@@ -48,6 +72,150 @@ export type GenaiDecision = {
 };
 
 /** @internal */
+export const GenaiDecision1$inboundSchema: z.ZodType<
+  GenaiDecision1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiDecision1$Outbound = {};
+
+/** @internal */
+export const GenaiDecision1$outboundSchema: z.ZodType<
+  GenaiDecision1$Outbound,
+  z.ZodTypeDef,
+  GenaiDecision1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiDecision1ToJSON(genaiDecision1: GenaiDecision1): string {
+  return JSON.stringify(GenaiDecision1$outboundSchema.parse(genaiDecision1));
+}
+export function genaiDecision1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiDecision1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiDecision1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiDecision1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiDecision5$inboundSchema: z.ZodType<
+  GenaiDecision5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiDecision1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiDecision5$Outbound =
+  | GenaiDecision1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiDecision5$outboundSchema: z.ZodType<
+  GenaiDecision5$Outbound,
+  z.ZodTypeDef,
+  GenaiDecision5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiDecision1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiDecision5ToJSON(genaiDecision5: GenaiDecision5): string {
+  return JSON.stringify(GenaiDecision5$outboundSchema.parse(genaiDecision5));
+}
+export function genaiDecision5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiDecision5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiDecision5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiDecision5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiDecisionMapped$inboundSchema: z.ZodType<
+  GenaiDecisionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiDecision1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiDecisionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiDecision1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiDecisionMapped$outboundSchema: z.ZodType<
+  GenaiDecisionMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiDecisionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiDecision1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiDecisionMappedToJSON(
+  genaiDecisionMapped: GenaiDecisionMapped,
+): string {
+  return JSON.stringify(
+    GenaiDecisionMapped$outboundSchema.parse(genaiDecisionMapped),
+  );
+}
+export function genaiDecisionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiDecisionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiDecisionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiDecisionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiDecision$inboundSchema: z.ZodType<
   GenaiDecision,
   z.ZodTypeDef,
@@ -55,6 +223,20 @@ export const GenaiDecision$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     answers: z.array(GenaiAnswer$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiDecision1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(GenaiContent$inboundSchema).optional(),
     model_id: z.string().optional(),
     questions: z.array(GenaiQuestion$inboundSchema).optional(),
@@ -70,6 +252,13 @@ export const GenaiDecision$inboundSchema: z.ZodType<
 /** @internal */
 export type GenaiDecision$Outbound = {
   answers?: Array<GenaiAnswer$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiDecision1$Outbound | string | number | boolean>
+    | undefined;
   messages?: Array<GenaiContent$Outbound> | undefined;
   model_id?: string | undefined;
   questions?: Array<GenaiQuestion$Outbound> | undefined;
@@ -85,6 +274,20 @@ export const GenaiDecision$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     answers: z.array(GenaiAnswer$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiDecision1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(GenaiContent$outboundSchema).optional(),
     modelId: z.string().optional(),
     questions: z.array(GenaiQuestion$outboundSchema).optional(),

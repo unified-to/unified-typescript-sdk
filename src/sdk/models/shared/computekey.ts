@@ -16,6 +16,20 @@ import {
   ComputeMetadata$outboundSchema,
 } from "./computemetadata.js";
 
+export type ComputeKey1 = {};
+
+export type ComputeKey5 = ComputeKey1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeKeyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeKey1 | string | number | boolean>;
+
 /**
  * The kind of credential
  */
@@ -51,6 +65,16 @@ export type ComputeKey = {
    * The instance this key is scoped to, for per-instance keys
    */
   instanceId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeKey1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata> | undefined;
   /**
    * Display name of the key
@@ -91,6 +115,150 @@ export type ComputeKey = {
 };
 
 /** @internal */
+export const ComputeKey1$inboundSchema: z.ZodType<
+  ComputeKey1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeKey1$Outbound = {};
+
+/** @internal */
+export const ComputeKey1$outboundSchema: z.ZodType<
+  ComputeKey1$Outbound,
+  z.ZodTypeDef,
+  ComputeKey1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeKey1ToJSON(computeKey1: ComputeKey1): string {
+  return JSON.stringify(ComputeKey1$outboundSchema.parse(computeKey1));
+}
+export function computeKey1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeKey1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeKey1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeKey1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeKey5$inboundSchema: z.ZodType<
+  ComputeKey5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeKey1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeKey5$Outbound =
+  | ComputeKey1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeKey5$outboundSchema: z.ZodType<
+  ComputeKey5$Outbound,
+  z.ZodTypeDef,
+  ComputeKey5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeKey1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeKey5ToJSON(computeKey5: ComputeKey5): string {
+  return JSON.stringify(ComputeKey5$outboundSchema.parse(computeKey5));
+}
+export function computeKey5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeKey5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeKey5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeKey5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeKeyMapped$inboundSchema: z.ZodType<
+  ComputeKeyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeKey1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeKeyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeKey1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeKeyMapped$outboundSchema: z.ZodType<
+  ComputeKeyMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeKeyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeKey1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeKeyMappedToJSON(
+  computeKeyMapped: ComputeKeyMapped,
+): string {
+  return JSON.stringify(
+    ComputeKeyMapped$outboundSchema.parse(computeKeyMapped),
+  );
+}
+export function computeKeyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeKeyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeKeyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeKeyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeKeyType$inboundSchema: z.ZodType<
   ComputeKeyType,
   z.ZodTypeDef,
@@ -119,6 +287,20 @@ export const ComputeKey$inboundSchema: z.ZodType<
     fingerprint: z.string().optional(),
     id: z.string().optional(),
     instance_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeKey1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     private_key: z.string().optional(),
@@ -150,6 +332,13 @@ export type ComputeKey$Outbound = {
   fingerprint?: string | undefined;
   id?: string | undefined;
   instance_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeKey1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
   private_key?: string | undefined;
@@ -174,6 +363,20 @@ export const ComputeKey$outboundSchema: z.ZodType<
     fingerprint: z.string().optional(),
     id: z.string().optional(),
     instanceId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeKey1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     privateKey: z.string().optional(),

@@ -25,6 +25,7 @@ export const PatchAccountingAccountQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingAccountQueryParamFields = ClosedEnum<
   typeof PatchAccountingAccountQueryParamFields

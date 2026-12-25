@@ -14,6 +14,20 @@ import {
   RepoMetadata$outboundSchema,
 } from "./repometadata.js";
 
+export type RepoRepository1 = {};
+
+export type RepoRepository5 = RepoRepository1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type RepoRepositoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoRepository1 | string | number | boolean>;
+
 export type RepoRepository = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -22,6 +36,16 @@ export type RepoRepository = {
   description?: string | undefined;
   id?: string | undefined;
   isPrivate?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoRepository1 | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata> | undefined;
   name: string;
   /**
@@ -38,6 +62,154 @@ export type RepoRepository = {
 };
 
 /** @internal */
+export const RepoRepository1$inboundSchema: z.ZodType<
+  RepoRepository1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RepoRepository1$Outbound = {};
+
+/** @internal */
+export const RepoRepository1$outboundSchema: z.ZodType<
+  RepoRepository1$Outbound,
+  z.ZodTypeDef,
+  RepoRepository1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function repoRepository1ToJSON(
+  repoRepository1: RepoRepository1,
+): string {
+  return JSON.stringify(RepoRepository1$outboundSchema.parse(repoRepository1));
+}
+export function repoRepository1FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoRepository1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoRepository1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoRepository1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoRepository5$inboundSchema: z.ZodType<
+  RepoRepository5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoRepository1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type RepoRepository5$Outbound =
+  | RepoRepository1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const RepoRepository5$outboundSchema: z.ZodType<
+  RepoRepository5$Outbound,
+  z.ZodTypeDef,
+  RepoRepository5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoRepository1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function repoRepository5ToJSON(
+  repoRepository5: RepoRepository5,
+): string {
+  return JSON.stringify(RepoRepository5$outboundSchema.parse(repoRepository5));
+}
+export function repoRepository5FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoRepository5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoRepository5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoRepository5' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoRepositoryMapped$inboundSchema: z.ZodType<
+  RepoRepositoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoRepository1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type RepoRepositoryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoRepository1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const RepoRepositoryMapped$outboundSchema: z.ZodType<
+  RepoRepositoryMapped$Outbound,
+  z.ZodTypeDef,
+  RepoRepositoryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoRepository1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function repoRepositoryMappedToJSON(
+  repoRepositoryMapped: RepoRepositoryMapped,
+): string {
+  return JSON.stringify(
+    RepoRepositoryMapped$outboundSchema.parse(repoRepositoryMapped),
+  );
+}
+export function repoRepositoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<RepoRepositoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoRepositoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoRepositoryMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const RepoRepository$inboundSchema: z.ZodType<
   RepoRepository,
   z.ZodTypeDef,
@@ -50,6 +222,20 @@ export const RepoRepository$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_private: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoRepository1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$inboundSchema).optional(),
     name: z.string(),
     org_id: z.string().optional(),
@@ -75,6 +261,13 @@ export type RepoRepository$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_private?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoRepository1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata$Outbound> | undefined;
   name: string;
   org_id?: string | undefined;
@@ -95,6 +288,20 @@ export const RepoRepository$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isPrivate: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoRepository1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$outboundSchema).optional(),
     name: z.string(),
     orgId: z.string().optional(),

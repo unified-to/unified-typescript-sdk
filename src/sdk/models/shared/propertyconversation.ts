@@ -20,6 +20,24 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyConversation1 = {};
+
+export type PropertyConversation5 =
+  | PropertyConversation1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyConversationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyConversation1 | string | number | boolean>;
+
 export type PropertyConversation = {
   /**
    * when the conversation was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -54,6 +72,16 @@ export type PropertyConversation = {
    */
   listingId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyConversation1 | string | number | boolean>
+    | undefined;
+  /**
    * the messages in this conversation, oldest first
    */
   messages?: Array<PropertyMessage> | undefined;
@@ -80,6 +108,158 @@ export type PropertyConversation = {
 };
 
 /** @internal */
+export const PropertyConversation1$inboundSchema: z.ZodType<
+  PropertyConversation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyConversation1$Outbound = {};
+
+/** @internal */
+export const PropertyConversation1$outboundSchema: z.ZodType<
+  PropertyConversation1$Outbound,
+  z.ZodTypeDef,
+  PropertyConversation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyConversation1ToJSON(
+  propertyConversation1: PropertyConversation1,
+): string {
+  return JSON.stringify(
+    PropertyConversation1$outboundSchema.parse(propertyConversation1),
+  );
+}
+export function propertyConversation1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyConversation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyConversation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyConversation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyConversation5$inboundSchema: z.ZodType<
+  PropertyConversation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyConversation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyConversation5$Outbound =
+  | PropertyConversation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyConversation5$outboundSchema: z.ZodType<
+  PropertyConversation5$Outbound,
+  z.ZodTypeDef,
+  PropertyConversation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyConversation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyConversation5ToJSON(
+  propertyConversation5: PropertyConversation5,
+): string {
+  return JSON.stringify(
+    PropertyConversation5$outboundSchema.parse(propertyConversation5),
+  );
+}
+export function propertyConversation5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyConversation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyConversation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyConversation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyConversationMapped$inboundSchema: z.ZodType<
+  PropertyConversationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyConversation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyConversationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyConversation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyConversationMapped$outboundSchema: z.ZodType<
+  PropertyConversationMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyConversationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyConversation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyConversationMappedToJSON(
+  propertyConversationMapped: PropertyConversationMapped,
+): string {
+  return JSON.stringify(
+    PropertyConversationMapped$outboundSchema.parse(propertyConversationMapped),
+  );
+}
+export function propertyConversationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyConversationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyConversationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyConversationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyConversation$inboundSchema: z.ZodType<
   PropertyConversation,
   z.ZodTypeDef,
@@ -96,6 +276,20 @@ export const PropertyConversation$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_unread: z.boolean().optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyConversation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(PropertyMessage$inboundSchema).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -128,6 +322,13 @@ export type PropertyConversation$Outbound = {
   id?: string | undefined;
   is_unread?: boolean | undefined;
   listing_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyConversation1$Outbound | string | number | boolean>
+    | undefined;
   messages?: Array<PropertyMessage$Outbound> | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -151,6 +352,20 @@ export const PropertyConversation$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isUnread: z.boolean().optional(),
     listingId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyConversation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(PropertyMessage$outboundSchema).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

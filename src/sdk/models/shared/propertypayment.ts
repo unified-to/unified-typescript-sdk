@@ -16,6 +16,20 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyPayment1 = {};
+
+export type PropertyPayment5 = PropertyPayment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyPaymentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyPayment1 | string | number | boolean>;
+
 /**
  * the payment method
  */
@@ -74,6 +88,16 @@ export type PropertyPayment = {
    */
   leaseId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyPayment1 | string | number | boolean>
+    | undefined;
+  /**
    * custom field values
    */
   metadata?: Array<PropertyMetadata> | undefined;
@@ -120,6 +144,158 @@ export type PropertyPayment = {
 };
 
 /** @internal */
+export const PropertyPayment1$inboundSchema: z.ZodType<
+  PropertyPayment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyPayment1$Outbound = {};
+
+/** @internal */
+export const PropertyPayment1$outboundSchema: z.ZodType<
+  PropertyPayment1$Outbound,
+  z.ZodTypeDef,
+  PropertyPayment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyPayment1ToJSON(
+  propertyPayment1: PropertyPayment1,
+): string {
+  return JSON.stringify(
+    PropertyPayment1$outboundSchema.parse(propertyPayment1),
+  );
+}
+export function propertyPayment1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyPayment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyPayment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyPayment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyPayment5$inboundSchema: z.ZodType<
+  PropertyPayment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyPayment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyPayment5$Outbound =
+  | PropertyPayment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyPayment5$outboundSchema: z.ZodType<
+  PropertyPayment5$Outbound,
+  z.ZodTypeDef,
+  PropertyPayment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyPayment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyPayment5ToJSON(
+  propertyPayment5: PropertyPayment5,
+): string {
+  return JSON.stringify(
+    PropertyPayment5$outboundSchema.parse(propertyPayment5),
+  );
+}
+export function propertyPayment5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyPayment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyPayment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyPayment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyPaymentMapped$inboundSchema: z.ZodType<
+  PropertyPaymentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyPayment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyPaymentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyPayment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyPaymentMapped$outboundSchema: z.ZodType<
+  PropertyPaymentMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyPaymentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyPayment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyPaymentMappedToJSON(
+  propertyPaymentMapped: PropertyPaymentMapped,
+): string {
+  return JSON.stringify(
+    PropertyPaymentMapped$outboundSchema.parse(propertyPaymentMapped),
+  );
+}
+export function propertyPaymentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyPaymentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyPaymentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyPaymentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const Method$inboundSchema: z.ZodType<Method, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Method));
 /** @internal */
@@ -158,6 +334,20 @@ export const PropertyPayment$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     lease_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyPayment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     method: Method$inboundSchema.optional(),
     notes: z.string().optional(),
@@ -194,6 +384,13 @@ export type PropertyPayment$Outbound = {
   currency?: string | undefined;
   id?: string | undefined;
   lease_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyPayment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   method?: string | undefined;
   notes?: string | undefined;
@@ -220,6 +417,20 @@ export const PropertyPayment$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     leaseId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyPayment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     method: Method$outboundSchema.optional(),
     notes: z.string().optional(),

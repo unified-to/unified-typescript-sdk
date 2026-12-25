@@ -19,6 +19,7 @@ export const ListCalendarRecordingsQueryParamFields = {
   Media: "media",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCalendarRecordingsQueryParamFields = ClosedEnum<
   typeof ListCalendarRecordingsQueryParamFields

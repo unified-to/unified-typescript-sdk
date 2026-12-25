@@ -22,6 +22,7 @@ export const PatchMessagingChannelQueryParamFields = {
   WebUrl: "web_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchMessagingChannelQueryParamFields = ClosedEnum<
   typeof PatchMessagingChannelQueryParamFields

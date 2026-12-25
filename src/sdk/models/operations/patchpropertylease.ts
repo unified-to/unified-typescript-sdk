@@ -30,6 +30,7 @@ export const PatchPropertyLeaseQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyLeaseQueryParamFields = ClosedEnum<
   typeof PatchPropertyLeaseQueryParamFields

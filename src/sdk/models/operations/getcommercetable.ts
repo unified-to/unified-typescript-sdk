@@ -26,6 +26,7 @@ export const GetCommerceTableQueryParamFields = {
   SalesorderIds: "salesorder_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCommerceTableQueryParamFields = ClosedEnum<
   typeof GetCommerceTableQueryParamFields

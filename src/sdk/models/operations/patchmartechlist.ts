@@ -27,6 +27,7 @@ export const PatchMartechListQueryParamFields = {
   SenderPhone: "sender_phone",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchMartechListQueryParamFields = ClosedEnum<
   typeof PatchMartechListQueryParamFields

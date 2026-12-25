@@ -21,6 +21,7 @@ export const GetCdpActivationQueryParamFields = {
   IsEnabled: "is_enabled",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCdpActivationQueryParamFields = ClosedEnum<
   typeof GetCdpActivationQueryParamFields

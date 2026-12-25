@@ -40,6 +40,24 @@ import {
   PropertyAccountingPurchaseorderShippingAddress$outboundSchema,
 } from "./propertyaccountingpurchaseordershippingaddress.js";
 
+export type AccountingPurchaseorder1 = {};
+
+export type AccountingPurchaseorder5 =
+  | AccountingPurchaseorder1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingPurchaseorderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingPurchaseorder1 | string | number | boolean>;
+
 export const AccountingPurchaseorderStatus = {
   Draft: "DRAFT",
   Voided: "VOIDED",
@@ -77,6 +95,16 @@ export type AccountingPurchaseorder = {
   currency?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingPurchaseorder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   organizationId?: string | undefined;
   /**
@@ -92,6 +120,160 @@ export type AccountingPurchaseorder = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingPurchaseorder1$inboundSchema: z.ZodType<
+  AccountingPurchaseorder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingPurchaseorder1$Outbound = {};
+
+/** @internal */
+export const AccountingPurchaseorder1$outboundSchema: z.ZodType<
+  AccountingPurchaseorder1$Outbound,
+  z.ZodTypeDef,
+  AccountingPurchaseorder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingPurchaseorder1ToJSON(
+  accountingPurchaseorder1: AccountingPurchaseorder1,
+): string {
+  return JSON.stringify(
+    AccountingPurchaseorder1$outboundSchema.parse(accountingPurchaseorder1),
+  );
+}
+export function accountingPurchaseorder1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchaseorder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchaseorder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchaseorder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPurchaseorder5$inboundSchema: z.ZodType<
+  AccountingPurchaseorder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingPurchaseorder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingPurchaseorder5$Outbound =
+  | AccountingPurchaseorder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingPurchaseorder5$outboundSchema: z.ZodType<
+  AccountingPurchaseorder5$Outbound,
+  z.ZodTypeDef,
+  AccountingPurchaseorder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingPurchaseorder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingPurchaseorder5ToJSON(
+  accountingPurchaseorder5: AccountingPurchaseorder5,
+): string {
+  return JSON.stringify(
+    AccountingPurchaseorder5$outboundSchema.parse(accountingPurchaseorder5),
+  );
+}
+export function accountingPurchaseorder5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchaseorder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchaseorder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchaseorder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPurchaseorderMapped$inboundSchema: z.ZodType<
+  AccountingPurchaseorderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingPurchaseorder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingPurchaseorderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingPurchaseorder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingPurchaseorderMapped$outboundSchema: z.ZodType<
+  AccountingPurchaseorderMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingPurchaseorderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingPurchaseorder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingPurchaseorderMappedToJSON(
+  accountingPurchaseorderMapped: AccountingPurchaseorderMapped,
+): string {
+  return JSON.stringify(
+    AccountingPurchaseorderMapped$outboundSchema.parse(
+      accountingPurchaseorderMapped,
+    ),
+  );
+}
+export function accountingPurchaseorderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchaseorderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchaseorderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchaseorderMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingPurchaseorderStatus$inboundSchema: z.ZodType<
@@ -129,6 +311,20 @@ export const AccountingPurchaseorder$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingPurchaseorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     organization_id: z.string().optional(),
     posted_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -169,6 +365,13 @@ export type AccountingPurchaseorder$Outbound = {
   currency?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingPurchaseorder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   organization_id?: string | undefined;
   posted_at?: string | undefined;
@@ -198,6 +401,20 @@ export const AccountingPurchaseorder$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingPurchaseorder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     organizationId: z.string().optional(),
     postedAt: z.date().transform(v => v.toISOString()).optional(),

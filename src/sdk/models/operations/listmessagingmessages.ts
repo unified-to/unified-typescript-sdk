@@ -31,6 +31,7 @@ export const ListMessagingMessagesQueryParamFields = {
   Buttons: "buttons",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListMessagingMessagesQueryParamFields = ClosedEnum<
   typeof ListMessagingMessagesQueryParamFields

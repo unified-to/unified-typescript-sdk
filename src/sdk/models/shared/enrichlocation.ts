@@ -14,6 +14,20 @@ import {
   PropertyEnrichLocationAddress$inboundSchema,
 } from "./propertyenrichlocationaddress.js";
 
+export type EnrichLocation1 = {};
+
+export type EnrichLocation5 = EnrichLocation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type EnrichLocationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<EnrichLocation1 | string | number | boolean>;
+
 /**
  * How precisely the result matches: a rooftop or interpolated address, an intersection, a street, or a postal code, city, region, country or place
  */
@@ -67,6 +81,16 @@ export type EnrichLocation = {
    */
   longitude?: number | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<EnrichLocation1 | string | number | boolean>
+    | undefined;
+  /**
    * The raw data returned by the integration for this location
    */
   raw?: { [k: string]: any } | undefined;
@@ -79,6 +103,79 @@ export type EnrichLocation = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const EnrichLocation1$inboundSchema: z.ZodType<
+  EnrichLocation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function enrichLocation1FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichLocation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichLocation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichLocation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichLocation5$inboundSchema: z.ZodType<
+  EnrichLocation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => EnrichLocation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function enrichLocation5FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichLocation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichLocation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichLocation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichLocationMapped$inboundSchema: z.ZodType<
+  EnrichLocationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => EnrichLocation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function enrichLocationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichLocationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichLocationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichLocationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const EnrichLocationType$inboundSchema: z.ZodType<
@@ -105,6 +202,20 @@ export const EnrichLocation$inboundSchema: z.ZodType<
     id: z.string().optional(),
     latitude: z.number().optional(),
     longitude: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => EnrichLocation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     raw: z.record(z.any()).optional(),
     type: EnrichLocationType$inboundSchema.optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>

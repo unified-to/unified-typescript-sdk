@@ -58,6 +58,20 @@ import {
   ShippingShipmentLineitem$outboundSchema,
 } from "./shippingshipmentlineitem.js";
 
+export type ShippingShipment1 = {};
+
+export type ShippingShipment5 = ShippingShipment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ShippingShipmentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingShipment1 | string | number | boolean>;
+
 /**
  * Type of return
  */
@@ -154,6 +168,16 @@ export type ShippingShipment = {
    * Item-level fulfillment lines (what shipped); used by commerce-platform fulfillments
    */
   lineitems?: Array<ShippingShipmentLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingShipment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata> | undefined;
   /**
    * Reference to commerce_order or accounting_order
@@ -262,6 +286,158 @@ export type ShippingShipment = {
 };
 
 /** @internal */
+export const ShippingShipment1$inboundSchema: z.ZodType<
+  ShippingShipment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ShippingShipment1$Outbound = {};
+
+/** @internal */
+export const ShippingShipment1$outboundSchema: z.ZodType<
+  ShippingShipment1$Outbound,
+  z.ZodTypeDef,
+  ShippingShipment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function shippingShipment1ToJSON(
+  shippingShipment1: ShippingShipment1,
+): string {
+  return JSON.stringify(
+    ShippingShipment1$outboundSchema.parse(shippingShipment1),
+  );
+}
+export function shippingShipment1FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingShipment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingShipment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingShipment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingShipment5$inboundSchema: z.ZodType<
+  ShippingShipment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingShipment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ShippingShipment5$Outbound =
+  | ShippingShipment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ShippingShipment5$outboundSchema: z.ZodType<
+  ShippingShipment5$Outbound,
+  z.ZodTypeDef,
+  ShippingShipment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingShipment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function shippingShipment5ToJSON(
+  shippingShipment5: ShippingShipment5,
+): string {
+  return JSON.stringify(
+    ShippingShipment5$outboundSchema.parse(shippingShipment5),
+  );
+}
+export function shippingShipment5FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingShipment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingShipment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingShipment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingShipmentMapped$inboundSchema: z.ZodType<
+  ShippingShipmentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingShipment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ShippingShipmentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingShipment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ShippingShipmentMapped$outboundSchema: z.ZodType<
+  ShippingShipmentMapped$Outbound,
+  z.ZodTypeDef,
+  ShippingShipmentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingShipment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function shippingShipmentMappedToJSON(
+  shippingShipmentMapped: ShippingShipmentMapped,
+): string {
+  return JSON.stringify(
+    ShippingShipmentMapped$outboundSchema.parse(shippingShipmentMapped),
+  );
+}
+export function shippingShipmentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingShipmentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingShipmentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingShipmentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ReturnTypeT$inboundSchema: z.ZodType<
   ReturnTypeT,
   z.ZodTypeDef,
@@ -314,6 +490,20 @@ export const ShippingShipment$inboundSchema: z.ZodType<
     is_signature_required: z.boolean().optional(),
     label_id: z.string().optional(),
     lineitems: z.array(ShippingShipmentLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingShipment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$inboundSchema).optional(),
     order_id: z.string().optional(),
     organization_id: z.string().optional(),
@@ -402,6 +592,13 @@ export type ShippingShipment$Outbound = {
   is_signature_required?: boolean | undefined;
   label_id?: string | undefined;
   lineitems?: Array<ShippingShipmentLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingShipment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata$Outbound> | undefined;
   order_id?: string | undefined;
   organization_id?: string | undefined;
@@ -452,6 +649,20 @@ export const ShippingShipment$outboundSchema: z.ZodType<
     isSignatureRequired: z.boolean().optional(),
     labelId: z.string().optional(),
     lineitems: z.array(ShippingShipmentLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingShipment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$outboundSchema).optional(),
     orderId: z.string().optional(),
     organizationId: z.string().optional(),

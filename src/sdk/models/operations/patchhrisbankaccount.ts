@@ -31,6 +31,7 @@ export const PatchHrisBankaccountQueryParamFields = {
   HolderName: "holder_name",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisBankaccountQueryParamFields = ClosedEnum<
   typeof PatchHrisBankaccountQueryParamFields

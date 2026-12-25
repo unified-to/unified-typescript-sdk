@@ -142,6 +142,20 @@ export const HrisEmployeeGender = {
 } as const;
 export type HrisEmployeeGender = OpenEnum<typeof HrisEmployeeGender>;
 
+export type HrisEmployee1 = {};
+
+export type HrisEmployee5 = HrisEmployee1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisEmployeeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisEmployee1 | string | number | boolean>;
+
 export const HrisEmployeeMaritalStatus = {
   Married: "MARRIED",
   Single: "SINGLE",
@@ -270,6 +284,16 @@ export type HrisEmployee = {
   leaveStartAt?: Date | undefined;
   locations?: Array<HrisLocation> | undefined;
   managerId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisEmployee1 | string | number | boolean>
+    | undefined;
   maritalStatus?: HrisEmployeeMaritalStatus | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
@@ -418,6 +442,150 @@ export const HrisEmployeeGender$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisEmployee1$inboundSchema: z.ZodType<
+  HrisEmployee1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisEmployee1$Outbound = {};
+
+/** @internal */
+export const HrisEmployee1$outboundSchema: z.ZodType<
+  HrisEmployee1$Outbound,
+  z.ZodTypeDef,
+  HrisEmployee1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisEmployee1ToJSON(hrisEmployee1: HrisEmployee1): string {
+  return JSON.stringify(HrisEmployee1$outboundSchema.parse(hrisEmployee1));
+}
+export function hrisEmployee1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEmployee1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEmployee1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEmployee1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisEmployee5$inboundSchema: z.ZodType<
+  HrisEmployee5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisEmployee1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisEmployee5$Outbound =
+  | HrisEmployee1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisEmployee5$outboundSchema: z.ZodType<
+  HrisEmployee5$Outbound,
+  z.ZodTypeDef,
+  HrisEmployee5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisEmployee1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisEmployee5ToJSON(hrisEmployee5: HrisEmployee5): string {
+  return JSON.stringify(HrisEmployee5$outboundSchema.parse(hrisEmployee5));
+}
+export function hrisEmployee5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEmployee5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEmployee5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEmployee5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisEmployeeMapped$inboundSchema: z.ZodType<
+  HrisEmployeeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisEmployee1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisEmployeeMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisEmployee1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisEmployeeMapped$outboundSchema: z.ZodType<
+  HrisEmployeeMapped$Outbound,
+  z.ZodTypeDef,
+  HrisEmployeeMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisEmployee1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisEmployeeMappedToJSON(
+  hrisEmployeeMapped: HrisEmployeeMapped,
+): string {
+  return JSON.stringify(
+    HrisEmployeeMapped$outboundSchema.parse(hrisEmployeeMapped),
+  );
+}
+export function hrisEmployeeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisEmployeeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisEmployeeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisEmployeeMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HrisEmployeeMaritalStatus$inboundSchema: z.ZodType<
   HrisEmployeeMaritalStatus,
   z.ZodTypeDef,
@@ -500,6 +668,20 @@ export const HrisEmployee$inboundSchema: z.ZodType<
     ).optional(),
     locations: z.array(HrisLocation$inboundSchema).optional(),
     manager_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisEmployee1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     marital_status: HrisEmployeeMaritalStatus$inboundSchema.optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -613,6 +795,13 @@ export type HrisEmployee$Outbound = {
   leave_start_at?: string | undefined;
   locations?: Array<HrisLocation$Outbound> | undefined;
   manager_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisEmployee1$Outbound | string | number | boolean>
+    | undefined;
   marital_status?: string | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -682,6 +871,20 @@ export const HrisEmployee$outboundSchema: z.ZodType<
     leaveStartAt: z.date().transform(v => v.toISOString()).optional(),
     locations: z.array(HrisLocation$outboundSchema).optional(),
     managerId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisEmployee1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maritalStatus: HrisEmployeeMaritalStatus$outboundSchema.optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),

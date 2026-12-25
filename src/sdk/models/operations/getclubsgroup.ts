@@ -31,6 +31,7 @@ export const GetClubsGroupQueryParamFields = {
   ActivityTypes: "activity_types",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetClubsGroupQueryParamFields = ClosedEnum<
   typeof GetClubsGroupQueryParamFields

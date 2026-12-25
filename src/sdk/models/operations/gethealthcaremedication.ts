@@ -28,6 +28,7 @@ export const GetHealthcareMedicationQueryParamFields = {
   DoseUnit: "dose_unit",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHealthcareMedicationQueryParamFields = ClosedEnum<
   typeof GetHealthcareMedicationQueryParamFields

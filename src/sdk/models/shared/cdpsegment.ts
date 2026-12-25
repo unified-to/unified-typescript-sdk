@@ -28,6 +28,20 @@ export const ComputeMode = {
  */
 export type ComputeMode = OpenEnum<typeof ComputeMode>;
 
+export type CdpSegment1 = {};
+
+export type CdpSegment5 = CdpSegment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CdpSegmentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpSegment1 | string | number | boolean>;
+
 /**
  * The type of entity the segment targets (USERS, ACCOUNTS, LINKED)
  */
@@ -66,6 +80,16 @@ export type CdpSegment = {
    * Whether the segment is active/enabled
    */
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpSegment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata> | undefined;
   /**
    * The name of the segment/audience
@@ -111,6 +135,150 @@ export const ComputeMode$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(ComputeMode));
 
 /** @internal */
+export const CdpSegment1$inboundSchema: z.ZodType<
+  CdpSegment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CdpSegment1$Outbound = {};
+
+/** @internal */
+export const CdpSegment1$outboundSchema: z.ZodType<
+  CdpSegment1$Outbound,
+  z.ZodTypeDef,
+  CdpSegment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdpSegment1ToJSON(cdpSegment1: CdpSegment1): string {
+  return JSON.stringify(CdpSegment1$outboundSchema.parse(cdpSegment1));
+}
+export function cdpSegment1FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSegment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSegment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSegment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpSegment5$inboundSchema: z.ZodType<
+  CdpSegment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpSegment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CdpSegment5$Outbound =
+  | CdpSegment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CdpSegment5$outboundSchema: z.ZodType<
+  CdpSegment5$Outbound,
+  z.ZodTypeDef,
+  CdpSegment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpSegment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function cdpSegment5ToJSON(cdpSegment5: CdpSegment5): string {
+  return JSON.stringify(CdpSegment5$outboundSchema.parse(cdpSegment5));
+}
+export function cdpSegment5FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSegment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSegment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSegment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpSegmentMapped$inboundSchema: z.ZodType<
+  CdpSegmentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpSegment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CdpSegmentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpSegment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CdpSegmentMapped$outboundSchema: z.ZodType<
+  CdpSegmentMapped$Outbound,
+  z.ZodTypeDef,
+  CdpSegmentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpSegment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function cdpSegmentMappedToJSON(
+  cdpSegmentMapped: CdpSegmentMapped,
+): string {
+  return JSON.stringify(
+    CdpSegmentMapped$outboundSchema.parse(cdpSegmentMapped),
+  );
+}
+export function cdpSegmentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSegmentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSegmentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSegmentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CdpSegmentType$inboundSchema: z.ZodType<
   CdpSegmentType,
   z.ZodTypeDef,
@@ -138,6 +306,20 @@ export const CdpSegment$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpSegment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -166,6 +348,13 @@ export type CdpSegment$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpSegment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -189,6 +378,20 @@ export const CdpSegment$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpSegment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

@@ -36,6 +36,7 @@ export const PatchCalendarEventQueryParamFields = {
   Metadata: "metadata",
   Rooms: "rooms",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCalendarEventQueryParamFields = ClosedEnum<
   typeof PatchCalendarEventQueryParamFields

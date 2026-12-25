@@ -39,6 +39,7 @@ export const GetAtsJobQueryParamFields = {
   Summary: "summary",
   Fees: "fees",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAtsJobQueryParamFields = ClosedEnum<
   typeof GetAtsJobQueryParamFields

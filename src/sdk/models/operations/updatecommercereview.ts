@@ -34,6 +34,7 @@ export const UpdateCommerceReviewQueryParamFields = {
   Metadata: "metadata",
   Url: "url",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCommerceReviewQueryParamFields = ClosedEnum<
   typeof UpdateCommerceReviewQueryParamFields

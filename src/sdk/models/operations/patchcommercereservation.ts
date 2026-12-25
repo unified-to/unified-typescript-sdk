@@ -28,6 +28,7 @@ export const PatchCommerceReservationQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCommerceReservationQueryParamFields = ClosedEnum<
   typeof PatchCommerceReservationQueryParamFields

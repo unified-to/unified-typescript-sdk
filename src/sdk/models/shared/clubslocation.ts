@@ -13,6 +13,20 @@ import {
   PropertyClubsLocationAddress$inboundSchema,
 } from "./propertyclubslocationaddress.js";
 
+export type ClubsLocation1 = {};
+
+export type ClubsLocation5 = ClubsLocation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ClubsLocationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ClubsLocation1 | string | number | boolean>;
+
 /**
  * formatted address string + lat/long) and PlayHQ venues (structured address parts).
  */
@@ -38,6 +52,16 @@ export type ClubsLocation = {
    * The longitude
    */
   longitude?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ClubsLocation1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ClubsMetadata> | undefined;
   /**
    * The location name
@@ -62,6 +86,79 @@ export type ClubsLocation = {
 };
 
 /** @internal */
+export const ClubsLocation1$inboundSchema: z.ZodType<
+  ClubsLocation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function clubsLocation1FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsLocation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsLocation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsLocation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsLocation5$inboundSchema: z.ZodType<
+  ClubsLocation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ClubsLocation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function clubsLocation5FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsLocation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsLocation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsLocation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsLocationMapped$inboundSchema: z.ZodType<
+  ClubsLocationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ClubsLocation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function clubsLocationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsLocationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsLocationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsLocationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ClubsLocation$inboundSchema: z.ZodType<
   ClubsLocation,
   z.ZodTypeDef,
@@ -76,6 +173,20 @@ export const ClubsLocation$inboundSchema: z.ZodType<
     id: z.string().optional(),
     latitude: z.number().optional(),
     longitude: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ClubsLocation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ClubsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

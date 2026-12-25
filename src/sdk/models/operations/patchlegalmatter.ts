@@ -34,6 +34,7 @@ export const PatchLegalMatterQueryParamFields = {
   StatuteOfLimitationsAt: "statute_of_limitations_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLegalMatterQueryParamFields = ClosedEnum<
   typeof PatchLegalMatterQueryParamFields

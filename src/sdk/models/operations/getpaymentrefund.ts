@@ -22,6 +22,7 @@ export const GetPaymentRefundQueryParamFields = {
   TenderType: "tender_type",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPaymentRefundQueryParamFields = ClosedEnum<
   typeof GetPaymentRefundQueryParamFields

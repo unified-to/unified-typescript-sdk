@@ -26,6 +26,7 @@ export const CreateAdsKeywordQueryParamFields = {
   FinalUrl: "final_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAdsKeywordQueryParamFields = ClosedEnum<
   typeof CreateAdsKeywordQueryParamFields

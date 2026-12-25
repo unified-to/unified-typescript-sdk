@@ -23,6 +23,7 @@ export const ListShippingTrackingsQueryParamFields = {
   CarrierStatusDescription: "carrier_status_description",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListShippingTrackingsQueryParamFields = ClosedEnum<
   typeof ListShippingTrackingsQueryParamFields

@@ -16,6 +16,7 @@ export const CreateGenaiOrganizationQueryParamFields = {
   Description: "description",
   IsActive: "is_active",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateGenaiOrganizationQueryParamFields = ClosedEnum<
   typeof CreateGenaiOrganizationQueryParamFields

@@ -26,6 +26,7 @@ export const PatchUcRecordingQueryParamFields = {
   ConversationIdentifier: "conversation_identifier",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchUcRecordingQueryParamFields = ClosedEnum<
   typeof PatchUcRecordingQueryParamFields

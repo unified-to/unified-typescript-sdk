@@ -24,6 +24,7 @@ export const PatchShippingLabelQueryParamFields = {
   ServiceCode: "service_code",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchShippingLabelQueryParamFields = ClosedEnum<
   typeof PatchShippingLabelQueryParamFields

@@ -35,6 +35,7 @@ export const PatchDmsPartQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDmsPartQueryParamFields = ClosedEnum<
   typeof PatchDmsPartQueryParamFields

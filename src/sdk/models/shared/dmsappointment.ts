@@ -22,6 +22,20 @@ import {
   DmsMetadata$outboundSchema,
 } from "./dmsmetadata.js";
 
+export type DmsAppointment1 = {};
+
+export type DmsAppointment5 = DmsAppointment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsAppointmentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsAppointment1 | string | number | boolean>;
+
 export const OdometerUnit = {
   Miles: "MILES",
   Kilometers: "KILOMETERS",
@@ -77,6 +91,16 @@ export type DmsAppointment = {
    */
   endAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsAppointment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   notes?: string | undefined;
   /**
@@ -116,6 +140,154 @@ export type DmsAppointment = {
   vehicleId?: string | undefined;
   vin?: string | undefined;
 };
+
+/** @internal */
+export const DmsAppointment1$inboundSchema: z.ZodType<
+  DmsAppointment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsAppointment1$Outbound = {};
+
+/** @internal */
+export const DmsAppointment1$outboundSchema: z.ZodType<
+  DmsAppointment1$Outbound,
+  z.ZodTypeDef,
+  DmsAppointment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsAppointment1ToJSON(
+  dmsAppointment1: DmsAppointment1,
+): string {
+  return JSON.stringify(DmsAppointment1$outboundSchema.parse(dmsAppointment1));
+}
+export function dmsAppointment1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsAppointment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsAppointment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsAppointment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsAppointment5$inboundSchema: z.ZodType<
+  DmsAppointment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsAppointment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsAppointment5$Outbound =
+  | DmsAppointment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsAppointment5$outboundSchema: z.ZodType<
+  DmsAppointment5$Outbound,
+  z.ZodTypeDef,
+  DmsAppointment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsAppointment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsAppointment5ToJSON(
+  dmsAppointment5: DmsAppointment5,
+): string {
+  return JSON.stringify(DmsAppointment5$outboundSchema.parse(dmsAppointment5));
+}
+export function dmsAppointment5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsAppointment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsAppointment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsAppointment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsAppointmentMapped$inboundSchema: z.ZodType<
+  DmsAppointmentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsAppointment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsAppointmentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsAppointment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsAppointmentMapped$outboundSchema: z.ZodType<
+  DmsAppointmentMapped$Outbound,
+  z.ZodTypeDef,
+  DmsAppointmentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsAppointment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsAppointmentMappedToJSON(
+  dmsAppointmentMapped: DmsAppointmentMapped,
+): string {
+  return JSON.stringify(
+    DmsAppointmentMapped$outboundSchema.parse(dmsAppointmentMapped),
+  );
+}
+export function dmsAppointmentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsAppointmentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsAppointmentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsAppointmentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const OdometerUnit$inboundSchema: z.ZodType<
@@ -176,6 +348,20 @@ export const DmsAppointment$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsAppointment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),
@@ -217,6 +403,13 @@ export type DmsAppointment$Outbound = {
   created_at?: string | undefined;
   end_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsAppointment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   notes?: string | undefined;
   number?: string | undefined;
@@ -246,6 +439,20 @@ export const DmsAppointment$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     endAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsAppointment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     number: z.string().optional(),

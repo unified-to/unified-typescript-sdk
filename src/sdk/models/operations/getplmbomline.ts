@@ -22,6 +22,7 @@ export const GetPlmBomlineQueryParamFields = {
   ExpiresAt: "expires_at",
   Notes: "notes",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPlmBomlineQueryParamFields = ClosedEnum<
   typeof GetPlmBomlineQueryParamFields

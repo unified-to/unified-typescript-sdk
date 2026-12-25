@@ -19,6 +19,7 @@ export const PatchRepoOrganizationQueryParamFields = {
   UserIds: "user_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchRepoOrganizationQueryParamFields = ClosedEnum<
   typeof PatchRepoOrganizationQueryParamFields

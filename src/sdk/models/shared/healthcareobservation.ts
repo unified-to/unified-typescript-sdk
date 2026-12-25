@@ -51,6 +51,24 @@ export const Interpretation = {
  */
 export type Interpretation = OpenEnum<typeof Interpretation>;
 
+export type HealthcareObservation1 = {};
+
+export type HealthcareObservation5 =
+  | HealthcareObservation1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareObservationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareObservation1 | string | number | boolean>;
+
 /**
  * Status of the observation result
  */
@@ -124,6 +142,16 @@ export type HealthcareObservation = {
    */
   issuedAt?: Date | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareObservation1 | string | number | boolean>
+    | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -195,6 +223,160 @@ export const Interpretation$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Interpretation));
 
 /** @internal */
+export const HealthcareObservation1$inboundSchema: z.ZodType<
+  HealthcareObservation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HealthcareObservation1$Outbound = {};
+
+/** @internal */
+export const HealthcareObservation1$outboundSchema: z.ZodType<
+  HealthcareObservation1$Outbound,
+  z.ZodTypeDef,
+  HealthcareObservation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareObservation1ToJSON(
+  healthcareObservation1: HealthcareObservation1,
+): string {
+  return JSON.stringify(
+    HealthcareObservation1$outboundSchema.parse(healthcareObservation1),
+  );
+}
+export function healthcareObservation1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareObservation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareObservation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareObservation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareObservation5$inboundSchema: z.ZodType<
+  HealthcareObservation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareObservation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HealthcareObservation5$Outbound =
+  | HealthcareObservation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HealthcareObservation5$outboundSchema: z.ZodType<
+  HealthcareObservation5$Outbound,
+  z.ZodTypeDef,
+  HealthcareObservation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareObservation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareObservation5ToJSON(
+  healthcareObservation5: HealthcareObservation5,
+): string {
+  return JSON.stringify(
+    HealthcareObservation5$outboundSchema.parse(healthcareObservation5),
+  );
+}
+export function healthcareObservation5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareObservation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareObservation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareObservation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareObservationMapped$inboundSchema: z.ZodType<
+  HealthcareObservationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareObservation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HealthcareObservationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareObservation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HealthcareObservationMapped$outboundSchema: z.ZodType<
+  HealthcareObservationMapped$Outbound,
+  z.ZodTypeDef,
+  HealthcareObservationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareObservation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareObservationMappedToJSON(
+  healthcareObservationMapped: HealthcareObservationMapped,
+): string {
+  return JSON.stringify(
+    HealthcareObservationMapped$outboundSchema.parse(
+      healthcareObservationMapped,
+    ),
+  );
+}
+export function healthcareObservationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareObservationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareObservationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareObservationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareObservationStatus$inboundSchema: z.ZodType<
   HealthcareObservationStatus,
   z.ZodTypeDef,
@@ -246,6 +428,20 @@ export const HealthcareObservation$inboundSchema: z.ZodType<
     interpretation: Interpretation$inboundSchema.optional(),
     issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareObservation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),
@@ -290,6 +486,13 @@ export type HealthcareObservation$Outbound = {
   id?: string | undefined;
   interpretation?: string | undefined;
   issued_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareObservation1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HealthcareMetadata$Outbound> | undefined;
   name?: string | undefined;
   notes?: string | undefined;
@@ -323,6 +526,20 @@ export const HealthcareObservation$outboundSchema: z.ZodType<
     id: z.string().optional(),
     interpretation: Interpretation$outboundSchema.optional(),
     issuedAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareObservation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

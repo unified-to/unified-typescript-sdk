@@ -20,6 +20,7 @@ export const GetSigningSignatoryQueryParamFields = {
   SignedAt: "signed_at",
   DeclineReason: "decline_reason",
   Raw: "raw",
+  Mapped: "mapped",
   Metadata: "metadata",
 } as const;
 export type GetSigningSignatoryQueryParamFields = ClosedEnum<

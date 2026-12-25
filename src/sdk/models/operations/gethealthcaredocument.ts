@@ -25,6 +25,7 @@ export const GetHealthcareDocumentQueryParamFields = {
   AuthoredAt: "authored_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   IsDraft: "is_draft",
   IsAiGenerated: "is_ai_generated",
   Text: "text",

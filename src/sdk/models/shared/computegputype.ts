@@ -88,6 +88,20 @@ export const GpuModel = {
  */
 export type GpuModel = OpenEnum<typeof GpuModel>;
 
+export type ComputeGputype1 = {};
+
+export type ComputeGputype5 = ComputeGputype1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeGputypeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeGputype1 | string | number | boolean>;
+
 export type ComputeGputype = {
   /**
    * CPU architecture
@@ -129,6 +143,16 @@ export type ComputeGputype = {
    * Unique identifier for the GPU or instance type (vendor SKU)
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeGputype1 | string | number | boolean>
+    | undefined;
   /**
    * System memory in MiB
    */
@@ -178,6 +202,79 @@ export const GpuModel$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(GpuModel));
 
 /** @internal */
+export const ComputeGputype1$inboundSchema: z.ZodType<
+  ComputeGputype1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeGputype1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeGputype1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeGputype1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeGputype1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeGputype5$inboundSchema: z.ZodType<
+  ComputeGputype5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeGputype1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeGputype5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeGputype5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeGputype5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeGputype5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeGputypeMapped$inboundSchema: z.ZodType<
+  ComputeGputypeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeGputype1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeGputypeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeGputypeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeGputypeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeGputypeMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeGputype$inboundSchema: z.ZodType<
   ComputeGputype,
   z.ZodTypeDef,
@@ -196,6 +293,20 @@ export const ComputeGputype$inboundSchema: z.ZodType<
     gpu_memory_mb: z.number().optional(),
     gpu_model: GpuModel$inboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeGputype1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     memory_mb: z.number().optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),

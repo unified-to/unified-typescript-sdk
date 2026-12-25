@@ -28,6 +28,20 @@ export const DurationType = {
 } as const;
 export type DurationType = OpenEnum<typeof DurationType>;
 
+export type HrisTimeoff1 = {};
+
+export type HrisTimeoff5 = HrisTimeoff1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisTimeoffMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTimeoff1 | string | number | boolean>;
+
 export const HrisTimeoffStatus = {
   Approved: "APPROVED",
   Pending: "PENDING",
@@ -78,6 +92,16 @@ export type HrisTimeoff = {
   endAt?: Date | undefined;
   id?: string | undefined;
   isPaid?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTimeoff1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * integration leave-type label before normalization
@@ -113,6 +137,150 @@ export const DurationType$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   DurationType
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(DurationType));
+
+/** @internal */
+export const HrisTimeoff1$inboundSchema: z.ZodType<
+  HrisTimeoff1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisTimeoff1$Outbound = {};
+
+/** @internal */
+export const HrisTimeoff1$outboundSchema: z.ZodType<
+  HrisTimeoff1$Outbound,
+  z.ZodTypeDef,
+  HrisTimeoff1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisTimeoff1ToJSON(hrisTimeoff1: HrisTimeoff1): string {
+  return JSON.stringify(HrisTimeoff1$outboundSchema.parse(hrisTimeoff1));
+}
+export function hrisTimeoff1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeoff1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeoff1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeoff1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTimeoff5$inboundSchema: z.ZodType<
+  HrisTimeoff5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTimeoff1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisTimeoff5$Outbound =
+  | HrisTimeoff1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisTimeoff5$outboundSchema: z.ZodType<
+  HrisTimeoff5$Outbound,
+  z.ZodTypeDef,
+  HrisTimeoff5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTimeoff1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisTimeoff5ToJSON(hrisTimeoff5: HrisTimeoff5): string {
+  return JSON.stringify(HrisTimeoff5$outboundSchema.parse(hrisTimeoff5));
+}
+export function hrisTimeoff5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeoff5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeoff5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeoff5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTimeoffMapped$inboundSchema: z.ZodType<
+  HrisTimeoffMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTimeoff1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisTimeoffMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTimeoff1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisTimeoffMapped$outboundSchema: z.ZodType<
+  HrisTimeoffMapped$Outbound,
+  z.ZodTypeDef,
+  HrisTimeoffMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTimeoff1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisTimeoffMappedToJSON(
+  hrisTimeoffMapped: HrisTimeoffMapped,
+): string {
+  return JSON.stringify(
+    HrisTimeoffMapped$outboundSchema.parse(hrisTimeoffMapped),
+  );
+}
+export function hrisTimeoffMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTimeoffMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTimeoffMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTimeoffMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisTimeoffStatus$inboundSchema: z.ZodType<
@@ -169,6 +337,20 @@ export const HrisTimeoff$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     is_paid: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTimeoff1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     original_type: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -210,6 +392,13 @@ export type HrisTimeoff$Outbound = {
   end_at?: string | undefined;
   id?: string | undefined;
   is_paid?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTimeoff1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   original_type?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -239,6 +428,20 @@ export const HrisTimeoff$outboundSchema: z.ZodType<
     endAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isPaid: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTimeoff1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     originalType: z.string().optional(),
     raw: z.record(z.any()).optional(),

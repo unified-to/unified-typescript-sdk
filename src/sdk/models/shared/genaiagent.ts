@@ -8,6 +8,20 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type GenaiAgent1 = {};
+
+export type GenaiAgent5 = GenaiAgent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiAgentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiAgent1 | string | number | boolean>;
+
 export type GenaiAgent = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -21,6 +35,16 @@ export type GenaiAgent = {
   instructions?: string | undefined;
   isActive?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiAgent1 | string | number | boolean>
+    | undefined;
+  /**
    * The model that the agent runs on.
    */
   modelId?: string | undefined;
@@ -31,6 +55,150 @@ export type GenaiAgent = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const GenaiAgent1$inboundSchema: z.ZodType<
+  GenaiAgent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiAgent1$Outbound = {};
+
+/** @internal */
+export const GenaiAgent1$outboundSchema: z.ZodType<
+  GenaiAgent1$Outbound,
+  z.ZodTypeDef,
+  GenaiAgent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiAgent1ToJSON(genaiAgent1: GenaiAgent1): string {
+  return JSON.stringify(GenaiAgent1$outboundSchema.parse(genaiAgent1));
+}
+export function genaiAgent1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiAgent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiAgent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiAgent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiAgent5$inboundSchema: z.ZodType<
+  GenaiAgent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiAgent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiAgent5$Outbound =
+  | GenaiAgent1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiAgent5$outboundSchema: z.ZodType<
+  GenaiAgent5$Outbound,
+  z.ZodTypeDef,
+  GenaiAgent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiAgent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiAgent5ToJSON(genaiAgent5: GenaiAgent5): string {
+  return JSON.stringify(GenaiAgent5$outboundSchema.parse(genaiAgent5));
+}
+export function genaiAgent5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiAgent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiAgent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiAgent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiAgentMapped$inboundSchema: z.ZodType<
+  GenaiAgentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiAgent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiAgentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiAgent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiAgentMapped$outboundSchema: z.ZodType<
+  GenaiAgentMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiAgentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiAgent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiAgentMappedToJSON(
+  genaiAgentMapped: GenaiAgentMapped,
+): string {
+  return JSON.stringify(
+    GenaiAgentMapped$outboundSchema.parse(genaiAgentMapped),
+  );
+}
+export function genaiAgentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiAgentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiAgentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiAgentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const GenaiAgent$inboundSchema: z.ZodType<
@@ -46,6 +214,20 @@ export const GenaiAgent$inboundSchema: z.ZodType<
     id: z.string().optional(),
     instructions: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiAgent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     model_id: z.string().optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -68,6 +250,13 @@ export type GenaiAgent$Outbound = {
   id?: string | undefined;
   instructions?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiAgent1$Outbound | string | number | boolean>
+    | undefined;
   model_id?: string | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -86,6 +275,20 @@ export const GenaiAgent$outboundSchema: z.ZodType<
     id: z.string().optional(),
     instructions: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiAgent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     modelId: z.string().optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

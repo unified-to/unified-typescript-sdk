@@ -18,6 +18,20 @@ import {
   PerformanceReviewQuestion$inboundSchema,
 } from "./performancereviewquestion.js";
 
+export type PerformanceReview1 = {};
+
+export type PerformanceReview5 = PerformanceReview1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PerformanceReviewMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceReview1 | string | number | boolean>;
+
 export const PerformanceReviewStatus = {
   Draft: "DRAFT",
   InProgress: "IN_PROGRESS",
@@ -60,6 +74,16 @@ export type PerformanceReview = {
    * whether the reviewee acknowledged this review
    */
   isAcknowledged?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceReview1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PerformanceMetadata> | undefined;
   questions?: Array<PerformanceReviewQuestion> | undefined;
   /**
@@ -100,6 +124,79 @@ export type PerformanceReview = {
 };
 
 /** @internal */
+export const PerformanceReview1$inboundSchema: z.ZodType<
+  PerformanceReview1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function performanceReview1FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceReview1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceReview1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceReview1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceReview5$inboundSchema: z.ZodType<
+  PerformanceReview5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceReview1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function performanceReview5FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceReview5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceReview5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceReview5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceReviewMapped$inboundSchema: z.ZodType<
+  PerformanceReviewMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceReview1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function performanceReviewMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceReviewMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceReviewMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceReviewMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PerformanceReviewStatus$inboundSchema: z.ZodType<
   PerformanceReviewStatus,
   z.ZodTypeDef,
@@ -134,6 +231,20 @@ export const PerformanceReview$inboundSchema: z.ZodType<
     cycle_id: z.string().optional(),
     id: z.string().optional(),
     is_acknowledged: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceReview1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PerformanceMetadata$inboundSchema).optional(),
     questions: z.array(PerformanceReviewQuestion$inboundSchema).optional(),
     rating: z.number().optional(),

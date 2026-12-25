@@ -31,6 +31,7 @@ export const UpdateCrmCompanyQueryParamFields = {
   Domains: "domains",
   LogoUrl: "logo_url",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCrmCompanyQueryParamFields = ClosedEnum<
   typeof UpdateCrmCompanyQueryParamFields

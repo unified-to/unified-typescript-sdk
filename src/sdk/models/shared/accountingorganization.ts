@@ -18,6 +18,24 @@ import {
   PropertyAccountingOrganizationAddress$inboundSchema,
 } from "./propertyaccountingorganizationaddress.js";
 
+export type AccountingOrganization1 = {};
+
+export type AccountingOrganization5 =
+  | AccountingOrganization1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingOrganizationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingOrganization1 | string | number | boolean>;
+
 /**
  * Entity type within a consolidation hierarchy
  */
@@ -58,6 +76,16 @@ export type AccountingOrganization = {
    */
   isElimination?: boolean | undefined;
   legalName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingOrganization1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -87,6 +115,79 @@ export type AccountingOrganization = {
 };
 
 /** @internal */
+export const AccountingOrganization1$inboundSchema: z.ZodType<
+  AccountingOrganization1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingOrganization1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingOrganization1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingOrganization1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingOrganization1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingOrganization5$inboundSchema: z.ZodType<
+  AccountingOrganization5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingOrganization1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingOrganization5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingOrganization5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingOrganization5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingOrganization5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingOrganizationMapped$inboundSchema: z.ZodType<
+  AccountingOrganizationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingOrganization1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingOrganizationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingOrganizationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingOrganizationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingOrganizationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AccountingOrganizationType$inboundSchema: z.ZodType<
   AccountingOrganizationType,
   z.ZodTypeDef,
@@ -114,6 +215,20 @@ export const AccountingOrganization$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_elimination: z.boolean().optional(),
     legal_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingOrganization1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_code: z.string().optional(),

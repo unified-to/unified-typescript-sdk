@@ -30,6 +30,7 @@ export const PatchPropertyResidentQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyResidentQueryParamFields = ClosedEnum<
   typeof PatchPropertyResidentQueryParamFields

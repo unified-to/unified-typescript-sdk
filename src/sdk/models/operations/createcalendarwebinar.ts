@@ -44,6 +44,7 @@ export const CreateCalendarWebinarQueryParamFields = {
   HasRecording: "has_recording",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateCalendarWebinarQueryParamFields = ClosedEnum<
   typeof CreateCalendarWebinarQueryParamFields

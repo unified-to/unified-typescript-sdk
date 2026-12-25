@@ -22,6 +22,7 @@ export const CreateAtsScorecardQueryParamFields = {
   Questions: "questions",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAtsScorecardQueryParamFields = ClosedEnum<
   typeof CreateAtsScorecardQueryParamFields

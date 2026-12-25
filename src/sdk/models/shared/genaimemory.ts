@@ -16,6 +16,20 @@ import {
   GenaiMetadata$outboundSchema,
 } from "./genaimetadata.js";
 
+export type GenaiMemory1 = {};
+
+export type GenaiMemory5 = GenaiMemory1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiMemoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiMemory1 | string | number | boolean>;
+
 /**
  * FOLDER for a memory store or a sub-folder in one, MEMORY for a memory.
  */
@@ -42,6 +56,16 @@ export type GenaiMemory = {
    */
   description?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiMemory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<GenaiMetadata> | undefined;
   /**
    * The folder name, or the memory's file name where the integration organizes memories by path.
@@ -65,6 +89,150 @@ export type GenaiMemory = {
    */
   userIdentifier?: string | undefined;
 };
+
+/** @internal */
+export const GenaiMemory1$inboundSchema: z.ZodType<
+  GenaiMemory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiMemory1$Outbound = {};
+
+/** @internal */
+export const GenaiMemory1$outboundSchema: z.ZodType<
+  GenaiMemory1$Outbound,
+  z.ZodTypeDef,
+  GenaiMemory1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiMemory1ToJSON(genaiMemory1: GenaiMemory1): string {
+  return JSON.stringify(GenaiMemory1$outboundSchema.parse(genaiMemory1));
+}
+export function genaiMemory1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiMemory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiMemory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiMemory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiMemory5$inboundSchema: z.ZodType<
+  GenaiMemory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiMemory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiMemory5$Outbound =
+  | GenaiMemory1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiMemory5$outboundSchema: z.ZodType<
+  GenaiMemory5$Outbound,
+  z.ZodTypeDef,
+  GenaiMemory5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiMemory1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiMemory5ToJSON(genaiMemory5: GenaiMemory5): string {
+  return JSON.stringify(GenaiMemory5$outboundSchema.parse(genaiMemory5));
+}
+export function genaiMemory5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiMemory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiMemory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiMemory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiMemoryMapped$inboundSchema: z.ZodType<
+  GenaiMemoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiMemory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiMemoryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiMemory1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiMemoryMapped$outboundSchema: z.ZodType<
+  GenaiMemoryMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiMemoryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiMemory1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiMemoryMappedToJSON(
+  genaiMemoryMapped: GenaiMemoryMapped,
+): string {
+  return JSON.stringify(
+    GenaiMemoryMapped$outboundSchema.parse(genaiMemoryMapped),
+  );
+}
+export function genaiMemoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiMemoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiMemoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiMemoryMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const GenaiMemoryType$inboundSchema: z.ZodType<
@@ -94,6 +262,20 @@ export const GenaiMemory$inboundSchema: z.ZodType<
     ).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiMemory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(GenaiMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -118,6 +300,13 @@ export type GenaiMemory$Outbound = {
   created_at?: string | undefined;
   description?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiMemory1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<GenaiMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -138,6 +327,20 @@ export const GenaiMemory$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiMemory1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(GenaiMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

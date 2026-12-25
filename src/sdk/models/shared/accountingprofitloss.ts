@@ -16,6 +16,24 @@ import {
   AccountingProfitlossSection$inboundSchema,
 } from "./accountingprofitlosssection.js";
 
+export type AccountingProfitloss1 = {};
+
+export type AccountingProfitloss5 =
+  | AccountingProfitloss1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingProfitlossMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingProfitloss1 | string | number | boolean>;
+
 export type AccountingProfitloss = {
   categoryIds?: Array<string> | undefined;
   costOfGoodsSoldSections?: Array<AccountingProfitlossSection> | undefined;
@@ -34,6 +52,16 @@ export type AccountingProfitloss = {
   id?: string | undefined;
   incomeSections?: Array<AccountingProfitlossSection> | undefined;
   incomeTotalAmount?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingProfitloss1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   netIncomeAmount?: number | undefined;
@@ -47,6 +75,79 @@ export type AccountingProfitloss = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingProfitloss1$inboundSchema: z.ZodType<
+  AccountingProfitloss1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingProfitloss1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProfitloss1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProfitloss1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProfitloss1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingProfitloss5$inboundSchema: z.ZodType<
+  AccountingProfitloss5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingProfitloss1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingProfitloss5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProfitloss5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProfitloss5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProfitloss5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingProfitlossMapped$inboundSchema: z.ZodType<
+  AccountingProfitlossMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingProfitloss1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingProfitlossMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingProfitlossMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingProfitlossMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingProfitlossMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingProfitloss$inboundSchema: z.ZodType<
@@ -73,6 +174,20 @@ export const AccountingProfitloss$inboundSchema: z.ZodType<
     income_sections: z.array(AccountingProfitlossSection$inboundSchema)
       .optional(),
     income_total_amount: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingProfitloss1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     net_income_amount: z.number().optional(),

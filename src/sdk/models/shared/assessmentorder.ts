@@ -40,6 +40,20 @@ import {
   AssessmentResponseDetail$outboundSchema,
 } from "./assessmentresponsedetail.js";
 
+export type AssessmentOrder1 = {};
+
+export type AssessmentOrder5 = AssessmentOrder1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AssessmentOrderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AssessmentOrder1 | string | number | boolean>;
+
 export const ProfileGender = {
   Male: "MALE",
   Female: "FEMALE",
@@ -103,6 +117,16 @@ export type AssessmentOrder = {
    * ATS job ID
    */
   jobId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AssessmentOrder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AssessmentMetadata> | undefined;
   /**
    * Assessment package ID
@@ -197,6 +221,158 @@ export type AssessmentOrder = {
 };
 
 /** @internal */
+export const AssessmentOrder1$inboundSchema: z.ZodType<
+  AssessmentOrder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AssessmentOrder1$Outbound = {};
+
+/** @internal */
+export const AssessmentOrder1$outboundSchema: z.ZodType<
+  AssessmentOrder1$Outbound,
+  z.ZodTypeDef,
+  AssessmentOrder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function assessmentOrder1ToJSON(
+  assessmentOrder1: AssessmentOrder1,
+): string {
+  return JSON.stringify(
+    AssessmentOrder1$outboundSchema.parse(assessmentOrder1),
+  );
+}
+export function assessmentOrder1FromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentOrder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentOrder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentOrder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AssessmentOrder5$inboundSchema: z.ZodType<
+  AssessmentOrder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AssessmentOrder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AssessmentOrder5$Outbound =
+  | AssessmentOrder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AssessmentOrder5$outboundSchema: z.ZodType<
+  AssessmentOrder5$Outbound,
+  z.ZodTypeDef,
+  AssessmentOrder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AssessmentOrder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function assessmentOrder5ToJSON(
+  assessmentOrder5: AssessmentOrder5,
+): string {
+  return JSON.stringify(
+    AssessmentOrder5$outboundSchema.parse(assessmentOrder5),
+  );
+}
+export function assessmentOrder5FromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentOrder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentOrder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentOrder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AssessmentOrderMapped$inboundSchema: z.ZodType<
+  AssessmentOrderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AssessmentOrder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AssessmentOrderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AssessmentOrder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AssessmentOrderMapped$outboundSchema: z.ZodType<
+  AssessmentOrderMapped$Outbound,
+  z.ZodTypeDef,
+  AssessmentOrderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AssessmentOrder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function assessmentOrderMappedToJSON(
+  assessmentOrderMapped: AssessmentOrderMapped,
+): string {
+  return JSON.stringify(
+    AssessmentOrderMapped$outboundSchema.parse(assessmentOrderMapped),
+  );
+}
+export function assessmentOrderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AssessmentOrderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AssessmentOrderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AssessmentOrderMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ProfileGender$inboundSchema: z.ZodType<
   ProfileGender,
   z.ZodTypeDef,
@@ -256,6 +432,20 @@ export const AssessmentOrder$inboundSchema: z.ZodType<
     employee_id: z.string().optional(),
     id: z.string().optional(),
     job_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AssessmentOrder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AssessmentMetadata$inboundSchema).optional(),
     package_id: z.string().optional(),
     parameters: z.array(AssessmentParameterInput$inboundSchema).optional(),
@@ -350,6 +540,13 @@ export type AssessmentOrder$Outbound = {
   employee_id?: string | undefined;
   id?: string | undefined;
   job_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AssessmentOrder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AssessmentMetadata$Outbound> | undefined;
   package_id?: string | undefined;
   parameters?: Array<AssessmentParameterInput$Outbound> | undefined;
@@ -401,6 +598,20 @@ export const AssessmentOrder$outboundSchema: z.ZodType<
     employeeId: z.string().optional(),
     id: z.string().optional(),
     jobId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AssessmentOrder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AssessmentMetadata$outboundSchema).optional(),
     packageId: z.string().optional(),
     parameters: z.array(AssessmentParameterInput$outboundSchema).optional(),

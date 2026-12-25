@@ -14,6 +14,20 @@ import {
   PerformanceMetadata$inboundSchema,
 } from "./performancemetadata.js";
 
+export type PerformanceCycle1 = {};
+
+export type PerformanceCycle5 = PerformanceCycle1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PerformanceCycleMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceCycle1 | string | number | boolean>;
+
 export const PerformanceCycleStatus = {
   Draft: "DRAFT",
   Scheduled: "SCHEDULED",
@@ -51,6 +65,16 @@ export type PerformanceCycle = {
    */
   endAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceCycle1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PerformanceMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -68,6 +92,79 @@ export type PerformanceCycle = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const PerformanceCycle1$inboundSchema: z.ZodType<
+  PerformanceCycle1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function performanceCycle1FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceCycle1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceCycle1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceCycle1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceCycle5$inboundSchema: z.ZodType<
+  PerformanceCycle5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceCycle1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function performanceCycle5FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceCycle5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceCycle5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceCycle5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceCycleMapped$inboundSchema: z.ZodType<
+  PerformanceCycleMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceCycle1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function performanceCycleMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceCycleMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceCycleMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceCycleMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PerformanceCycleStatus$inboundSchema: z.ZodType<
@@ -103,6 +200,20 @@ export const PerformanceCycle$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceCycle1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PerformanceMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

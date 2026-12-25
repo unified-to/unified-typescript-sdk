@@ -28,6 +28,7 @@ export const GetCdpProfileQueryParamFields = {
   Consent: "consent",
   SourceId: "source_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetCdpProfileQueryParamFields = ClosedEnum<
   typeof GetCdpProfileQueryParamFields

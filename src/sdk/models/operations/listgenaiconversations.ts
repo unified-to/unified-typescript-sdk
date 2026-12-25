@@ -18,6 +18,7 @@ export const ListGenaiConversationsQueryParamFields = {
   TokensUsed: "tokens_used",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListGenaiConversationsQueryParamFields = ClosedEnum<
   typeof ListGenaiConversationsQueryParamFields

@@ -14,12 +14,36 @@ import {
   RepoMetadata$outboundSchema,
 } from "./repometadata.js";
 
+export type RepoBranch1 = {};
+
+export type RepoBranch5 = RepoBranch1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type RepoBranchMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoBranch1 | string | number | boolean>;
+
 export type RepoBranch = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoBranch1 | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata> | undefined;
   name: string;
   raw?: { [k: string]: any } | undefined;
@@ -34,6 +58,150 @@ export type RepoBranch = {
 };
 
 /** @internal */
+export const RepoBranch1$inboundSchema: z.ZodType<
+  RepoBranch1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RepoBranch1$Outbound = {};
+
+/** @internal */
+export const RepoBranch1$outboundSchema: z.ZodType<
+  RepoBranch1$Outbound,
+  z.ZodTypeDef,
+  RepoBranch1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function repoBranch1ToJSON(repoBranch1: RepoBranch1): string {
+  return JSON.stringify(RepoBranch1$outboundSchema.parse(repoBranch1));
+}
+export function repoBranch1FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoBranch1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoBranch1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoBranch1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoBranch5$inboundSchema: z.ZodType<
+  RepoBranch5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoBranch1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type RepoBranch5$Outbound =
+  | RepoBranch1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const RepoBranch5$outboundSchema: z.ZodType<
+  RepoBranch5$Outbound,
+  z.ZodTypeDef,
+  RepoBranch5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoBranch1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function repoBranch5ToJSON(repoBranch5: RepoBranch5): string {
+  return JSON.stringify(RepoBranch5$outboundSchema.parse(repoBranch5));
+}
+export function repoBranch5FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoBranch5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoBranch5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoBranch5' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoBranchMapped$inboundSchema: z.ZodType<
+  RepoBranchMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoBranch1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type RepoBranchMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoBranch1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const RepoBranchMapped$outboundSchema: z.ZodType<
+  RepoBranchMapped$Outbound,
+  z.ZodTypeDef,
+  RepoBranchMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoBranch1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function repoBranchMappedToJSON(
+  repoBranchMapped: RepoBranchMapped,
+): string {
+  return JSON.stringify(
+    RepoBranchMapped$outboundSchema.parse(repoBranchMapped),
+  );
+}
+export function repoBranchMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<RepoBranchMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoBranchMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoBranchMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const RepoBranch$inboundSchema: z.ZodType<
   RepoBranch,
   z.ZodTypeDef,
@@ -44,6 +212,20 @@ export const RepoBranch$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoBranch1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$inboundSchema).optional(),
     name: z.string(),
     raw: z.record(z.any()).optional(),
@@ -63,6 +245,13 @@ export const RepoBranch$inboundSchema: z.ZodType<
 export type RepoBranch$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoBranch1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata$Outbound> | undefined;
   name: string;
   raw?: { [k: string]: any } | undefined;
@@ -79,6 +268,20 @@ export const RepoBranch$outboundSchema: z.ZodType<
   z.object({
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoBranch1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$outboundSchema).optional(),
     name: z.string(),
     raw: z.record(z.any()).optional(),

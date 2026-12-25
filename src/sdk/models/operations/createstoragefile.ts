@@ -29,6 +29,7 @@ export const CreateStorageFileQueryParamFields = {
   Tags: "tags",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateStorageFileQueryParamFields = ClosedEnum<
   typeof CreateStorageFileQueryParamFields

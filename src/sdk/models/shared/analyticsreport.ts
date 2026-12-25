@@ -16,6 +16,20 @@ import {
   AnalyticsReportMetrics$inboundSchema,
 } from "./analyticsreportmetrics.js";
 
+export type AnalyticsReport1 = {};
+
+export type AnalyticsReport5 = AnalyticsReport1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AnalyticsReportMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsReport1 | string | number | boolean>;
+
 export type AnalyticsReport = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -26,6 +40,16 @@ export type AnalyticsReport = {
    */
   endAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsReport1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AnalyticsMetadata> | undefined;
   metrics?: Array<AnalyticsReportMetrics> | undefined;
   /**
@@ -44,6 +68,79 @@ export type AnalyticsReport = {
 };
 
 /** @internal */
+export const AnalyticsReport1$inboundSchema: z.ZodType<
+  AnalyticsReport1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function analyticsReport1FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsReport1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsReport1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsReport1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsReport5$inboundSchema: z.ZodType<
+  AnalyticsReport5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsReport1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function analyticsReport5FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsReport5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsReport5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsReport5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsReportMapped$inboundSchema: z.ZodType<
+  AnalyticsReportMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsReport1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function analyticsReportMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsReportMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsReportMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsReportMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AnalyticsReport$inboundSchema: z.ZodType<
   AnalyticsReport,
   z.ZodTypeDef,
@@ -56,6 +153,20 @@ export const AnalyticsReport$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsReport1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AnalyticsMetadata$inboundSchema).optional(),
     metrics: z.array(AnalyticsReportMetrics$inboundSchema).optional(),
     property_id: z.string().optional(),

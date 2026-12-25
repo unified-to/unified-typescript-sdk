@@ -15,6 +15,7 @@ export const ListGenaiSkillsQueryParamFields = {
   Description: "description",
   Version: "version",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListGenaiSkillsQueryParamFields = ClosedEnum<
   typeof ListGenaiSkillsQueryParamFields

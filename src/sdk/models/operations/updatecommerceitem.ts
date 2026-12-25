@@ -39,6 +39,7 @@ export const UpdateCommerceItemQueryParamFields = {
   LocationId: "location_id",
   Duration: "duration",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCommerceItemQueryParamFields = ClosedEnum<
   typeof UpdateCommerceItemQueryParamFields

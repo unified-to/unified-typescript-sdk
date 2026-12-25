@@ -26,6 +26,20 @@ import {
   UcTelephone$outboundSchema,
 } from "./uctelephone.js";
 
+export type UcContact1 = {};
+
+export type UcContact5 = UcContact1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcContactMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcContact1 | string | number | boolean>;
+
 /**
  * A contact represents a person that optionally is associated with a call
  */
@@ -52,6 +66,16 @@ export type UcContact = {
    */
   id?: string | undefined;
   lastName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcContact1 | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata> | undefined;
   /**
    * The name of the contact
@@ -76,6 +100,148 @@ export type UcContact = {
 };
 
 /** @internal */
+export const UcContact1$inboundSchema: z.ZodType<
+  UcContact1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UcContact1$Outbound = {};
+
+/** @internal */
+export const UcContact1$outboundSchema: z.ZodType<
+  UcContact1$Outbound,
+  z.ZodTypeDef,
+  UcContact1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucContact1ToJSON(ucContact1: UcContact1): string {
+  return JSON.stringify(UcContact1$outboundSchema.parse(ucContact1));
+}
+export function ucContact1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcContact1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcContact1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcContact1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcContact5$inboundSchema: z.ZodType<
+  UcContact5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcContact1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type UcContact5$Outbound =
+  | UcContact1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const UcContact5$outboundSchema: z.ZodType<
+  UcContact5$Outbound,
+  z.ZodTypeDef,
+  UcContact5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcContact1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucContact5ToJSON(ucContact5: UcContact5): string {
+  return JSON.stringify(UcContact5$outboundSchema.parse(ucContact5));
+}
+export function ucContact5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcContact5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcContact5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcContact5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcContactMapped$inboundSchema: z.ZodType<
+  UcContactMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcContact1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type UcContactMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcContact1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const UcContactMapped$outboundSchema: z.ZodType<
+  UcContactMapped$Outbound,
+  z.ZodTypeDef,
+  UcContactMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcContact1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucContactMappedToJSON(
+  ucContactMapped: UcContactMapped,
+): string {
+  return JSON.stringify(UcContactMapped$outboundSchema.parse(ucContactMapped));
+}
+export function ucContactMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcContactMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcContactMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcContactMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const UcContact$inboundSchema: z.ZodType<
   UcContact,
   z.ZodTypeDef,
@@ -91,6 +257,20 @@ export const UcContact$inboundSchema: z.ZodType<
     first_name: z.string().optional(),
     id: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcContact1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -118,6 +298,13 @@ export type UcContact$Outbound = {
   first_name?: string | undefined;
   id?: string | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcContact1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -140,6 +327,20 @@ export const UcContact$outboundSchema: z.ZodType<
     firstName: z.string().optional(),
     id: z.string().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcContact1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

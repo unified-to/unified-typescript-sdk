@@ -19,6 +19,7 @@ export const PatchComputeEnvvarQueryParamFields = {
   IsSecret: "is_secret",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeEnvvarQueryParamFields = ClosedEnum<
   typeof PatchComputeEnvvarQueryParamFields

@@ -16,6 +16,20 @@ import {
   MarketingMetadata$outboundSchema,
 } from "./marketingmetadata.js";
 
+export type MarketingCampaign1 = {};
+
+export type MarketingCampaign5 = MarketingCampaign1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MarketingCampaignMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingCampaign1 | string | number | boolean>;
+
 /**
  * Campaign status
  */
@@ -55,6 +69,16 @@ export type MarketingCampaign = {
    * Associated listaudience IDs
    */
   listIds?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingCampaign1 | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata> | undefined;
   /**
    * Campaign nametitle
@@ -95,6 +119,158 @@ export type MarketingCampaign = {
 };
 
 /** @internal */
+export const MarketingCampaign1$inboundSchema: z.ZodType<
+  MarketingCampaign1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MarketingCampaign1$Outbound = {};
+
+/** @internal */
+export const MarketingCampaign1$outboundSchema: z.ZodType<
+  MarketingCampaign1$Outbound,
+  z.ZodTypeDef,
+  MarketingCampaign1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function marketingCampaign1ToJSON(
+  marketingCampaign1: MarketingCampaign1,
+): string {
+  return JSON.stringify(
+    MarketingCampaign1$outboundSchema.parse(marketingCampaign1),
+  );
+}
+export function marketingCampaign1FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingCampaign1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingCampaign1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingCampaign1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingCampaign5$inboundSchema: z.ZodType<
+  MarketingCampaign5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingCampaign1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MarketingCampaign5$Outbound =
+  | MarketingCampaign1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MarketingCampaign5$outboundSchema: z.ZodType<
+  MarketingCampaign5$Outbound,
+  z.ZodTypeDef,
+  MarketingCampaign5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MarketingCampaign1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function marketingCampaign5ToJSON(
+  marketingCampaign5: MarketingCampaign5,
+): string {
+  return JSON.stringify(
+    MarketingCampaign5$outboundSchema.parse(marketingCampaign5),
+  );
+}
+export function marketingCampaign5FromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingCampaign5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingCampaign5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingCampaign5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MarketingCampaignMapped$inboundSchema: z.ZodType<
+  MarketingCampaignMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingCampaign1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MarketingCampaignMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MarketingCampaign1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MarketingCampaignMapped$outboundSchema: z.ZodType<
+  MarketingCampaignMapped$Outbound,
+  z.ZodTypeDef,
+  MarketingCampaignMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MarketingCampaign1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function marketingCampaignMappedToJSON(
+  marketingCampaignMapped: MarketingCampaignMapped,
+): string {
+  return JSON.stringify(
+    MarketingCampaignMapped$outboundSchema.parse(marketingCampaignMapped),
+  );
+}
+export function marketingCampaignMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MarketingCampaignMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MarketingCampaignMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MarketingCampaignMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MarketingCampaignStatus$inboundSchema: z.ZodType<
   MarketingCampaignStatus,
   z.ZodTypeDef,
@@ -125,6 +301,20 @@ export const MarketingCampaign$inboundSchema: z.ZodType<
     from_name: z.string().optional(),
     id: z.string().optional(),
     list_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingCampaign1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     preview_text: z.string().optional(),
@@ -159,6 +349,13 @@ export type MarketingCampaign$Outbound = {
   from_name?: string | undefined;
   id?: string | undefined;
   list_ids?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MarketingCampaign1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<MarketingMetadata$Outbound> | undefined;
   name?: string | undefined;
   preview_text?: string | undefined;
@@ -183,6 +380,20 @@ export const MarketingCampaign$outboundSchema: z.ZodType<
     fromName: z.string().optional(),
     id: z.string().optional(),
     listIds: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MarketingCampaign1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(MarketingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     previewText: z.string().optional(),

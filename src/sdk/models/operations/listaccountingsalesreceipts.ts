@@ -14,6 +14,7 @@ export const ListAccountingSalesreceiptsQueryParamFields = {
   OrganizationId: "organization_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   ReceiptNumber: "receipt_number",
   Reference: "reference",
   ContactId: "contact_id",

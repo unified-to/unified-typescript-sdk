@@ -16,6 +16,20 @@ import {
   LegalMetadata$outboundSchema,
 } from "./legalmetadata.js";
 
+export type LegalPracticearea1 = {};
+
+export type LegalPracticearea5 = LegalPracticearea1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LegalPracticeareaMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalPracticearea1 | string | number | boolean>;
+
 /**
  * the normalized practice area type
  */
@@ -103,6 +117,16 @@ export type LegalPracticearea = {
    */
   isActive?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalPracticearea1 | string | number | boolean>
+    | undefined;
+  /**
    * custom field values
    */
   metadata?: Array<LegalMetadata> | undefined;
@@ -123,6 +147,158 @@ export type LegalPracticearea = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const LegalPracticearea1$inboundSchema: z.ZodType<
+  LegalPracticearea1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LegalPracticearea1$Outbound = {};
+
+/** @internal */
+export const LegalPracticearea1$outboundSchema: z.ZodType<
+  LegalPracticearea1$Outbound,
+  z.ZodTypeDef,
+  LegalPracticearea1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function legalPracticearea1ToJSON(
+  legalPracticearea1: LegalPracticearea1,
+): string {
+  return JSON.stringify(
+    LegalPracticearea1$outboundSchema.parse(legalPracticearea1),
+  );
+}
+export function legalPracticearea1FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalPracticearea1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalPracticearea1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalPracticearea1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalPracticearea5$inboundSchema: z.ZodType<
+  LegalPracticearea5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalPracticearea1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LegalPracticearea5$Outbound =
+  | LegalPracticearea1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LegalPracticearea5$outboundSchema: z.ZodType<
+  LegalPracticearea5$Outbound,
+  z.ZodTypeDef,
+  LegalPracticearea5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalPracticearea1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function legalPracticearea5ToJSON(
+  legalPracticearea5: LegalPracticearea5,
+): string {
+  return JSON.stringify(
+    LegalPracticearea5$outboundSchema.parse(legalPracticearea5),
+  );
+}
+export function legalPracticearea5FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalPracticearea5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalPracticearea5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalPracticearea5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalPracticeareaMapped$inboundSchema: z.ZodType<
+  LegalPracticeareaMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalPracticearea1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LegalPracticeareaMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalPracticearea1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LegalPracticeareaMapped$outboundSchema: z.ZodType<
+  LegalPracticeareaMapped$Outbound,
+  z.ZodTypeDef,
+  LegalPracticeareaMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalPracticearea1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function legalPracticeareaMappedToJSON(
+  legalPracticeareaMapped: LegalPracticeareaMapped,
+): string {
+  return JSON.stringify(
+    LegalPracticeareaMapped$outboundSchema.parse(legalPracticeareaMapped),
+  );
+}
+export function legalPracticeareaMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LegalPracticeareaMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalPracticeareaMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalPracticeareaMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const LegalPracticeareaType$inboundSchema: z.ZodType<
@@ -154,6 +330,20 @@ export const LegalPracticearea$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalPracticearea1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LegalMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -175,6 +365,13 @@ export type LegalPracticearea$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalPracticearea1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<LegalMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -193,6 +390,20 @@ export const LegalPracticearea$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalPracticearea1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LegalMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

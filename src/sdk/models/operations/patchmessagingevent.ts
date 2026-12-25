@@ -18,6 +18,7 @@ export const PatchMessagingEventQueryParamFields = {
   User: "user",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   IsReplacingOriginal: "is_replacing_original",
 } as const;
 export type PatchMessagingEventQueryParamFields = ClosedEnum<

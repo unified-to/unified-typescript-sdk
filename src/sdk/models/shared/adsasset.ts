@@ -22,6 +22,20 @@ import {
   AdsMetadata$outboundSchema,
 } from "./adsmetadata.js";
 
+export type AdsAsset1 = {};
+
+export type AdsAsset5 = AdsAsset1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsAssetMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAsset1 | string | number | boolean>;
+
 export const PriceQualifier = {
   From: "FROM",
   UpTo: "UP_TO",
@@ -114,6 +128,16 @@ export type AdsAsset = {
    * PRICE, PROMOTION: BCP 47 language tag
    */
   language?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAsset1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   mimeType?: string | undefined;
   name?: string | undefined;
@@ -174,6 +198,142 @@ export type AdsAsset = {
   url?: string | undefined;
   width?: number | undefined;
 };
+
+/** @internal */
+export const AdsAsset1$inboundSchema: z.ZodType<
+  AdsAsset1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsAsset1$Outbound = {};
+
+/** @internal */
+export const AdsAsset1$outboundSchema: z.ZodType<
+  AdsAsset1$Outbound,
+  z.ZodTypeDef,
+  AdsAsset1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsAsset1ToJSON(adsAsset1: AdsAsset1): string {
+  return JSON.stringify(AdsAsset1$outboundSchema.parse(adsAsset1));
+}
+export function adsAsset1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAsset1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAsset1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAsset1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAsset5$inboundSchema: z.ZodType<
+  AdsAsset5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAsset1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsAsset5$Outbound = AdsAsset1$Outbound | string | number | boolean;
+
+/** @internal */
+export const AdsAsset5$outboundSchema: z.ZodType<
+  AdsAsset5$Outbound,
+  z.ZodTypeDef,
+  AdsAsset5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAsset1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsAsset5ToJSON(adsAsset5: AdsAsset5): string {
+  return JSON.stringify(AdsAsset5$outboundSchema.parse(adsAsset5));
+}
+export function adsAsset5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAsset5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAsset5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAsset5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAssetMapped$inboundSchema: z.ZodType<
+  AdsAssetMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAsset1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsAssetMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAsset1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsAssetMapped$outboundSchema: z.ZodType<
+  AdsAssetMapped$Outbound,
+  z.ZodTypeDef,
+  AdsAssetMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAsset1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsAssetMappedToJSON(adsAssetMapped: AdsAssetMapped): string {
+  return JSON.stringify(AdsAssetMapped$outboundSchema.parse(adsAssetMapped));
+}
+export function adsAssetMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAssetMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAssetMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAssetMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PriceQualifier$inboundSchema: z.ZodType<
@@ -239,6 +399,20 @@ export const AdsAsset$inboundSchema: z.ZodType<
     is_organization_level: z.boolean().optional(),
     is_promotion_up_to: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAsset1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     mime_type: z.string().optional(),
     name: z.string().optional(),
@@ -310,6 +484,13 @@ export type AdsAsset$Outbound = {
   is_organization_level?: boolean | undefined;
   is_promotion_up_to?: boolean | undefined;
   language?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAsset1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   mime_type?: string | undefined;
   name?: string | undefined;
@@ -357,6 +538,20 @@ export const AdsAsset$outboundSchema: z.ZodType<
     isOrganizationLevel: z.boolean().optional(),
     isPromotionUpTo: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAsset1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     mimeType: z.string().optional(),
     name: z.string().optional(),

@@ -41,6 +41,7 @@ export const PatchAdsCampaignQueryParamFields = {
   OptimizationScore: "optimization_score",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAdsCampaignQueryParamFields = ClosedEnum<
   typeof PatchAdsCampaignQueryParamFields

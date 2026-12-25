@@ -30,16 +30,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.expensereport.createAccountingExpensereport({
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.433Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.244Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "d55d8e11-f31f-411e-ab1d-b34ab848a803",
+      id: "7d56c9d0-70e6-4ffa-9755-1c6dec9834a0",
       lineitems: [
         {
-          id: "2ea30b3a-c25f-4eaa-a35e-2f51d8effcf6",
+          id: "7c8e56ac-c5e2-419f-a616-68d995eedb51",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -47,7 +47,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c484f6ef-f564-46ff-928b-ac6e7d7e2226",
+          id: "9ff990c9-dcc8-4eff-8423-1ecc7382b7d6",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -56,7 +56,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "62b078a3-8103-445b-9703-cb15ad08f0fa",
+          id: "6a137304-7506-42ca-a00b-06e3843be33b",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -65,7 +65,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "403d6871-dfa9-4eaf-ab86-4dff8cd567cf",
+          id: "69dd2c72-542a-4eae-89f6-49139edf1943",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -77,11 +77,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.433Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.244Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.433Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.244Z"),
     },
     connectionId: "<id>",
   });
@@ -111,16 +111,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await accountingCreateAccountingExpensereport(unifiedTo, {
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.433Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.244Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "d55d8e11-f31f-411e-ab1d-b34ab848a803",
+      id: "7d56c9d0-70e6-4ffa-9755-1c6dec9834a0",
       lineitems: [
         {
-          id: "2ea30b3a-c25f-4eaa-a35e-2f51d8effcf6",
+          id: "7c8e56ac-c5e2-419f-a616-68d995eedb51",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -128,7 +128,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c484f6ef-f564-46ff-928b-ac6e7d7e2226",
+          id: "9ff990c9-dcc8-4eff-8423-1ecc7382b7d6",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -137,7 +137,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "62b078a3-8103-445b-9703-cb15ad08f0fa",
+          id: "6a137304-7506-42ca-a00b-06e3843be33b",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -146,7 +146,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "403d6871-dfa9-4eaf-ab86-4dff8cd567cf",
+          id: "69dd2c72-542a-4eae-89f6-49139edf1943",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -158,11 +158,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.433Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.244Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.433Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.244Z"),
     },
     connectionId: "<id>",
   });
@@ -371,16 +371,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.expensereport.patchAccountingExpensereport({
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.434Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.246Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "215ee982-fd3d-43af-b64f-4233e4f8db8b",
+      id: "bda82b7f-6f8d-4e9f-94d9-bf3001d445d0",
       lineitems: [
         {
-          id: "a565c4b6-3f70-4a36-8b02-a62b16c91ffd",
+          id: "f6b9911a-67ce-4626-bc41-1275cbabf19c",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -388,7 +388,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c7b6ae3f-1741-4050-a33a-257e79c8fb2c",
+          id: "9f9b8983-ccad-4125-942e-84cffcb73ec3",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -397,7 +397,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "18e23f56-0c75-434d-9f74-9a2e4d491a64",
+          id: "2a52903f-8b0b-45a1-b043-5f0c678a77a0",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -406,7 +406,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "8cb5fc04-9836-4881-af4a-89ff588c1af0",
+          id: "270d9dfe-3cf5-4fdc-9715-66e13abf912e",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -418,11 +418,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.434Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.246Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.434Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.246Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -453,16 +453,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await accountingPatchAccountingExpensereport(unifiedTo, {
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.434Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.246Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "215ee982-fd3d-43af-b64f-4233e4f8db8b",
+      id: "bda82b7f-6f8d-4e9f-94d9-bf3001d445d0",
       lineitems: [
         {
-          id: "a565c4b6-3f70-4a36-8b02-a62b16c91ffd",
+          id: "f6b9911a-67ce-4626-bc41-1275cbabf19c",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -470,7 +470,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c7b6ae3f-1741-4050-a33a-257e79c8fb2c",
+          id: "9f9b8983-ccad-4125-942e-84cffcb73ec3",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -479,7 +479,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "18e23f56-0c75-434d-9f74-9a2e4d491a64",
+          id: "2a52903f-8b0b-45a1-b043-5f0c678a77a0",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -488,7 +488,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "8cb5fc04-9836-4881-af4a-89ff588c1af0",
+          id: "270d9dfe-3cf5-4fdc-9715-66e13abf912e",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -500,11 +500,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.434Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.246Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.434Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.246Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -637,16 +637,16 @@ const unifiedTo = new UnifiedTo({
 async function run() {
   const result = await unifiedTo.expensereport.updateAccountingExpensereport({
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.434Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.246Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "215ee982-fd3d-43af-b64f-4233e4f8db8b",
+      id: "bda82b7f-6f8d-4e9f-94d9-bf3001d445d0",
       lineitems: [
         {
-          id: "a565c4b6-3f70-4a36-8b02-a62b16c91ffd",
+          id: "f6b9911a-67ce-4626-bc41-1275cbabf19c",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -654,7 +654,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c7b6ae3f-1741-4050-a33a-257e79c8fb2c",
+          id: "9f9b8983-ccad-4125-942e-84cffcb73ec3",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -663,7 +663,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "18e23f56-0c75-434d-9f74-9a2e4d491a64",
+          id: "2a52903f-8b0b-45a1-b043-5f0c678a77a0",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -672,7 +672,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "8cb5fc04-9836-4881-af4a-89ff588c1af0",
+          id: "270d9dfe-3cf5-4fdc-9715-66e13abf912e",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -684,11 +684,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.434Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.246Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.434Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.246Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -719,16 +719,16 @@ const unifiedTo = new UnifiedToCore({
 async function run() {
   const res = await accountingUpdateAccountingExpensereport(unifiedTo, {
     accountingExpensereport: {
-      approvedAt: new Date("2021-04-28T09:19:41.434Z"),
+      approvedAt: new Date("2021-04-28T12:31:56.246Z"),
       attachments: [],
       categoryIds: [],
       createdAt: new Date("2020-05-29T02:04:59.078Z"),
       currency: "GBP",
       externalNumber: "ER-31240",
-      id: "215ee982-fd3d-43af-b64f-4233e4f8db8b",
+      id: "bda82b7f-6f8d-4e9f-94d9-bf3001d445d0",
       lineitems: [
         {
-          id: "a565c4b6-3f70-4a36-8b02-a62b16c91ffd",
+          id: "f6b9911a-67ce-4626-bc41-1275cbabf19c",
           itemName: "Conference ticket",
           taxAmount: 0,
           totalAmount: 39.9,
@@ -736,7 +736,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "c7b6ae3f-1741-4050-a33a-257e79c8fb2c",
+          id: "9f9b8983-ccad-4125-942e-84cffcb73ec3",
           itemName: "Flight",
           notes: "Aliquam soluta omnis dolor.",
           taxAmount: 0,
@@ -745,7 +745,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "18e23f56-0c75-434d-9f74-9a2e4d491a64",
+          id: "2a52903f-8b0b-45a1-b043-5f0c678a77a0",
           itemName: "Client dinner",
           notes: "Altus caveo capio.",
           taxAmount: 0,
@@ -754,7 +754,7 @@ async function run() {
           unitQuantity: 1,
         },
         {
-          id: "8cb5fc04-9836-4881-af4a-89ff588c1af0",
+          id: "270d9dfe-3cf5-4fdc-9715-66e13abf912e",
           itemName: "Flight",
           taxAmount: 0,
           totalAmount: 445.27,
@@ -766,11 +766,11 @@ async function run() {
       name: "Jamil Christiansen - October expenses",
       postedAt: new Date("2020-05-29T02:04:59.078Z"),
       reimbursedAmount: 908.46,
-      reimbursedAt: new Date("2021-04-28T09:19:41.434Z"),
+      reimbursedAt: new Date("2021-04-28T12:31:56.246Z"),
       status: "PAID",
       taxAmount: 0,
       totalAmount: 908.46,
-      updatedAt: new Date("2021-04-28T09:19:41.434Z"),
+      updatedAt: new Date("2021-04-28T12:31:56.246Z"),
     },
     connectionId: "<id>",
     id: "<id>",

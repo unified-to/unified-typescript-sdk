@@ -16,6 +16,20 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyWorkorder1 = {};
+
+export type PropertyWorkorder5 = PropertyWorkorder1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyWorkorderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyWorkorder1 | string | number | boolean>;
+
 /**
  * the work order priority
  */
@@ -88,6 +102,16 @@ export type PropertyWorkorder = {
    */
   isEntryPermitted?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyWorkorder1 | string | number | boolean>
+    | undefined;
+  /**
    * custom field values
    */
   metadata?: Array<PropertyMetadata> | undefined;
@@ -132,6 +156,158 @@ export type PropertyWorkorder = {
    */
   vendorName?: string | undefined;
 };
+
+/** @internal */
+export const PropertyWorkorder1$inboundSchema: z.ZodType<
+  PropertyWorkorder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyWorkorder1$Outbound = {};
+
+/** @internal */
+export const PropertyWorkorder1$outboundSchema: z.ZodType<
+  PropertyWorkorder1$Outbound,
+  z.ZodTypeDef,
+  PropertyWorkorder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyWorkorder1ToJSON(
+  propertyWorkorder1: PropertyWorkorder1,
+): string {
+  return JSON.stringify(
+    PropertyWorkorder1$outboundSchema.parse(propertyWorkorder1),
+  );
+}
+export function propertyWorkorder1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyWorkorder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyWorkorder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyWorkorder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyWorkorder5$inboundSchema: z.ZodType<
+  PropertyWorkorder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyWorkorder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyWorkorder5$Outbound =
+  | PropertyWorkorder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyWorkorder5$outboundSchema: z.ZodType<
+  PropertyWorkorder5$Outbound,
+  z.ZodTypeDef,
+  PropertyWorkorder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyWorkorder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyWorkorder5ToJSON(
+  propertyWorkorder5: PropertyWorkorder5,
+): string {
+  return JSON.stringify(
+    PropertyWorkorder5$outboundSchema.parse(propertyWorkorder5),
+  );
+}
+export function propertyWorkorder5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyWorkorder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyWorkorder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyWorkorder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyWorkorderMapped$inboundSchema: z.ZodType<
+  PropertyWorkorderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyWorkorder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyWorkorderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyWorkorder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyWorkorderMapped$outboundSchema: z.ZodType<
+  PropertyWorkorderMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyWorkorderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyWorkorder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyWorkorderMappedToJSON(
+  propertyWorkorderMapped: PropertyWorkorderMapped,
+): string {
+  return JSON.stringify(
+    PropertyWorkorderMapped$outboundSchema.parse(propertyWorkorderMapped),
+  );
+}
+export function propertyWorkorderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyWorkorderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyWorkorderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyWorkorderMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Priority$inboundSchema: z.ZodType<
@@ -185,6 +361,20 @@ export const PropertyWorkorder$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     is_entry_permitted: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyWorkorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     priority: Priority$inboundSchema.optional(),
@@ -229,6 +419,13 @@ export type PropertyWorkorder$Outbound = {
   due_at?: string | undefined;
   id?: string | undefined;
   is_entry_permitted?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyWorkorder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   name?: string | undefined;
   priority?: string | undefined;
@@ -259,6 +456,20 @@ export const PropertyWorkorder$outboundSchema: z.ZodType<
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isEntryPermitted: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyWorkorder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     priority: Priority$outboundSchema.optional(),

@@ -11,5 +11,5 @@ let value: PatchGenaiMemoryQueryParamFields = "id";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "type" | "parent_id" | "user_identifier" | "name" | "content" | "description" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "type" | "parent_id" | "user_identifier" | "name" | "content" | "description" | "metadata" | "raw" | "mapped"
 ```

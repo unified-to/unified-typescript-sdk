@@ -26,6 +26,20 @@ import {
   PropertyHrisLocationAddress$outboundSchema,
 } from "./propertyhrislocationaddress.js";
 
+export type HrisLocation1 = {};
+
+export type HrisLocation5 = HrisLocation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisLocationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisLocation1 | string | number | boolean>;
+
 export type HrisLocation = {
   address?: PropertyHrisLocationAddress | undefined;
   /**
@@ -46,6 +60,16 @@ export type HrisLocation = {
    */
   isHq?: boolean | undefined;
   languageLocale?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisLocation1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * The name of the location
@@ -60,6 +84,150 @@ export type HrisLocation = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const HrisLocation1$inboundSchema: z.ZodType<
+  HrisLocation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisLocation1$Outbound = {};
+
+/** @internal */
+export const HrisLocation1$outboundSchema: z.ZodType<
+  HrisLocation1$Outbound,
+  z.ZodTypeDef,
+  HrisLocation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisLocation1ToJSON(hrisLocation1: HrisLocation1): string {
+  return JSON.stringify(HrisLocation1$outboundSchema.parse(hrisLocation1));
+}
+export function hrisLocation1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisLocation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisLocation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisLocation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisLocation5$inboundSchema: z.ZodType<
+  HrisLocation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisLocation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisLocation5$Outbound =
+  | HrisLocation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisLocation5$outboundSchema: z.ZodType<
+  HrisLocation5$Outbound,
+  z.ZodTypeDef,
+  HrisLocation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisLocation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisLocation5ToJSON(hrisLocation5: HrisLocation5): string {
+  return JSON.stringify(HrisLocation5$outboundSchema.parse(hrisLocation5));
+}
+export function hrisLocation5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisLocation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisLocation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisLocation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisLocationMapped$inboundSchema: z.ZodType<
+  HrisLocationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisLocation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisLocationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisLocation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisLocationMapped$outboundSchema: z.ZodType<
+  HrisLocationMapped$Outbound,
+  z.ZodTypeDef,
+  HrisLocationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisLocation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisLocationMappedToJSON(
+  hrisLocationMapped: HrisLocationMapped,
+): string {
+  return JSON.stringify(
+    HrisLocationMapped$outboundSchema.parse(hrisLocationMapped),
+  );
+}
+export function hrisLocationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisLocationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisLocationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisLocationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisLocation$inboundSchema: z.ZodType<
@@ -80,6 +248,20 @@ export const HrisLocation$inboundSchema: z.ZodType<
     is_active: z.boolean().optional(),
     is_hq: z.boolean().optional(),
     language_locale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisLocation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -114,6 +296,13 @@ export type HrisLocation$Outbound = {
   is_active?: boolean | undefined;
   is_hq?: boolean | undefined;
   language_locale?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisLocation1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -140,6 +329,20 @@ export const HrisLocation$outboundSchema: z.ZodType<
     isActive: z.boolean().optional(),
     isHq: z.boolean().optional(),
     languageLocale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisLocation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

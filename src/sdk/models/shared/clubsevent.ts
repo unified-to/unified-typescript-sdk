@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ClubsMetadata, ClubsMetadata$inboundSchema } from "./clubsmetadata.js";
 
+export type ClubsEvent1 = {};
+
+export type ClubsEvent5 = ClubsEvent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ClubsEventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ClubsEvent1 | string | number | boolean>;
+
 /**
  * The event status
  */
@@ -94,6 +108,16 @@ export type ClubsEvent = {
    * The name of the location for this event
    */
   locationName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ClubsEvent1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ClubsMetadata> | undefined;
   /**
    * The event name (or a "Home vs Away" matchup label)
@@ -146,6 +170,79 @@ export type ClubsEvent = {
 };
 
 /** @internal */
+export const ClubsEvent1$inboundSchema: z.ZodType<
+  ClubsEvent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function clubsEvent1FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsEvent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsEvent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsEvent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsEvent5$inboundSchema: z.ZodType<
+  ClubsEvent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ClubsEvent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function clubsEvent5FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsEvent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsEvent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsEvent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsEventMapped$inboundSchema: z.ZodType<
+  ClubsEventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ClubsEvent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function clubsEventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsEventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsEventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsEventMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ClubsEventStatus$inboundSchema: z.ZodType<
   ClubsEventStatus,
   z.ZodTypeDef,
@@ -184,6 +281,20 @@ export const ClubsEvent$inboundSchema: z.ZodType<
     is_home: z.boolean().optional(),
     location_id: z.string().optional(),
     location_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ClubsEvent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ClubsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     opponent_id: z.string().optional(),

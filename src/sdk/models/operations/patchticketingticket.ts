@@ -29,6 +29,7 @@ export const PatchTicketingTicketQueryParamFields = {
   Metadata: "metadata",
   OriginalStatus: "original_status",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchTicketingTicketQueryParamFields = ClosedEnum<
   typeof PatchTicketingTicketQueryParamFields

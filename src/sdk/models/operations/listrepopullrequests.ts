@@ -23,6 +23,7 @@ export const ListRepoPullrequestsQueryParamFields = {
   CommitIds: "commit_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListRepoPullrequestsQueryParamFields = ClosedEnum<
   typeof ListRepoPullrequestsQueryParamFields

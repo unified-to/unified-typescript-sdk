@@ -16,6 +16,20 @@ import {
   ComputeMetadata$outboundSchema,
 } from "./computemetadata.js";
 
+export type ComputeDomain1 = {};
+
+export type ComputeDomain5 = ComputeDomain1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeDomainMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeDomain1 | string | number | boolean>;
+
 /**
  * DNS/ownership verification status
  */
@@ -43,6 +57,16 @@ export type ComputeDomain = {
    * Whether this is the service's primary domain
    */
   isPrimary?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeDomain1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata> | undefined;
   /**
    * The hostname (eg. app.example.com)
@@ -69,6 +93,150 @@ export type ComputeDomain = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const ComputeDomain1$inboundSchema: z.ZodType<
+  ComputeDomain1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeDomain1$Outbound = {};
+
+/** @internal */
+export const ComputeDomain1$outboundSchema: z.ZodType<
+  ComputeDomain1$Outbound,
+  z.ZodTypeDef,
+  ComputeDomain1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeDomain1ToJSON(computeDomain1: ComputeDomain1): string {
+  return JSON.stringify(ComputeDomain1$outboundSchema.parse(computeDomain1));
+}
+export function computeDomain1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDomain1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDomain1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDomain1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeDomain5$inboundSchema: z.ZodType<
+  ComputeDomain5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeDomain1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeDomain5$Outbound =
+  | ComputeDomain1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeDomain5$outboundSchema: z.ZodType<
+  ComputeDomain5$Outbound,
+  z.ZodTypeDef,
+  ComputeDomain5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeDomain1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeDomain5ToJSON(computeDomain5: ComputeDomain5): string {
+  return JSON.stringify(ComputeDomain5$outboundSchema.parse(computeDomain5));
+}
+export function computeDomain5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDomain5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDomain5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDomain5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeDomainMapped$inboundSchema: z.ZodType<
+  ComputeDomainMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeDomain1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeDomainMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeDomain1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeDomainMapped$outboundSchema: z.ZodType<
+  ComputeDomainMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeDomainMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeDomain1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeDomainMappedToJSON(
+  computeDomainMapped: ComputeDomainMapped,
+): string {
+  return JSON.stringify(
+    ComputeDomainMapped$outboundSchema.parse(computeDomainMapped),
+  );
+}
+export function computeDomainMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDomainMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDomainMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDomainMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const ComputeDomainStatus$inboundSchema: z.ZodType<
@@ -99,6 +267,20 @@ export const ComputeDomain$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeDomain1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -123,6 +305,13 @@ export type ComputeDomain$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   is_primary?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeDomain1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -142,6 +331,20 @@ export const ComputeDomain$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isPrimary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeDomain1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

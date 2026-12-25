@@ -26,6 +26,7 @@ export const CreateHrisLocationQueryParamFields = {
   CompanyId: "company_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisLocationQueryParamFields = ClosedEnum<
   typeof CreateHrisLocationQueryParamFields

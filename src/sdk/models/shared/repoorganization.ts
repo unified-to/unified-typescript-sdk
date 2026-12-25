@@ -14,6 +14,20 @@ import {
   RepoMetadata$outboundSchema,
 } from "./repometadata.js";
 
+export type RepoOrganization1 = {};
+
+export type RepoOrganization5 = RepoOrganization1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type RepoOrganizationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoOrganization1 | string | number | boolean>;
+
 export type RepoOrganization = {
   avatarUrl?: string | undefined;
   /**
@@ -22,6 +36,16 @@ export type RepoOrganization = {
   createdAt?: Date | undefined;
   description?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoOrganization1 | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -37,6 +61,158 @@ export type RepoOrganization = {
 };
 
 /** @internal */
+export const RepoOrganization1$inboundSchema: z.ZodType<
+  RepoOrganization1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RepoOrganization1$Outbound = {};
+
+/** @internal */
+export const RepoOrganization1$outboundSchema: z.ZodType<
+  RepoOrganization1$Outbound,
+  z.ZodTypeDef,
+  RepoOrganization1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function repoOrganization1ToJSON(
+  repoOrganization1: RepoOrganization1,
+): string {
+  return JSON.stringify(
+    RepoOrganization1$outboundSchema.parse(repoOrganization1),
+  );
+}
+export function repoOrganization1FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoOrganization1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoOrganization1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoOrganization1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoOrganization5$inboundSchema: z.ZodType<
+  RepoOrganization5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoOrganization1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type RepoOrganization5$Outbound =
+  | RepoOrganization1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const RepoOrganization5$outboundSchema: z.ZodType<
+  RepoOrganization5$Outbound,
+  z.ZodTypeDef,
+  RepoOrganization5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoOrganization1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function repoOrganization5ToJSON(
+  repoOrganization5: RepoOrganization5,
+): string {
+  return JSON.stringify(
+    RepoOrganization5$outboundSchema.parse(repoOrganization5),
+  );
+}
+export function repoOrganization5FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoOrganization5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoOrganization5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoOrganization5' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoOrganizationMapped$inboundSchema: z.ZodType<
+  RepoOrganizationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoOrganization1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type RepoOrganizationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoOrganization1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const RepoOrganizationMapped$outboundSchema: z.ZodType<
+  RepoOrganizationMapped$Outbound,
+  z.ZodTypeDef,
+  RepoOrganizationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoOrganization1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function repoOrganizationMappedToJSON(
+  repoOrganizationMapped: RepoOrganizationMapped,
+): string {
+  return JSON.stringify(
+    RepoOrganizationMapped$outboundSchema.parse(repoOrganizationMapped),
+  );
+}
+export function repoOrganizationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<RepoOrganizationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoOrganizationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoOrganizationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const RepoOrganization$inboundSchema: z.ZodType<
   RepoOrganization,
   z.ZodTypeDef,
@@ -49,6 +225,20 @@ export const RepoOrganization$inboundSchema: z.ZodType<
     ).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoOrganization1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -73,6 +263,13 @@ export type RepoOrganization$Outbound = {
   created_at?: string | undefined;
   description?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoOrganization1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -92,6 +289,20 @@ export const RepoOrganization$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoOrganization1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

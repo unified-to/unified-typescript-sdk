@@ -24,6 +24,20 @@ import {
   PrintingTechnique$inboundSchema,
 } from "./printingtechnique.js";
 
+export type PrintingProduct1 = {};
+
+export type PrintingProduct5 = PrintingProduct1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PrintingProductMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingProduct1 | string | number | boolean>;
+
 /**
  * A blank product in the print vendor catalog that artwork can be printed on
  */
@@ -51,6 +65,16 @@ export type PrintingProduct = {
    * False when the product is discontinued
    */
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingProduct1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata> | undefined;
   /**
    * Manufacturer model name or number
@@ -81,6 +105,79 @@ export type PrintingProduct = {
 };
 
 /** @internal */
+export const PrintingProduct1$inboundSchema: z.ZodType<
+  PrintingProduct1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function printingProduct1FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingProduct1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingProduct1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingProduct1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingProduct5$inboundSchema: z.ZodType<
+  PrintingProduct5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingProduct1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function printingProduct5FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingProduct5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingProduct5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingProduct5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingProductMapped$inboundSchema: z.ZodType<
+  PrintingProductMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingProduct1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function printingProductMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingProductMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingProductMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingProductMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PrintingProduct$inboundSchema: z.ZodType<
   PrintingProduct,
   z.ZodTypeDef,
@@ -97,6 +194,20 @@ export const PrintingProduct$inboundSchema: z.ZodType<
     id: z.string().optional(),
     image_urls: z.array(z.string()).optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingProduct1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$inboundSchema).optional(),
     model: z.string().optional(),
     name: z.string().optional(),

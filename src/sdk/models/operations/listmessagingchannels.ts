@@ -21,6 +21,7 @@ export const ListMessagingChannelsQueryParamFields = {
   WebUrl: "web_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListMessagingChannelsQueryParamFields = ClosedEnum<
   typeof ListMessagingChannelsQueryParamFields

@@ -19,6 +19,7 @@ export const CreateLmsCollectionQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateLmsCollectionQueryParamFields = ClosedEnum<
   typeof CreateLmsCollectionQueryParamFields

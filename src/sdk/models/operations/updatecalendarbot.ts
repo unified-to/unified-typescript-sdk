@@ -26,6 +26,7 @@ export const UpdateCalendarBotQueryParamFields = {
   Participants: "participants",
   RecordingId: "recording_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateCalendarBotQueryParamFields = ClosedEnum<
   typeof UpdateCalendarBotQueryParamFields

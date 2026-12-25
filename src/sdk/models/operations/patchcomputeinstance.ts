@@ -50,6 +50,7 @@ export const PatchComputeInstanceQueryParamFields = {
   TerminatedAt: "terminated_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeInstanceQueryParamFields = ClosedEnum<
   typeof PatchComputeInstanceQueryParamFields

@@ -34,6 +34,7 @@ export const PatchGenaiTaskQueryParamFields = {
   AgentId: "agent_id",
   OrganizationId: "organization_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchGenaiTaskQueryParamFields = ClosedEnum<
   typeof PatchGenaiTaskQueryParamFields

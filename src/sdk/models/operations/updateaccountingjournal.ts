@@ -30,6 +30,7 @@ export const UpdateAccountingJournalQueryParamFields = {
   IsInclusiveOfTax: "is_inclusive_of_tax",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingJournalQueryParamFields = ClosedEnum<
   typeof UpdateAccountingJournalQueryParamFields

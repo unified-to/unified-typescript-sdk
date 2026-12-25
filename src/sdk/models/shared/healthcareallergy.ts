@@ -34,6 +34,20 @@ export type HealthcareAllergyCriticality = OpenEnum<
   typeof HealthcareAllergyCriticality
 >;
 
+export type HealthcareAllergy1 = {};
+
+export type HealthcareAllergy5 = HealthcareAllergy1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareAllergyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareAllergy1 | string | number | boolean>;
+
 /**
  * Clinical status of the allergy
  */
@@ -84,6 +98,16 @@ export type HealthcareAllergy = {
    * Unique identifier for the allergy/intolerance
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareAllergy1 | string | number | boolean>
+    | undefined;
   /**
    * Custom field values
    */
@@ -144,6 +168,79 @@ export const HealthcareAllergyCriticality$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HealthcareAllergy1$inboundSchema: z.ZodType<
+  HealthcareAllergy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareAllergy1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAllergy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAllergy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAllergy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareAllergy5$inboundSchema: z.ZodType<
+  HealthcareAllergy5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareAllergy1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareAllergy5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAllergy5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAllergy5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAllergy5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareAllergyMapped$inboundSchema: z.ZodType<
+  HealthcareAllergyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareAllergy1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareAllergyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareAllergyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareAllergyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareAllergyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareAllergyStatus$inboundSchema: z.ZodType<
   HealthcareAllergyStatus,
   z.ZodTypeDef,
@@ -175,6 +272,20 @@ export const HealthcareAllergy$inboundSchema: z.ZodType<
     criticality: HealthcareAllergyCriticality$inboundSchema.optional(),
     encounter_id: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareAllergy1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

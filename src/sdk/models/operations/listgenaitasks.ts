@@ -33,6 +33,7 @@ export const ListGenaiTasksQueryParamFields = {
   AgentId: "agent_id",
   OrganizationId: "organization_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListGenaiTasksQueryParamFields = ClosedEnum<
   typeof ListGenaiTasksQueryParamFields

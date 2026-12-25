@@ -16,6 +16,20 @@ import {
   RepoMetadata$outboundSchema,
 } from "./repometadata.js";
 
+export type RepoPullrequest1 = {};
+
+export type RepoPullrequest5 = RepoPullrequest1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type RepoPullrequestMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoPullrequest1 | string | number | boolean>;
+
 export const RepoPullrequestStatus = {
   Pending: "PENDING",
   Approved: "APPROVED",
@@ -35,6 +49,16 @@ export type RepoPullrequest = {
   createdAt?: Date | undefined;
   id?: string | undefined;
   labels?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoPullrequest1 | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata> | undefined;
   notes?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -52,6 +76,158 @@ export type RepoPullrequest = {
   updatedAt?: Date | undefined;
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const RepoPullrequest1$inboundSchema: z.ZodType<
+  RepoPullrequest1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RepoPullrequest1$Outbound = {};
+
+/** @internal */
+export const RepoPullrequest1$outboundSchema: z.ZodType<
+  RepoPullrequest1$Outbound,
+  z.ZodTypeDef,
+  RepoPullrequest1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function repoPullrequest1ToJSON(
+  repoPullrequest1: RepoPullrequest1,
+): string {
+  return JSON.stringify(
+    RepoPullrequest1$outboundSchema.parse(repoPullrequest1),
+  );
+}
+export function repoPullrequest1FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoPullrequest1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoPullrequest1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoPullrequest1' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoPullrequest5$inboundSchema: z.ZodType<
+  RepoPullrequest5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoPullrequest1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type RepoPullrequest5$Outbound =
+  | RepoPullrequest1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const RepoPullrequest5$outboundSchema: z.ZodType<
+  RepoPullrequest5$Outbound,
+  z.ZodTypeDef,
+  RepoPullrequest5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RepoPullrequest1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function repoPullrequest5ToJSON(
+  repoPullrequest5: RepoPullrequest5,
+): string {
+  return JSON.stringify(
+    RepoPullrequest5$outboundSchema.parse(repoPullrequest5),
+  );
+}
+export function repoPullrequest5FromJSON(
+  jsonString: string,
+): SafeParseResult<RepoPullrequest5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoPullrequest5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoPullrequest5' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepoPullrequestMapped$inboundSchema: z.ZodType<
+  RepoPullrequestMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoPullrequest1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type RepoPullrequestMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<RepoPullrequest1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const RepoPullrequestMapped$outboundSchema: z.ZodType<
+  RepoPullrequestMapped$Outbound,
+  z.ZodTypeDef,
+  RepoPullrequestMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => RepoPullrequest1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function repoPullrequestMappedToJSON(
+  repoPullrequestMapped: RepoPullrequestMapped,
+): string {
+  return JSON.stringify(
+    RepoPullrequestMapped$outboundSchema.parse(repoPullrequestMapped),
+  );
+}
+export function repoPullrequestMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<RepoPullrequestMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepoPullrequestMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepoPullrequestMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const RepoPullrequestStatus$inboundSchema: z.ZodType<
@@ -85,6 +261,20 @@ export const RepoPullrequest$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     labels: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoPullrequest1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -117,6 +307,13 @@ export type RepoPullrequest$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   labels?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<RepoPullrequest1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<RepoMetadata$Outbound> | undefined;
   notes?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -141,6 +338,20 @@ export const RepoPullrequest$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     labels: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => RepoPullrequest1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(RepoMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     raw: z.record(z.any()).optional(),

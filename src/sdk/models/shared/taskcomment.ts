@@ -14,6 +14,20 @@ import {
   TaskMetadata$outboundSchema,
 } from "./taskmetadata.js";
 
+export type TaskComment1 = {};
+
+export type TaskComment5 = TaskComment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TaskCommentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskComment1 | string | number | boolean>;
+
 export type TaskComment = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -21,6 +35,16 @@ export type TaskComment = {
   createdAt?: Date | undefined;
   hasChildren?: boolean | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskComment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata> | undefined;
   parentId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -44,6 +68,150 @@ export type TaskComment = {
 };
 
 /** @internal */
+export const TaskComment1$inboundSchema: z.ZodType<
+  TaskComment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TaskComment1$Outbound = {};
+
+/** @internal */
+export const TaskComment1$outboundSchema: z.ZodType<
+  TaskComment1$Outbound,
+  z.ZodTypeDef,
+  TaskComment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function taskComment1ToJSON(taskComment1: TaskComment1): string {
+  return JSON.stringify(TaskComment1$outboundSchema.parse(taskComment1));
+}
+export function taskComment1FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskComment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskComment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskComment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskComment5$inboundSchema: z.ZodType<
+  TaskComment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskComment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TaskComment5$Outbound =
+  | TaskComment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const TaskComment5$outboundSchema: z.ZodType<
+  TaskComment5$Outbound,
+  z.ZodTypeDef,
+  TaskComment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskComment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function taskComment5ToJSON(taskComment5: TaskComment5): string {
+  return JSON.stringify(TaskComment5$outboundSchema.parse(taskComment5));
+}
+export function taskComment5FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskComment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskComment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskComment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskCommentMapped$inboundSchema: z.ZodType<
+  TaskCommentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskComment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TaskCommentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskComment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TaskCommentMapped$outboundSchema: z.ZodType<
+  TaskCommentMapped$Outbound,
+  z.ZodTypeDef,
+  TaskCommentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskComment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function taskCommentMappedToJSON(
+  taskCommentMapped: TaskCommentMapped,
+): string {
+  return JSON.stringify(
+    TaskCommentMapped$outboundSchema.parse(taskCommentMapped),
+  );
+}
+export function taskCommentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TaskCommentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskCommentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskCommentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const TaskComment$inboundSchema: z.ZodType<
   TaskComment,
   z.ZodTypeDef,
@@ -55,6 +223,20 @@ export const TaskComment$inboundSchema: z.ZodType<
     ).optional(),
     has_children: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskComment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$inboundSchema).optional(),
     parent_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -82,6 +264,13 @@ export type TaskComment$Outbound = {
   created_at?: string | undefined;
   has_children?: boolean | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskComment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata$Outbound> | undefined;
   parent_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -102,6 +291,20 @@ export const TaskComment$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     hasChildren: z.boolean().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskComment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$outboundSchema).optional(),
     parentId: z.string().optional(),
     raw: z.record(z.any()).optional(),

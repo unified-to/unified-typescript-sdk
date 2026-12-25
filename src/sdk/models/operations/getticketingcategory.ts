@@ -17,6 +17,7 @@ export const GetTicketingCategoryQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetTicketingCategoryQueryParamFields = ClosedEnum<
   typeof GetTicketingCategoryQueryParamFields

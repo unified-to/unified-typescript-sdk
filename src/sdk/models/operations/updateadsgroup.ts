@@ -42,6 +42,7 @@ export const UpdateAdsGroupQueryParamFields = {
   CreativeSelection: "creative_selection",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   DeliveryType: "delivery_type",
   Priority: "priority",
   CostType: "cost_type",

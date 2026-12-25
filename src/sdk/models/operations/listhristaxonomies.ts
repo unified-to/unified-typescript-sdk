@@ -24,6 +24,7 @@ export const ListHrisTaxonomiesQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHrisTaxonomiesQueryParamFields = ClosedEnum<
   typeof ListHrisTaxonomiesQueryParamFields

@@ -13,6 +13,20 @@ import {
 } from "./taskchangeitem.js";
 import { TaskMetadata, TaskMetadata$inboundSchema } from "./taskmetadata.js";
 
+export type TaskChange1 = {};
+
+export type TaskChange5 = TaskChange1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TaskChangeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TaskChange1 | string | number | boolean>;
+
 export type TaskChange = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -20,6 +34,16 @@ export type TaskChange = {
   createdAt?: Date | undefined;
   id?: string | undefined;
   items?: Array<TaskChangeItem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TaskChange1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TaskMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -37,6 +61,79 @@ export type TaskChange = {
 };
 
 /** @internal */
+export const TaskChange1$inboundSchema: z.ZodType<
+  TaskChange1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function taskChange1FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskChange1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskChange1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskChange1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskChange5$inboundSchema: z.ZodType<
+  TaskChange5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TaskChange1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function taskChange5FromJSON(
+  jsonString: string,
+): SafeParseResult<TaskChange5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskChange5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskChange5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TaskChangeMapped$inboundSchema: z.ZodType<
+  TaskChangeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TaskChange1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function taskChangeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TaskChangeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TaskChangeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TaskChangeMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const TaskChange$inboundSchema: z.ZodType<
   TaskChange,
   z.ZodTypeDef,
@@ -48,6 +145,20 @@ export const TaskChange$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     items: z.array(TaskChangeItem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TaskChange1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TaskMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     task_id: z.string().optional(),

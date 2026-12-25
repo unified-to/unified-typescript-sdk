@@ -19,6 +19,7 @@ export const ListKmsCommentsQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListKmsCommentsQueryParamFields = ClosedEnum<
   typeof ListKmsCommentsQueryParamFields

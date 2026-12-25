@@ -54,6 +54,24 @@ export type PropertyHealthcarePatientRecordPatientGender = OpenEnum<
   typeof PropertyHealthcarePatientRecordPatientGender
 >;
 
+export type PropertyHealthcarePatientRecordPatient1 = {};
+
+export type PropertyHealthcarePatientRecordPatient5 =
+  | PropertyHealthcarePatientRecordPatient1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyHealthcarePatientRecordPatientMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyHealthcarePatientRecordPatient1 | string | number | boolean>;
+
 /**
  * Marital status of the patient
  */
@@ -144,6 +162,16 @@ export type PropertyHealthcarePatientRecordPatient = {
    */
   lastName?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyHealthcarePatientRecordPatient1 | string | number | boolean>
+    | undefined;
+  /**
    * Marital status of the patient
    */
   maritalStatus?:
@@ -190,6 +218,98 @@ export const PropertyHealthcarePatientRecordPatientGender$inboundSchema:
   );
 
 /** @internal */
+export const PropertyHealthcarePatientRecordPatient1$inboundSchema: z.ZodType<
+  PropertyHealthcarePatientRecordPatient1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyHealthcarePatientRecordPatient1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyHealthcarePatientRecordPatient1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyHealthcarePatientRecordPatient1$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyHealthcarePatientRecordPatient1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyHealthcarePatientRecordPatient5$inboundSchema: z.ZodType<
+  PropertyHealthcarePatientRecordPatient5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyHealthcarePatientRecordPatient1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyHealthcarePatientRecordPatient5FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyHealthcarePatientRecordPatient5,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyHealthcarePatientRecordPatient5$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyHealthcarePatientRecordPatient5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyHealthcarePatientRecordPatientMapped$inboundSchema:
+  z.ZodType<
+    PropertyHealthcarePatientRecordPatientMapped,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyHealthcarePatientRecordPatient1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ])
+  );
+
+export function propertyHealthcarePatientRecordPatientMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyHealthcarePatientRecordPatientMapped,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyHealthcarePatientRecordPatientMapped$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyHealthcarePatientRecordPatientMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyHealthcarePatientRecordPatientMaritalStatus$inboundSchema:
   z.ZodType<
     PropertyHealthcarePatientRecordPatientMaritalStatus,
@@ -228,6 +348,20 @@ export const PropertyHealthcarePatientRecordPatient$inboundSchema: z.ZodType<
     is_deceased: z.boolean().optional(),
     language: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyHealthcarePatientRecordPatient1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     marital_status:
       PropertyHealthcarePatientRecordPatientMaritalStatus$inboundSchema
         .optional(),

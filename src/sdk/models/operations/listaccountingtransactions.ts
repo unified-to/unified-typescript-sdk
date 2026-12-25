@@ -34,6 +34,7 @@ export const ListAccountingTransactionsQueryParamFields = {
   Metadata: "metadata",
   ReconcileStatus: "reconcile_status",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAccountingTransactionsQueryParamFields = ClosedEnum<
   typeof ListAccountingTransactionsQueryParamFields

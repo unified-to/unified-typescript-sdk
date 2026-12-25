@@ -19,6 +19,7 @@ export const GetDatastoreDatabaseQueryParamFields = {
   Region: "region",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetDatastoreDatabaseQueryParamFields = ClosedEnum<
   typeof GetDatastoreDatabaseQueryParamFields

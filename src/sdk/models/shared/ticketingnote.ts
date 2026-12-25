@@ -14,6 +14,20 @@ import {
   TicketingMetadata$outboundSchema,
 } from "./ticketingmetadata.js";
 
+export type TicketingNote1 = {};
+
+export type TicketingNote5 = TicketingNote1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type TicketingNoteMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingNote1 | string | number | boolean>;
+
 export type TicketingNote = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -29,6 +43,16 @@ export type TicketingNote = {
    * Whether the note is internal (visible to agents only) rather than a reply the customer can see. Defaults to true (internal) on create
    */
   isPrivate?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingNote1 | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -46,6 +70,150 @@ export type TicketingNote = {
 };
 
 /** @internal */
+export const TicketingNote1$inboundSchema: z.ZodType<
+  TicketingNote1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type TicketingNote1$Outbound = {};
+
+/** @internal */
+export const TicketingNote1$outboundSchema: z.ZodType<
+  TicketingNote1$Outbound,
+  z.ZodTypeDef,
+  TicketingNote1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ticketingNote1ToJSON(ticketingNote1: TicketingNote1): string {
+  return JSON.stringify(TicketingNote1$outboundSchema.parse(ticketingNote1));
+}
+export function ticketingNote1FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingNote1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingNote1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingNote1' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingNote5$inboundSchema: z.ZodType<
+  TicketingNote5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingNote1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type TicketingNote5$Outbound =
+  | TicketingNote1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const TicketingNote5$outboundSchema: z.ZodType<
+  TicketingNote5$Outbound,
+  z.ZodTypeDef,
+  TicketingNote5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => TicketingNote1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ticketingNote5ToJSON(ticketingNote5: TicketingNote5): string {
+  return JSON.stringify(TicketingNote5$outboundSchema.parse(ticketingNote5));
+}
+export function ticketingNote5FromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingNote5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingNote5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingNote5' from JSON`,
+  );
+}
+
+/** @internal */
+export const TicketingNoteMapped$inboundSchema: z.ZodType<
+  TicketingNoteMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingNote1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type TicketingNoteMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<TicketingNote1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const TicketingNoteMapped$outboundSchema: z.ZodType<
+  TicketingNoteMapped$Outbound,
+  z.ZodTypeDef,
+  TicketingNoteMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => TicketingNote1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ticketingNoteMappedToJSON(
+  ticketingNoteMapped: TicketingNoteMapped,
+): string {
+  return JSON.stringify(
+    TicketingNoteMapped$outboundSchema.parse(ticketingNoteMapped),
+  );
+}
+export function ticketingNoteMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<TicketingNoteMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TicketingNoteMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TicketingNoteMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const TicketingNote$inboundSchema: z.ZodType<
   TicketingNote,
   z.ZodTypeDef,
@@ -59,6 +227,20 @@ export const TicketingNote$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_private: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingNote1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     ticket_id: z.string().optional(),
@@ -84,6 +266,13 @@ export type TicketingNote$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_private?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<TicketingNote1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<TicketingMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   ticket_id?: string | undefined;
@@ -103,6 +292,20 @@ export const TicketingNote$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isPrivate: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => TicketingNote1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(TicketingMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     ticketId: z.string().optional(),

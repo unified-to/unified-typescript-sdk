@@ -28,6 +28,7 @@ export const CreateHrisEarningQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateHrisEarningQueryParamFields = ClosedEnum<
   typeof CreateHrisEarningQueryParamFields

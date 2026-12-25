@@ -18,6 +18,7 @@ export const GetAdsInventoryQueryParamFields = {
   Sizes: "sizes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAdsInventoryQueryParamFields = ClosedEnum<
   typeof GetAdsInventoryQueryParamFields

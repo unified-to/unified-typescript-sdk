@@ -18,6 +18,20 @@ import {
   ShippingTrackingEvent$inboundSchema,
 } from "./shippingtrackingevent.js";
 
+export type ShippingTracking1 = {};
+
+export type ShippingTracking5 = ShippingTracking1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ShippingTrackingMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingTracking1 | string | number | boolean>;
+
 /**
  * Current status of the shipment
  */
@@ -75,6 +89,16 @@ export type ShippingTracking = {
    * Unique identifier for this tracking object
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingTracking1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata> | undefined;
   /**
    * The raw data returned by the integration for this tracking
@@ -101,6 +125,79 @@ export type ShippingTracking = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const ShippingTracking1$inboundSchema: z.ZodType<
+  ShippingTracking1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function shippingTracking1FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingTracking1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingTracking1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingTracking1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingTracking5$inboundSchema: z.ZodType<
+  ShippingTracking5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingTracking1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function shippingTracking5FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingTracking5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingTracking5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingTracking5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingTrackingMapped$inboundSchema: z.ZodType<
+  ShippingTrackingMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingTracking1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function shippingTrackingMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingTrackingMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingTrackingMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingTrackingMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const ShippingTrackingStatus$inboundSchema: z.ZodType<
@@ -132,6 +229,20 @@ export const ShippingTracking$inboundSchema: z.ZodType<
     ).optional(),
     events: z.array(ShippingTrackingEvent$inboundSchema).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingTracking1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     shipment_id: z.string().optional(),

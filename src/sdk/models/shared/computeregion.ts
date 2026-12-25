@@ -16,6 +16,20 @@ import {
   PropertyComputeRegionGpuModels$inboundSchema,
 } from "./propertycomputeregiongpumodels.js";
 
+export type ComputeRegion1 = {};
+
+export type ComputeRegion5 = ComputeRegion1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeRegionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeRegion1 | string | number | boolean>;
+
 export type ComputeRegion = {
   /**
    * Country code
@@ -37,6 +51,16 @@ export type ComputeRegion = {
    * Free-text location (eg. city or state)
    */
   location?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeRegion1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata> | undefined;
   /**
    * Display name of the region
@@ -53,6 +77,79 @@ export type ComputeRegion = {
 };
 
 /** @internal */
+export const ComputeRegion1$inboundSchema: z.ZodType<
+  ComputeRegion1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeRegion1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeRegion1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeRegion1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeRegion1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeRegion5$inboundSchema: z.ZodType<
+  ComputeRegion5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeRegion1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeRegion5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeRegion5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeRegion5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeRegion5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeRegionMapped$inboundSchema: z.ZodType<
+  ComputeRegionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeRegion1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeRegionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeRegionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeRegionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeRegionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeRegion$inboundSchema: z.ZodType<
   ComputeRegion,
   z.ZodTypeDef,
@@ -67,6 +164,20 @@ export const ComputeRegion$inboundSchema: z.ZodType<
       .optional(),
     id: z.string().optional(),
     location: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeRegion1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

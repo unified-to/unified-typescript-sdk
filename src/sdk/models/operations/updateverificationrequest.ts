@@ -35,6 +35,7 @@ export const UpdateVerificationRequestQueryParamFields = {
   ResponseSource: "response_source",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateVerificationRequestQueryParamFields = ClosedEnum<
   typeof UpdateVerificationRequestQueryParamFields

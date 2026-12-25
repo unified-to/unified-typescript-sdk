@@ -16,6 +16,7 @@ export const ListTaskChangesQueryParamFields = {
   Items: "items",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListTaskChangesQueryParamFields = ClosedEnum<
   typeof ListTaskChangesQueryParamFields

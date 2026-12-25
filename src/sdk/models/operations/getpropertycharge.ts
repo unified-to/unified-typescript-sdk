@@ -26,6 +26,7 @@ export const GetPropertyChargeQueryParamFields = {
   IsRecurring: "is_recurring",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyChargeQueryParamFields = ClosedEnum<
   typeof GetPropertyChargeQueryParamFields

@@ -14,6 +14,20 @@ import {
   CalendarMetadata$outboundSchema,
 } from "./calendarmetadata.js";
 
+export type CalendarCalendar1 = {};
+
+export type CalendarCalendar5 = CalendarCalendar1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarCalendarMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarCalendar1 | string | number | boolean>;
+
 export type CalendarCalendar = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -22,6 +36,16 @@ export type CalendarCalendar = {
   description?: string | undefined;
   id?: string | undefined;
   isPrimary?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarCalendar1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -31,6 +55,158 @@ export type CalendarCalendar = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CalendarCalendar1$inboundSchema: z.ZodType<
+  CalendarCalendar1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CalendarCalendar1$Outbound = {};
+
+/** @internal */
+export const CalendarCalendar1$outboundSchema: z.ZodType<
+  CalendarCalendar1$Outbound,
+  z.ZodTypeDef,
+  CalendarCalendar1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarCalendar1ToJSON(
+  calendarCalendar1: CalendarCalendar1,
+): string {
+  return JSON.stringify(
+    CalendarCalendar1$outboundSchema.parse(calendarCalendar1),
+  );
+}
+export function calendarCalendar1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarCalendar1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarCalendar1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarCalendar1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarCalendar5$inboundSchema: z.ZodType<
+  CalendarCalendar5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarCalendar1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CalendarCalendar5$Outbound =
+  | CalendarCalendar1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CalendarCalendar5$outboundSchema: z.ZodType<
+  CalendarCalendar5$Outbound,
+  z.ZodTypeDef,
+  CalendarCalendar5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarCalendar1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarCalendar5ToJSON(
+  calendarCalendar5: CalendarCalendar5,
+): string {
+  return JSON.stringify(
+    CalendarCalendar5$outboundSchema.parse(calendarCalendar5),
+  );
+}
+export function calendarCalendar5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarCalendar5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarCalendar5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarCalendar5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarCalendarMapped$inboundSchema: z.ZodType<
+  CalendarCalendarMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarCalendar1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CalendarCalendarMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarCalendar1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CalendarCalendarMapped$outboundSchema: z.ZodType<
+  CalendarCalendarMapped$Outbound,
+  z.ZodTypeDef,
+  CalendarCalendarMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarCalendar1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarCalendarMappedToJSON(
+  calendarCalendarMapped: CalendarCalendarMapped,
+): string {
+  return JSON.stringify(
+    CalendarCalendarMapped$outboundSchema.parse(calendarCalendarMapped),
+  );
+}
+export function calendarCalendarMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarCalendarMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarCalendarMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarCalendarMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarCalendar$inboundSchema: z.ZodType<
@@ -45,6 +221,20 @@ export const CalendarCalendar$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_primary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarCalendar1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -66,6 +256,13 @@ export type CalendarCalendar$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_primary?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarCalendar1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -84,6 +281,20 @@ export const CalendarCalendar$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isPrimary: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarCalendar1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

@@ -14,6 +14,20 @@ import {
   DmsMetadata$outboundSchema,
 } from "./dmsmetadata.js";
 
+export type DmsPart1 = {};
+
+export type DmsPart5 = DmsPart1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsPartMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsPart1 | string | number | boolean>;
+
 /**
  * A part in the dealer parts inventory
  */
@@ -57,6 +71,16 @@ export type DmsPart = {
    * Make, brand or line code the part number belongs to
    */
   manufacturerCode?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsPart1 | string | number | boolean>
+    | undefined;
   /**
    * Maximum stocking level
    */
@@ -107,6 +131,142 @@ export type DmsPart = {
 };
 
 /** @internal */
+export const DmsPart1$inboundSchema: z.ZodType<
+  DmsPart1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsPart1$Outbound = {};
+
+/** @internal */
+export const DmsPart1$outboundSchema: z.ZodType<
+  DmsPart1$Outbound,
+  z.ZodTypeDef,
+  DmsPart1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsPart1ToJSON(dmsPart1: DmsPart1): string {
+  return JSON.stringify(DmsPart1$outboundSchema.parse(dmsPart1));
+}
+export function dmsPart1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPart1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPart1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPart1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsPart5$inboundSchema: z.ZodType<
+  DmsPart5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsPart1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsPart5$Outbound = DmsPart1$Outbound | string | number | boolean;
+
+/** @internal */
+export const DmsPart5$outboundSchema: z.ZodType<
+  DmsPart5$Outbound,
+  z.ZodTypeDef,
+  DmsPart5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsPart1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsPart5ToJSON(dmsPart5: DmsPart5): string {
+  return JSON.stringify(DmsPart5$outboundSchema.parse(dmsPart5));
+}
+export function dmsPart5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPart5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPart5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPart5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsPartMapped$inboundSchema: z.ZodType<
+  DmsPartMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsPart1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsPartMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsPart1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsPartMapped$outboundSchema: z.ZodType<
+  DmsPartMapped$Outbound,
+  z.ZodTypeDef,
+  DmsPartMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsPart1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsPartMappedToJSON(dmsPartMapped: DmsPartMapped): string {
+  return JSON.stringify(DmsPartMapped$outboundSchema.parse(dmsPartMapped));
+}
+export function dmsPartMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsPartMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsPartMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsPartMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const DmsPart$inboundSchema: z.ZodType<DmsPart, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -128,6 +288,20 @@ export const DmsPart$inboundSchema: z.ZodType<DmsPart, z.ZodTypeDef, unknown> =
       ).optional(),
       list_price_amount: z.number().optional(),
       manufacturer_code: z.string().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => DmsPart1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       max_stock_quantity: z.number().optional(),
       metadata: z.array(DmsMetadata$inboundSchema).optional(),
       min_stock_quantity: z.number().optional(),
@@ -183,6 +357,13 @@ export type DmsPart$Outbound = {
   last_sold_at?: string | undefined;
   list_price_amount?: number | undefined;
   manufacturer_code?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsPart1$Outbound | string | number | boolean>
+    | undefined;
   max_stock_quantity?: number | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   min_stock_quantity?: number | undefined;
@@ -218,6 +399,20 @@ export const DmsPart$outboundSchema: z.ZodType<
     lastSoldAt: z.date().transform(v => v.toISOString()).optional(),
     listPriceAmount: z.number().optional(),
     manufacturerCode: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsPart1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxStockQuantity: z.number().optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     minStockQuantity: z.number().optional(),

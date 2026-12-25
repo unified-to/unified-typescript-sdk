@@ -21,6 +21,7 @@ export const ListAtsDocumentsQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAtsDocumentsQueryParamFields = ClosedEnum<
   typeof ListAtsDocumentsQueryParamFields

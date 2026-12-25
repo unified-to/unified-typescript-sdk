@@ -17,6 +17,7 @@ export const ListLegalPracticeareasQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListLegalPracticeareasQueryParamFields = ClosedEnum<
   typeof ListLegalPracticeareasQueryParamFields

@@ -35,6 +35,7 @@ export const ListAnalyticsEventsQueryParamFields = {
   UtmTerm: "utm_term",
   UtmContent: "utm_content",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAnalyticsEventsQueryParamFields = ClosedEnum<
   typeof ListAnalyticsEventsQueryParamFields

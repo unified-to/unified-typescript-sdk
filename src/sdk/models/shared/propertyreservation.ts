@@ -22,6 +22,24 @@ import {
   PropertyMetadata$outboundSchema,
 } from "./propertymetadata.js";
 
+export type PropertyReservation1 = {};
+
+export type PropertyReservation5 =
+  | PropertyReservation1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyReservationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyReservation1 | string | number | boolean>;
+
 /**
  * the reservation status
  */
@@ -120,6 +138,16 @@ export type PropertyReservation = {
    */
   listingId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyReservation1 | string | number | boolean>
+    | undefined;
+  /**
    * custom field values
    */
   metadata?: Array<PropertyMetadata> | undefined;
@@ -178,6 +206,158 @@ export type PropertyReservation = {
 };
 
 /** @internal */
+export const PropertyReservation1$inboundSchema: z.ZodType<
+  PropertyReservation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyReservation1$Outbound = {};
+
+/** @internal */
+export const PropertyReservation1$outboundSchema: z.ZodType<
+  PropertyReservation1$Outbound,
+  z.ZodTypeDef,
+  PropertyReservation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyReservation1ToJSON(
+  propertyReservation1: PropertyReservation1,
+): string {
+  return JSON.stringify(
+    PropertyReservation1$outboundSchema.parse(propertyReservation1),
+  );
+}
+export function propertyReservation1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReservation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReservation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReservation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyReservation5$inboundSchema: z.ZodType<
+  PropertyReservation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyReservation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyReservation5$Outbound =
+  | PropertyReservation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyReservation5$outboundSchema: z.ZodType<
+  PropertyReservation5$Outbound,
+  z.ZodTypeDef,
+  PropertyReservation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyReservation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyReservation5ToJSON(
+  propertyReservation5: PropertyReservation5,
+): string {
+  return JSON.stringify(
+    PropertyReservation5$outboundSchema.parse(propertyReservation5),
+  );
+}
+export function propertyReservation5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReservation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReservation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReservation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyReservationMapped$inboundSchema: z.ZodType<
+  PropertyReservationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyReservation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyReservationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyReservation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyReservationMapped$outboundSchema: z.ZodType<
+  PropertyReservationMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyReservationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyReservation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyReservationMappedToJSON(
+  propertyReservationMapped: PropertyReservationMapped,
+): string {
+  return JSON.stringify(
+    PropertyReservationMapped$outboundSchema.parse(propertyReservationMapped),
+  );
+}
+export function propertyReservationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyReservationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyReservationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyReservationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyReservationStatus$inboundSchema: z.ZodType<
   PropertyReservationStatus,
   z.ZodTypeDef,
@@ -225,6 +405,20 @@ export const PropertyReservation$inboundSchema: z.ZodType<
     infants: z.number().optional(),
     line_items: z.array(PropertyLineitem$inboundSchema).optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyReservation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$inboundSchema).optional(),
     nights: z.number().optional(),
     notes: z.string().optional(),
@@ -288,6 +482,13 @@ export type PropertyReservation$Outbound = {
   infants?: number | undefined;
   line_items?: Array<PropertyLineitem$Outbound> | undefined;
   listing_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyReservation1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PropertyMetadata$Outbound> | undefined;
   nights?: number | undefined;
   notes?: string | undefined;
@@ -330,6 +531,20 @@ export const PropertyReservation$outboundSchema: z.ZodType<
     infants: z.number().optional(),
     lineItems: z.array(PropertyLineitem$outboundSchema).optional(),
     listingId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyReservation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PropertyMetadata$outboundSchema).optional(),
     nights: z.number().optional(),
     notes: z.string().optional(),

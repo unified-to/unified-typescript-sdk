@@ -28,6 +28,7 @@ export const UpdateLegalTimeentryQueryParamFields = {
   TaskCode: "task_code",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateLegalTimeentryQueryParamFields = ClosedEnum<
   typeof UpdateLegalTimeentryQueryParamFields

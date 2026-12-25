@@ -29,6 +29,7 @@ export const ListPropertyUnittypesQueryParamFields = {
   Amenities: "amenities",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPropertyUnittypesQueryParamFields = ClosedEnum<
   typeof ListPropertyUnittypesQueryParamFields

@@ -5,11 +5,11 @@
 ```typescript
 import { GetAdsPromotedQueryParamFields } from "@unified-api/typescript-sdk/sdk/models/operations";
 
-let value: GetAdsPromotedQueryParamFields = "type";
+let value: GetAdsPromotedQueryParamFields = "metadata";
 ```
 
 ## Values
 
 ```typescript
-"id" | "name" | "type" | "metadata" | "raw"
+"id" | "name" | "type" | "metadata" | "raw" | "mapped"
 ```

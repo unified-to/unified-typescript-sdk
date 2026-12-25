@@ -16,6 +16,24 @@ import {
   CommerceMetadata$outboundSchema,
 } from "./commercemetadata.js";
 
+export type CommerceReservation1 = {};
+
+export type CommerceReservation5 =
+  | CommerceReservation1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceReservationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceReservation1 | string | number | boolean>;
+
 export const CommerceReservationStatus = {
   Pending: "PENDING",
   Confirmed: "CONFIRMED",
@@ -49,6 +67,16 @@ export type CommerceReservation = {
    * (reference to CommerceLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceReservation1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   notes?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -69,6 +97,158 @@ export type CommerceReservation = {
   updatedAt?: Date | undefined;
   url?: string | undefined;
 };
+
+/** @internal */
+export const CommerceReservation1$inboundSchema: z.ZodType<
+  CommerceReservation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CommerceReservation1$Outbound = {};
+
+/** @internal */
+export const CommerceReservation1$outboundSchema: z.ZodType<
+  CommerceReservation1$Outbound,
+  z.ZodTypeDef,
+  CommerceReservation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceReservation1ToJSON(
+  commerceReservation1: CommerceReservation1,
+): string {
+  return JSON.stringify(
+    CommerceReservation1$outboundSchema.parse(commerceReservation1),
+  );
+}
+export function commerceReservation1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReservation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReservation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReservation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReservation5$inboundSchema: z.ZodType<
+  CommerceReservation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceReservation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CommerceReservation5$Outbound =
+  | CommerceReservation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CommerceReservation5$outboundSchema: z.ZodType<
+  CommerceReservation5$Outbound,
+  z.ZodTypeDef,
+  CommerceReservation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceReservation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceReservation5ToJSON(
+  commerceReservation5: CommerceReservation5,
+): string {
+  return JSON.stringify(
+    CommerceReservation5$outboundSchema.parse(commerceReservation5),
+  );
+}
+export function commerceReservation5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReservation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReservation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReservation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReservationMapped$inboundSchema: z.ZodType<
+  CommerceReservationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceReservation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CommerceReservationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceReservation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CommerceReservationMapped$outboundSchema: z.ZodType<
+  CommerceReservationMapped$Outbound,
+  z.ZodTypeDef,
+  CommerceReservationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceReservation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceReservationMappedToJSON(
+  commerceReservationMapped: CommerceReservationMapped,
+): string {
+  return JSON.stringify(
+    CommerceReservationMapped$outboundSchema.parse(commerceReservationMapped),
+  );
+}
+export function commerceReservationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReservationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReservationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReservationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CommerceReservationStatus$inboundSchema: z.ZodType<
@@ -106,6 +286,20 @@ export const CommerceReservation$inboundSchema: z.ZodType<
     item_id: z.string().optional(),
     item_name: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceReservation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -147,6 +341,13 @@ export type CommerceReservation$Outbound = {
   item_id?: string | undefined;
   item_name?: string | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceReservation1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata$Outbound> | undefined;
   notes?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -175,6 +376,20 @@ export const CommerceReservation$outboundSchema: z.ZodType<
     itemId: z.string().optional(),
     itemName: z.string().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceReservation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     raw: z.record(z.any()).optional(),

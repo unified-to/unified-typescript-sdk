@@ -114,6 +114,24 @@ export type PropertyAdsReportMetricsCampaignGoal = OpenEnum<
   typeof PropertyAdsReportMetricsCampaignGoal
 >;
 
+export type PropertyAdsReportMetricsCampaign1 = {};
+
+export type PropertyAdsReportMetricsCampaign5 =
+  | PropertyAdsReportMetricsCampaign1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyAdsReportMetricsCampaignMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyAdsReportMetricsCampaign1 | string | number | boolean>;
+
 export const PropertyAdsReportMetricsCampaignStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -167,6 +185,16 @@ export type PropertyAdsReportMetricsCampaign = {
   id?: string | undefined;
   kpi?: PropertyAdsReportMetricsCampaignKpi | undefined;
   labels?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyAdsReportMetricsCampaign1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The campaign's name
@@ -247,6 +275,80 @@ export const PropertyAdsReportMetricsCampaignGoal$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const PropertyAdsReportMetricsCampaign1$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsCampaign1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyAdsReportMetricsCampaign1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsCampaign1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsCampaign1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsCampaign1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsCampaign5$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsCampaign5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyAdsReportMetricsCampaign1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyAdsReportMetricsCampaign5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsCampaign5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsCampaign5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsCampaign5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsCampaignMapped$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsCampaignMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyAdsReportMetricsCampaign1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyAdsReportMetricsCampaignMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsCampaignMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyAdsReportMetricsCampaignMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsCampaignMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyAdsReportMetricsCampaignStatus$inboundSchema: z.ZodType<
   PropertyAdsReportMetricsCampaignStatus,
   z.ZodTypeDef,
@@ -290,6 +392,20 @@ export const PropertyAdsReportMetricsCampaign$inboundSchema: z.ZodType<
     id: z.string().optional(),
     kpi: PropertyAdsReportMetricsCampaignKpi$inboundSchema.optional(),
     labels: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAdsReportMetricsCampaign1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     networks: z.array(PropertyAdsReportMetricsCampaignNetworks$inboundSchema)

@@ -25,6 +25,7 @@ export const PatchAdsConversionQueryParamFields = {
   IsPrimary: "is_primary",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   PromotedId: "promoted_id",
   UrlRules: "url_rules",
 } as const;

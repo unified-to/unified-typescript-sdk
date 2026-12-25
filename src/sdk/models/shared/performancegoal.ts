@@ -22,6 +22,20 @@ import {
   PerformanceMetadata$outboundSchema,
 } from "./performancemetadata.js";
 
+export type PerformanceGoal1 = {};
+
+export type PerformanceGoal5 = PerformanceGoal1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PerformanceGoalMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceGoal1 | string | number | boolean>;
+
 export const PerformanceGoalStatus = {
   NotStarted: "NOT_STARTED",
   InProgress: "IN_PROGRESS",
@@ -62,6 +76,16 @@ export type PerformanceGoal = {
    */
   dueAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceGoal1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PerformanceMetadata> | undefined;
   /**
    * milestones or key results for this goal
@@ -96,6 +120,158 @@ export type PerformanceGoal = {
    */
   weight?: number | undefined;
 };
+
+/** @internal */
+export const PerformanceGoal1$inboundSchema: z.ZodType<
+  PerformanceGoal1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PerformanceGoal1$Outbound = {};
+
+/** @internal */
+export const PerformanceGoal1$outboundSchema: z.ZodType<
+  PerformanceGoal1$Outbound,
+  z.ZodTypeDef,
+  PerformanceGoal1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function performanceGoal1ToJSON(
+  performanceGoal1: PerformanceGoal1,
+): string {
+  return JSON.stringify(
+    PerformanceGoal1$outboundSchema.parse(performanceGoal1),
+  );
+}
+export function performanceGoal1FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceGoal1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceGoal1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceGoal1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceGoal5$inboundSchema: z.ZodType<
+  PerformanceGoal5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceGoal1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PerformanceGoal5$Outbound =
+  | PerformanceGoal1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PerformanceGoal5$outboundSchema: z.ZodType<
+  PerformanceGoal5$Outbound,
+  z.ZodTypeDef,
+  PerformanceGoal5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PerformanceGoal1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function performanceGoal5ToJSON(
+  performanceGoal5: PerformanceGoal5,
+): string {
+  return JSON.stringify(
+    PerformanceGoal5$outboundSchema.parse(performanceGoal5),
+  );
+}
+export function performanceGoal5FromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceGoal5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceGoal5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceGoal5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PerformanceGoalMapped$inboundSchema: z.ZodType<
+  PerformanceGoalMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceGoal1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PerformanceGoalMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PerformanceGoal1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PerformanceGoalMapped$outboundSchema: z.ZodType<
+  PerformanceGoalMapped$Outbound,
+  z.ZodTypeDef,
+  PerformanceGoalMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PerformanceGoal1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function performanceGoalMappedToJSON(
+  performanceGoalMapped: PerformanceGoalMapped,
+): string {
+  return JSON.stringify(
+    PerformanceGoalMapped$outboundSchema.parse(performanceGoalMapped),
+  );
+}
+export function performanceGoalMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PerformanceGoalMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PerformanceGoalMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PerformanceGoalMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PerformanceGoalStatus$inboundSchema: z.ZodType<
@@ -150,6 +326,20 @@ export const PerformanceGoal$inboundSchema: z.ZodType<
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceGoal1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PerformanceMetadata$inboundSchema).optional(),
     milestones: z.array(PerformanceGoalMilestone$inboundSchema).optional(),
     name: z.string().optional(),
@@ -188,6 +378,13 @@ export type PerformanceGoal$Outbound = {
   description?: string | undefined;
   due_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PerformanceGoal1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PerformanceMetadata$Outbound> | undefined;
   milestones?: Array<PerformanceGoalMilestone$Outbound> | undefined;
   name?: string | undefined;
@@ -216,6 +413,20 @@ export const PerformanceGoal$outboundSchema: z.ZodType<
     description: z.string().optional(),
     dueAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PerformanceGoal1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PerformanceMetadata$outboundSchema).optional(),
     milestones: z.array(PerformanceGoalMilestone$outboundSchema).optional(),
     name: z.string().optional(),

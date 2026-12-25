@@ -14,6 +14,7 @@ export const ListCrmTaxonomiesQueryParamFields = {
   Type: "type",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCrmTaxonomiesQueryParamFields = ClosedEnum<
   typeof ListCrmTaxonomiesQueryParamFields

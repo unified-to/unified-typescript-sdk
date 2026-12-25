@@ -28,6 +28,24 @@ export const ContentType = {
  */
 export type ContentType = OpenEnum<typeof ContentType>;
 
+export type AffiliateConversion1 = {};
+
+export type AffiliateConversion5 =
+  | AffiliateConversion1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AffiliateConversionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AffiliateConversion1 | string | number | boolean>;
+
 export const AffiliateConversionStatus = {
   Pending: "PENDING",
   Approved: "APPROVED",
@@ -79,6 +97,16 @@ export type AffiliateConversion = {
    * (reference to CommerceCommerceItemvariant)
    */
   itemVariantId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AffiliateConversion1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AffiliateMetadata> | undefined;
   partnerId?: string | undefined;
   /**
@@ -116,6 +144,79 @@ export const ContentType$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ContentType));
 
 /** @internal */
+export const AffiliateConversion1$inboundSchema: z.ZodType<
+  AffiliateConversion1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function affiliateConversion1FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateConversion1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateConversion1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateConversion1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliateConversion5$inboundSchema: z.ZodType<
+  AffiliateConversion5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AffiliateConversion1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function affiliateConversion5FromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateConversion5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateConversion5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateConversion5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AffiliateConversionMapped$inboundSchema: z.ZodType<
+  AffiliateConversionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AffiliateConversion1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function affiliateConversionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AffiliateConversionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AffiliateConversionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AffiliateConversionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AffiliateConversionStatus$inboundSchema: z.ZodType<
   AffiliateConversionStatus,
   z.ZodTypeDef,
@@ -147,6 +248,20 @@ export const AffiliateConversion$inboundSchema: z.ZodType<
     item_id: z.string().optional(),
     item_name: z.string().optional(),
     item_variant_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AffiliateConversion1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AffiliateMetadata$inboundSchema).optional(),
     partner_id: z.string().optional(),
     partner_username: z.string().optional(),

@@ -28,6 +28,7 @@ export const GetAccountingBankfeedtransactionQueryParamFields = {
   CategoryIds: "category_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAccountingBankfeedtransactionQueryParamFields = ClosedEnum<
   typeof GetAccountingBankfeedtransactionQueryParamFields

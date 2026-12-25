@@ -10,16 +10,20 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export type One = {};
+export type AccountingMetadata1 = {};
 
-export type Five = One | string | number | boolean;
+export type AccountingMetadata5 =
+  | AccountingMetadata1
+  | string
+  | number
+  | boolean;
 
 export type ExtraData =
   | { [k: string]: any }
   | string
   | number
   | boolean
-  | Array<One | string | number | boolean>;
+  | Array<AccountingMetadata1 | string | number | boolean>;
 
 /**
  * The data type of the custom field, which determines how `value` is formatted.
@@ -44,10 +48,10 @@ export const Format = {
  */
 export type Format = OpenEnum<typeof Format>;
 
-export type AccountingMetadata1 = {};
+export type AccountingMetadataSchemas1 = {};
 
-export type AccountingMetadata5 =
-  | AccountingMetadata1
+export type AccountingMetadataSchemas5 =
+  | AccountingMetadataSchemas1
   | string
   | number
   | boolean;
@@ -60,7 +64,7 @@ export type Value =
   | string
   | number
   | boolean
-  | Array<AccountingMetadata1 | string | number | boolean>;
+  | Array<AccountingMetadataSchemas1 | string | number | boolean>;
 
 export type AccountingMetadata = {
   extraData?:
@@ -68,7 +72,7 @@ export type AccountingMetadata = {
     | string
     | number
     | boolean
-    | Array<One | string | number | boolean>
+    | Array<AccountingMetadata1 | string | number | boolean>
     | undefined;
   /**
    * The data type of the custom field, which determines how `value` is formatted.
@@ -91,140 +95,9 @@ export type AccountingMetadata = {
     | string
     | number
     | boolean
-    | Array<AccountingMetadata1 | string | number | boolean>
+    | Array<AccountingMetadataSchemas1 | string | number | boolean>
     | undefined;
 };
-
-/** @internal */
-export const One$inboundSchema: z.ZodType<One, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type One$Outbound = {};
-
-/** @internal */
-export const One$outboundSchema: z.ZodType<One$Outbound, z.ZodTypeDef, One> =
-  /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function oneToJSON(one: One): string {
-  return JSON.stringify(One$outboundSchema.parse(one));
-}
-export function oneFromJSON(
-  jsonString: string,
-): SafeParseResult<One, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => One$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'One' from JSON`,
-  );
-}
-
-/** @internal */
-export const Five$inboundSchema: z.ZodType<Five, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.union([
-      z.lazy(() => One$inboundSchema),
-      z.string(),
-      z.number(),
-      z.boolean(),
-    ])
-  );
-/** @internal */
-export type Five$Outbound = One$Outbound | string | number | boolean;
-
-/** @internal */
-export const Five$outboundSchema: z.ZodType<Five$Outbound, z.ZodTypeDef, Five> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.union([
-      z.lazy(() => One$outboundSchema),
-      z.string(),
-      z.number(),
-      z.boolean(),
-    ])
-  );
-
-export function fiveToJSON(five: Five): string {
-  return JSON.stringify(Five$outboundSchema.parse(five));
-}
-export function fiveFromJSON(
-  jsonString: string,
-): SafeParseResult<Five, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Five$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Five' from JSON`,
-  );
-}
-
-/** @internal */
-export const ExtraData$inboundSchema: z.ZodType<
-  ExtraData,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.union([
-    z.record(z.any()),
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.array(
-      z.union([
-        z.lazy(() => One$inboundSchema),
-        z.string(),
-        z.number(),
-        z.boolean(),
-      ]),
-    ),
-  ])
-);
-/** @internal */
-export type ExtraData$Outbound =
-  | { [k: string]: any }
-  | string
-  | number
-  | boolean
-  | Array<One$Outbound | string | number | boolean>;
-
-/** @internal */
-export const ExtraData$outboundSchema: z.ZodType<
-  ExtraData$Outbound,
-  z.ZodTypeDef,
-  ExtraData
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.union([
-    z.record(z.any()),
-    z.string(),
-    z.number(),
-    z.boolean(),
-    z.array(
-      z.union([
-        z.lazy(() => One$outboundSchema),
-        z.string(),
-        z.number(),
-        z.boolean(),
-      ]),
-    ),
-  ])
-);
-
-export function extraDataToJSON(extraData: ExtraData): string {
-  return JSON.stringify(ExtraData$outboundSchema.parse(extraData));
-}
-export function extraDataFromJSON(
-  jsonString: string,
-): SafeParseResult<ExtraData, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ExtraData$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ExtraData' from JSON`,
-  );
-}
-
-/** @internal */
-export const Format$inboundSchema: z.ZodType<Format, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Format));
-/** @internal */
-export const Format$outboundSchema: z.ZodType<string, z.ZodTypeDef, Format> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Format));
 
 /** @internal */
 export const AccountingMetadata1$inboundSchema: z.ZodType<
@@ -311,6 +184,161 @@ export function accountingMetadata5FromJSON(
 }
 
 /** @internal */
+export const ExtraData$inboundSchema: z.ZodType<
+  ExtraData,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingMetadata1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ExtraData$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingMetadata1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ExtraData$outboundSchema: z.ZodType<
+  ExtraData$Outbound,
+  z.ZodTypeDef,
+  ExtraData
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingMetadata1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function extraDataToJSON(extraData: ExtraData): string {
+  return JSON.stringify(ExtraData$outboundSchema.parse(extraData));
+}
+export function extraDataFromJSON(
+  jsonString: string,
+): SafeParseResult<ExtraData, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ExtraData$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ExtraData' from JSON`,
+  );
+}
+
+/** @internal */
+export const Format$inboundSchema: z.ZodType<Format, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Format));
+/** @internal */
+export const Format$outboundSchema: z.ZodType<string, z.ZodTypeDef, Format> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Format));
+
+/** @internal */
+export const AccountingMetadataSchemas1$inboundSchema: z.ZodType<
+  AccountingMetadataSchemas1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingMetadataSchemas1$Outbound = {};
+
+/** @internal */
+export const AccountingMetadataSchemas1$outboundSchema: z.ZodType<
+  AccountingMetadataSchemas1$Outbound,
+  z.ZodTypeDef,
+  AccountingMetadataSchemas1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingMetadataSchemas1ToJSON(
+  accountingMetadataSchemas1: AccountingMetadataSchemas1,
+): string {
+  return JSON.stringify(
+    AccountingMetadataSchemas1$outboundSchema.parse(accountingMetadataSchemas1),
+  );
+}
+export function accountingMetadataSchemas1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingMetadataSchemas1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingMetadataSchemas1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingMetadataSchemas1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingMetadataSchemas5$inboundSchema: z.ZodType<
+  AccountingMetadataSchemas5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingMetadataSchemas1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingMetadataSchemas5$Outbound =
+  | AccountingMetadataSchemas1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingMetadataSchemas5$outboundSchema: z.ZodType<
+  AccountingMetadataSchemas5$Outbound,
+  z.ZodTypeDef,
+  AccountingMetadataSchemas5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingMetadataSchemas1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingMetadataSchemas5ToJSON(
+  accountingMetadataSchemas5: AccountingMetadataSchemas5,
+): string {
+  return JSON.stringify(
+    AccountingMetadataSchemas5$outboundSchema.parse(accountingMetadataSchemas5),
+  );
+}
+export function accountingMetadataSchemas5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingMetadataSchemas5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingMetadataSchemas5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingMetadataSchemas5' from JSON`,
+  );
+}
+
+/** @internal */
 export const Value$inboundSchema: z.ZodType<Value, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.union([
@@ -320,7 +348,7 @@ export const Value$inboundSchema: z.ZodType<Value, z.ZodTypeDef, unknown> =
       z.boolean(),
       z.array(
         z.union([
-          z.lazy(() => AccountingMetadata1$inboundSchema),
+          z.lazy(() => AccountingMetadataSchemas1$inboundSchema),
           z.string(),
           z.number(),
           z.boolean(),
@@ -334,7 +362,7 @@ export type Value$Outbound =
   | string
   | number
   | boolean
-  | Array<AccountingMetadata1$Outbound | string | number | boolean>;
+  | Array<AccountingMetadataSchemas1$Outbound | string | number | boolean>;
 
 /** @internal */
 export const Value$outboundSchema: z.ZodType<
@@ -349,7 +377,7 @@ export const Value$outboundSchema: z.ZodType<
     z.boolean(),
     z.array(
       z.union([
-        z.lazy(() => AccountingMetadata1$outboundSchema),
+        z.lazy(() => AccountingMetadataSchemas1$outboundSchema),
         z.string(),
         z.number(),
         z.boolean(),
@@ -385,7 +413,7 @@ export const AccountingMetadata$inboundSchema: z.ZodType<
       z.boolean(),
       z.array(
         z.union([
-          z.lazy(() => One$inboundSchema),
+          z.lazy(() => AccountingMetadata1$inboundSchema),
           z.string(),
           z.number(),
           z.boolean(),
@@ -403,7 +431,7 @@ export const AccountingMetadata$inboundSchema: z.ZodType<
       z.boolean(),
       z.array(
         z.union([
-          z.lazy(() => AccountingMetadata1$inboundSchema),
+          z.lazy(() => AccountingMetadataSchemas1$inboundSchema),
           z.string(),
           z.number(),
           z.boolean(),
@@ -423,7 +451,7 @@ export type AccountingMetadata$Outbound = {
     | string
     | number
     | boolean
-    | Array<One$Outbound | string | number | boolean>
+    | Array<AccountingMetadata1$Outbound | string | number | boolean>
     | undefined;
   format?: string | undefined;
   id?: string | undefined;
@@ -434,7 +462,7 @@ export type AccountingMetadata$Outbound = {
     | string
     | number
     | boolean
-    | Array<AccountingMetadata1$Outbound | string | number | boolean>
+    | Array<AccountingMetadataSchemas1$Outbound | string | number | boolean>
     | undefined;
 };
 
@@ -452,7 +480,7 @@ export const AccountingMetadata$outboundSchema: z.ZodType<
       z.boolean(),
       z.array(
         z.union([
-          z.lazy(() => One$outboundSchema),
+          z.lazy(() => AccountingMetadata1$outboundSchema),
           z.string(),
           z.number(),
           z.boolean(),
@@ -470,7 +498,7 @@ export const AccountingMetadata$outboundSchema: z.ZodType<
       z.boolean(),
       z.array(
         z.union([
-          z.lazy(() => AccountingMetadata1$outboundSchema),
+          z.lazy(() => AccountingMetadataSchemas1$outboundSchema),
           z.string(),
           z.number(),
           z.boolean(),

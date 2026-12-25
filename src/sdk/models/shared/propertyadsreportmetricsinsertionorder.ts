@@ -40,6 +40,24 @@ export type PropertyAdsReportMetricsInsertionorderBudgetUnit = OpenEnum<
   typeof PropertyAdsReportMetricsInsertionorderBudgetUnit
 >;
 
+export type PropertyAdsReportMetricsInsertionorder1 = {};
+
+export type PropertyAdsReportMetricsInsertionorder5 =
+  | PropertyAdsReportMetricsInsertionorder1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyAdsReportMetricsInsertionorderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyAdsReportMetricsInsertionorder1 | string | number | boolean>;
+
 export const PropertyAdsReportMetricsInsertionorderStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -69,6 +87,16 @@ export type PropertyAdsReportMetricsInsertionorder = {
   frequencyCap?: PropertyAdsReportMetricsInsertionorderFrequencyCap | undefined;
   id?: string | undefined;
   kpi?: PropertyAdsReportMetricsInsertionorderKpi | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyAdsReportMetricsInsertionorder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -94,6 +122,98 @@ export const PropertyAdsReportMetricsInsertionorderBudgetUnit$inboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     openEnums.inboundSchema(PropertyAdsReportMetricsInsertionorderBudgetUnit)
   );
+
+/** @internal */
+export const PropertyAdsReportMetricsInsertionorder1$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsInsertionorder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyAdsReportMetricsInsertionorder1FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyAdsReportMetricsInsertionorder1,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyAdsReportMetricsInsertionorder1$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyAdsReportMetricsInsertionorder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsInsertionorder5$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsInsertionorder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyAdsReportMetricsInsertionorder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyAdsReportMetricsInsertionorder5FromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyAdsReportMetricsInsertionorder5,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyAdsReportMetricsInsertionorder5$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyAdsReportMetricsInsertionorder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsInsertionorderMapped$inboundSchema:
+  z.ZodType<
+    PropertyAdsReportMetricsInsertionorderMapped,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAdsReportMetricsInsertionorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ])
+  );
+
+export function propertyAdsReportMetricsInsertionorderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  PropertyAdsReportMetricsInsertionorderMapped,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyAdsReportMetricsInsertionorderMapped$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'PropertyAdsReportMetricsInsertionorderMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PropertyAdsReportMetricsInsertionorderStatus$inboundSchema:
@@ -128,6 +248,20 @@ export const PropertyAdsReportMetricsInsertionorder$inboundSchema: z.ZodType<
         .optional(),
     id: z.string().optional(),
     kpi: PropertyAdsReportMetricsInsertionorderKpi$inboundSchema.optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAdsReportMetricsInsertionorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),

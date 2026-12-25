@@ -18,6 +18,7 @@ export const GetPlmCategoryQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPlmCategoryQueryParamFields = ClosedEnum<
   typeof GetPlmCategoryQueryParamFields

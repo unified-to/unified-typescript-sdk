@@ -19,6 +19,7 @@ export const UpdateComputeEnvvarQueryParamFields = {
   IsSecret: "is_secret",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateComputeEnvvarQueryParamFields = ClosedEnum<
   typeof UpdateComputeEnvvarQueryParamFields

@@ -76,6 +76,20 @@ export const GarnishmentType = {
  */
 export type GarnishmentType = OpenEnum<typeof GarnishmentType>;
 
+export type HrisDeduction1 = {};
+
+export type HrisDeduction5 = HrisDeduction1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisDeductionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDeduction1 | string | number | boolean>;
+
 export const HrisDeductionType = {
   Fixed: "FIXED",
   Percentage: "PERCENTAGE",
@@ -126,6 +140,16 @@ export type HrisDeduction = {
    * the payroll system's identifier for the retirement-plan loan this deduction repays
    */
   loanIdentifier?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDeduction1 | string | number | boolean>
+    | undefined;
   /**
    * annual maximum employee amount (always money)
    */
@@ -215,6 +239,150 @@ export const GarnishmentType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisDeduction1$inboundSchema: z.ZodType<
+  HrisDeduction1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisDeduction1$Outbound = {};
+
+/** @internal */
+export const HrisDeduction1$outboundSchema: z.ZodType<
+  HrisDeduction1$Outbound,
+  z.ZodTypeDef,
+  HrisDeduction1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisDeduction1ToJSON(hrisDeduction1: HrisDeduction1): string {
+  return JSON.stringify(HrisDeduction1$outboundSchema.parse(hrisDeduction1));
+}
+export function hrisDeduction1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDeduction1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDeduction1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDeduction1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDeduction5$inboundSchema: z.ZodType<
+  HrisDeduction5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDeduction1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisDeduction5$Outbound =
+  | HrisDeduction1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisDeduction5$outboundSchema: z.ZodType<
+  HrisDeduction5$Outbound,
+  z.ZodTypeDef,
+  HrisDeduction5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisDeduction1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisDeduction5ToJSON(hrisDeduction5: HrisDeduction5): string {
+  return JSON.stringify(HrisDeduction5$outboundSchema.parse(hrisDeduction5));
+}
+export function hrisDeduction5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDeduction5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDeduction5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDeduction5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisDeductionMapped$inboundSchema: z.ZodType<
+  HrisDeductionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDeduction1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisDeductionMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisDeduction1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisDeductionMapped$outboundSchema: z.ZodType<
+  HrisDeductionMapped$Outbound,
+  z.ZodTypeDef,
+  HrisDeductionMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisDeduction1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisDeductionMappedToJSON(
+  hrisDeductionMapped: HrisDeductionMapped,
+): string {
+  return JSON.stringify(
+    HrisDeductionMapped$outboundSchema.parse(hrisDeductionMapped),
+  );
+}
+export function hrisDeductionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisDeductionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisDeductionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisDeductionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HrisDeductionType$inboundSchema: z.ZodType<
   HrisDeductionType,
   z.ZodTypeDef,
@@ -254,6 +422,20 @@ export const HrisDeduction$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     loan_identifier: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDeduction1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_amount: z.number().optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
@@ -301,6 +483,13 @@ export type HrisDeduction$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   loan_identifier?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisDeduction1$Outbound | string | number | boolean>
+    | undefined;
   max_amount?: number | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   notes?: string | undefined;
@@ -332,6 +521,20 @@ export const HrisDeduction$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     loanIdentifier: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisDeduction1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxAmount: z.number().optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     notes: z.string().optional(),

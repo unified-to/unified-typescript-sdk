@@ -22,6 +22,20 @@ import {
   AccountingTaxrateComponent$outboundSchema,
 } from "./accountingtaxratecomponent.js";
 
+export type AccountingTaxrate1 = {};
+
+export type AccountingTaxrate5 = AccountingTaxrate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingTaxrateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingTaxrate1 | string | number | boolean>;
+
 /**
  * Whether the rate applies to sales, purchases, or both
  */
@@ -60,6 +74,16 @@ export type AccountingTaxrate = {
    * True when the rate stacks on top of other taxes
    */
   isCompound?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingTaxrate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -85,6 +109,158 @@ export type AccountingTaxrate = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingTaxrate1$inboundSchema: z.ZodType<
+  AccountingTaxrate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingTaxrate1$Outbound = {};
+
+/** @internal */
+export const AccountingTaxrate1$outboundSchema: z.ZodType<
+  AccountingTaxrate1$Outbound,
+  z.ZodTypeDef,
+  AccountingTaxrate1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingTaxrate1ToJSON(
+  accountingTaxrate1: AccountingTaxrate1,
+): string {
+  return JSON.stringify(
+    AccountingTaxrate1$outboundSchema.parse(accountingTaxrate1),
+  );
+}
+export function accountingTaxrate1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTaxrate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTaxrate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTaxrate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingTaxrate5$inboundSchema: z.ZodType<
+  AccountingTaxrate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingTaxrate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingTaxrate5$Outbound =
+  | AccountingTaxrate1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingTaxrate5$outboundSchema: z.ZodType<
+  AccountingTaxrate5$Outbound,
+  z.ZodTypeDef,
+  AccountingTaxrate5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingTaxrate1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingTaxrate5ToJSON(
+  accountingTaxrate5: AccountingTaxrate5,
+): string {
+  return JSON.stringify(
+    AccountingTaxrate5$outboundSchema.parse(accountingTaxrate5),
+  );
+}
+export function accountingTaxrate5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTaxrate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTaxrate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTaxrate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingTaxrateMapped$inboundSchema: z.ZodType<
+  AccountingTaxrateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingTaxrate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingTaxrateMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingTaxrate1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingTaxrateMapped$outboundSchema: z.ZodType<
+  AccountingTaxrateMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingTaxrateMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingTaxrate1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingTaxrateMappedToJSON(
+  accountingTaxrateMapped: AccountingTaxrateMapped,
+): string {
+  return JSON.stringify(
+    AccountingTaxrateMapped$outboundSchema.parse(accountingTaxrateMapped),
+  );
+}
+export function accountingTaxrateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingTaxrateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingTaxrateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingTaxrateMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingTaxrateType$inboundSchema: z.ZodType<
@@ -120,6 +296,20 @@ export const AccountingTaxrate$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     is_compound: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingTaxrate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -153,6 +343,13 @@ export type AccountingTaxrate$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   is_compound?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingTaxrate1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -179,6 +376,20 @@ export const AccountingTaxrate$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     isCompound: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingTaxrate1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

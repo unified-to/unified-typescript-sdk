@@ -11,6 +11,20 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { PlmMetadata, PlmMetadata$inboundSchema } from "./plmmetadata.js";
 
+export type PlmCategory1 = {};
+
+export type PlmCategory5 = PlmCategory1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PlmCategoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmCategory1 | string | number | boolean>;
+
 /**
  * Which records the category classifies
  */
@@ -35,6 +49,16 @@ export type PlmCategory = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmCategory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PlmMetadata> | undefined;
   name?: string | undefined;
   /**
@@ -56,6 +80,79 @@ export type PlmCategory = {
 };
 
 /** @internal */
+export const PlmCategory1$inboundSchema: z.ZodType<
+  PlmCategory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function plmCategory1FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmCategory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmCategory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmCategory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmCategory5$inboundSchema: z.ZodType<
+  PlmCategory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmCategory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function plmCategory5FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmCategory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmCategory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmCategory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmCategoryMapped$inboundSchema: z.ZodType<
+  PlmCategoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmCategory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function plmCategoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PlmCategoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmCategoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmCategoryMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PlmCategoryType$inboundSchema: z.ZodType<
   PlmCategoryType,
   z.ZodTypeDef,
@@ -75,6 +172,20 @@ export const PlmCategory$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmCategory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PlmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),

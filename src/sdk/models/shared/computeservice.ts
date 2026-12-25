@@ -22,6 +22,20 @@ import {
   ComputeMetadata$outboundSchema,
 } from "./computemetadata.js";
 
+export type ComputeService1 = {};
+
+export type ComputeService5 = ComputeService1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeServiceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeService1 | string | number | boolean>;
+
 /**
  * Normalized status; set to SUSPENDED or LIVE on update to suspend or resume
  */
@@ -88,6 +102,16 @@ export type ComputeService = {
    */
   instanceCount?: number | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeService1 | string | number | boolean>
+    | undefined;
+  /**
    * Autoscaling maximum
    */
   maxInstanceCount?: number | undefined;
@@ -150,6 +174,154 @@ export type ComputeService = {
 };
 
 /** @internal */
+export const ComputeService1$inboundSchema: z.ZodType<
+  ComputeService1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeService1$Outbound = {};
+
+/** @internal */
+export const ComputeService1$outboundSchema: z.ZodType<
+  ComputeService1$Outbound,
+  z.ZodTypeDef,
+  ComputeService1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeService1ToJSON(
+  computeService1: ComputeService1,
+): string {
+  return JSON.stringify(ComputeService1$outboundSchema.parse(computeService1));
+}
+export function computeService1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeService1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeService1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeService1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeService5$inboundSchema: z.ZodType<
+  ComputeService5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeService1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeService5$Outbound =
+  | ComputeService1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeService5$outboundSchema: z.ZodType<
+  ComputeService5$Outbound,
+  z.ZodTypeDef,
+  ComputeService5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeService1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeService5ToJSON(
+  computeService5: ComputeService5,
+): string {
+  return JSON.stringify(ComputeService5$outboundSchema.parse(computeService5));
+}
+export function computeService5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeService5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeService5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeService5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeServiceMapped$inboundSchema: z.ZodType<
+  ComputeServiceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeService1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeServiceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeService1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeServiceMapped$outboundSchema: z.ZodType<
+  ComputeServiceMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeServiceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeService1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeServiceMappedToJSON(
+  computeServiceMapped: ComputeServiceMapped,
+): string {
+  return JSON.stringify(
+    ComputeServiceMapped$outboundSchema.parse(computeServiceMapped),
+  );
+}
+export function computeServiceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeServiceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeServiceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeServiceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeServiceStatus$inboundSchema: z.ZodType<
   ComputeServiceStatus,
   z.ZodTypeDef,
@@ -200,6 +372,20 @@ export const ComputeService$inboundSchema: z.ZodType<
     id: z.string().optional(),
     image: z.string().optional(),
     instance_count: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeService1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_instance_count: z.number().optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     min_instance_count: z.number().optional(),
@@ -243,6 +429,13 @@ export type ComputeService$Outbound = {
   id?: string | undefined;
   image?: string | undefined;
   instance_count?: number | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeService1$Outbound | string | number | boolean>
+    | undefined;
   max_instance_count?: number | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   min_instance_count?: number | undefined;
@@ -275,6 +468,20 @@ export const ComputeService$outboundSchema: z.ZodType<
     id: z.string().optional(),
     image: z.string().optional(),
     instanceCount: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeService1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     maxInstanceCount: z.number().optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     minInstanceCount: z.number().optional(),

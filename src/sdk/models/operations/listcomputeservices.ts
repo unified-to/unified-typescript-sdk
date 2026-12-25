@@ -31,6 +31,7 @@ export const ListComputeServicesQueryParamFields = {
   Env: "env",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListComputeServicesQueryParamFields = ClosedEnum<
   typeof ListComputeServicesQueryParamFields

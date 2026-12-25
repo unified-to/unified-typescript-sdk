@@ -55,6 +55,20 @@ export const CdpProfileGender = {
  */
 export type CdpProfileGender = OpenEnum<typeof CdpProfileGender>;
 
+export type CdpProfile1 = {};
+
+export type CdpProfile5 = CdpProfile1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CdpProfileMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpProfile1 | string | number | boolean>;
+
 export type CdpProfile = {
   /**
    * The address of the profile
@@ -104,6 +118,16 @@ export type CdpProfile = {
    * The last name of the profile
    */
   lastName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpProfile1 | string | number | boolean>
+    | undefined;
   /**
    * The traits/attributes of the profile
    */
@@ -156,6 +180,150 @@ export const CdpProfileGender$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const CdpProfile1$inboundSchema: z.ZodType<
+  CdpProfile1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CdpProfile1$Outbound = {};
+
+/** @internal */
+export const CdpProfile1$outboundSchema: z.ZodType<
+  CdpProfile1$Outbound,
+  z.ZodTypeDef,
+  CdpProfile1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdpProfile1ToJSON(cdpProfile1: CdpProfile1): string {
+  return JSON.stringify(CdpProfile1$outboundSchema.parse(cdpProfile1));
+}
+export function cdpProfile1FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpProfile1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpProfile1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpProfile1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpProfile5$inboundSchema: z.ZodType<
+  CdpProfile5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpProfile1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CdpProfile5$Outbound =
+  | CdpProfile1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CdpProfile5$outboundSchema: z.ZodType<
+  CdpProfile5$Outbound,
+  z.ZodTypeDef,
+  CdpProfile5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpProfile1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function cdpProfile5ToJSON(cdpProfile5: CdpProfile5): string {
+  return JSON.stringify(CdpProfile5$outboundSchema.parse(cdpProfile5));
+}
+export function cdpProfile5FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpProfile5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpProfile5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpProfile5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpProfileMapped$inboundSchema: z.ZodType<
+  CdpProfileMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpProfile1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CdpProfileMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpProfile1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CdpProfileMapped$outboundSchema: z.ZodType<
+  CdpProfileMapped$Outbound,
+  z.ZodTypeDef,
+  CdpProfileMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpProfile1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function cdpProfileMappedToJSON(
+  cdpProfileMapped: CdpProfileMapped,
+): string {
+  return JSON.stringify(
+    CdpProfileMapped$outboundSchema.parse(cdpProfileMapped),
+  );
+}
+export function cdpProfileMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CdpProfileMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpProfileMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpProfileMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CdpProfile$inboundSchema: z.ZodType<
   CdpProfile,
   z.ZodTypeDef,
@@ -176,6 +344,20 @@ export const CdpProfile$inboundSchema: z.ZodType<
     identifiers: z.array(CdpIdentifier$inboundSchema).optional(),
     is_anonymous: z.boolean().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpProfile1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -211,6 +393,13 @@ export type CdpProfile$Outbound = {
   identifiers?: Array<CdpIdentifier$Outbound> | undefined;
   is_anonymous?: boolean | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpProfile1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -240,6 +429,20 @@ export const CdpProfile$outboundSchema: z.ZodType<
     identifiers: z.array(CdpIdentifier$outboundSchema).optional(),
     isAnonymous: z.boolean().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpProfile1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

@@ -28,6 +28,24 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingVendorcredit1 = {};
+
+export type AccountingVendorcredit5 =
+  | AccountingVendorcredit1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingVendorcreditMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingVendorcredit1 | string | number | boolean>;
+
 export const AccountingVendorcreditStatus = {
   Draft: "DRAFT",
   Voided: "VOIDED",
@@ -79,6 +97,16 @@ export type AccountingVendorcredit = {
    */
   issuedAt?: Date | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingVendorcredit1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
   organizationId?: string | undefined;
@@ -102,6 +130,160 @@ export type AccountingVendorcredit = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingVendorcredit1$inboundSchema: z.ZodType<
+  AccountingVendorcredit1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingVendorcredit1$Outbound = {};
+
+/** @internal */
+export const AccountingVendorcredit1$outboundSchema: z.ZodType<
+  AccountingVendorcredit1$Outbound,
+  z.ZodTypeDef,
+  AccountingVendorcredit1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingVendorcredit1ToJSON(
+  accountingVendorcredit1: AccountingVendorcredit1,
+): string {
+  return JSON.stringify(
+    AccountingVendorcredit1$outboundSchema.parse(accountingVendorcredit1),
+  );
+}
+export function accountingVendorcredit1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingVendorcredit1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingVendorcredit1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingVendorcredit1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingVendorcredit5$inboundSchema: z.ZodType<
+  AccountingVendorcredit5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingVendorcredit1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingVendorcredit5$Outbound =
+  | AccountingVendorcredit1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingVendorcredit5$outboundSchema: z.ZodType<
+  AccountingVendorcredit5$Outbound,
+  z.ZodTypeDef,
+  AccountingVendorcredit5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingVendorcredit1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingVendorcredit5ToJSON(
+  accountingVendorcredit5: AccountingVendorcredit5,
+): string {
+  return JSON.stringify(
+    AccountingVendorcredit5$outboundSchema.parse(accountingVendorcredit5),
+  );
+}
+export function accountingVendorcredit5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingVendorcredit5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingVendorcredit5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingVendorcredit5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingVendorcreditMapped$inboundSchema: z.ZodType<
+  AccountingVendorcreditMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingVendorcredit1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingVendorcreditMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingVendorcredit1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingVendorcreditMapped$outboundSchema: z.ZodType<
+  AccountingVendorcreditMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingVendorcreditMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingVendorcredit1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingVendorcreditMappedToJSON(
+  accountingVendorcreditMapped: AccountingVendorcreditMapped,
+): string {
+  return JSON.stringify(
+    AccountingVendorcreditMapped$outboundSchema.parse(
+      accountingVendorcreditMapped,
+    ),
+  );
+}
+export function accountingVendorcreditMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingVendorcreditMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingVendorcreditMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingVendorcreditMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingVendorcreditStatus$inboundSchema: z.ZodType<
@@ -146,6 +328,20 @@ export const AccountingVendorcredit$inboundSchema: z.ZodType<
     issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingVendorcredit1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organization_id: z.string().optional(),
@@ -198,6 +394,13 @@ export type AccountingVendorcredit$Outbound = {
   id?: string | undefined;
   issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingVendorcredit1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
   organization_id?: string | undefined;
@@ -231,6 +434,20 @@ export const AccountingVendorcredit$outboundSchema: z.ZodType<
     id: z.string().optional(),
     issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingVendorcredit1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     organizationId: z.string().optional(),

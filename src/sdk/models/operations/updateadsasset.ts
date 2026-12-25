@@ -47,6 +47,7 @@ export const UpdateAdsAssetQueryParamFields = {
   IsOrganizationLevel: "is_organization_level",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAdsAssetQueryParamFields = ClosedEnum<
   typeof UpdateAdsAssetQueryParamFields

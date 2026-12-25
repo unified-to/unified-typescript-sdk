@@ -16,6 +16,20 @@ import {
   PlmMetadata$outboundSchema,
 } from "./plmmetadata.js";
 
+export type PlmDocument1 = {};
+
+export type PlmDocument5 = PlmDocument1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PlmDocumentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmDocument1 | string | number | boolean>;
+
 /**
  * Normalized lifecycle status of a part or document revision
  */
@@ -67,6 +81,16 @@ export type PlmDocument = {
   id?: string | undefined;
   lifecycleState?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmDocument1 | string | number | boolean>
+    | undefined;
+  /**
    * Vendor ID shared by every revision of the same document; not a unified object
    */
   masterIdentifier?: string | undefined;
@@ -104,6 +128,150 @@ export type PlmDocument = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const PlmDocument1$inboundSchema: z.ZodType<
+  PlmDocument1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PlmDocument1$Outbound = {};
+
+/** @internal */
+export const PlmDocument1$outboundSchema: z.ZodType<
+  PlmDocument1$Outbound,
+  z.ZodTypeDef,
+  PlmDocument1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function plmDocument1ToJSON(plmDocument1: PlmDocument1): string {
+  return JSON.stringify(PlmDocument1$outboundSchema.parse(plmDocument1));
+}
+export function plmDocument1FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmDocument1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmDocument1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmDocument1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmDocument5$inboundSchema: z.ZodType<
+  PlmDocument5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmDocument1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PlmDocument5$Outbound =
+  | PlmDocument1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PlmDocument5$outboundSchema: z.ZodType<
+  PlmDocument5$Outbound,
+  z.ZodTypeDef,
+  PlmDocument5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PlmDocument1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function plmDocument5ToJSON(plmDocument5: PlmDocument5): string {
+  return JSON.stringify(PlmDocument5$outboundSchema.parse(plmDocument5));
+}
+export function plmDocument5FromJSON(
+  jsonString: string,
+): SafeParseResult<PlmDocument5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmDocument5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmDocument5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PlmDocumentMapped$inboundSchema: z.ZodType<
+  PlmDocumentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmDocument1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PlmDocumentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PlmDocument1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PlmDocumentMapped$outboundSchema: z.ZodType<
+  PlmDocumentMapped$Outbound,
+  z.ZodTypeDef,
+  PlmDocumentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PlmDocument1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function plmDocumentMappedToJSON(
+  plmDocumentMapped: PlmDocumentMapped,
+): string {
+  return JSON.stringify(
+    PlmDocumentMapped$outboundSchema.parse(plmDocumentMapped),
+  );
+}
+export function plmDocumentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PlmDocumentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PlmDocumentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PlmDocumentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PlmDocumentStatus$inboundSchema: z.ZodType<
@@ -152,6 +320,20 @@ export const PlmDocument$inboundSchema: z.ZodType<
     file_ids: z.array(z.string()).optional(),
     id: z.string().optional(),
     lifecycle_state: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmDocument1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     master_identifier: z.string().optional(),
     metadata: z.array(PlmMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -189,6 +371,13 @@ export type PlmDocument$Outbound = {
   file_ids?: Array<string> | undefined;
   id?: string | undefined;
   lifecycle_state?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PlmDocument1$Outbound | string | number | boolean>
+    | undefined;
   master_identifier?: string | undefined;
   metadata?: Array<PlmMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -217,6 +406,20 @@ export const PlmDocument$outboundSchema: z.ZodType<
     fileIds: z.array(z.string()).optional(),
     id: z.string().optional(),
     lifecycleState: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PlmDocument1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     masterIdentifier: z.string().optional(),
     metadata: z.array(PlmMetadata$outboundSchema).optional(),
     name: z.string().optional(),

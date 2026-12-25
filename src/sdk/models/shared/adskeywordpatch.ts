@@ -40,6 +40,20 @@ export type AdsKeywordPatchEffectiveStatus = OpenEnum<
   typeof AdsKeywordPatchEffectiveStatus
 >;
 
+export type AdsKeywordPatch1 = {};
+
+export type AdsKeywordPatch5 = AdsKeywordPatch1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsKeywordPatchMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsKeywordPatch1 | string | number | boolean>;
+
 export const AdsKeywordPatchMatchType = {
   Broad: "BROAD",
   Phrase: "PHRASE",
@@ -89,6 +103,16 @@ export type AdsKeywordPatch = {
    */
   id?: string | undefined;
   isNegative?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsKeywordPatch1 | string | number | boolean>
+    | undefined;
   matchType?: AdsKeywordPatchMatchType | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   organizationId?: string | undefined;
@@ -124,6 +148,91 @@ export const AdsKeywordPatchEffectiveStatus$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export type AdsKeywordPatch1$Outbound = {};
+
+/** @internal */
+export const AdsKeywordPatch1$outboundSchema: z.ZodType<
+  AdsKeywordPatch1$Outbound,
+  z.ZodTypeDef,
+  AdsKeywordPatch1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsKeywordPatch1ToJSON(
+  adsKeywordPatch1: AdsKeywordPatch1,
+): string {
+  return JSON.stringify(
+    AdsKeywordPatch1$outboundSchema.parse(adsKeywordPatch1),
+  );
+}
+
+/** @internal */
+export type AdsKeywordPatch5$Outbound =
+  | AdsKeywordPatch1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsKeywordPatch5$outboundSchema: z.ZodType<
+  AdsKeywordPatch5$Outbound,
+  z.ZodTypeDef,
+  AdsKeywordPatch5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsKeywordPatch1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsKeywordPatch5ToJSON(
+  adsKeywordPatch5: AdsKeywordPatch5,
+): string {
+  return JSON.stringify(
+    AdsKeywordPatch5$outboundSchema.parse(adsKeywordPatch5),
+  );
+}
+
+/** @internal */
+export type AdsKeywordPatchMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsKeywordPatch1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsKeywordPatchMapped$outboundSchema: z.ZodType<
+  AdsKeywordPatchMapped$Outbound,
+  z.ZodTypeDef,
+  AdsKeywordPatchMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsKeywordPatch1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsKeywordPatchMappedToJSON(
+  adsKeywordPatchMapped: AdsKeywordPatchMapped,
+): string {
+  return JSON.stringify(
+    AdsKeywordPatchMapped$outboundSchema.parse(adsKeywordPatchMapped),
+  );
+}
+
+/** @internal */
 export const AdsKeywordPatchMatchType$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
@@ -152,6 +261,13 @@ export type AdsKeywordPatch$Outbound = {
   group_id?: string | undefined;
   id?: string | undefined;
   is_negative?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsKeywordPatch1$Outbound | string | number | boolean>
+    | undefined;
   match_type?: string | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   organization_id?: string | undefined;
@@ -178,6 +294,20 @@ export const AdsKeywordPatch$outboundSchema: z.ZodType<
     groupId: z.string().optional(),
     id: z.string().optional(),
     isNegative: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsKeywordPatch1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matchType: AdsKeywordPatchMatchType$outboundSchema.optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     organizationId: z.string().optional(),

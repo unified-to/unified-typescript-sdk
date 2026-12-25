@@ -26,6 +26,7 @@ export const PatchAccountingTaxrateQueryParamFields = {
   Country: "country",
   Region: "region",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingTaxrateQueryParamFields = ClosedEnum<
   typeof PatchAccountingTaxrateQueryParamFields

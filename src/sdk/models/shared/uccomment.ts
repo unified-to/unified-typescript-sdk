@@ -14,6 +14,20 @@ import {
   UcMetadata$outboundSchema,
 } from "./ucmetadata.js";
 
+export type UcComment1 = {};
+
+export type UcComment5 = UcComment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcCommentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcComment1 | string | number | boolean>;
+
 export type UcComment = {
   callId?: string | undefined;
   content?: string | undefined;
@@ -22,6 +36,16 @@ export type UcComment = {
    */
   createdAt?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcComment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -35,6 +59,148 @@ export type UcComment = {
 };
 
 /** @internal */
+export const UcComment1$inboundSchema: z.ZodType<
+  UcComment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UcComment1$Outbound = {};
+
+/** @internal */
+export const UcComment1$outboundSchema: z.ZodType<
+  UcComment1$Outbound,
+  z.ZodTypeDef,
+  UcComment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucComment1ToJSON(ucComment1: UcComment1): string {
+  return JSON.stringify(UcComment1$outboundSchema.parse(ucComment1));
+}
+export function ucComment1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcComment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcComment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcComment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcComment5$inboundSchema: z.ZodType<
+  UcComment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcComment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type UcComment5$Outbound =
+  | UcComment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const UcComment5$outboundSchema: z.ZodType<
+  UcComment5$Outbound,
+  z.ZodTypeDef,
+  UcComment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcComment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucComment5ToJSON(ucComment5: UcComment5): string {
+  return JSON.stringify(UcComment5$outboundSchema.parse(ucComment5));
+}
+export function ucComment5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcComment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcComment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcComment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcCommentMapped$inboundSchema: z.ZodType<
+  UcCommentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcComment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type UcCommentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcComment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const UcCommentMapped$outboundSchema: z.ZodType<
+  UcCommentMapped$Outbound,
+  z.ZodTypeDef,
+  UcCommentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcComment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucCommentMappedToJSON(
+  ucCommentMapped: UcCommentMapped,
+): string {
+  return JSON.stringify(UcCommentMapped$outboundSchema.parse(ucCommentMapped));
+}
+export function ucCommentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcCommentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcCommentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcCommentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const UcComment$inboundSchema: z.ZodType<
   UcComment,
   z.ZodTypeDef,
@@ -45,6 +211,20 @@ export const UcComment$inboundSchema: z.ZodType<
     content: z.string().optional(),
     created_at: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcComment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     updated_at: z.string().optional(),
@@ -64,6 +244,13 @@ export type UcComment$Outbound = {
   content?: string | undefined;
   created_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcComment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   updated_at?: string | undefined;
@@ -81,6 +268,20 @@ export const UcComment$outboundSchema: z.ZodType<
     content: z.string().optional(),
     createdAt: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcComment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     updatedAt: z.string().optional(),

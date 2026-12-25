@@ -18,6 +18,7 @@ export const PatchLegalPracticeareaQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLegalPracticeareaQueryParamFields = ClosedEnum<
   typeof PatchLegalPracticeareaQueryParamFields

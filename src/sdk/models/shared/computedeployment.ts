@@ -30,6 +30,20 @@ export const Environment = {
  */
 export type Environment = OpenEnum<typeof Environment>;
 
+export type ComputeDeployment1 = {};
+
+export type ComputeDeployment5 = ComputeDeployment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeDeploymentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeDeployment1 | string | number | boolean>;
+
 /**
  * Normalized deployment status; set to CANCELED on update to cancel
  */
@@ -101,6 +115,16 @@ export type ComputeDeployment = {
    */
   image?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeDeployment1 | string | number | boolean>
+    | undefined;
+  /**
    * Vendor labels, tags and metadata
    */
   metadata?: Array<ComputeMetadata> | undefined;
@@ -148,6 +172,158 @@ export const Environment$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Environment));
 
 /** @internal */
+export const ComputeDeployment1$inboundSchema: z.ZodType<
+  ComputeDeployment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeDeployment1$Outbound = {};
+
+/** @internal */
+export const ComputeDeployment1$outboundSchema: z.ZodType<
+  ComputeDeployment1$Outbound,
+  z.ZodTypeDef,
+  ComputeDeployment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeDeployment1ToJSON(
+  computeDeployment1: ComputeDeployment1,
+): string {
+  return JSON.stringify(
+    ComputeDeployment1$outboundSchema.parse(computeDeployment1),
+  );
+}
+export function computeDeployment1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDeployment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDeployment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDeployment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeDeployment5$inboundSchema: z.ZodType<
+  ComputeDeployment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeDeployment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeDeployment5$Outbound =
+  | ComputeDeployment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeDeployment5$outboundSchema: z.ZodType<
+  ComputeDeployment5$Outbound,
+  z.ZodTypeDef,
+  ComputeDeployment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeDeployment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeDeployment5ToJSON(
+  computeDeployment5: ComputeDeployment5,
+): string {
+  return JSON.stringify(
+    ComputeDeployment5$outboundSchema.parse(computeDeployment5),
+  );
+}
+export function computeDeployment5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDeployment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDeployment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDeployment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeDeploymentMapped$inboundSchema: z.ZodType<
+  ComputeDeploymentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeDeployment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeDeploymentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeDeployment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeDeploymentMapped$outboundSchema: z.ZodType<
+  ComputeDeploymentMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeDeploymentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeDeployment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeDeploymentMappedToJSON(
+  computeDeploymentMapped: ComputeDeploymentMapped,
+): string {
+  return JSON.stringify(
+    ComputeDeploymentMapped$outboundSchema.parse(computeDeploymentMapped),
+  );
+}
+export function computeDeploymentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeDeploymentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeDeploymentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeDeploymentMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeDeploymentStatus$inboundSchema: z.ZodType<
   ComputeDeploymentStatus,
   z.ZodTypeDef,
@@ -191,6 +367,20 @@ export const ComputeDeployment$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     image: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeDeployment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     service_id: z.string().optional(),
@@ -226,6 +416,13 @@ export type ComputeDeployment$Outbound = {
   finished_at?: string | undefined;
   id?: string | undefined;
   image?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeDeployment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   service_id?: string | undefined;
@@ -252,6 +449,20 @@ export const ComputeDeployment$outboundSchema: z.ZodType<
     finishedAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     image: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeDeployment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     serviceId: z.string().optional(),

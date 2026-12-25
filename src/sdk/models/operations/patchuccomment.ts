@@ -17,6 +17,7 @@ export const PatchUcCommentQueryParamFields = {
   CallId: "call_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchUcCommentQueryParamFields = ClosedEnum<
   typeof PatchUcCommentQueryParamFields

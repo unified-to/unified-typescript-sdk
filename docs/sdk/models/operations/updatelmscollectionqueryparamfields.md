@@ -11,5 +11,5 @@ let value: UpdateLmsCollectionQueryParamFields = "description";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "description" | "media" | "is_active" | "parent_id" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "description" | "media" | "is_active" | "parent_id" | "metadata" | "raw" | "mapped"
 ```

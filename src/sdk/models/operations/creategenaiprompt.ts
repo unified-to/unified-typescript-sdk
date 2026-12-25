@@ -23,6 +23,7 @@ export const CreateGenaiPromptQueryParamFields = {
   ParentId: "parent_id",
   HasThread: "has_thread",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateGenaiPromptQueryParamFields = ClosedEnum<
   typeof CreateGenaiPromptQueryParamFields

@@ -20,6 +20,7 @@ export const ListPerformanceCyclesQueryParamFields = {
   DueAt: "due_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPerformanceCyclesQueryParamFields = ClosedEnum<
   typeof ListPerformanceCyclesQueryParamFields

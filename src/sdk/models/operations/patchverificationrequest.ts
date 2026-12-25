@@ -35,6 +35,7 @@ export const PatchVerificationRequestQueryParamFields = {
   ResponseSource: "response_source",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchVerificationRequestQueryParamFields = ClosedEnum<
   typeof PatchVerificationRequestQueryParamFields

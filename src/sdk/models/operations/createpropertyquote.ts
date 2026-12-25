@@ -25,6 +25,7 @@ export const CreatePropertyQuoteQueryParamFields = {
   LineItems: "line_items",
   RateplanId: "rateplan_id",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePropertyQuoteQueryParamFields = ClosedEnum<
   typeof CreatePropertyQuoteQueryParamFields

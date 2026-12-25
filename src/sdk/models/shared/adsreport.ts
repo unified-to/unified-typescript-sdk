@@ -13,6 +13,20 @@ import {
   AdsReportMetrics$inboundSchema,
 } from "./adsreportmetrics.js";
 
+export type AdsReport1 = {};
+
+export type AdsReport5 = AdsReport1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsReportMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsReport1 | string | number | boolean>;
+
 export type AdsReport = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -24,6 +38,16 @@ export type AdsReport = {
    */
   endAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsReport1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   metrics?: Array<AdsReportMetrics> | undefined;
   organizationId?: string | undefined;
@@ -39,6 +63,79 @@ export type AdsReport = {
 };
 
 /** @internal */
+export const AdsReport1$inboundSchema: z.ZodType<
+  AdsReport1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsReport1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsReport1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsReport1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsReport1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsReport5$inboundSchema: z.ZodType<
+  AdsReport5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsReport1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsReport5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsReport5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsReport5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsReport5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsReportMapped$inboundSchema: z.ZodType<
+  AdsReportMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsReport1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsReportMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsReportMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsReportMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsReportMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsReport$inboundSchema: z.ZodType<
   AdsReport,
   z.ZodTypeDef,
@@ -52,6 +149,20 @@ export const AdsReport$inboundSchema: z.ZodType<
     end_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsReport1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     metrics: z.array(AdsReportMetrics$inboundSchema).optional(),
     organization_id: z.string().optional(),

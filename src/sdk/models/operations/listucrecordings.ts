@@ -25,6 +25,7 @@ export const ListUcRecordingsQueryParamFields = {
   ConversationIdentifier: "conversation_identifier",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListUcRecordingsQueryParamFields = ClosedEnum<
   typeof ListUcRecordingsQueryParamFields

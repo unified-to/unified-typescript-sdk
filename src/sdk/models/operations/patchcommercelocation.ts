@@ -31,6 +31,7 @@ export const PatchCommerceLocationQueryParamFields = {
   Media: "media",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   Categories: "categories",
 } as const;
 export type PatchCommerceLocationQueryParamFields = ClosedEnum<

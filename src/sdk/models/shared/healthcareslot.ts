@@ -18,6 +18,20 @@ import {
   HealthcareMetadata$inboundSchema,
 } from "./healthcaremetadata.js";
 
+export type HealthcareSlot1 = {};
+
+export type HealthcareSlot5 = HealthcareSlot1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareSlotMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareSlot1 | string | number | boolean>;
+
 /**
  * Availability of the slot
  */
@@ -56,6 +70,16 @@ export type HealthcareSlot = {
    */
   locationId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareSlot1 | string | number | boolean>
+    | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -90,6 +114,79 @@ export type HealthcareSlot = {
 };
 
 /** @internal */
+export const HealthcareSlot1$inboundSchema: z.ZodType<
+  HealthcareSlot1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareSlot1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareSlot1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareSlot1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareSlot1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareSlot5$inboundSchema: z.ZodType<
+  HealthcareSlot5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareSlot1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareSlot5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareSlot5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareSlot5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareSlot5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareSlotMapped$inboundSchema: z.ZodType<
+  HealthcareSlotMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareSlot1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareSlotMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareSlotMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareSlotMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareSlotMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareSlotStatus$inboundSchema: z.ZodType<
   HealthcareSlotStatus,
   z.ZodTypeDef,
@@ -113,6 +210,20 @@ export const HealthcareSlot$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_overbooked: z.boolean().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareSlot1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     practitioner_id: z.string().optional(),

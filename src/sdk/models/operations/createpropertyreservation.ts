@@ -42,6 +42,7 @@ export const CreatePropertyReservationQueryParamFields = {
   RateplanIds: "rateplan_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreatePropertyReservationQueryParamFields = ClosedEnum<
   typeof CreatePropertyReservationQueryParamFields

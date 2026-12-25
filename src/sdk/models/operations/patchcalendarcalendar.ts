@@ -18,6 +18,7 @@ export const PatchCalendarCalendarQueryParamFields = {
   IsPrimary: "is_primary",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchCalendarCalendarQueryParamFields = ClosedEnum<
   typeof PatchCalendarCalendarQueryParamFields

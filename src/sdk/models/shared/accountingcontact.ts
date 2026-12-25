@@ -52,6 +52,20 @@ import {
   PropertyAccountingContactShippingAddress$outboundSchema,
 } from "./propertyaccountingcontactshippingaddress.js";
 
+export type AccountingContact1 = {};
+
+export type AccountingContact5 = AccountingContact1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingContactMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingContact1 | string | number | boolean>;
+
 export const AccountingContactPaymentTerms = {
   OnReceipt: "ON_RECEIPT",
   Net7: "NET_7",
@@ -115,6 +129,16 @@ export type AccountingContact = {
   isCustomer?: boolean | undefined;
   isSupplier?: boolean | undefined;
   lastName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingContact1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * The contact's display name: the company name for a business, or the person's full name
@@ -147,6 +171,158 @@ export type AccountingContact = {
   updatedAt?: Date | undefined;
   website?: string | undefined;
 };
+
+/** @internal */
+export const AccountingContact1$inboundSchema: z.ZodType<
+  AccountingContact1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingContact1$Outbound = {};
+
+/** @internal */
+export const AccountingContact1$outboundSchema: z.ZodType<
+  AccountingContact1$Outbound,
+  z.ZodTypeDef,
+  AccountingContact1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingContact1ToJSON(
+  accountingContact1: AccountingContact1,
+): string {
+  return JSON.stringify(
+    AccountingContact1$outboundSchema.parse(accountingContact1),
+  );
+}
+export function accountingContact1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingContact1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingContact1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingContact1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingContact5$inboundSchema: z.ZodType<
+  AccountingContact5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingContact1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingContact5$Outbound =
+  | AccountingContact1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingContact5$outboundSchema: z.ZodType<
+  AccountingContact5$Outbound,
+  z.ZodTypeDef,
+  AccountingContact5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingContact1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingContact5ToJSON(
+  accountingContact5: AccountingContact5,
+): string {
+  return JSON.stringify(
+    AccountingContact5$outboundSchema.parse(accountingContact5),
+  );
+}
+export function accountingContact5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingContact5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingContact5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingContact5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingContactMapped$inboundSchema: z.ZodType<
+  AccountingContactMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingContact1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingContactMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingContact1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingContactMapped$outboundSchema: z.ZodType<
+  AccountingContactMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingContactMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingContact1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingContactMappedToJSON(
+  accountingContactMapped: AccountingContactMapped,
+): string {
+  return JSON.stringify(
+    AccountingContactMapped$outboundSchema.parse(accountingContactMapped),
+  );
+}
+export function accountingContactMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingContactMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingContactMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingContactMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingContactPaymentTerms$inboundSchema: z.ZodType<
@@ -204,6 +380,20 @@ export const AccountingContact$inboundSchema: z.ZodType<
     is_customer: z.boolean().optional(),
     is_supplier: z.boolean().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingContact1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),
@@ -269,6 +459,13 @@ export type AccountingContact$Outbound = {
   is_customer?: boolean | undefined;
   is_supplier?: boolean | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingContact1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   notes?: string | undefined;
@@ -313,6 +510,20 @@ export const AccountingContact$outboundSchema: z.ZodType<
     isCustomer: z.boolean().optional(),
     isSupplier: z.boolean().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingContact1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

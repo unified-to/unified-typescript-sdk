@@ -14,6 +14,20 @@ import {
   PaymentMetadata$inboundSchema,
 } from "./paymentmetadata.js";
 
+export type PaymentRefund1 = {};
+
+export type PaymentRefund5 = PaymentRefund1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PaymentRefundMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentRefund1 | string | number | boolean>;
+
 /**
  * Why the refund was issued
  */
@@ -63,6 +77,16 @@ export type PaymentRefund = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentRefund1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata> | undefined;
   notes?: string | undefined;
   /**
@@ -90,6 +114,79 @@ export type PaymentRefund = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const PaymentRefund1$inboundSchema: z.ZodType<
+  PaymentRefund1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function paymentRefund1FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentRefund1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentRefund1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentRefund1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentRefund5$inboundSchema: z.ZodType<
+  PaymentRefund5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentRefund1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function paymentRefund5FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentRefund5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentRefund5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentRefund5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentRefundMapped$inboundSchema: z.ZodType<
+  PaymentRefundMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentRefund1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function paymentRefundMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentRefundMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentRefundMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentRefundMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Reason$inboundSchema: z.ZodType<Reason, z.ZodTypeDef, unknown> =
@@ -125,6 +222,20 @@ export const PaymentRefund$inboundSchema: z.ZodType<
     ).optional(),
     currency: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentRefund1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     payment_id: z.string().optional(),

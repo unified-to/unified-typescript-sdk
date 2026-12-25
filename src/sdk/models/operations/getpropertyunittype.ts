@@ -29,6 +29,7 @@ export const GetPropertyUnittypeQueryParamFields = {
   Amenities: "amenities",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyUnittypeQueryParamFields = ClosedEnum<
   typeof GetPropertyUnittypeQueryParamFields

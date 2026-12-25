@@ -17,6 +17,7 @@ export const ListTicketingCustomersQueryParamFields = {
   Tags: "tags",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type ListTicketingCustomersQueryParamFields = ClosedEnum<

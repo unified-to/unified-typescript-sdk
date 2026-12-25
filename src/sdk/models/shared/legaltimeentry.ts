@@ -14,6 +14,20 @@ import {
   LegalMetadata$outboundSchema,
 } from "./legalmetadata.js";
 
+export type LegalTimeentry1 = {};
+
+export type LegalTimeentry5 = LegalTimeentry1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LegalTimeentryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalTimeentry1 | string | number | boolean>;
+
 export type LegalTimeentry = {
   /**
    * UTBMS/LEDES activity code
@@ -51,6 +65,16 @@ export type LegalTimeentry = {
    * whether the time entry has been billed
    */
   isBilled?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalTimeentry1 | string | number | boolean>
+    | undefined;
   /**
    * pointer to the Legal Matter this time is recorded against
    */
@@ -94,6 +118,154 @@ export type LegalTimeentry = {
 };
 
 /** @internal */
+export const LegalTimeentry1$inboundSchema: z.ZodType<
+  LegalTimeentry1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LegalTimeentry1$Outbound = {};
+
+/** @internal */
+export const LegalTimeentry1$outboundSchema: z.ZodType<
+  LegalTimeentry1$Outbound,
+  z.ZodTypeDef,
+  LegalTimeentry1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function legalTimeentry1ToJSON(
+  legalTimeentry1: LegalTimeentry1,
+): string {
+  return JSON.stringify(LegalTimeentry1$outboundSchema.parse(legalTimeentry1));
+}
+export function legalTimeentry1FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalTimeentry1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalTimeentry1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalTimeentry1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalTimeentry5$inboundSchema: z.ZodType<
+  LegalTimeentry5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalTimeentry1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LegalTimeentry5$Outbound =
+  | LegalTimeentry1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LegalTimeentry5$outboundSchema: z.ZodType<
+  LegalTimeentry5$Outbound,
+  z.ZodTypeDef,
+  LegalTimeentry5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalTimeentry1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function legalTimeentry5ToJSON(
+  legalTimeentry5: LegalTimeentry5,
+): string {
+  return JSON.stringify(LegalTimeentry5$outboundSchema.parse(legalTimeentry5));
+}
+export function legalTimeentry5FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalTimeentry5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalTimeentry5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalTimeentry5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalTimeentryMapped$inboundSchema: z.ZodType<
+  LegalTimeentryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalTimeentry1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LegalTimeentryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalTimeentry1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LegalTimeentryMapped$outboundSchema: z.ZodType<
+  LegalTimeentryMapped$Outbound,
+  z.ZodTypeDef,
+  LegalTimeentryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalTimeentry1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function legalTimeentryMappedToJSON(
+  legalTimeentryMapped: LegalTimeentryMapped,
+): string {
+  return JSON.stringify(
+    LegalTimeentryMapped$outboundSchema.parse(legalTimeentryMapped),
+  );
+}
+export function legalTimeentryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LegalTimeentryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalTimeentryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalTimeentryMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const LegalTimeentry$inboundSchema: z.ZodType<
   LegalTimeentry,
   z.ZodTypeDef,
@@ -111,6 +283,20 @@ export const LegalTimeentry$inboundSchema: z.ZodType<
     invoice_id: z.string().optional(),
     is_billable: z.boolean().optional(),
     is_billed: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalTimeentry1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matter_id: z.string().optional(),
     metadata: z.array(LegalMetadata$inboundSchema).optional(),
     minutes: z.number().optional(),
@@ -153,6 +339,13 @@ export type LegalTimeentry$Outbound = {
   invoice_id?: string | undefined;
   is_billable?: boolean | undefined;
   is_billed?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalTimeentry1$Outbound | string | number | boolean>
+    | undefined;
   matter_id?: string | undefined;
   metadata?: Array<LegalMetadata$Outbound> | undefined;
   minutes?: number | undefined;
@@ -181,6 +374,20 @@ export const LegalTimeentry$outboundSchema: z.ZodType<
     invoiceId: z.string().optional(),
     isBillable: z.boolean().optional(),
     isBilled: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalTimeentry1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matterId: z.string().optional(),
     metadata: z.array(LegalMetadata$outboundSchema).optional(),
     minutes: z.number().optional(),

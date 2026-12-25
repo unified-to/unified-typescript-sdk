@@ -35,6 +35,20 @@ export const ClubsMemberGender = {
  */
 export type ClubsMemberGender = OpenEnum<typeof ClubsMemberGender>;
 
+export type ClubsMember1 = {};
+
+export type ClubsMember5 = ClubsMember1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ClubsMemberMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ClubsMember1 | string | number | boolean>;
+
 /**
  * The member's membership status
  */
@@ -99,6 +113,16 @@ export type ClubsMember = {
    */
   lastName?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ClubsMember1 | string | number | boolean>
+    | undefined;
+  /**
    * The member's membership status
    */
   membershipStatus?: ClubsMemberMembershipStatus | undefined;
@@ -131,6 +155,79 @@ export const ClubsMemberGender$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ClubsMember1$inboundSchema: z.ZodType<
+  ClubsMember1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function clubsMember1FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsMember1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsMember1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsMember1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsMember5$inboundSchema: z.ZodType<
+  ClubsMember5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ClubsMember1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function clubsMember5FromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsMember5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsMember5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsMember5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ClubsMemberMapped$inboundSchema: z.ZodType<
+  ClubsMemberMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ClubsMember1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function clubsMemberMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ClubsMemberMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ClubsMemberMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ClubsMemberMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ClubsMemberMembershipStatus$inboundSchema: z.ZodType<
   ClubsMemberMembershipStatus,
   z.ZodTypeDef,
@@ -161,6 +258,20 @@ export const ClubsMember$inboundSchema: z.ZodType<
     is_admin: z.boolean().optional(),
     is_owner: z.boolean().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ClubsMember1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     membership_status: ClubsMemberMembershipStatus$inboundSchema.optional(),
     metadata: z.array(ClubsMetadata$inboundSchema).optional(),
     name: z.string().optional(),

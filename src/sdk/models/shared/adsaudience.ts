@@ -22,6 +22,20 @@ import {
   PropertyAdsAudienceTargeting$outboundSchema,
 } from "./propertyadsaudiencetargeting.js";
 
+export type AdsAudience1 = {};
+
+export type AdsAudience5 = AdsAudience1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsAudienceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAudience1 | string | number | boolean>;
+
 export const AdsAudienceStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -57,6 +71,16 @@ export type AdsAudience = {
    * Shared or platform-managed audiences that cannot be edited
    */
   isReadOnly?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAudience1 | string | number | boolean>
+    | undefined;
   /**
    * Customer lists: share of uploaded people the platform matched (0-100)
    */
@@ -96,6 +120,150 @@ export type AdsAudience = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AdsAudience1$inboundSchema: z.ZodType<
+  AdsAudience1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsAudience1$Outbound = {};
+
+/** @internal */
+export const AdsAudience1$outboundSchema: z.ZodType<
+  AdsAudience1$Outbound,
+  z.ZodTypeDef,
+  AdsAudience1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsAudience1ToJSON(adsAudience1: AdsAudience1): string {
+  return JSON.stringify(AdsAudience1$outboundSchema.parse(adsAudience1));
+}
+export function adsAudience1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudience1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudience1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudience1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAudience5$inboundSchema: z.ZodType<
+  AdsAudience5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAudience1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsAudience5$Outbound =
+  | AdsAudience1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsAudience5$outboundSchema: z.ZodType<
+  AdsAudience5$Outbound,
+  z.ZodTypeDef,
+  AdsAudience5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAudience1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsAudience5ToJSON(adsAudience5: AdsAudience5): string {
+  return JSON.stringify(AdsAudience5$outboundSchema.parse(adsAudience5));
+}
+export function adsAudience5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudience5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudience5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudience5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAudienceMapped$inboundSchema: z.ZodType<
+  AdsAudienceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAudience1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsAudienceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAudience1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsAudienceMapped$outboundSchema: z.ZodType<
+  AdsAudienceMapped$Outbound,
+  z.ZodTypeDef,
+  AdsAudienceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAudience1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsAudienceMappedToJSON(
+  adsAudienceMapped: AdsAudienceMapped,
+): string {
+  return JSON.stringify(
+    AdsAudienceMapped$outboundSchema.parse(adsAudienceMapped),
+  );
+}
+export function adsAudienceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudienceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudienceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudienceMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsAudienceStatus$inboundSchema: z.ZodType<
@@ -142,6 +310,20 @@ export const AdsAudience$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_read_only: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAudience1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     match_rate_percent: z.number().optional(),
     membership_duration_days: z.number().optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
@@ -178,6 +360,13 @@ export type AdsAudience$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_read_only?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAudience1$Outbound | string | number | boolean>
+    | undefined;
   match_rate_percent?: number | undefined;
   membership_duration_days?: number | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
@@ -205,6 +394,20 @@ export const AdsAudience$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isReadOnly: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAudience1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matchRatePercent: z.number().optional(),
     membershipDurationDays: z.number().optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),

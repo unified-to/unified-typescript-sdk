@@ -31,6 +31,7 @@ export const PatchLmsCourseQueryParamFields = {
   TimeEstimateMinutes: "time_estimate_minutes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLmsCourseQueryParamFields = ClosedEnum<
   typeof PatchLmsCourseQueryParamFields

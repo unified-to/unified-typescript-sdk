@@ -40,6 +40,20 @@ import {
   PropertyMessagingEventUser$outboundSchema,
 } from "./propertymessagingeventuser.js";
 
+export type MessagingEvent1 = {};
+
+export type MessagingEvent5 = MessagingEvent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MessagingEventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingEvent1 | string | number | boolean>;
+
 export const MessagingEventType = {
   MessageReceived: "MESSAGE_RECEIVED",
   ReactionAdded: "REACTION_ADDED",
@@ -69,12 +83,170 @@ export type MessagingEvent = {
    */
   id?: string | undefined;
   isReplacingOriginal?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingEvent1 | string | number | boolean>
+    | undefined;
   message?: PropertyMessagingEventMessage | undefined;
   metadata?: Array<MessagingMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   type?: MessagingEventType | undefined;
   user?: PropertyMessagingEventUser | undefined;
 };
+
+/** @internal */
+export const MessagingEvent1$inboundSchema: z.ZodType<
+  MessagingEvent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MessagingEvent1$Outbound = {};
+
+/** @internal */
+export const MessagingEvent1$outboundSchema: z.ZodType<
+  MessagingEvent1$Outbound,
+  z.ZodTypeDef,
+  MessagingEvent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function messagingEvent1ToJSON(
+  messagingEvent1: MessagingEvent1,
+): string {
+  return JSON.stringify(MessagingEvent1$outboundSchema.parse(messagingEvent1));
+}
+export function messagingEvent1FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingEvent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingEvent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingEvent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingEvent5$inboundSchema: z.ZodType<
+  MessagingEvent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingEvent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MessagingEvent5$Outbound =
+  | MessagingEvent1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MessagingEvent5$outboundSchema: z.ZodType<
+  MessagingEvent5$Outbound,
+  z.ZodTypeDef,
+  MessagingEvent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MessagingEvent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function messagingEvent5ToJSON(
+  messagingEvent5: MessagingEvent5,
+): string {
+  return JSON.stringify(MessagingEvent5$outboundSchema.parse(messagingEvent5));
+}
+export function messagingEvent5FromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingEvent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingEvent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingEvent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MessagingEventMapped$inboundSchema: z.ZodType<
+  MessagingEventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingEvent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MessagingEventMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MessagingEvent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MessagingEventMapped$outboundSchema: z.ZodType<
+  MessagingEventMapped$Outbound,
+  z.ZodTypeDef,
+  MessagingEventMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MessagingEvent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function messagingEventMappedToJSON(
+  messagingEventMapped: MessagingEventMapped,
+): string {
+  return JSON.stringify(
+    MessagingEventMapped$outboundSchema.parse(messagingEventMapped),
+  );
+}
+export function messagingEventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MessagingEventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MessagingEventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MessagingEventMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const MessagingEventType$inboundSchema: z.ZodType<
@@ -107,6 +279,20 @@ export const MessagingEvent$inboundSchema: z.ZodType<
     ).optional(),
     id: z.string().optional(),
     is_replacing_original: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingEvent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: PropertyMessagingEventMessage$inboundSchema.optional(),
     metadata: z.array(MessagingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -126,6 +312,13 @@ export type MessagingEvent$Outbound = {
   created_at?: string | undefined;
   id?: string | undefined;
   is_replacing_original?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MessagingEvent1$Outbound | string | number | boolean>
+    | undefined;
   message?: PropertyMessagingEventMessage$Outbound | undefined;
   metadata?: Array<MessagingMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -145,6 +338,20 @@ export const MessagingEvent$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
     isReplacingOriginal: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MessagingEvent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     message: PropertyMessagingEventMessage$outboundSchema.optional(),
     metadata: z.array(MessagingMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

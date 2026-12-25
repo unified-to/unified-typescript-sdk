@@ -12,6 +12,20 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AdsMetadata, AdsMetadata$inboundSchema } from "./adsmetadata.js";
 import { AdsSize, AdsSize$inboundSchema } from "./adssize.js";
 
+export type AdsInventory1 = {};
+
+export type AdsInventory5 = AdsInventory1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsInventoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsInventory1 | string | number | boolean>;
+
 export const AdsInventoryStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -44,6 +58,16 @@ export type AdsInventory = {
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsInventory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   parentId?: string | undefined;
@@ -56,6 +80,79 @@ export type AdsInventory = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AdsInventory1$inboundSchema: z.ZodType<
+  AdsInventory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsInventory1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInventory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInventory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInventory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsInventory5$inboundSchema: z.ZodType<
+  AdsInventory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsInventory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsInventory5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInventory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInventory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInventory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsInventoryMapped$inboundSchema: z.ZodType<
+  AdsInventoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsInventory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsInventoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsInventoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsInventoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsInventoryMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsInventoryStatus$inboundSchema: z.ZodType<
@@ -86,6 +183,20 @@ export const AdsInventory$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsInventory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),

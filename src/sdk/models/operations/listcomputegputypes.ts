@@ -25,6 +25,7 @@ export const ListComputeGputypesQueryParamFields = {
   Availability: "availability",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListComputeGputypesQueryParamFields = ClosedEnum<
   typeof ListComputeGputypesQueryParamFields

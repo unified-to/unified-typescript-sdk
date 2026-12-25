@@ -40,6 +40,20 @@ import {
   PropertyCalendarBotRecordingConfig$outboundSchema,
 } from "./propertycalendarbotrecordingconfig.js";
 
+export type CalendarBot1 = {};
+
+export type CalendarBot5 = CalendarBot1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarBotMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarBot1 | string | number | boolean>;
+
 export const CalendarBotStatus = {
   Ready: "READY",
   JoiningCall: "JOINING_CALL",
@@ -73,6 +87,16 @@ export type CalendarBot = {
    * When to join the meeting (for scheduled bots) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
    */
   joinAt?: Date | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarBot1 | string | number | boolean>
+    | undefined;
   meetingMetadata?: PropertyCalendarBotMeetingMetadata | undefined;
   /**
    * URL of the meeting to join
@@ -103,6 +127,150 @@ export type CalendarBot = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CalendarBot1$inboundSchema: z.ZodType<
+  CalendarBot1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CalendarBot1$Outbound = {};
+
+/** @internal */
+export const CalendarBot1$outboundSchema: z.ZodType<
+  CalendarBot1$Outbound,
+  z.ZodTypeDef,
+  CalendarBot1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarBot1ToJSON(calendarBot1: CalendarBot1): string {
+  return JSON.stringify(CalendarBot1$outboundSchema.parse(calendarBot1));
+}
+export function calendarBot1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBot1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBot1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBot1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarBot5$inboundSchema: z.ZodType<
+  CalendarBot5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarBot1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CalendarBot5$Outbound =
+  | CalendarBot1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CalendarBot5$outboundSchema: z.ZodType<
+  CalendarBot5$Outbound,
+  z.ZodTypeDef,
+  CalendarBot5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarBot1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarBot5ToJSON(calendarBot5: CalendarBot5): string {
+  return JSON.stringify(CalendarBot5$outboundSchema.parse(calendarBot5));
+}
+export function calendarBot5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBot5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBot5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBot5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarBotMapped$inboundSchema: z.ZodType<
+  CalendarBotMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarBot1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CalendarBotMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarBot1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CalendarBotMapped$outboundSchema: z.ZodType<
+  CalendarBotMapped$Outbound,
+  z.ZodTypeDef,
+  CalendarBotMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarBot1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarBotMappedToJSON(
+  calendarBotMapped: CalendarBotMapped,
+): string {
+  return JSON.stringify(
+    CalendarBotMapped$outboundSchema.parse(calendarBotMapped),
+  );
+}
+export function calendarBotMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarBotMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarBotMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarBotMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarBotStatus$inboundSchema: z.ZodType<
@@ -138,6 +306,20 @@ export const CalendarBot$inboundSchema: z.ZodType<
     id: z.string().optional(),
     join_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarBot1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meeting_metadata: PropertyCalendarBotMeetingMetadata$inboundSchema
       .optional(),
     meeting_url: z.string().optional(),
@@ -180,6 +362,13 @@ export type CalendarBot$Outbound = {
   event_id?: string | undefined;
   id?: string | undefined;
   join_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarBot1$Outbound | string | number | boolean>
+    | undefined;
   meeting_metadata?: PropertyCalendarBotMeetingMetadata$Outbound | undefined;
   meeting_url?: string | undefined;
   name?: string | undefined;
@@ -206,6 +395,20 @@ export const CalendarBot$outboundSchema: z.ZodType<
     eventId: z.string().optional(),
     id: z.string().optional(),
     joinAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarBot1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meetingMetadata: PropertyCalendarBotMeetingMetadata$outboundSchema
       .optional(),
     meetingUrl: z.string().optional(),

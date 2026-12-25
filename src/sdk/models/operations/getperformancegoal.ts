@@ -27,6 +27,7 @@ export const GetPerformanceGoalQueryParamFields = {
   Milestones: "milestones",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPerformanceGoalQueryParamFields = ClosedEnum<
   typeof GetPerformanceGoalQueryParamFields

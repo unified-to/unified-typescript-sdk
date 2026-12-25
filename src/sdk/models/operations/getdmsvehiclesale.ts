@@ -41,6 +41,7 @@ export const GetDmsVehiclesaleQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetDmsVehiclesaleQueryParamFields = ClosedEnum<
   typeof GetDmsVehiclesaleQueryParamFields

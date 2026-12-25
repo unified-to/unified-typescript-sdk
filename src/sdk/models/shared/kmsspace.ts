@@ -14,6 +14,20 @@ import {
   KmsPageMetadata$outboundSchema,
 } from "./kmspagemetadata.js";
 
+export type KmsSpace1 = {};
+
+export type KmsSpace5 = KmsSpace1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type KmsSpaceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsSpace1 | string | number | boolean>;
+
 export type KmsSpace = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -22,6 +36,16 @@ export type KmsSpace = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsSpace1 | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata> | undefined;
   name?: string | undefined;
   parentId?: string | undefined;
@@ -41,6 +65,142 @@ export type KmsSpace = {
 };
 
 /** @internal */
+export const KmsSpace1$inboundSchema: z.ZodType<
+  KmsSpace1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type KmsSpace1$Outbound = {};
+
+/** @internal */
+export const KmsSpace1$outboundSchema: z.ZodType<
+  KmsSpace1$Outbound,
+  z.ZodTypeDef,
+  KmsSpace1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function kmsSpace1ToJSON(kmsSpace1: KmsSpace1): string {
+  return JSON.stringify(KmsSpace1$outboundSchema.parse(kmsSpace1));
+}
+export function kmsSpace1FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsSpace1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsSpace1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsSpace1' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsSpace5$inboundSchema: z.ZodType<
+  KmsSpace5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsSpace1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type KmsSpace5$Outbound = KmsSpace1$Outbound | string | number | boolean;
+
+/** @internal */
+export const KmsSpace5$outboundSchema: z.ZodType<
+  KmsSpace5$Outbound,
+  z.ZodTypeDef,
+  KmsSpace5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => KmsSpace1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function kmsSpace5ToJSON(kmsSpace5: KmsSpace5): string {
+  return JSON.stringify(KmsSpace5$outboundSchema.parse(kmsSpace5));
+}
+export function kmsSpace5FromJSON(
+  jsonString: string,
+): SafeParseResult<KmsSpace5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsSpace5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsSpace5' from JSON`,
+  );
+}
+
+/** @internal */
+export const KmsSpaceMapped$inboundSchema: z.ZodType<
+  KmsSpaceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsSpace1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type KmsSpaceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<KmsSpace1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const KmsSpaceMapped$outboundSchema: z.ZodType<
+  KmsSpaceMapped$Outbound,
+  z.ZodTypeDef,
+  KmsSpaceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => KmsSpace1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function kmsSpaceMappedToJSON(kmsSpaceMapped: KmsSpaceMapped): string {
+  return JSON.stringify(KmsSpaceMapped$outboundSchema.parse(kmsSpaceMapped));
+}
+export function kmsSpaceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<KmsSpaceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => KmsSpaceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'KmsSpaceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const KmsSpace$inboundSchema: z.ZodType<
   KmsSpace,
   z.ZodTypeDef,
@@ -53,6 +213,20 @@ export const KmsSpace$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => KmsSpace1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(KmsPageMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -79,6 +253,13 @@ export type KmsSpace$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<KmsSpace1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<KmsPageMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -99,6 +280,20 @@ export const KmsSpace$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => KmsSpace1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(KmsPageMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

@@ -49,6 +49,7 @@ export const ListComputeInstancesQueryParamFields = {
   TerminatedAt: "terminated_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListComputeInstancesQueryParamFields = ClosedEnum<
   typeof ListComputeInstancesQueryParamFields

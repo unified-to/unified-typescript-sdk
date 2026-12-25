@@ -22,6 +22,7 @@ export const GetPropertyConversationQueryParamFields = {
   Messages: "messages",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetPropertyConversationQueryParamFields = ClosedEnum<
   typeof GetPropertyConversationQueryParamFields

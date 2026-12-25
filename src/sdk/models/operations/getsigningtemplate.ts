@@ -16,6 +16,7 @@ export const GetSigningTemplateQueryParamFields = {
   IsActive: "is_active",
   CreatorId: "creator_id",
   Raw: "raw",
+  Mapped: "mapped",
   Metadata: "metadata",
 } as const;
 export type GetSigningTemplateQueryParamFields = ClosedEnum<

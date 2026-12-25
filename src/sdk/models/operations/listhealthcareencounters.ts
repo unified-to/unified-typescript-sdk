@@ -23,6 +23,7 @@ export const ListHealthcareEncountersQueryParamFields = {
   EndAt: "end_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHealthcareEncountersQueryParamFields = ClosedEnum<
   typeof ListHealthcareEncountersQueryParamFields

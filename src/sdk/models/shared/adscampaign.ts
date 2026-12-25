@@ -122,6 +122,20 @@ export const Goal = {
 } as const;
 export type Goal = OpenEnum<typeof Goal>;
 
+export type AdsCampaign1 = {};
+
+export type AdsCampaign5 = AdsCampaign1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsCampaignMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsCampaign1 | string | number | boolean>;
+
 export const AdsCampaignStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -171,6 +185,16 @@ export type AdsCampaign = {
   id?: string | undefined;
   kpi?: PropertyAdsCampaignKpi | undefined;
   labels?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsCampaign1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The campaign's name
@@ -270,6 +294,150 @@ export const Goal$outboundSchema: z.ZodType<string, z.ZodTypeDef, Goal> =
   /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Goal));
 
 /** @internal */
+export const AdsCampaign1$inboundSchema: z.ZodType<
+  AdsCampaign1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsCampaign1$Outbound = {};
+
+/** @internal */
+export const AdsCampaign1$outboundSchema: z.ZodType<
+  AdsCampaign1$Outbound,
+  z.ZodTypeDef,
+  AdsCampaign1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsCampaign1ToJSON(adsCampaign1: AdsCampaign1): string {
+  return JSON.stringify(AdsCampaign1$outboundSchema.parse(adsCampaign1));
+}
+export function adsCampaign1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCampaign1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCampaign1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCampaign1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsCampaign5$inboundSchema: z.ZodType<
+  AdsCampaign5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsCampaign1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsCampaign5$Outbound =
+  | AdsCampaign1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsCampaign5$outboundSchema: z.ZodType<
+  AdsCampaign5$Outbound,
+  z.ZodTypeDef,
+  AdsCampaign5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsCampaign1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsCampaign5ToJSON(adsCampaign5: AdsCampaign5): string {
+  return JSON.stringify(AdsCampaign5$outboundSchema.parse(adsCampaign5));
+}
+export function adsCampaign5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCampaign5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCampaign5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCampaign5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsCampaignMapped$inboundSchema: z.ZodType<
+  AdsCampaignMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsCampaign1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsCampaignMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsCampaign1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsCampaignMapped$outboundSchema: z.ZodType<
+  AdsCampaignMapped$Outbound,
+  z.ZodTypeDef,
+  AdsCampaignMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsCampaign1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsCampaignMappedToJSON(
+  adsCampaignMapped: AdsCampaignMapped,
+): string {
+  return JSON.stringify(
+    AdsCampaignMapped$outboundSchema.parse(adsCampaignMapped),
+  );
+}
+export function adsCampaignMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCampaignMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCampaignMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCampaignMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsCampaignStatus$inboundSchema: z.ZodType<
   AdsCampaignStatus,
   z.ZodTypeDef,
@@ -314,6 +482,20 @@ export const AdsCampaign$inboundSchema: z.ZodType<
     id: z.string().optional(),
     kpi: PropertyAdsCampaignKpi$inboundSchema.optional(),
     labels: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsCampaign1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     networks: z.array(PropertyAdsCampaignNetworks$inboundSchema).optional(),
@@ -376,6 +558,13 @@ export type AdsCampaign$Outbound = {
   id?: string | undefined;
   kpi?: PropertyAdsCampaignKpi$Outbound | undefined;
   labels?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsCampaign1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   networks?: Array<string> | undefined;
@@ -417,6 +606,20 @@ export const AdsCampaign$outboundSchema: z.ZodType<
     id: z.string().optional(),
     kpi: PropertyAdsCampaignKpi$outboundSchema.optional(),
     labels: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsCampaign1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     networks: z.array(PropertyAdsCampaignNetworks$outboundSchema).optional(),

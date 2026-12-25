@@ -30,6 +30,7 @@ export const PatchAtsActivityQueryParamFields = {
   CompanyId: "company_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsActivityQueryParamFields = ClosedEnum<
   typeof PatchAtsActivityQueryParamFields

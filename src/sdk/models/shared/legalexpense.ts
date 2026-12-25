@@ -16,6 +16,20 @@ import {
   LegalMetadata$outboundSchema,
 } from "./legalmetadata.js";
 
+export type LegalExpense1 = {};
+
+export type LegalExpense5 = LegalExpense1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LegalExpenseMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalExpense1 | string | number | boolean>;
+
 /**
  * hard cost, soft cost or other
  */
@@ -71,6 +85,16 @@ export type LegalExpense = {
    */
   isBilled?: boolean | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalExpense1 | string | number | boolean>
+    | undefined;
+  /**
    * pointer to the Legal Matter this expense is recorded against
    */
   matterId?: string | undefined;
@@ -107,6 +131,150 @@ export type LegalExpense = {
    */
   userId?: string | undefined;
 };
+
+/** @internal */
+export const LegalExpense1$inboundSchema: z.ZodType<
+  LegalExpense1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LegalExpense1$Outbound = {};
+
+/** @internal */
+export const LegalExpense1$outboundSchema: z.ZodType<
+  LegalExpense1$Outbound,
+  z.ZodTypeDef,
+  LegalExpense1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function legalExpense1ToJSON(legalExpense1: LegalExpense1): string {
+  return JSON.stringify(LegalExpense1$outboundSchema.parse(legalExpense1));
+}
+export function legalExpense1FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalExpense1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalExpense1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalExpense1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalExpense5$inboundSchema: z.ZodType<
+  LegalExpense5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalExpense1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LegalExpense5$Outbound =
+  | LegalExpense1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LegalExpense5$outboundSchema: z.ZodType<
+  LegalExpense5$Outbound,
+  z.ZodTypeDef,
+  LegalExpense5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LegalExpense1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function legalExpense5ToJSON(legalExpense5: LegalExpense5): string {
+  return JSON.stringify(LegalExpense5$outboundSchema.parse(legalExpense5));
+}
+export function legalExpense5FromJSON(
+  jsonString: string,
+): SafeParseResult<LegalExpense5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalExpense5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalExpense5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LegalExpenseMapped$inboundSchema: z.ZodType<
+  LegalExpenseMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalExpense1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LegalExpenseMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LegalExpense1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LegalExpenseMapped$outboundSchema: z.ZodType<
+  LegalExpenseMapped$Outbound,
+  z.ZodTypeDef,
+  LegalExpenseMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LegalExpense1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function legalExpenseMappedToJSON(
+  legalExpenseMapped: LegalExpenseMapped,
+): string {
+  return JSON.stringify(
+    LegalExpenseMapped$outboundSchema.parse(legalExpenseMapped),
+  );
+}
+export function legalExpenseMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LegalExpenseMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LegalExpenseMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LegalExpenseMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const LegalExpenseType$inboundSchema: z.ZodType<
@@ -146,6 +314,20 @@ export const LegalExpense$inboundSchema: z.ZodType<
     invoice_id: z.string().optional(),
     is_billable: z.boolean().optional(),
     is_billed: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalExpense1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matter_id: z.string().optional(),
     metadata: z.array(LegalMetadata$inboundSchema).optional(),
     price_amount: z.number().optional(),
@@ -185,6 +367,13 @@ export type LegalExpense$Outbound = {
   invoice_id?: string | undefined;
   is_billable?: boolean | undefined;
   is_billed?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LegalExpense1$Outbound | string | number | boolean>
+    | undefined;
   matter_id?: string | undefined;
   metadata?: Array<LegalMetadata$Outbound> | undefined;
   price_amount?: number | undefined;
@@ -213,6 +402,20 @@ export const LegalExpense$outboundSchema: z.ZodType<
     invoiceId: z.string().optional(),
     isBillable: z.boolean().optional(),
     isBilled: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LegalExpense1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     matterId: z.string().optional(),
     metadata: z.array(LegalMetadata$outboundSchema).optional(),
     priceAmount: z.number().optional(),

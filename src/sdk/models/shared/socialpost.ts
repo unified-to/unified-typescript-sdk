@@ -34,6 +34,20 @@ import {
   SocialMetadata$outboundSchema,
 } from "./socialmetadata.js";
 
+export type SocialPost1 = {};
+
+export type SocialPost5 = SocialPost1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SocialPostMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialPost1 | string | number | boolean>;
+
 /**
  * The social network the post is published on
  */
@@ -149,6 +163,16 @@ export type SocialPost = {
    */
   language?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialPost1 | string | number | boolean>
+    | undefined;
+  /**
    * Media assets attached to the post
    */
   media?: Array<SocialMedia> | undefined;
@@ -206,6 +230,150 @@ export type SocialPost = {
    */
   visibility?: SocialPostVisibility | undefined;
 };
+
+/** @internal */
+export const SocialPost1$inboundSchema: z.ZodType<
+  SocialPost1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type SocialPost1$Outbound = {};
+
+/** @internal */
+export const SocialPost1$outboundSchema: z.ZodType<
+  SocialPost1$Outbound,
+  z.ZodTypeDef,
+  SocialPost1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function socialPost1ToJSON(socialPost1: SocialPost1): string {
+  return JSON.stringify(SocialPost1$outboundSchema.parse(socialPost1));
+}
+export function socialPost1FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialPost1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialPost1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialPost1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialPost5$inboundSchema: z.ZodType<
+  SocialPost5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialPost1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type SocialPost5$Outbound =
+  | SocialPost1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const SocialPost5$outboundSchema: z.ZodType<
+  SocialPost5$Outbound,
+  z.ZodTypeDef,
+  SocialPost5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialPost1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function socialPost5ToJSON(socialPost5: SocialPost5): string {
+  return JSON.stringify(SocialPost5$outboundSchema.parse(socialPost5));
+}
+export function socialPost5FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialPost5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialPost5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialPost5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialPostMapped$inboundSchema: z.ZodType<
+  SocialPostMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialPost1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type SocialPostMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialPost1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const SocialPostMapped$outboundSchema: z.ZodType<
+  SocialPostMapped$Outbound,
+  z.ZodTypeDef,
+  SocialPostMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialPost1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function socialPostMappedToJSON(
+  socialPostMapped: SocialPostMapped,
+): string {
+  return JSON.stringify(
+    SocialPostMapped$outboundSchema.parse(socialPostMapped),
+  );
+}
+export function socialPostMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SocialPostMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialPostMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialPostMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Platform$inboundSchema: z.ZodType<
@@ -284,6 +452,20 @@ export const SocialPost$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_ai_generated: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialPost1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(SocialMedia$inboundSchema).optional(),
     metadata: z.array(SocialMetadata$inboundSchema).optional(),
     metrics: PropertySocialPostMetrics$inboundSchema.optional(),
@@ -330,6 +512,13 @@ export type SocialPost$Outbound = {
   id?: string | undefined;
   is_ai_generated?: boolean | undefined;
   language?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialPost1$Outbound | string | number | boolean>
+    | undefined;
   media?: Array<SocialMedia$Outbound> | undefined;
   metadata?: Array<SocialMetadata$Outbound> | undefined;
   metrics?: PropertySocialPostMetrics$Outbound | undefined;
@@ -362,6 +551,20 @@ export const SocialPost$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isAiGenerated: z.boolean().optional(),
     language: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialPost1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(SocialMedia$outboundSchema).optional(),
     metadata: z.array(SocialMetadata$outboundSchema).optional(),
     metrics: PropertySocialPostMetrics$outboundSchema.optional(),

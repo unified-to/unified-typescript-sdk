@@ -14,6 +14,20 @@ import {
   SocialMetadata$inboundSchema,
 } from "./socialmetadata.js";
 
+export type SocialInsight1 = {};
+
+export type SocialInsight5 = SocialInsight1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SocialInsightMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialInsight1 | string | number | boolean>;
+
 /**
  * The metric being reported
  */
@@ -67,6 +81,16 @@ export type SocialInsight = {
    * Unique identifier for the insight data point
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialInsight1 | string | number | boolean>
+    | undefined;
   metadata?: Array<SocialMetadata> | undefined;
   /**
    * The metric being reported
@@ -95,6 +119,79 @@ export type SocialInsight = {
 };
 
 /** @internal */
+export const SocialInsight1$inboundSchema: z.ZodType<
+  SocialInsight1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function socialInsight1FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialInsight1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialInsight1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialInsight1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialInsight5$inboundSchema: z.ZodType<
+  SocialInsight5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialInsight1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function socialInsight5FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialInsight5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialInsight5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialInsight5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialInsightMapped$inboundSchema: z.ZodType<
+  SocialInsightMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialInsight1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function socialInsightMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SocialInsightMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialInsightMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialInsightMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const Metric$inboundSchema: z.ZodType<Metric, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Metric));
 
@@ -115,6 +212,20 @@ export const SocialInsight$inboundSchema: z.ZodType<
     date: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialInsight1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SocialMetadata$inboundSchema).optional(),
     metric: Metric$inboundSchema.optional(),
     period: Period$inboundSchema.optional(),

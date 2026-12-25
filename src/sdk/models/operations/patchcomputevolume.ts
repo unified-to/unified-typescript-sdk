@@ -22,6 +22,7 @@ export const PatchComputeVolumeQueryParamFields = {
   InstanceIds: "instance_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeVolumeQueryParamFields = ClosedEnum<
   typeof PatchComputeVolumeQueryParamFields

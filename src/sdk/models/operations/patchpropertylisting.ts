@@ -45,6 +45,7 @@ export const PatchPropertyListingQueryParamFields = {
   WebUrl: "web_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyListingQueryParamFields = ClosedEnum<
   typeof PatchPropertyListingQueryParamFields

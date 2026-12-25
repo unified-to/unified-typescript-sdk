@@ -28,6 +28,7 @@ export const PatchHrisEarningQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisEarningQueryParamFields = ClosedEnum<
   typeof PatchHrisEarningQueryParamFields

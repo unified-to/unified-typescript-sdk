@@ -31,6 +31,7 @@ export const UpdateHrisBankaccountQueryParamFields = {
   HolderName: "holder_name",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateHrisBankaccountQueryParamFields = ClosedEnum<
   typeof UpdateHrisBankaccountQueryParamFields

@@ -16,6 +16,7 @@ export const ListUcCommentsQueryParamFields = {
   CallId: "call_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListUcCommentsQueryParamFields = ClosedEnum<
   typeof ListUcCommentsQueryParamFields

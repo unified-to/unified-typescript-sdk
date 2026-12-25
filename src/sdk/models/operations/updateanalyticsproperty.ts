@@ -19,6 +19,7 @@ export const UpdateAnalyticsPropertyQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAnalyticsPropertyQueryParamFields = ClosedEnum<
   typeof UpdateAnalyticsPropertyQueryParamFields

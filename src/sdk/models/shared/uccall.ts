@@ -34,6 +34,20 @@ import {
   UcMetadata$outboundSchema,
 } from "./ucmetadata.js";
 
+export type UcCall1 = {};
+
+export type UcCall5 = UcCall1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcCallMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcCall1 | string | number | boolean>;
+
 /**
  * The current or final status of the call
  */
@@ -106,6 +120,16 @@ export type UcCall = {
    */
   instructions?: Array<UcCallInstruction> | undefined;
   isPrivate?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcCall1 | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata> | undefined;
   /**
    * Agent notes on the call (wrap-up or disposition notes)
@@ -151,6 +175,136 @@ export type UcCall = {
   userName?: string | undefined;
   userPhone?: string | undefined;
 };
+
+/** @internal */
+export const UcCall1$inboundSchema: z.ZodType<UcCall1, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UcCall1$Outbound = {};
+
+/** @internal */
+export const UcCall1$outboundSchema: z.ZodType<
+  UcCall1$Outbound,
+  z.ZodTypeDef,
+  UcCall1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucCall1ToJSON(ucCall1: UcCall1): string {
+  return JSON.stringify(UcCall1$outboundSchema.parse(ucCall1));
+}
+export function ucCall1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcCall1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcCall1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcCall1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcCall5$inboundSchema: z.ZodType<UcCall5, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => UcCall1$inboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+/** @internal */
+export type UcCall5$Outbound = UcCall1$Outbound | string | number | boolean;
+
+/** @internal */
+export const UcCall5$outboundSchema: z.ZodType<
+  UcCall5$Outbound,
+  z.ZodTypeDef,
+  UcCall5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcCall1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucCall5ToJSON(ucCall5: UcCall5): string {
+  return JSON.stringify(UcCall5$outboundSchema.parse(ucCall5));
+}
+export function ucCall5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcCall5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcCall5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcCall5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcCallMapped$inboundSchema: z.ZodType<
+  UcCallMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcCall1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type UcCallMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcCall1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const UcCallMapped$outboundSchema: z.ZodType<
+  UcCallMapped$Outbound,
+  z.ZodTypeDef,
+  UcCallMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcCall1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucCallMappedToJSON(ucCallMapped: UcCallMapped): string {
+  return JSON.stringify(UcCallMapped$outboundSchema.parse(ucCallMapped));
+}
+export function ucCallMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcCallMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcCallMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcCallMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const UcCallStatus$inboundSchema: z.ZodType<
@@ -200,6 +354,20 @@ export const UcCall$inboundSchema: z.ZodType<UcCall, z.ZodTypeDef, unknown> =
       id: z.string().optional(),
       instructions: z.array(UcCallInstruction$inboundSchema).optional(),
       is_private: z.boolean().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => UcCall1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       metadata: z.array(UcMetadata$inboundSchema).optional(),
       notes: z.string().optional(),
       parent_id: z.string().optional(),
@@ -253,6 +421,13 @@ export type UcCall$Outbound = {
   id?: string | undefined;
   instructions?: Array<UcCallInstruction$Outbound> | undefined;
   is_private?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcCall1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
   notes?: string | undefined;
   parent_id?: string | undefined;
@@ -289,6 +464,20 @@ export const UcCall$outboundSchema: z.ZodType<
     id: z.string().optional(),
     instructions: z.array(UcCallInstruction$outboundSchema).optional(),
     isPrivate: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcCall1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     parentId: z.string().optional(),

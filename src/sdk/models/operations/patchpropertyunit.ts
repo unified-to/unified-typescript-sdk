@@ -31,6 +31,7 @@ export const PatchPropertyUnitQueryParamFields = {
   ImageUrls: "image_urls",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyUnitQueryParamFields = ClosedEnum<
   typeof PatchPropertyUnitQueryParamFields

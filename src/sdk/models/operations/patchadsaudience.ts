@@ -27,6 +27,7 @@ export const PatchAdsAudienceQueryParamFields = {
   Targeting: "targeting",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAdsAudienceQueryParamFields = ClosedEnum<
   typeof PatchAdsAudienceQueryParamFields

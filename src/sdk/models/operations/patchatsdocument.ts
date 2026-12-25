@@ -22,6 +22,7 @@ export const PatchAtsDocumentQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsDocumentQueryParamFields = ClosedEnum<
   typeof PatchAtsDocumentQueryParamFields

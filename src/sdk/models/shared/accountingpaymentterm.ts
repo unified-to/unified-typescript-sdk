@@ -29,6 +29,24 @@ export const Category = {
  */
 export type Category = OpenEnum<typeof Category>;
 
+export type AccountingPaymentterm1 = {};
+
+export type AccountingPaymentterm5 =
+  | AccountingPaymentterm1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingPaymenttermMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingPaymentterm1 | string | number | boolean>;
+
 export const AccountingPaymenttermType = {
   OnReceipt: "ON_RECEIPT",
   Net7: "NET_7",
@@ -82,6 +100,16 @@ export type AccountingPaymentterm = {
   dueNextMonthDays?: number | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingPaymentterm1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * term label, e.g. "Net 30"
@@ -108,6 +136,160 @@ export const Category$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   Category
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Category));
+
+/** @internal */
+export const AccountingPaymentterm1$inboundSchema: z.ZodType<
+  AccountingPaymentterm1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingPaymentterm1$Outbound = {};
+
+/** @internal */
+export const AccountingPaymentterm1$outboundSchema: z.ZodType<
+  AccountingPaymentterm1$Outbound,
+  z.ZodTypeDef,
+  AccountingPaymentterm1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingPaymentterm1ToJSON(
+  accountingPaymentterm1: AccountingPaymentterm1,
+): string {
+  return JSON.stringify(
+    AccountingPaymentterm1$outboundSchema.parse(accountingPaymentterm1),
+  );
+}
+export function accountingPaymentterm1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPaymentterm1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPaymentterm1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPaymentterm1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPaymentterm5$inboundSchema: z.ZodType<
+  AccountingPaymentterm5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingPaymentterm1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingPaymentterm5$Outbound =
+  | AccountingPaymentterm1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingPaymentterm5$outboundSchema: z.ZodType<
+  AccountingPaymentterm5$Outbound,
+  z.ZodTypeDef,
+  AccountingPaymentterm5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingPaymentterm1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingPaymentterm5ToJSON(
+  accountingPaymentterm5: AccountingPaymentterm5,
+): string {
+  return JSON.stringify(
+    AccountingPaymentterm5$outboundSchema.parse(accountingPaymentterm5),
+  );
+}
+export function accountingPaymentterm5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPaymentterm5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPaymentterm5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPaymentterm5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPaymenttermMapped$inboundSchema: z.ZodType<
+  AccountingPaymenttermMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingPaymentterm1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingPaymenttermMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingPaymentterm1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingPaymenttermMapped$outboundSchema: z.ZodType<
+  AccountingPaymenttermMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingPaymenttermMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingPaymentterm1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingPaymenttermMappedToJSON(
+  accountingPaymenttermMapped: AccountingPaymenttermMapped,
+): string {
+  return JSON.stringify(
+    AccountingPaymenttermMapped$outboundSchema.parse(
+      accountingPaymenttermMapped,
+    ),
+  );
+}
+export function accountingPaymenttermMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPaymenttermMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPaymenttermMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPaymenttermMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingPaymenttermType$inboundSchema: z.ZodType<
@@ -146,6 +328,20 @@ export const AccountingPaymentterm$inboundSchema: z.ZodType<
     due_next_month_days: z.number().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingPaymentterm1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -182,6 +378,13 @@ export type AccountingPaymentterm$Outbound = {
   due_next_month_days?: number | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingPaymentterm1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -208,6 +411,20 @@ export const AccountingPaymentterm$outboundSchema: z.ZodType<
     dueNextMonthDays: z.number().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingPaymentterm1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

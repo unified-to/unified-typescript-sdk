@@ -28,6 +28,7 @@ export const PatchPlmDocumentQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPlmDocumentQueryParamFields = ClosedEnum<
   typeof PatchPlmDocumentQueryParamFields

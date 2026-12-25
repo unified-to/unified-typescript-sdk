@@ -23,6 +23,7 @@ export const ListMartechCampaignsQueryParamFields = {
   SendAt: "send_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListMartechCampaignsQueryParamFields = ClosedEnum<
   typeof ListMartechCampaignsQueryParamFields

@@ -30,6 +30,24 @@ import {
   PropertyAccountingSalesreceiptShippingAddress$inboundSchema,
 } from "./propertyaccountingsalesreceiptshippingaddress.js";
 
+export type AccountingSalesreceipt1 = {};
+
+export type AccountingSalesreceipt5 =
+  | AccountingSalesreceipt1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingSalesreceiptMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingSalesreceipt1 | string | number | boolean>;
+
 export const AccountingSalesreceiptStatus = {
   Draft: "DRAFT",
   Posted: "POSTED",
@@ -65,6 +83,16 @@ export type AccountingSalesreceipt = {
   id?: string | undefined;
   isInclusiveOfTax?: boolean | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingSalesreceipt1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
   organizationId?: string | undefined;
@@ -90,6 +118,79 @@ export type AccountingSalesreceipt = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingSalesreceipt1$inboundSchema: z.ZodType<
+  AccountingSalesreceipt1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingSalesreceipt1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingSalesreceipt1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingSalesreceipt1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingSalesreceipt1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingSalesreceipt5$inboundSchema: z.ZodType<
+  AccountingSalesreceipt5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingSalesreceipt1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingSalesreceipt5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingSalesreceipt5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingSalesreceipt5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingSalesreceipt5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingSalesreceiptMapped$inboundSchema: z.ZodType<
+  AccountingSalesreceiptMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingSalesreceipt1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingSalesreceiptMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingSalesreceiptMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingSalesreceiptMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingSalesreceiptMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingSalesreceiptStatus$inboundSchema: z.ZodType<
@@ -122,6 +223,20 @@ export const AccountingSalesreceipt$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_inclusive_of_tax: z.boolean().optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingSalesreceipt1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organization_id: z.string().optional(),

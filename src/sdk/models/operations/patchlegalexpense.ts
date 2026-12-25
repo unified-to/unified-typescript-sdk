@@ -28,6 +28,7 @@ export const PatchLegalExpenseQueryParamFields = {
   ExpenseCode: "expense_code",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchLegalExpenseQueryParamFields = ClosedEnum<
   typeof PatchLegalExpenseQueryParamFields

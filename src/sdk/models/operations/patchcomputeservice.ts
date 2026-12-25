@@ -32,6 +32,7 @@ export const PatchComputeServiceQueryParamFields = {
   Env: "env",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeServiceQueryParamFields = ClosedEnum<
   typeof PatchComputeServiceQueryParamFields

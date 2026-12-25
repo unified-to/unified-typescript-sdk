@@ -92,6 +92,24 @@ export type PropertyAdsReportMetricsAdEffectiveStatus = OpenEnum<
   typeof PropertyAdsReportMetricsAdEffectiveStatus
 >;
 
+export type PropertyAdsReportMetricsAd1 = {};
+
+export type PropertyAdsReportMetricsAd5 =
+  | PropertyAdsReportMetricsAd1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyAdsReportMetricsAdMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyAdsReportMetricsAd1 | string | number | boolean>;
+
 export const PropertyAdsReportMetricsAdStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -154,6 +172,16 @@ export type PropertyAdsReportMetricsAd = {
   id?: string | undefined;
   logoCreativeId?: string | undefined;
   longHeadline?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyAdsReportMetricsAd1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad's name
@@ -212,6 +240,79 @@ export const PropertyAdsReportMetricsAdEffectiveStatus$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const PropertyAdsReportMetricsAd1$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAd1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyAdsReportMetricsAd1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsAd1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsAd1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsAd1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsAd5$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAd5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyAdsReportMetricsAd1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyAdsReportMetricsAd5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsAd5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsAd5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsAd5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsAdMapped$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsAdMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyAdsReportMetricsAd1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyAdsReportMetricsAdMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsAdMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsAdMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsAdMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyAdsReportMetricsAdStatus$inboundSchema: z.ZodType<
   PropertyAdsReportMetricsAdStatus,
   z.ZodTypeDef,
@@ -254,6 +355,20 @@ export const PropertyAdsReportMetricsAd$inboundSchema: z.ZodType<
     id: z.string().optional(),
     logo_creative_id: z.string().optional(),
     long_headline: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAdsReportMetricsAd1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),

@@ -24,6 +24,7 @@ export const GetHealthcareLocationQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHealthcareLocationQueryParamFields = ClosedEnum<
   typeof GetHealthcareLocationQueryParamFields

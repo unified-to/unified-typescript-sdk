@@ -28,6 +28,20 @@ import {
   UcRecordingMedia$outboundSchema,
 } from "./ucrecordingmedia.js";
 
+export type UcRecording1 = {};
+
+export type UcRecording5 = UcRecording1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type UcRecordingMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcRecording1 | string | number | boolean>;
+
 export const UcRecordingType = {
   Inbound: "INBOUND",
   Outbound: "OUTBOUND",
@@ -54,6 +68,16 @@ export type UcRecording = {
    */
   expiresAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcRecording1 | string | number | boolean>
+    | undefined;
   media?: Array<UcRecordingMedia> | undefined;
   metadata?: Array<UcMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -74,6 +98,150 @@ export type UcRecording = {
   userPhone?: string | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const UcRecording1$inboundSchema: z.ZodType<
+  UcRecording1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UcRecording1$Outbound = {};
+
+/** @internal */
+export const UcRecording1$outboundSchema: z.ZodType<
+  UcRecording1$Outbound,
+  z.ZodTypeDef,
+  UcRecording1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function ucRecording1ToJSON(ucRecording1: UcRecording1): string {
+  return JSON.stringify(UcRecording1$outboundSchema.parse(ucRecording1));
+}
+export function ucRecording1FromJSON(
+  jsonString: string,
+): SafeParseResult<UcRecording1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcRecording1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcRecording1' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcRecording5$inboundSchema: z.ZodType<
+  UcRecording5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcRecording1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type UcRecording5$Outbound =
+  | UcRecording1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const UcRecording5$outboundSchema: z.ZodType<
+  UcRecording5$Outbound,
+  z.ZodTypeDef,
+  UcRecording5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => UcRecording1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function ucRecording5ToJSON(ucRecording5: UcRecording5): string {
+  return JSON.stringify(UcRecording5$outboundSchema.parse(ucRecording5));
+}
+export function ucRecording5FromJSON(
+  jsonString: string,
+): SafeParseResult<UcRecording5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcRecording5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcRecording5' from JSON`,
+  );
+}
+
+/** @internal */
+export const UcRecordingMapped$inboundSchema: z.ZodType<
+  UcRecordingMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcRecording1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type UcRecordingMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<UcRecording1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const UcRecordingMapped$outboundSchema: z.ZodType<
+  UcRecordingMapped$Outbound,
+  z.ZodTypeDef,
+  UcRecordingMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => UcRecording1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function ucRecordingMappedToJSON(
+  ucRecordingMapped: UcRecordingMapped,
+): string {
+  return JSON.stringify(
+    UcRecordingMapped$outboundSchema.parse(ucRecordingMapped),
+  );
+}
+export function ucRecordingMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<UcRecordingMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UcRecordingMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UcRecordingMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const UcRecordingType$inboundSchema: z.ZodType<
@@ -109,6 +277,20 @@ export const UcRecording$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcRecording1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(UcRecordingMedia$inboundSchema).optional(),
     metadata: z.array(UcMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -147,6 +329,13 @@ export type UcRecording$Outbound = {
   end_at?: string | undefined;
   expires_at?: string | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<UcRecording1$Outbound | string | number | boolean>
+    | undefined;
   media?: Array<UcRecordingMedia$Outbound> | undefined;
   metadata?: Array<UcMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -173,6 +362,20 @@ export const UcRecording$outboundSchema: z.ZodType<
     endAt: z.date().transform(v => v.toISOString()).optional(),
     expiresAt: z.date().transform(v => v.toISOString()).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => UcRecording1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(UcRecordingMedia$outboundSchema).optional(),
     metadata: z.array(UcMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

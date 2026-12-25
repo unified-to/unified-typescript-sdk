@@ -22,6 +22,20 @@ import {
   SocialMetadata$inboundSchema,
 } from "./socialmetadata.js";
 
+export type SocialProfile1 = {};
+
+export type SocialProfile5 = SocialProfile1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type SocialProfileMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<SocialProfile1 | string | number | boolean>;
+
 /**
  * The social network the profile belongs to
  */
@@ -85,6 +99,16 @@ export type SocialProfile = {
    * Free-text location/locale string
    */
   location?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<SocialProfile1 | string | number | boolean>
+    | undefined;
   metadata?: Array<SocialMetadata> | undefined;
   /**
    * Audience metrics for the profile
@@ -129,6 +153,79 @@ export type SocialProfile = {
 };
 
 /** @internal */
+export const SocialProfile1$inboundSchema: z.ZodType<
+  SocialProfile1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function socialProfile1FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialProfile1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialProfile1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialProfile1' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialProfile5$inboundSchema: z.ZodType<
+  SocialProfile5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => SocialProfile1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function socialProfile5FromJSON(
+  jsonString: string,
+): SafeParseResult<SocialProfile5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialProfile5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialProfile5' from JSON`,
+  );
+}
+
+/** @internal */
+export const SocialProfileMapped$inboundSchema: z.ZodType<
+  SocialProfileMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => SocialProfile1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function socialProfileMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<SocialProfileMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SocialProfileMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SocialProfileMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const SocialProfilePlatform$inboundSchema: z.ZodType<
   SocialProfilePlatform,
   z.ZodTypeDef,
@@ -155,6 +252,20 @@ export const SocialProfile$inboundSchema: z.ZodType<
     is_private: z.boolean().optional(),
     is_verified: z.boolean().optional(),
     location: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => SocialProfile1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(SocialMetadata$inboundSchema).optional(),
     metrics: PropertySocialProfileMetrics$inboundSchema.optional(),
     name: z.string().optional(),

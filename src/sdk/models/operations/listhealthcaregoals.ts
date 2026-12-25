@@ -23,6 +23,7 @@ export const ListHealthcareGoalsQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHealthcareGoalsQueryParamFields = ClosedEnum<
   typeof ListHealthcareGoalsQueryParamFields

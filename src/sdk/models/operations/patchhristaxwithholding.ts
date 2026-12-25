@@ -35,6 +35,7 @@ export const PatchHrisTaxwithholdingQueryParamFields = {
   EffectiveAt: "effective_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisTaxwithholdingQueryParamFields = ClosedEnum<
   typeof PatchHrisTaxwithholdingQueryParamFields

@@ -31,6 +31,7 @@ export const GetSocialPostQueryParamFields = {
   IsAiGenerated: "is_ai_generated",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetSocialPostQueryParamFields = ClosedEnum<
   typeof GetSocialPostQueryParamFields

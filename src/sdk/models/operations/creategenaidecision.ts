@@ -15,6 +15,7 @@ export const CreateGenaiDecisionQueryParamFields = {
   Answers: "answers",
   TokensUsed: "tokens_used",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateGenaiDecisionQueryParamFields = ClosedEnum<
   typeof CreateGenaiDecisionQueryParamFields

@@ -16,6 +16,20 @@ import {
   AtsMetadata$outboundSchema,
 } from "./atsmetadata.js";
 
+export type AtsInterview1 = {};
+
+export type AtsInterview5 = AtsInterview1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsInterviewMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsInterview1 | string | number | boolean>;
+
 export const AtsInterviewStatus = {
   Scheduled: "SCHEDULED",
   AwaitingFeedback: "AWAITING_FEEDBACK",
@@ -44,6 +58,16 @@ export type AtsInterview = {
   jobId?: string | undefined;
   location?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsInterview1 | string | number | boolean>
+    | undefined;
+  /**
    * the URL of the virtual/video meeting (eg. Zoom, Google Meet, Microsoft Teams)
    */
   meetingUrl?: string | undefined;
@@ -60,6 +84,150 @@ export type AtsInterview = {
   updatedAt?: Date | undefined;
   userIds?: Array<string> | undefined;
 };
+
+/** @internal */
+export const AtsInterview1$inboundSchema: z.ZodType<
+  AtsInterview1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsInterview1$Outbound = {};
+
+/** @internal */
+export const AtsInterview1$outboundSchema: z.ZodType<
+  AtsInterview1$Outbound,
+  z.ZodTypeDef,
+  AtsInterview1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsInterview1ToJSON(atsInterview1: AtsInterview1): string {
+  return JSON.stringify(AtsInterview1$outboundSchema.parse(atsInterview1));
+}
+export function atsInterview1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsInterview1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsInterview1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsInterview1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsInterview5$inboundSchema: z.ZodType<
+  AtsInterview5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsInterview1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsInterview5$Outbound =
+  | AtsInterview1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsInterview5$outboundSchema: z.ZodType<
+  AtsInterview5$Outbound,
+  z.ZodTypeDef,
+  AtsInterview5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsInterview1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsInterview5ToJSON(atsInterview5: AtsInterview5): string {
+  return JSON.stringify(AtsInterview5$outboundSchema.parse(atsInterview5));
+}
+export function atsInterview5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsInterview5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsInterview5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsInterview5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsInterviewMapped$inboundSchema: z.ZodType<
+  AtsInterviewMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsInterview1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsInterviewMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsInterview1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsInterviewMapped$outboundSchema: z.ZodType<
+  AtsInterviewMapped$Outbound,
+  z.ZodTypeDef,
+  AtsInterviewMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsInterview1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsInterviewMappedToJSON(
+  atsInterviewMapped: AtsInterviewMapped,
+): string {
+  return JSON.stringify(
+    AtsInterviewMapped$outboundSchema.parse(atsInterviewMapped),
+  );
+}
+export function atsInterviewMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsInterviewMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsInterviewMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsInterviewMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AtsInterviewStatus$inboundSchema: z.ZodType<
@@ -96,6 +264,20 @@ export const AtsInterview$inboundSchema: z.ZodType<
     id: z.string().optional(),
     job_id: z.string().optional(),
     location: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsInterview1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meeting_url: z.string().optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
@@ -131,6 +313,13 @@ export type AtsInterview$Outbound = {
   id?: string | undefined;
   job_id?: string | undefined;
   location?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsInterview1$Outbound | string | number | boolean>
+    | undefined;
   meeting_url?: string | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -155,6 +344,20 @@ export const AtsInterview$outboundSchema: z.ZodType<
     id: z.string().optional(),
     jobId: z.string().optional(),
     location: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsInterview1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     meetingUrl: z.string().optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),

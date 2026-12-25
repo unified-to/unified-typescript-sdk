@@ -19,6 +19,7 @@ export const PatchAnalyticsPropertyQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAnalyticsPropertyQueryParamFields = ClosedEnum<
   typeof PatchAnalyticsPropertyQueryParamFields

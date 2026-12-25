@@ -28,6 +28,20 @@ import {
   DmsRepairorderTotal$outboundSchema,
 } from "./dmsrepairordertotal.js";
 
+export type DmsRepairorder1 = {};
+
+export type DmsRepairorder5 = DmsRepairorder1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type DmsRepairorderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsRepairorder1 | string | number | boolean>;
+
 export const DmsRepairorderOdometerUnit = {
   Miles: "MILES",
   Kilometers: "KILOMETERS",
@@ -145,6 +159,16 @@ export type DmsRepairorder = {
   isComeback?: boolean | undefined;
   jobs?: Array<DmsRepairorderJob> | undefined;
   laborAmount?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsRepairorder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata> | undefined;
   /**
    * Other charges: shop supplies, environmental, freight, lube
@@ -215,6 +239,154 @@ export type DmsRepairorder = {
    */
   vin?: string | undefined;
 };
+
+/** @internal */
+export const DmsRepairorder1$inboundSchema: z.ZodType<
+  DmsRepairorder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type DmsRepairorder1$Outbound = {};
+
+/** @internal */
+export const DmsRepairorder1$outboundSchema: z.ZodType<
+  DmsRepairorder1$Outbound,
+  z.ZodTypeDef,
+  DmsRepairorder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function dmsRepairorder1ToJSON(
+  dmsRepairorder1: DmsRepairorder1,
+): string {
+  return JSON.stringify(DmsRepairorder1$outboundSchema.parse(dmsRepairorder1));
+}
+export function dmsRepairorder1FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsRepairorder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsRepairorder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsRepairorder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsRepairorder5$inboundSchema: z.ZodType<
+  DmsRepairorder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsRepairorder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type DmsRepairorder5$Outbound =
+  | DmsRepairorder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const DmsRepairorder5$outboundSchema: z.ZodType<
+  DmsRepairorder5$Outbound,
+  z.ZodTypeDef,
+  DmsRepairorder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => DmsRepairorder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function dmsRepairorder5ToJSON(
+  dmsRepairorder5: DmsRepairorder5,
+): string {
+  return JSON.stringify(DmsRepairorder5$outboundSchema.parse(dmsRepairorder5));
+}
+export function dmsRepairorder5FromJSON(
+  jsonString: string,
+): SafeParseResult<DmsRepairorder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsRepairorder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsRepairorder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const DmsRepairorderMapped$inboundSchema: z.ZodType<
+  DmsRepairorderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsRepairorder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type DmsRepairorderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<DmsRepairorder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const DmsRepairorderMapped$outboundSchema: z.ZodType<
+  DmsRepairorderMapped$Outbound,
+  z.ZodTypeDef,
+  DmsRepairorderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => DmsRepairorder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function dmsRepairorderMappedToJSON(
+  dmsRepairorderMapped: DmsRepairorderMapped,
+): string {
+  return JSON.stringify(
+    DmsRepairorderMapped$outboundSchema.parse(dmsRepairorderMapped),
+  );
+}
+export function dmsRepairorderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<DmsRepairorderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DmsRepairorderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DmsRepairorderMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const DmsRepairorderOdometerUnit$inboundSchema: z.ZodType<
@@ -317,6 +489,20 @@ export const DmsRepairorder$inboundSchema: z.ZodType<
     is_comeback: z.boolean().optional(),
     jobs: z.array(DmsRepairorderJob$inboundSchema).optional(),
     labor_amount: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsRepairorder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$inboundSchema).optional(),
     misc_amount: z.number().optional(),
     notes: z.string().optional(),
@@ -401,6 +587,13 @@ export type DmsRepairorder$Outbound = {
   is_comeback?: boolean | undefined;
   jobs?: Array<DmsRepairorderJob$Outbound> | undefined;
   labor_amount?: number | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<DmsRepairorder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<DmsMetadata$Outbound> | undefined;
   misc_amount?: number | undefined;
   notes?: string | undefined;
@@ -451,6 +644,20 @@ export const DmsRepairorder$outboundSchema: z.ZodType<
     isComeback: z.boolean().optional(),
     jobs: z.array(DmsRepairorderJob$outboundSchema).optional(),
     laborAmount: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => DmsRepairorder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(DmsMetadata$outboundSchema).optional(),
     miscAmount: z.number().optional(),
     notes: z.string().optional(),

@@ -35,6 +35,20 @@ export const EnrichPersonGender = {
  */
 export type EnrichPersonGender = OpenEnum<typeof EnrichPersonGender>;
 
+export type EnrichPerson1 = {};
+
+export type EnrichPerson5 = EnrichPerson1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type EnrichPersonMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<EnrichPerson1 | string | number | boolean>;
+
 /**
  * A person object from an enrichment integration
  */
@@ -102,6 +116,16 @@ export type EnrichPerson = {
    */
   linkedinUrl?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<EnrichPerson1 | string | number | boolean>
+    | undefined;
+  /**
    * The name of the person
    */
   name?: string | undefined;
@@ -150,6 +174,79 @@ export const EnrichPersonGender$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const EnrichPerson1$inboundSchema: z.ZodType<
+  EnrichPerson1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function enrichPerson1FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichPerson1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichPerson1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichPerson1' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichPerson5$inboundSchema: z.ZodType<
+  EnrichPerson5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => EnrichPerson1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function enrichPerson5FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichPerson5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichPerson5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichPerson5' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichPersonMapped$inboundSchema: z.ZodType<
+  EnrichPersonMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => EnrichPerson1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function enrichPersonMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichPersonMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichPersonMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichPersonMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const EnrichPerson$inboundSchema: z.ZodType<
   EnrichPerson,
   z.ZodTypeDef,
@@ -175,6 +272,20 @@ export const EnrichPerson$inboundSchema: z.ZodType<
     image_url: z.string().optional(),
     last_name: z.string().optional(),
     linkedin_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => EnrichPerson1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
     telephones: z.array(EnrichTelephone$inboundSchema).optional(),

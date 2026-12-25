@@ -14,6 +14,20 @@ import {
   CommerceMetadata$outboundSchema,
 } from "./commercemetadata.js";
 
+export type CommerceInventory1 = {};
+
+export type CommerceInventory5 = CommerceInventory1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceInventoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceInventory1 | string | number | boolean>;
+
 export type CommerceInventory = {
   available?: number | undefined;
   id?: string | undefined;
@@ -30,6 +44,16 @@ export type CommerceInventory = {
    * (reference to CommerceLocation)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceInventory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -37,6 +61,158 @@ export type CommerceInventory = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CommerceInventory1$inboundSchema: z.ZodType<
+  CommerceInventory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CommerceInventory1$Outbound = {};
+
+/** @internal */
+export const CommerceInventory1$outboundSchema: z.ZodType<
+  CommerceInventory1$Outbound,
+  z.ZodTypeDef,
+  CommerceInventory1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceInventory1ToJSON(
+  commerceInventory1: CommerceInventory1,
+): string {
+  return JSON.stringify(
+    CommerceInventory1$outboundSchema.parse(commerceInventory1),
+  );
+}
+export function commerceInventory1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceInventory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceInventory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceInventory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceInventory5$inboundSchema: z.ZodType<
+  CommerceInventory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceInventory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CommerceInventory5$Outbound =
+  | CommerceInventory1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CommerceInventory5$outboundSchema: z.ZodType<
+  CommerceInventory5$Outbound,
+  z.ZodTypeDef,
+  CommerceInventory5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceInventory1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceInventory5ToJSON(
+  commerceInventory5: CommerceInventory5,
+): string {
+  return JSON.stringify(
+    CommerceInventory5$outboundSchema.parse(commerceInventory5),
+  );
+}
+export function commerceInventory5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceInventory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceInventory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceInventory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceInventoryMapped$inboundSchema: z.ZodType<
+  CommerceInventoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceInventory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CommerceInventoryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceInventory1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CommerceInventoryMapped$outboundSchema: z.ZodType<
+  CommerceInventoryMapped$Outbound,
+  z.ZodTypeDef,
+  CommerceInventoryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceInventory1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceInventoryMappedToJSON(
+  commerceInventoryMapped: CommerceInventoryMapped,
+): string {
+  return JSON.stringify(
+    CommerceInventoryMapped$outboundSchema.parse(commerceInventoryMapped),
+  );
+}
+export function commerceInventoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceInventoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceInventoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceInventoryMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CommerceInventory$inboundSchema: z.ZodType<
@@ -51,6 +227,20 @@ export const CommerceInventory$inboundSchema: z.ZodType<
     item_option_id: z.string().optional(),
     item_variant_id: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceInventory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -74,6 +264,13 @@ export type CommerceInventory$Outbound = {
   item_option_id?: string | undefined;
   item_variant_id?: string | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceInventory1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   updated_at?: string | undefined;
@@ -92,6 +289,20 @@ export const CommerceInventory$outboundSchema: z.ZodType<
     itemOptionId: z.string().optional(),
     itemVariantId: z.string().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceInventory1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     updatedAt: z.date().transform(v => v.toISOString()).optional(),

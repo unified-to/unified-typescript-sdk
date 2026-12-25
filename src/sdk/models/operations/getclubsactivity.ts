@@ -52,6 +52,7 @@ export const GetClubsActivityQueryParamFields = {
   PrCount: "pr_count",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetClubsActivityQueryParamFields = ClosedEnum<
   typeof GetClubsActivityQueryParamFields

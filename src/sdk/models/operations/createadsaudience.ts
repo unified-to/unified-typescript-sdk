@@ -27,6 +27,7 @@ export const CreateAdsAudienceQueryParamFields = {
   Targeting: "targeting",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateAdsAudienceQueryParamFields = ClosedEnum<
   typeof CreateAdsAudienceQueryParamFields

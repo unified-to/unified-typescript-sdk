@@ -20,6 +20,24 @@ import {
   MessagingMetadata$outboundSchema,
 } from "./messagingmetadata.js";
 
+export type PropertyMessagingEventChannel1 = {};
+
+export type PropertyMessagingEventChannel5 =
+  | PropertyMessagingEventChannel1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyMessagingEventChannelMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyMessagingEventChannel1 | string | number | boolean>;
+
 export type PropertyMessagingEventChannel = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -30,6 +48,16 @@ export type PropertyMessagingEventChannel = {
   id?: string | undefined;
   isActive?: boolean | undefined;
   isPrivate?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyMessagingEventChannel1 | string | number | boolean>
+    | undefined;
   members?: Array<MessagingMember> | undefined;
   metadata?: Array<MessagingMetadata> | undefined;
   name?: string | undefined;
@@ -41,6 +69,165 @@ export type PropertyMessagingEventChannel = {
   updatedAt?: Date | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const PropertyMessagingEventChannel1$inboundSchema: z.ZodType<
+  PropertyMessagingEventChannel1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyMessagingEventChannel1$Outbound = {};
+
+/** @internal */
+export const PropertyMessagingEventChannel1$outboundSchema: z.ZodType<
+  PropertyMessagingEventChannel1$Outbound,
+  z.ZodTypeDef,
+  PropertyMessagingEventChannel1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyMessagingEventChannel1ToJSON(
+  propertyMessagingEventChannel1: PropertyMessagingEventChannel1,
+): string {
+  return JSON.stringify(
+    PropertyMessagingEventChannel1$outboundSchema.parse(
+      propertyMessagingEventChannel1,
+    ),
+  );
+}
+export function propertyMessagingEventChannel1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyMessagingEventChannel1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyMessagingEventChannel1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyMessagingEventChannel1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyMessagingEventChannel5$inboundSchema: z.ZodType<
+  PropertyMessagingEventChannel5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyMessagingEventChannel1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyMessagingEventChannel5$Outbound =
+  | PropertyMessagingEventChannel1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyMessagingEventChannel5$outboundSchema: z.ZodType<
+  PropertyMessagingEventChannel5$Outbound,
+  z.ZodTypeDef,
+  PropertyMessagingEventChannel5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyMessagingEventChannel1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyMessagingEventChannel5ToJSON(
+  propertyMessagingEventChannel5: PropertyMessagingEventChannel5,
+): string {
+  return JSON.stringify(
+    PropertyMessagingEventChannel5$outboundSchema.parse(
+      propertyMessagingEventChannel5,
+    ),
+  );
+}
+export function propertyMessagingEventChannel5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyMessagingEventChannel5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyMessagingEventChannel5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyMessagingEventChannel5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyMessagingEventChannelMapped$inboundSchema: z.ZodType<
+  PropertyMessagingEventChannelMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyMessagingEventChannel1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyMessagingEventChannelMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyMessagingEventChannel1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyMessagingEventChannelMapped$outboundSchema: z.ZodType<
+  PropertyMessagingEventChannelMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyMessagingEventChannelMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyMessagingEventChannel1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyMessagingEventChannelMappedToJSON(
+  propertyMessagingEventChannelMapped: PropertyMessagingEventChannelMapped,
+): string {
+  return JSON.stringify(
+    PropertyMessagingEventChannelMapped$outboundSchema.parse(
+      propertyMessagingEventChannelMapped,
+    ),
+  );
+}
+export function propertyMessagingEventChannelMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyMessagingEventChannelMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyMessagingEventChannelMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyMessagingEventChannelMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PropertyMessagingEventChannel$inboundSchema: z.ZodType<
@@ -57,6 +244,20 @@ export const PropertyMessagingEventChannel$inboundSchema: z.ZodType<
     id: z.string().optional(),
     is_active: z.boolean().optional(),
     is_private: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyMessagingEventChannel1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     members: z.array(MessagingMember$inboundSchema).optional(),
     metadata: z.array(MessagingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -86,6 +287,13 @@ export type PropertyMessagingEventChannel$Outbound = {
   id?: string | undefined;
   is_active?: boolean | undefined;
   is_private?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyMessagingEventChannel1$Outbound | string | number | boolean>
+    | undefined;
   members?: Array<MessagingMember$Outbound> | undefined;
   metadata?: Array<MessagingMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -108,6 +316,20 @@ export const PropertyMessagingEventChannel$outboundSchema: z.ZodType<
     id: z.string().optional(),
     isActive: z.boolean().optional(),
     isPrivate: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyMessagingEventChannel1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     members: z.array(MessagingMember$outboundSchema).optional(),
     metadata: z.array(MessagingMetadata$outboundSchema).optional(),
     name: z.string().optional(),

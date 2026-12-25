@@ -38,6 +38,20 @@ import {
   ShippingRateRate$outboundSchema,
 } from "./shippingraterate.js";
 
+export type ShippingRate1 = {};
+
+export type ShippingRate5 = ShippingRate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ShippingRateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingRate1 | string | number | boolean>;
+
 export type ShippingRate = {
   /**
    * Reference to the carrier
@@ -52,6 +66,16 @@ export type ShippingRate = {
    * Unique identifier for this rate object
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingRate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata> | undefined;
   /**
    * Multiple packages (alternative to package)
@@ -74,6 +98,150 @@ export type ShippingRate = {
 };
 
 /** @internal */
+export const ShippingRate1$inboundSchema: z.ZodType<
+  ShippingRate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ShippingRate1$Outbound = {};
+
+/** @internal */
+export const ShippingRate1$outboundSchema: z.ZodType<
+  ShippingRate1$Outbound,
+  z.ZodTypeDef,
+  ShippingRate1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function shippingRate1ToJSON(shippingRate1: ShippingRate1): string {
+  return JSON.stringify(ShippingRate1$outboundSchema.parse(shippingRate1));
+}
+export function shippingRate1FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingRate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingRate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingRate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingRate5$inboundSchema: z.ZodType<
+  ShippingRate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingRate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ShippingRate5$Outbound =
+  | ShippingRate1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ShippingRate5$outboundSchema: z.ZodType<
+  ShippingRate5$Outbound,
+  z.ZodTypeDef,
+  ShippingRate5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ShippingRate1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function shippingRate5ToJSON(shippingRate5: ShippingRate5): string {
+  return JSON.stringify(ShippingRate5$outboundSchema.parse(shippingRate5));
+}
+export function shippingRate5FromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingRate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingRate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingRate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ShippingRateMapped$inboundSchema: z.ZodType<
+  ShippingRateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingRate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ShippingRateMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ShippingRate1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ShippingRateMapped$outboundSchema: z.ZodType<
+  ShippingRateMapped$Outbound,
+  z.ZodTypeDef,
+  ShippingRateMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ShippingRate1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function shippingRateMappedToJSON(
+  shippingRateMapped: ShippingRateMapped,
+): string {
+  return JSON.stringify(
+    ShippingRateMapped$outboundSchema.parse(shippingRateMapped),
+  );
+}
+export function shippingRateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ShippingRateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ShippingRateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ShippingRateMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ShippingRate$inboundSchema: z.ZodType<
   ShippingRate,
   z.ZodTypeDef,
@@ -84,6 +252,20 @@ export const ShippingRate$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     from_address: PropertyShippingRateFromAddress$inboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingRate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$inboundSchema).optional(),
     packages: z.array(ShippingPackage$inboundSchema).optional(),
     rates: z.array(ShippingRateRate$inboundSchema).optional(),
@@ -109,6 +291,13 @@ export type ShippingRate$Outbound = {
   currency?: string | undefined;
   from_address?: PropertyShippingRateFromAddress$Outbound | undefined;
   id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ShippingRate1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<ShippingMetadata$Outbound> | undefined;
   packages?: Array<ShippingPackage$Outbound> | undefined;
   rates?: Array<ShippingRateRate$Outbound> | undefined;
@@ -129,6 +318,20 @@ export const ShippingRate$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     fromAddress: PropertyShippingRateFromAddress$outboundSchema.optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ShippingRate1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(ShippingMetadata$outboundSchema).optional(),
     packages: z.array(ShippingPackage$outboundSchema).optional(),
     rates: z.array(ShippingRateRate$outboundSchema).optional(),

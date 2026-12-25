@@ -15,6 +15,7 @@ export const CreateDatastoreQueryQueryParamFields = {
   Response: "response",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateDatastoreQueryQueryParamFields = ClosedEnum<
   typeof CreateDatastoreQueryQueryParamFields

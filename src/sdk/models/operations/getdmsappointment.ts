@@ -28,6 +28,7 @@ export const GetDmsAppointmentQueryParamFields = {
   Services: "services",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetDmsAppointmentQueryParamFields = ClosedEnum<
   typeof GetDmsAppointmentQueryParamFields

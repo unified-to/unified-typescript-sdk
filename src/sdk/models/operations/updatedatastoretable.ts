@@ -21,6 +21,7 @@ export const UpdateDatastoreTableQueryParamFields = {
   ParentId: "parent_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateDatastoreTableQueryParamFields = ClosedEnum<
   typeof UpdateDatastoreTableQueryParamFields

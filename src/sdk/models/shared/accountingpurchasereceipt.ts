@@ -22,6 +22,24 @@ import {
   AccountingPurchasereceiptLineitem$inboundSchema,
 } from "./accountingpurchasereceiptlineitem.js";
 
+export type AccountingPurchasereceipt1 = {};
+
+export type AccountingPurchasereceipt5 =
+  | AccountingPurchasereceipt1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingPurchasereceiptMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingPurchasereceipt1 | string | number | boolean>;
+
 export const AccountingPurchasereceiptStatus = {
   Posted: "POSTED",
   Cancelled: "CANCELLED",
@@ -44,6 +62,16 @@ export type AccountingPurchasereceipt = {
   currency?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<AccountingPurchasereceiptLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingPurchasereceipt1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   /**
    * supplier delivery note / packing slip / memo — NOT a separate reference field
@@ -67,6 +95,79 @@ export type AccountingPurchasereceipt = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingPurchasereceipt1$inboundSchema: z.ZodType<
+  AccountingPurchasereceipt1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingPurchasereceipt1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchasereceipt1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchasereceipt1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchasereceipt1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPurchasereceipt5$inboundSchema: z.ZodType<
+  AccountingPurchasereceipt5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingPurchasereceipt1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingPurchasereceipt5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchasereceipt5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchasereceipt5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchasereceipt5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingPurchasereceiptMapped$inboundSchema: z.ZodType<
+  AccountingPurchasereceiptMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingPurchasereceipt1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingPurchasereceiptMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingPurchasereceiptMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingPurchasereceiptMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingPurchasereceiptMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingPurchasereceiptStatus$inboundSchema: z.ZodType<
@@ -93,6 +194,20 @@ export const AccountingPurchasereceipt$inboundSchema: z.ZodType<
     id: z.string().optional(),
     lineitems: z.array(AccountingPurchasereceiptLineitem$inboundSchema)
       .optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingPurchasereceipt1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organization_id: z.string().optional(),

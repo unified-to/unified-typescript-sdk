@@ -21,6 +21,7 @@ export const PatchAdsOrganizationQueryParamFields = {
   Managers: "managers",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAdsOrganizationQueryParamFields = ClosedEnum<
   typeof PatchAdsOrganizationQueryParamFields

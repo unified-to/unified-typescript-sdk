@@ -32,6 +32,20 @@ import {
   PropertyPrintingQuoteShippingAddress$outboundSchema,
 } from "./propertyprintingquoteshippingaddress.js";
 
+export type PrintingQuote1 = {};
+
+export type PrintingQuote5 = PrintingQuote1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PrintingQuoteMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingQuote1 | string | number | boolean>;
+
 /**
  * A cost and shipping estimate for a prospective print order
  */
@@ -47,6 +61,16 @@ export type PrintingQuote = {
   discountAmount?: number | undefined;
   id?: string | undefined;
   lineitems?: Array<PrintingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingQuote1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata> | undefined;
   /**
    * Raw data from integration
@@ -87,6 +111,150 @@ export type PrintingQuote = {
 };
 
 /** @internal */
+export const PrintingQuote1$inboundSchema: z.ZodType<
+  PrintingQuote1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PrintingQuote1$Outbound = {};
+
+/** @internal */
+export const PrintingQuote1$outboundSchema: z.ZodType<
+  PrintingQuote1$Outbound,
+  z.ZodTypeDef,
+  PrintingQuote1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function printingQuote1ToJSON(printingQuote1: PrintingQuote1): string {
+  return JSON.stringify(PrintingQuote1$outboundSchema.parse(printingQuote1));
+}
+export function printingQuote1FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingQuote1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingQuote1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingQuote1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingQuote5$inboundSchema: z.ZodType<
+  PrintingQuote5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingQuote1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PrintingQuote5$Outbound =
+  | PrintingQuote1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PrintingQuote5$outboundSchema: z.ZodType<
+  PrintingQuote5$Outbound,
+  z.ZodTypeDef,
+  PrintingQuote5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingQuote1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function printingQuote5ToJSON(printingQuote5: PrintingQuote5): string {
+  return JSON.stringify(PrintingQuote5$outboundSchema.parse(printingQuote5));
+}
+export function printingQuote5FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingQuote5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingQuote5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingQuote5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingQuoteMapped$inboundSchema: z.ZodType<
+  PrintingQuoteMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingQuote1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PrintingQuoteMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingQuote1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PrintingQuoteMapped$outboundSchema: z.ZodType<
+  PrintingQuoteMapped$Outbound,
+  z.ZodTypeDef,
+  PrintingQuoteMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingQuote1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function printingQuoteMappedToJSON(
+  printingQuoteMapped: PrintingQuoteMapped,
+): string {
+  return JSON.stringify(
+    PrintingQuoteMapped$outboundSchema.parse(printingQuoteMapped),
+  );
+}
+export function printingQuoteMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingQuoteMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingQuoteMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingQuoteMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PrintingQuote$inboundSchema: z.ZodType<
   PrintingQuote,
   z.ZodTypeDef,
@@ -100,6 +268,20 @@ export const PrintingQuote$inboundSchema: z.ZodType<
     discount_amount: z.number().optional(),
     id: z.string().optional(),
     lineitems: z.array(PrintingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingQuote1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     shipping_address: PropertyPrintingQuoteShippingAddress$inboundSchema
@@ -135,6 +317,13 @@ export type PrintingQuote$Outbound = {
   discount_amount?: number | undefined;
   id?: string | undefined;
   lineitems?: Array<PrintingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingQuote1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   shipping_address?: PropertyPrintingQuoteShippingAddress$Outbound | undefined;
@@ -159,6 +348,20 @@ export const PrintingQuote$outboundSchema: z.ZodType<
     discountAmount: z.number().optional(),
     id: z.string().optional(),
     lineitems: z.array(PrintingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingQuote1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     shippingAddress: PropertyPrintingQuoteShippingAddress$outboundSchema

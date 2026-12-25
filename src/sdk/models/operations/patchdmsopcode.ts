@@ -29,6 +29,7 @@ export const PatchDmsOpcodeQueryParamFields = {
   Parts: "parts",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDmsOpcodeQueryParamFields = ClosedEnum<
   typeof PatchDmsOpcodeQueryParamFields

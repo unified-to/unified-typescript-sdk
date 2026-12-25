@@ -59,6 +59,20 @@ export const HostingSource = {
 } as const;
 export type HostingSource = OpenEnum<typeof HostingSource>;
 
+export type AdsCreative1 = {};
+
+export type AdsCreative5 = AdsCreative1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsCreativeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsCreative1 | string | number | boolean>;
+
 export const AdsCreativeStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -124,6 +138,16 @@ export type AdsCreative = {
    * Destination URL for creatives with links
    */
   linkUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsCreative1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The creative's name
@@ -182,6 +206,150 @@ export const HostingSource$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(HostingSource));
 
 /** @internal */
+export const AdsCreative1$inboundSchema: z.ZodType<
+  AdsCreative1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsCreative1$Outbound = {};
+
+/** @internal */
+export const AdsCreative1$outboundSchema: z.ZodType<
+  AdsCreative1$Outbound,
+  z.ZodTypeDef,
+  AdsCreative1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsCreative1ToJSON(adsCreative1: AdsCreative1): string {
+  return JSON.stringify(AdsCreative1$outboundSchema.parse(adsCreative1));
+}
+export function adsCreative1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCreative1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCreative1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCreative1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsCreative5$inboundSchema: z.ZodType<
+  AdsCreative5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsCreative1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsCreative5$Outbound =
+  | AdsCreative1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsCreative5$outboundSchema: z.ZodType<
+  AdsCreative5$Outbound,
+  z.ZodTypeDef,
+  AdsCreative5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsCreative1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsCreative5ToJSON(adsCreative5: AdsCreative5): string {
+  return JSON.stringify(AdsCreative5$outboundSchema.parse(adsCreative5));
+}
+export function adsCreative5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCreative5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCreative5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCreative5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsCreativeMapped$inboundSchema: z.ZodType<
+  AdsCreativeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsCreative1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsCreativeMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsCreative1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsCreativeMapped$outboundSchema: z.ZodType<
+  AdsCreativeMapped$Outbound,
+  z.ZodTypeDef,
+  AdsCreativeMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsCreative1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsCreativeMappedToJSON(
+  adsCreativeMapped: AdsCreativeMapped,
+): string {
+  return JSON.stringify(
+    AdsCreativeMapped$outboundSchema.parse(adsCreativeMapped),
+  );
+}
+export function adsCreativeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsCreativeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsCreativeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsCreativeMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsCreativeStatus$inboundSchema: z.ZodType<
   AdsCreativeStatus,
   z.ZodTypeDef,
@@ -229,6 +397,20 @@ export const AdsCreative$inboundSchema: z.ZodType<
     item_id: z.string().optional(),
     labels: z.array(z.string()).optional(),
     link_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsCreative1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -292,6 +474,13 @@ export type AdsCreative$Outbound = {
   item_id?: string | undefined;
   labels?: Array<string> | undefined;
   link_url?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsCreative1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -337,6 +526,20 @@ export const AdsCreative$outboundSchema: z.ZodType<
     itemId: z.string().optional(),
     labels: z.array(z.string()).optional(),
     linkUrl: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsCreative1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

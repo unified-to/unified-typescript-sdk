@@ -39,6 +39,20 @@ export const LastFundingType = {
  */
 export type LastFundingType = OpenEnum<typeof LastFundingType>;
 
+export type EnrichCompany1 = {};
+
+export type EnrichCompany5 = EnrichCompany1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type EnrichCompanyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<EnrichCompany1 | string | number | boolean>;
+
 /**
  * A company object from an enrichment integration
  */
@@ -112,6 +126,16 @@ export type EnrichCompany = {
    */
   logoUrl?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<EnrichCompany1 | string | number | boolean>
+    | undefined;
+  /**
    * The NAICS code of the company
    */
   naicsCode?: number | undefined;
@@ -181,6 +205,79 @@ export const LastFundingType$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(LastFundingType));
 
 /** @internal */
+export const EnrichCompany1$inboundSchema: z.ZodType<
+  EnrichCompany1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function enrichCompany1FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichCompany1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichCompany1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichCompany1' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichCompany5$inboundSchema: z.ZodType<
+  EnrichCompany5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => EnrichCompany1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function enrichCompany5FromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichCompany5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichCompany5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichCompany5' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnrichCompanyMapped$inboundSchema: z.ZodType<
+  EnrichCompanyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => EnrichCompany1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function enrichCompanyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<EnrichCompanyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnrichCompanyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnrichCompanyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const EnrichCompany$inboundSchema: z.ZodType<
   EnrichCompany,
   z.ZodTypeDef,
@@ -208,6 +305,20 @@ export const EnrichCompany$inboundSchema: z.ZodType<
     last_funding_type: LastFundingType$inboundSchema.optional(),
     linkedin_url: z.string().optional(),
     logo_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => EnrichCompany1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     naics_code: z.number().optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

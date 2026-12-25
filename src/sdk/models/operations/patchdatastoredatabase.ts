@@ -20,6 +20,7 @@ export const PatchDatastoreDatabaseQueryParamFields = {
   Region: "region",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchDatastoreDatabaseQueryParamFields = ClosedEnum<
   typeof PatchDatastoreDatabaseQueryParamFields

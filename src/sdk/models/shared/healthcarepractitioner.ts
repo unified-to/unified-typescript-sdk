@@ -50,6 +50,24 @@ export type HealthcarePractitionerGender = OpenEnum<
   typeof HealthcarePractitionerGender
 >;
 
+export type HealthcarePractitioner1 = {};
+
+export type HealthcarePractitioner5 =
+  | HealthcarePractitioner1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcarePractitionerMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcarePractitioner1 | string | number | boolean>;
+
 export type HealthcarePractitioner = {
   /**
    * Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
@@ -104,6 +122,16 @@ export type HealthcarePractitioner = {
    */
   locationIds?: Array<string> | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcarePractitioner1 | string | number | boolean>
+    | undefined;
+  /**
    * Custom field values
    */
   metadata?: Array<HealthcareMetadata> | undefined;
@@ -147,6 +175,79 @@ export const HealthcarePractitionerGender$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HealthcarePractitioner1$inboundSchema: z.ZodType<
+  HealthcarePractitioner1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcarePractitioner1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePractitioner1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePractitioner1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePractitioner1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcarePractitioner5$inboundSchema: z.ZodType<
+  HealthcarePractitioner5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcarePractitioner1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcarePractitioner5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePractitioner5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePractitioner5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePractitioner5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcarePractitionerMapped$inboundSchema: z.ZodType<
+  HealthcarePractitionerMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcarePractitioner1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcarePractitionerMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcarePractitionerMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcarePractitionerMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcarePractitionerMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcarePractitioner$inboundSchema: z.ZodType<
   HealthcarePractitioner,
   z.ZodTypeDef,
@@ -168,6 +269,20 @@ export const HealthcarePractitioner$inboundSchema: z.ZodType<
     languages: z.array(z.string()).optional(),
     last_name: z.string().optional(),
     location_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcarePractitioner1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     qualifications: z.array(HealthcareCode$inboundSchema).optional(),

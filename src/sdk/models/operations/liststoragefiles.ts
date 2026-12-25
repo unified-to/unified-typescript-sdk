@@ -28,6 +28,7 @@ export const ListStorageFilesQueryParamFields = {
   Tags: "tags",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListStorageFilesQueryParamFields = ClosedEnum<
   typeof ListStorageFilesQueryParamFields

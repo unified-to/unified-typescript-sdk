@@ -26,6 +26,7 @@ export const PatchComputeDeploymentQueryParamFields = {
   Error: "error",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchComputeDeploymentQueryParamFields = ClosedEnum<
   typeof PatchComputeDeploymentQueryParamFields

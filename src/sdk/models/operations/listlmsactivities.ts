@@ -22,6 +22,7 @@ export const ListLmsActivitiesQueryParamFields = {
   CompletedAt: "completed_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListLmsActivitiesQueryParamFields = ClosedEnum<
   typeof ListLmsActivitiesQueryParamFields

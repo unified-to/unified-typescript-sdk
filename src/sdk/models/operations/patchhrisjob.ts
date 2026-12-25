@@ -26,6 +26,7 @@ export const PatchHrisJobQueryParamFields = {
   Metadata: "metadata",
   JobLevel: "job_level",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisJobQueryParamFields = ClosedEnum<
   typeof PatchHrisJobQueryParamFields

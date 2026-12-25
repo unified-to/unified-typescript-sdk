@@ -8,6 +8,20 @@ import { lazySchema as lazySchema$, safeParse } from "../../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type GenaiSkill1 = {};
+
+export type GenaiSkill5 = GenaiSkill1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiSkillMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiSkill1 | string | number | boolean>;
+
 export type GenaiSkill = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -18,6 +32,16 @@ export type GenaiSkill = {
    */
   description?: string | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiSkill1 | string | number | boolean>
+    | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
   /**
@@ -31,6 +55,79 @@ export type GenaiSkill = {
 };
 
 /** @internal */
+export const GenaiSkill1$inboundSchema: z.ZodType<
+  GenaiSkill1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiSkill1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiSkill1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiSkill1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiSkill1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiSkill5$inboundSchema: z.ZodType<
+  GenaiSkill5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiSkill1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiSkill5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiSkill5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiSkill5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiSkill5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiSkillMapped$inboundSchema: z.ZodType<
+  GenaiSkillMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiSkill1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiSkillMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiSkillMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiSkillMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiSkillMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiSkill$inboundSchema: z.ZodType<
   GenaiSkill,
   z.ZodTypeDef,
@@ -42,6 +139,20 @@ export const GenaiSkill$inboundSchema: z.ZodType<
     ).optional(),
     description: z.string().optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiSkill1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>

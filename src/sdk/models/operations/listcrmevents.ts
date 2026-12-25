@@ -27,6 +27,7 @@ export const ListCrmEventsQueryParamFields = {
   UserId: "user_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListCrmEventsQueryParamFields = ClosedEnum<
   typeof ListCrmEventsQueryParamFields

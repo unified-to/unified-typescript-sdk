@@ -64,6 +64,20 @@ export const ComputeTemplateGpuModel = {
  */
 export type ComputeTemplateGpuModel = OpenEnum<typeof ComputeTemplateGpuModel>;
 
+export type ComputeTemplate1 = {};
+
+export type ComputeTemplate5 = ComputeTemplate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeTemplateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeTemplate1 | string | number | boolean>;
+
 /**
  * Normalized build status
  */
@@ -129,6 +143,16 @@ export type ComputeTemplate = {
    */
   lastUsedAt?: Date | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeTemplate1 | string | number | boolean>
+    | undefined;
+  /**
    * Default memory in MiB
    */
   memoryMb?: number | undefined;
@@ -180,6 +204,158 @@ export const ComputeTemplateGpuModel$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ComputeTemplate1$inboundSchema: z.ZodType<
+  ComputeTemplate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeTemplate1$Outbound = {};
+
+/** @internal */
+export const ComputeTemplate1$outboundSchema: z.ZodType<
+  ComputeTemplate1$Outbound,
+  z.ZodTypeDef,
+  ComputeTemplate1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeTemplate1ToJSON(
+  computeTemplate1: ComputeTemplate1,
+): string {
+  return JSON.stringify(
+    ComputeTemplate1$outboundSchema.parse(computeTemplate1),
+  );
+}
+export function computeTemplate1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeTemplate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeTemplate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeTemplate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeTemplate5$inboundSchema: z.ZodType<
+  ComputeTemplate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeTemplate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeTemplate5$Outbound =
+  | ComputeTemplate1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeTemplate5$outboundSchema: z.ZodType<
+  ComputeTemplate5$Outbound,
+  z.ZodTypeDef,
+  ComputeTemplate5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeTemplate1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeTemplate5ToJSON(
+  computeTemplate5: ComputeTemplate5,
+): string {
+  return JSON.stringify(
+    ComputeTemplate5$outboundSchema.parse(computeTemplate5),
+  );
+}
+export function computeTemplate5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeTemplate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeTemplate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeTemplate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeTemplateMapped$inboundSchema: z.ZodType<
+  ComputeTemplateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeTemplate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeTemplateMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeTemplate1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeTemplateMapped$outboundSchema: z.ZodType<
+  ComputeTemplateMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeTemplateMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeTemplate1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeTemplateMappedToJSON(
+  computeTemplateMapped: ComputeTemplateMapped,
+): string {
+  return JSON.stringify(
+    ComputeTemplateMapped$outboundSchema.parse(computeTemplateMapped),
+  );
+}
+export function computeTemplateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeTemplateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeTemplateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeTemplateMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const ComputeTemplateStatus$inboundSchema: z.ZodType<
   ComputeTemplateStatus,
   z.ZodTypeDef,
@@ -219,6 +395,20 @@ export const ComputeTemplate$inboundSchema: z.ZodType<
     last_used_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeTemplate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     memory_mb: z.number().optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -258,6 +448,13 @@ export type ComputeTemplate$Outbound = {
   image?: string | undefined;
   is_public?: boolean | undefined;
   last_used_at?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeTemplate1$Outbound | string | number | boolean>
+    | undefined;
   memory_mb?: number | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -287,6 +484,20 @@ export const ComputeTemplate$outboundSchema: z.ZodType<
     image: z.string().optional(),
     isPublic: z.boolean().optional(),
     lastUsedAt: z.date().transform(v => v.toISOString()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeTemplate1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     memoryMb: z.number().optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),
     name: z.string().optional(),

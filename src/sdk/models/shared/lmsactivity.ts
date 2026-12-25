@@ -14,6 +14,20 @@ import {
   LmsMetadata$outboundSchema,
 } from "./lmsmetadata.js";
 
+export type LmsActivity1 = {};
+
+export type LmsActivity5 = LmsActivity1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type LmsActivityMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsActivity1 | string | number | boolean>;
+
 export type LmsActivity = {
   assignedGrade?: string | undefined;
   /**
@@ -32,6 +46,16 @@ export type LmsActivity = {
   durationMinutes?: number | undefined;
   id?: string | undefined;
   isCompleted?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsActivity1 | string | number | boolean>
+    | undefined;
   metadata?: Array<LmsMetadata> | undefined;
   progressPercentage?: number | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -48,6 +72,150 @@ export type LmsActivity = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const LmsActivity1$inboundSchema: z.ZodType<
+  LmsActivity1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type LmsActivity1$Outbound = {};
+
+/** @internal */
+export const LmsActivity1$outboundSchema: z.ZodType<
+  LmsActivity1$Outbound,
+  z.ZodTypeDef,
+  LmsActivity1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function lmsActivity1ToJSON(lmsActivity1: LmsActivity1): string {
+  return JSON.stringify(LmsActivity1$outboundSchema.parse(lmsActivity1));
+}
+export function lmsActivity1FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsActivity1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsActivity1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsActivity1' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsActivity5$inboundSchema: z.ZodType<
+  LmsActivity5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsActivity1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type LmsActivity5$Outbound =
+  | LmsActivity1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const LmsActivity5$outboundSchema: z.ZodType<
+  LmsActivity5$Outbound,
+  z.ZodTypeDef,
+  LmsActivity5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => LmsActivity1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function lmsActivity5ToJSON(lmsActivity5: LmsActivity5): string {
+  return JSON.stringify(LmsActivity5$outboundSchema.parse(lmsActivity5));
+}
+export function lmsActivity5FromJSON(
+  jsonString: string,
+): SafeParseResult<LmsActivity5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsActivity5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsActivity5' from JSON`,
+  );
+}
+
+/** @internal */
+export const LmsActivityMapped$inboundSchema: z.ZodType<
+  LmsActivityMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsActivity1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type LmsActivityMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<LmsActivity1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const LmsActivityMapped$outboundSchema: z.ZodType<
+  LmsActivityMapped$Outbound,
+  z.ZodTypeDef,
+  LmsActivityMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => LmsActivity1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function lmsActivityMappedToJSON(
+  lmsActivityMapped: LmsActivityMapped,
+): string {
+  return JSON.stringify(
+    LmsActivityMapped$outboundSchema.parse(lmsActivityMapped),
+  );
+}
+export function lmsActivityMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<LmsActivityMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => LmsActivityMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'LmsActivityMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const LmsActivity$inboundSchema: z.ZodType<
@@ -68,6 +236,20 @@ export const LmsActivity$inboundSchema: z.ZodType<
     duration_minutes: z.number().optional(),
     id: z.string().optional(),
     is_completed: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsActivity1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LmsMetadata$inboundSchema).optional(),
     progress_percentage: z.number().optional(),
     raw: z.record(z.any()).optional(),
@@ -104,6 +286,13 @@ export type LmsActivity$Outbound = {
   duration_minutes?: number | undefined;
   id?: string | undefined;
   is_completed?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<LmsActivity1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<LmsMetadata$Outbound> | undefined;
   progress_percentage?: number | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -127,6 +316,20 @@ export const LmsActivity$outboundSchema: z.ZodType<
     durationMinutes: z.number().optional(),
     id: z.string().optional(),
     isCompleted: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => LmsActivity1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(LmsMetadata$outboundSchema).optional(),
     progressPercentage: z.number().optional(),
     raw: z.record(z.any()).optional(),

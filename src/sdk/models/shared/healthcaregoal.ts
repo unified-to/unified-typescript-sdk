@@ -38,6 +38,20 @@ export const AchievementStatus = {
  */
 export type AchievementStatus = OpenEnum<typeof AchievementStatus>;
 
+export type HealthcareGoal1 = {};
+
+export type HealthcareGoal5 = HealthcareGoal1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HealthcareGoalMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HealthcareGoal1 | string | number | boolean>;
+
 /**
  * Lifecycle status of the goal
  */
@@ -83,6 +97,16 @@ export type HealthcareGoal = {
    * Unique identifier for the goal
    */
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HealthcareGoal1 | string | number | boolean>
+    | undefined;
   /**
    * Custom field values
    */
@@ -131,6 +155,79 @@ export const AchievementStatus$inboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HealthcareGoal1$inboundSchema: z.ZodType<
+  HealthcareGoal1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function healthcareGoal1FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareGoal1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareGoal1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareGoal1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareGoal5$inboundSchema: z.ZodType<
+  HealthcareGoal5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HealthcareGoal1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function healthcareGoal5FromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareGoal5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareGoal5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareGoal5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HealthcareGoalMapped$inboundSchema: z.ZodType<
+  HealthcareGoalMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HealthcareGoal1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function healthcareGoalMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HealthcareGoalMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HealthcareGoalMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HealthcareGoalMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const HealthcareGoalStatus$inboundSchema: z.ZodType<
   HealthcareGoalStatus,
   z.ZodTypeDef,
@@ -155,6 +252,20 @@ export const HealthcareGoal$inboundSchema: z.ZodType<
     due_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HealthcareGoal1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HealthcareMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     notes: z.string().optional(),

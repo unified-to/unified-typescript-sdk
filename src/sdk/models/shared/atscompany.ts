@@ -26,6 +26,20 @@ import {
   PropertyAtsCompanyAddress$outboundSchema,
 } from "./propertyatscompanyaddress.js";
 
+export type AtsCompany1 = {};
+
+export type AtsCompany5 = AtsCompany1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsCompanyMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsCompany1 | string | number | boolean>;
+
 export type AtsCompany = {
   address?: PropertyAtsCompanyAddress | undefined;
   /**
@@ -41,6 +55,16 @@ export type AtsCompany = {
    * The URL of the company's logo
    */
   logoUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsCompany1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   /**
    * The company's name
@@ -58,6 +82,150 @@ export type AtsCompany = {
 };
 
 /** @internal */
+export const AtsCompany1$inboundSchema: z.ZodType<
+  AtsCompany1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsCompany1$Outbound = {};
+
+/** @internal */
+export const AtsCompany1$outboundSchema: z.ZodType<
+  AtsCompany1$Outbound,
+  z.ZodTypeDef,
+  AtsCompany1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsCompany1ToJSON(atsCompany1: AtsCompany1): string {
+  return JSON.stringify(AtsCompany1$outboundSchema.parse(atsCompany1));
+}
+export function atsCompany1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCompany1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCompany1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCompany1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsCompany5$inboundSchema: z.ZodType<
+  AtsCompany5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsCompany1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsCompany5$Outbound =
+  | AtsCompany1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsCompany5$outboundSchema: z.ZodType<
+  AtsCompany5$Outbound,
+  z.ZodTypeDef,
+  AtsCompany5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsCompany1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsCompany5ToJSON(atsCompany5: AtsCompany5): string {
+  return JSON.stringify(AtsCompany5$outboundSchema.parse(atsCompany5));
+}
+export function atsCompany5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCompany5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCompany5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCompany5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsCompanyMapped$inboundSchema: z.ZodType<
+  AtsCompanyMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsCompany1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsCompanyMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsCompany1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsCompanyMapped$outboundSchema: z.ZodType<
+  AtsCompanyMapped$Outbound,
+  z.ZodTypeDef,
+  AtsCompanyMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsCompany1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsCompanyMappedToJSON(
+  atsCompanyMapped: AtsCompanyMapped,
+): string {
+  return JSON.stringify(
+    AtsCompanyMapped$outboundSchema.parse(atsCompanyMapped),
+  );
+}
+export function atsCompanyMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCompanyMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCompanyMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCompanyMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AtsCompany$inboundSchema: z.ZodType<
   AtsCompany,
   z.ZodTypeDef,
@@ -71,6 +239,20 @@ export const AtsCompany$inboundSchema: z.ZodType<
     fees: z.array(AtsFee$inboundSchema).optional(),
     id: z.string().optional(),
     logo_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsCompany1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -99,6 +281,13 @@ export type AtsCompany$Outbound = {
   fees?: Array<AtsFee$Outbound> | undefined;
   id?: string | undefined;
   logo_url?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsCompany1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -121,6 +310,20 @@ export const AtsCompany$outboundSchema: z.ZodType<
     fees: z.array(AtsFee$outboundSchema).optional(),
     id: z.string().optional(),
     logoUrl: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsCompany1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

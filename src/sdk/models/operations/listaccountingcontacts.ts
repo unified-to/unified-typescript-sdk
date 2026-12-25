@@ -38,6 +38,7 @@ export const ListAccountingContactsQueryParamFields = {
   Metadata: "metadata",
   RegistrationNumber: "registration_number",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type ListAccountingContactsQueryParamFields = ClosedEnum<

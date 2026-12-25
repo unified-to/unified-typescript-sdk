@@ -186,6 +186,24 @@ export type PropertyAdsReportMetricsGroupEffectiveStatus = OpenEnum<
   typeof PropertyAdsReportMetricsGroupEffectiveStatus
 >;
 
+export type PropertyAdsReportMetricsGroup1 = {};
+
+export type PropertyAdsReportMetricsGroup5 =
+  | PropertyAdsReportMetricsGroup1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyAdsReportMetricsGroupMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyAdsReportMetricsGroup1 | string | number | boolean>;
+
 /**
  * Optimization goals for ads_group (cross-platform; platform-specific values allowed as pass-through)
  */
@@ -325,6 +343,16 @@ export type PropertyAdsReportMetricsGroup = {
    * Language + region, ISO 639-1 with region (e.g. en-US); LinkedIn locale
    */
   languageLocale?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyAdsReportMetricsGroup1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   /**
    * The ad group's name
@@ -446,6 +474,80 @@ export const PropertyAdsReportMetricsGroupEffectiveStatus$inboundSchema:
   );
 
 /** @internal */
+export const PropertyAdsReportMetricsGroup1$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsGroup1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyAdsReportMetricsGroup1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsGroup1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsGroup1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsGroup1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsGroup5$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsGroup5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyAdsReportMetricsGroup1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyAdsReportMetricsGroup5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsGroup5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyAdsReportMetricsGroup5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsGroup5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyAdsReportMetricsGroupMapped$inboundSchema: z.ZodType<
+  PropertyAdsReportMetricsGroupMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyAdsReportMetricsGroup1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyAdsReportMetricsGroupMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyAdsReportMetricsGroupMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      PropertyAdsReportMetricsGroupMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyAdsReportMetricsGroupMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyAdsReportMetricsGroupOptimizationGoal$inboundSchema:
   z.ZodType<
     PropertyAdsReportMetricsGroupOptimizationGoal,
@@ -524,6 +626,20 @@ export const PropertyAdsReportMetricsGroup$inboundSchema: z.ZodType<
     id: z.string().optional(),
     insertionorder_id: z.string().optional(),
     language_locale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyAdsReportMetricsGroup1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     optimization_goal:

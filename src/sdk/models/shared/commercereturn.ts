@@ -18,6 +18,20 @@ import {
   CommerceReturnLineitem$inboundSchema,
 } from "./commercereturnlineitem.js";
 
+export type CommerceReturn1 = {};
+
+export type CommerceReturn5 = CommerceReturn1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceReturnMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceReturn1 | string | number | boolean>;
+
 export const CommerceReturnStatus = {
   Requested: "REQUESTED",
   Open: "OPEN",
@@ -39,6 +53,16 @@ export type CommerceReturn = {
   customerName?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<CommerceReturnLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceReturn1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   orderId?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -54,6 +78,79 @@ export type CommerceReturn = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CommerceReturn1$inboundSchema: z.ZodType<
+  CommerceReturn1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceReturn1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReturn1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReturn1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReturn1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReturn5$inboundSchema: z.ZodType<
+  CommerceReturn5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceReturn1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceReturn5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReturn5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReturn5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReturn5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceReturnMapped$inboundSchema: z.ZodType<
+  CommerceReturnMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceReturn1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceReturnMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceReturnMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceReturnMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceReturnMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CommerceReturnStatus$inboundSchema: z.ZodType<
@@ -79,6 +176,20 @@ export const CommerceReturn$inboundSchema: z.ZodType<
     customer_name: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(CommerceReturnLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceReturn1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     order_id: z.string().optional(),
     raw: z.record(z.any()).optional(),

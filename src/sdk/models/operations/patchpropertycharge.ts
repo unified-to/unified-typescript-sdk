@@ -27,6 +27,7 @@ export const PatchPropertyChargeQueryParamFields = {
   IsRecurring: "is_recurring",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyChargeQueryParamFields = ClosedEnum<
   typeof PatchPropertyChargeQueryParamFields

@@ -71,6 +71,20 @@ export const DetailType = {
  */
 export type DetailType = OpenEnum<typeof DetailType>;
 
+export type HrisPaycode1 = {};
+
+export type HrisPaycode5 = HrisPaycode1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisPaycodeMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisPaycode1 | string | number | boolean>;
+
 export const HrisPaycodeType = {
   Earning: "EARNING",
   Deduction: "DEDUCTION",
@@ -106,6 +120,16 @@ export type HrisPaycode = {
    * true when earnings under this code count as retirement-plan compensation
    */
   isRetirementEligible?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisPaycode1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -122,6 +146,79 @@ export const DetailType$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(DetailType));
+
+/** @internal */
+export const HrisPaycode1$inboundSchema: z.ZodType<
+  HrisPaycode1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisPaycode1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPaycode1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPaycode1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPaycode1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPaycode5$inboundSchema: z.ZodType<
+  HrisPaycode5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisPaycode1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisPaycode5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPaycode5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPaycode5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPaycode5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisPaycodeMapped$inboundSchema: z.ZodType<
+  HrisPaycodeMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisPaycode1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisPaycodeMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisPaycodeMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisPaycodeMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisPaycodeMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const HrisPaycodeType$inboundSchema: z.ZodType<
@@ -149,6 +246,20 @@ export const HrisPaycode$inboundSchema: z.ZodType<
     is_employer: z.boolean().optional(),
     is_pre_tax: z.boolean().optional(),
     is_retirement_eligible: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisPaycode1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

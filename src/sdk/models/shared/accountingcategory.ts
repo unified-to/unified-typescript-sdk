@@ -16,6 +16,24 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingCategory1 = {};
+
+export type AccountingCategory5 =
+  | AccountingCategory1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingCategoryMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingCategory1 | string | number | boolean>;
+
 /**
  * The kind of dimension
  */
@@ -46,6 +64,16 @@ export type AccountingCategory = {
   description?: string | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingCategory1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   name?: string | undefined;
   organizationId?: string | undefined;
@@ -60,6 +88,158 @@ export type AccountingCategory = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AccountingCategory1$inboundSchema: z.ZodType<
+  AccountingCategory1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingCategory1$Outbound = {};
+
+/** @internal */
+export const AccountingCategory1$outboundSchema: z.ZodType<
+  AccountingCategory1$Outbound,
+  z.ZodTypeDef,
+  AccountingCategory1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingCategory1ToJSON(
+  accountingCategory1: AccountingCategory1,
+): string {
+  return JSON.stringify(
+    AccountingCategory1$outboundSchema.parse(accountingCategory1),
+  );
+}
+export function accountingCategory1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCategory1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCategory1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCategory1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCategory5$inboundSchema: z.ZodType<
+  AccountingCategory5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingCategory1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingCategory5$Outbound =
+  | AccountingCategory1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingCategory5$outboundSchema: z.ZodType<
+  AccountingCategory5$Outbound,
+  z.ZodTypeDef,
+  AccountingCategory5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingCategory1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingCategory5ToJSON(
+  accountingCategory5: AccountingCategory5,
+): string {
+  return JSON.stringify(
+    AccountingCategory5$outboundSchema.parse(accountingCategory5),
+  );
+}
+export function accountingCategory5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCategory5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCategory5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCategory5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCategoryMapped$inboundSchema: z.ZodType<
+  AccountingCategoryMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingCategory1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingCategoryMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingCategory1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingCategoryMapped$outboundSchema: z.ZodType<
+  AccountingCategoryMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingCategoryMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingCategory1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingCategoryMappedToJSON(
+  accountingCategoryMapped: AccountingCategoryMapped,
+): string {
+  return JSON.stringify(
+    AccountingCategoryMapped$outboundSchema.parse(accountingCategoryMapped),
+  );
+}
+export function accountingCategoryMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCategoryMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCategoryMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCategoryMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingCategoryType$inboundSchema: z.ZodType<
@@ -92,6 +272,20 @@ export const AccountingCategory$inboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingCategory1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     organization_id: z.string().optional(),
@@ -118,6 +312,13 @@ export type AccountingCategory$Outbound = {
   description?: string | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingCategory1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   name?: string | undefined;
   organization_id?: string | undefined;
@@ -139,6 +340,20 @@ export const AccountingCategory$outboundSchema: z.ZodType<
     description: z.string().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingCategory1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     organizationId: z.string().optional(),

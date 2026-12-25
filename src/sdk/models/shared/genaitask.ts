@@ -16,6 +16,20 @@ import {
   GenaiContent$outboundSchema,
 } from "./genaicontent.js";
 
+export type GenaiTask1 = {};
+
+export type GenaiTask5 = GenaiTask1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type GenaiTaskMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiTask1 | string | number | boolean>;
+
 export const GenaiTaskStatus = {
   Pending: "PENDING",
   Running: "RUNNING",
@@ -53,6 +67,16 @@ export type GenaiTask = {
   instructions?: string | undefined;
   linesAdded?: number | undefined;
   linesDeleted?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiTask1 | string | number | boolean>
+    | undefined;
   /**
    * The conversation between the user and the coding agent.
    */
@@ -108,6 +132,148 @@ export type GenaiTask = {
 };
 
 /** @internal */
+export const GenaiTask1$inboundSchema: z.ZodType<
+  GenaiTask1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GenaiTask1$Outbound = {};
+
+/** @internal */
+export const GenaiTask1$outboundSchema: z.ZodType<
+  GenaiTask1$Outbound,
+  z.ZodTypeDef,
+  GenaiTask1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function genaiTask1ToJSON(genaiTask1: GenaiTask1): string {
+  return JSON.stringify(GenaiTask1$outboundSchema.parse(genaiTask1));
+}
+export function genaiTask1FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiTask1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiTask1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiTask1' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiTask5$inboundSchema: z.ZodType<
+  GenaiTask5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiTask1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type GenaiTask5$Outbound =
+  | GenaiTask1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const GenaiTask5$outboundSchema: z.ZodType<
+  GenaiTask5$Outbound,
+  z.ZodTypeDef,
+  GenaiTask5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => GenaiTask1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function genaiTask5ToJSON(genaiTask5: GenaiTask5): string {
+  return JSON.stringify(GenaiTask5$outboundSchema.parse(genaiTask5));
+}
+export function genaiTask5FromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiTask5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiTask5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiTask5' from JSON`,
+  );
+}
+
+/** @internal */
+export const GenaiTaskMapped$inboundSchema: z.ZodType<
+  GenaiTaskMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiTask1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type GenaiTaskMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<GenaiTask1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const GenaiTaskMapped$outboundSchema: z.ZodType<
+  GenaiTaskMapped$Outbound,
+  z.ZodTypeDef,
+  GenaiTaskMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => GenaiTask1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function genaiTaskMappedToJSON(
+  genaiTaskMapped: GenaiTaskMapped,
+): string {
+  return JSON.stringify(GenaiTaskMapped$outboundSchema.parse(genaiTaskMapped));
+}
+export function genaiTaskMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<GenaiTaskMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GenaiTaskMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GenaiTaskMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const GenaiTaskStatus$inboundSchema: z.ZodType<
   GenaiTaskStatus,
   z.ZodTypeDef,
@@ -142,6 +308,20 @@ export const GenaiTask$inboundSchema: z.ZodType<
     instructions: z.string().optional(),
     lines_added: z.number().optional(),
     lines_deleted: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiTask1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(GenaiContent$inboundSchema).optional(),
     model_id: z.string().optional(),
     name: z.string().optional(),
@@ -195,6 +375,13 @@ export type GenaiTask$Outbound = {
   instructions?: string | undefined;
   lines_added?: number | undefined;
   lines_deleted?: number | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<GenaiTask1$Outbound | string | number | boolean>
+    | undefined;
   messages?: Array<GenaiContent$Outbound> | undefined;
   model_id?: string | undefined;
   name?: string | undefined;
@@ -229,6 +416,20 @@ export const GenaiTask$outboundSchema: z.ZodType<
     instructions: z.string().optional(),
     linesAdded: z.number().optional(),
     linesDeleted: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => GenaiTask1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     messages: z.array(GenaiContent$outboundSchema).optional(),
     modelId: z.string().optional(),
     name: z.string().optional(),

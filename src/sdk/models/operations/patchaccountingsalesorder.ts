@@ -45,6 +45,7 @@ export const PatchAccountingSalesorderQueryParamFields = {
   PaidAmount: "paid_amount",
   BalanceAmount: "balance_amount",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAccountingSalesorderQueryParamFields = ClosedEnum<
   typeof PatchAccountingSalesorderQueryParamFields

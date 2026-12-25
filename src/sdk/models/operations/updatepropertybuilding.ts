@@ -28,6 +28,7 @@ export const UpdatePropertyBuildingQueryParamFields = {
   WebUrl: "web_url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdatePropertyBuildingQueryParamFields = ClosedEnum<
   typeof UpdatePropertyBuildingQueryParamFields

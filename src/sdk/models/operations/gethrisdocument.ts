@@ -19,6 +19,7 @@ export const GetHrisDocumentQueryParamFields = {
   CompanyId: "company_id",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHrisDocumentQueryParamFields = ClosedEnum<
   typeof GetHrisDocumentQueryParamFields

@@ -96,6 +96,20 @@ export const ComputeInstanceGpuModel = {
  */
 export type ComputeInstanceGpuModel = OpenEnum<typeof ComputeInstanceGpuModel>;
 
+export type ComputeInstance1 = {};
+
+export type ComputeInstance5 = ComputeInstance1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type ComputeInstanceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeInstance1 | string | number | boolean>;
+
 /**
  * Pricing market the instance runs in
  */
@@ -257,6 +271,16 @@ export type ComputeInstance = {
    */
   image?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeInstance1 | string | number | boolean>
+    | undefined;
+  /**
    * Pricing market the instance runs in
    */
   market?: Market | undefined;
@@ -393,6 +417,158 @@ export const ComputeInstanceGpuModel$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const ComputeInstance1$inboundSchema: z.ZodType<
+  ComputeInstance1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ComputeInstance1$Outbound = {};
+
+/** @internal */
+export const ComputeInstance1$outboundSchema: z.ZodType<
+  ComputeInstance1$Outbound,
+  z.ZodTypeDef,
+  ComputeInstance1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function computeInstance1ToJSON(
+  computeInstance1: ComputeInstance1,
+): string {
+  return JSON.stringify(
+    ComputeInstance1$outboundSchema.parse(computeInstance1),
+  );
+}
+export function computeInstance1FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeInstance1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeInstance1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeInstance1' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeInstance5$inboundSchema: z.ZodType<
+  ComputeInstance5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeInstance1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type ComputeInstance5$Outbound =
+  | ComputeInstance1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const ComputeInstance5$outboundSchema: z.ZodType<
+  ComputeInstance5$Outbound,
+  z.ZodTypeDef,
+  ComputeInstance5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => ComputeInstance1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function computeInstance5ToJSON(
+  computeInstance5: ComputeInstance5,
+): string {
+  return JSON.stringify(
+    ComputeInstance5$outboundSchema.parse(computeInstance5),
+  );
+}
+export function computeInstance5FromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeInstance5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeInstance5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeInstance5' from JSON`,
+  );
+}
+
+/** @internal */
+export const ComputeInstanceMapped$inboundSchema: z.ZodType<
+  ComputeInstanceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeInstance1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type ComputeInstanceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<ComputeInstance1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const ComputeInstanceMapped$outboundSchema: z.ZodType<
+  ComputeInstanceMapped$Outbound,
+  z.ZodTypeDef,
+  ComputeInstanceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => ComputeInstance1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function computeInstanceMappedToJSON(
+  computeInstanceMapped: ComputeInstanceMapped,
+): string {
+  return JSON.stringify(
+    ComputeInstanceMapped$outboundSchema.parse(computeInstanceMapped),
+  );
+}
+export function computeInstanceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputeInstanceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputeInstanceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputeInstanceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const Market$inboundSchema: z.ZodType<Market, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Market));
 /** @internal */
@@ -495,6 +671,20 @@ export const ComputeInstance$inboundSchema: z.ZodType<
     id: z.string().optional(),
     idle_timeout_seconds: z.number().optional(),
     image: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeInstance1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     market: Market$inboundSchema.optional(),
     memory_mb: z.number().optional(),
     metadata: z.array(ComputeMetadata$inboundSchema).optional(),
@@ -576,6 +766,13 @@ export type ComputeInstance$Outbound = {
   id?: string | undefined;
   idle_timeout_seconds?: number | undefined;
   image?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<ComputeInstance1$Outbound | string | number | boolean>
+    | undefined;
   market?: string | undefined;
   memory_mb?: number | undefined;
   metadata?: Array<ComputeMetadata$Outbound> | undefined;
@@ -628,6 +825,20 @@ export const ComputeInstance$outboundSchema: z.ZodType<
     id: z.string().optional(),
     idleTimeoutSeconds: z.number().optional(),
     image: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => ComputeInstance1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     market: Market$outboundSchema.optional(),
     memoryMb: z.number().optional(),
     metadata: z.array(ComputeMetadata$outboundSchema).optional(),

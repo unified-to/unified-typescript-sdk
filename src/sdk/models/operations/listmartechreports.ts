@@ -37,6 +37,7 @@ export const ListMartechReportsQueryParamFields = {
   HumanOpenRate: "human_open_rate",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListMartechReportsQueryParamFields = ClosedEnum<
   typeof ListMartechReportsQueryParamFields

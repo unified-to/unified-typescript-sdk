@@ -46,6 +46,20 @@ import {
   PropertyCalendarWebinarOrganizer$outboundSchema,
 } from "./propertycalendarwebinarorganizer.js";
 
+export type CalendarWebinar1 = {};
+
+export type CalendarWebinar5 = CalendarWebinar1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarWebinarMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarWebinar1 | string | number | boolean>;
+
 export const CalendarWebinarStatus = {
   Canceled: "CANCELED",
   Confirmed: "CONFIRMED",
@@ -76,6 +90,16 @@ export type CalendarWebinar = {
   isEnabled?: boolean | undefined;
   isWebcast?: boolean | undefined;
   joinUrl?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarWebinar1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   notes?: string | undefined;
   organizer?: PropertyCalendarWebinarOrganizer | undefined;
@@ -108,6 +132,158 @@ export type CalendarWebinar = {
    */
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const CalendarWebinar1$inboundSchema: z.ZodType<
+  CalendarWebinar1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CalendarWebinar1$Outbound = {};
+
+/** @internal */
+export const CalendarWebinar1$outboundSchema: z.ZodType<
+  CalendarWebinar1$Outbound,
+  z.ZodTypeDef,
+  CalendarWebinar1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarWebinar1ToJSON(
+  calendarWebinar1: CalendarWebinar1,
+): string {
+  return JSON.stringify(
+    CalendarWebinar1$outboundSchema.parse(calendarWebinar1),
+  );
+}
+export function calendarWebinar1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarWebinar1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarWebinar1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarWebinar1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarWebinar5$inboundSchema: z.ZodType<
+  CalendarWebinar5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarWebinar1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CalendarWebinar5$Outbound =
+  | CalendarWebinar1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CalendarWebinar5$outboundSchema: z.ZodType<
+  CalendarWebinar5$Outbound,
+  z.ZodTypeDef,
+  CalendarWebinar5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarWebinar1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarWebinar5ToJSON(
+  calendarWebinar5: CalendarWebinar5,
+): string {
+  return JSON.stringify(
+    CalendarWebinar5$outboundSchema.parse(calendarWebinar5),
+  );
+}
+export function calendarWebinar5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarWebinar5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarWebinar5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarWebinar5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarWebinarMapped$inboundSchema: z.ZodType<
+  CalendarWebinarMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarWebinar1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CalendarWebinarMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarWebinar1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CalendarWebinarMapped$outboundSchema: z.ZodType<
+  CalendarWebinarMapped$Outbound,
+  z.ZodTypeDef,
+  CalendarWebinarMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarWebinar1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarWebinarMappedToJSON(
+  calendarWebinarMapped: CalendarWebinarMapped,
+): string {
+  return JSON.stringify(
+    CalendarWebinarMapped$outboundSchema.parse(calendarWebinarMapped),
+  );
+}
+export function calendarWebinarMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarWebinarMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarWebinarMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarWebinarMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarWebinarStatus$inboundSchema: z.ZodType<
@@ -149,6 +325,20 @@ export const CalendarWebinar$inboundSchema: z.ZodType<
     is_enabled: z.boolean().optional(),
     is_webcast: z.boolean().optional(),
     join_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarWebinar1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organizer: PropertyCalendarWebinarOrganizer$inboundSchema.optional(),
@@ -216,6 +406,13 @@ export type CalendarWebinar$Outbound = {
   is_enabled?: boolean | undefined;
   is_webcast?: boolean | undefined;
   join_url?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarWebinar1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata$Outbound> | undefined;
   notes?: string | undefined;
   organizer?: PropertyCalendarWebinarOrganizer$Outbound | undefined;
@@ -260,6 +457,20 @@ export const CalendarWebinar$outboundSchema: z.ZodType<
     isEnabled: z.boolean().optional(),
     isWebcast: z.boolean().optional(),
     joinUrl: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarWebinar1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     organizer: PropertyCalendarWebinarOrganizer$outboundSchema.optional(),

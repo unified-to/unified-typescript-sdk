@@ -44,6 +44,7 @@ export const UpdateAccountingCreditmemoQueryParamFields = {
   ServiceStartAt: "service_start_at",
   ServiceEndAt: "service_end_at",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingCreditmemoQueryParamFields = ClosedEnum<
   typeof UpdateAccountingCreditmemoQueryParamFields

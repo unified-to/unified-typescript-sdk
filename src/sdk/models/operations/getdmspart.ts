@@ -34,6 +34,7 @@ export const GetDmsPartQueryParamFields = {
   IsActive: "is_active",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetDmsPartQueryParamFields = ClosedEnum<
   typeof GetDmsPartQueryParamFields

@@ -20,6 +20,7 @@ export const ListAdsOrganizationsQueryParamFields = {
   Managers: "managers",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListAdsOrganizationsQueryParamFields = ClosedEnum<
   typeof ListAdsOrganizationsQueryParamFields

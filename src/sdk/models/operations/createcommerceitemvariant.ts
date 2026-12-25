@@ -37,6 +37,7 @@ export const CreateCommerceItemvariantQueryParamFields = {
   Metadata: "metadata",
   Items: "items",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateCommerceItemvariantQueryParamFields = ClosedEnum<
   typeof CreateCommerceItemvariantQueryParamFields

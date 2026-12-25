@@ -18,6 +18,20 @@ import {
   PropertyCalendarLocationAddress$inboundSchema,
 } from "./propertycalendarlocationaddress.js";
 
+export type CalendarLocation1 = {};
+
+export type CalendarLocation5 = CalendarLocation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarLocationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarLocation1 | string | number | boolean>;
+
 export const CalendarLocationType = {
   Building: "BUILDING",
   Floor: "FLOOR",
@@ -36,6 +50,16 @@ export type CalendarLocation = {
    */
   createdAt?: Date | undefined;
   id?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarLocation1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   name?: string | undefined;
   parentId?: string | undefined;
@@ -47,6 +71,79 @@ export type CalendarLocation = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const CalendarLocation1$inboundSchema: z.ZodType<
+  CalendarLocation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarLocation1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLocation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLocation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLocation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarLocation5$inboundSchema: z.ZodType<
+  CalendarLocation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarLocation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarLocation5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLocation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLocation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLocation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarLocationMapped$inboundSchema: z.ZodType<
+  CalendarLocationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarLocation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarLocationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLocationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLocationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLocationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const CalendarLocationType$inboundSchema: z.ZodType<
@@ -69,6 +166,20 @@ export const CalendarLocation$inboundSchema: z.ZodType<
       new Date(v)
     ).optional(),
     id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarLocation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),

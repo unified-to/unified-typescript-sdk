@@ -19,6 +19,7 @@ export const ListPerformanceFeedbacksQueryParamFields = {
   IsVisible: "is_visible",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPerformanceFeedbacksQueryParamFields = ClosedEnum<
   typeof ListPerformanceFeedbacksQueryParamFields

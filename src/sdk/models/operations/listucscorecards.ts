@@ -21,6 +21,7 @@ export const ListUcScorecardsQueryParamFields = {
   Questions: "questions",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListUcScorecardsQueryParamFields = ClosedEnum<
   typeof ListUcScorecardsQueryParamFields

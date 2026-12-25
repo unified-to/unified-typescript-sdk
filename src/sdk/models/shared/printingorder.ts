@@ -34,6 +34,20 @@ import {
   PropertyPrintingOrderShippingAddress$outboundSchema,
 } from "./propertyprintingordershippingaddress.js";
 
+export type PrintingOrder1 = {};
+
+export type PrintingOrder5 = PrintingOrder1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PrintingOrderMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingOrder1 | string | number | boolean>;
+
 export const PrintingOrderStatus = {
   Draft: "DRAFT",
   Pending: "PENDING",
@@ -71,6 +85,16 @@ export type PrintingOrder = {
   externalIdentifier?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<PrintingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingOrder1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata> | undefined;
   /**
    * Raw data from integration
@@ -109,6 +133,150 @@ export type PrintingOrder = {
 };
 
 /** @internal */
+export const PrintingOrder1$inboundSchema: z.ZodType<
+  PrintingOrder1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PrintingOrder1$Outbound = {};
+
+/** @internal */
+export const PrintingOrder1$outboundSchema: z.ZodType<
+  PrintingOrder1$Outbound,
+  z.ZodTypeDef,
+  PrintingOrder1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function printingOrder1ToJSON(printingOrder1: PrintingOrder1): string {
+  return JSON.stringify(PrintingOrder1$outboundSchema.parse(printingOrder1));
+}
+export function printingOrder1FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingOrder1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingOrder1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingOrder1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingOrder5$inboundSchema: z.ZodType<
+  PrintingOrder5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingOrder1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PrintingOrder5$Outbound =
+  | PrintingOrder1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PrintingOrder5$outboundSchema: z.ZodType<
+  PrintingOrder5$Outbound,
+  z.ZodTypeDef,
+  PrintingOrder5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PrintingOrder1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function printingOrder5ToJSON(printingOrder5: PrintingOrder5): string {
+  return JSON.stringify(PrintingOrder5$outboundSchema.parse(printingOrder5));
+}
+export function printingOrder5FromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingOrder5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingOrder5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingOrder5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PrintingOrderMapped$inboundSchema: z.ZodType<
+  PrintingOrderMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingOrder1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PrintingOrderMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PrintingOrder1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PrintingOrderMapped$outboundSchema: z.ZodType<
+  PrintingOrderMapped$Outbound,
+  z.ZodTypeDef,
+  PrintingOrderMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PrintingOrder1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function printingOrderMappedToJSON(
+  printingOrderMapped: PrintingOrderMapped,
+): string {
+  return JSON.stringify(
+    PrintingOrderMapped$outboundSchema.parse(printingOrderMapped),
+  );
+}
+export function printingOrderMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PrintingOrderMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PrintingOrderMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrintingOrderMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PrintingOrderStatus$inboundSchema: z.ZodType<
   PrintingOrderStatus,
   z.ZodTypeDef,
@@ -141,6 +309,20 @@ export const PrintingOrder$inboundSchema: z.ZodType<
     external_identifier: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(PrintingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingOrder1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$inboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     shipments: z.array(PrintingShipment$inboundSchema).optional(),
@@ -180,6 +362,13 @@ export type PrintingOrder$Outbound = {
   external_identifier?: string | undefined;
   id?: string | undefined;
   lineitems?: Array<PrintingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PrintingOrder1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PrintingMetadata$Outbound> | undefined;
   raw?: { [k: string]: any } | undefined;
   shipments?: Array<PrintingShipment$Outbound> | undefined;
@@ -207,6 +396,20 @@ export const PrintingOrder$outboundSchema: z.ZodType<
     externalIdentifier: z.string().optional(),
     id: z.string().optional(),
     lineitems: z.array(PrintingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PrintingOrder1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PrintingMetadata$outboundSchema).optional(),
     raw: z.record(z.any()).optional(),
     shipments: z.array(PrintingShipment$outboundSchema).optional(),

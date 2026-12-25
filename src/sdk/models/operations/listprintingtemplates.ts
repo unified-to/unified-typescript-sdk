@@ -19,6 +19,7 @@ export const ListPrintingTemplatesQueryParamFields = {
   Placements: "placements",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPrintingTemplatesQueryParamFields = ClosedEnum<
   typeof ListPrintingTemplatesQueryParamFields

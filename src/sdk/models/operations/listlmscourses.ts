@@ -30,6 +30,7 @@ export const ListLmsCoursesQueryParamFields = {
   TimeEstimateMinutes: "time_estimate_minutes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListLmsCoursesQueryParamFields = ClosedEnum<
   typeof ListLmsCoursesQueryParamFields

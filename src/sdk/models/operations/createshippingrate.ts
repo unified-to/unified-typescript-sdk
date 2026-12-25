@@ -20,6 +20,7 @@ export const CreateShippingRateQueryParamFields = {
   Rates: "rates",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type CreateShippingRateQueryParamFields = ClosedEnum<
   typeof CreateShippingRateQueryParamFields

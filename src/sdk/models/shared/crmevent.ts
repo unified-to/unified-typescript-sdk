@@ -64,6 +64,20 @@ import {
   PropertyCrmEventTask$outboundSchema,
 } from "./propertycrmeventtask.js";
 
+export type CrmEvent1 = {};
+
+export type CrmEvent5 = CrmEvent1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CrmEventMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmEvent1 | string | number | boolean>;
+
 /**
  * The type of event
  */
@@ -116,6 +130,16 @@ export type CrmEvent = {
    */
   id?: string | undefined;
   leadIds?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmEvent1 | string | number | boolean>
+    | undefined;
   marketingEmail?: PropertyCrmEventMarketingEmail | undefined;
   /**
    * The meeting object, when type = meeting
@@ -150,6 +174,142 @@ export type CrmEvent = {
 };
 
 /** @internal */
+export const CrmEvent1$inboundSchema: z.ZodType<
+  CrmEvent1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CrmEvent1$Outbound = {};
+
+/** @internal */
+export const CrmEvent1$outboundSchema: z.ZodType<
+  CrmEvent1$Outbound,
+  z.ZodTypeDef,
+  CrmEvent1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function crmEvent1ToJSON(crmEvent1: CrmEvent1): string {
+  return JSON.stringify(CrmEvent1$outboundSchema.parse(crmEvent1));
+}
+export function crmEvent1FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmEvent1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmEvent1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmEvent1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmEvent5$inboundSchema: z.ZodType<
+  CrmEvent5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmEvent1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CrmEvent5$Outbound = CrmEvent1$Outbound | string | number | boolean;
+
+/** @internal */
+export const CrmEvent5$outboundSchema: z.ZodType<
+  CrmEvent5$Outbound,
+  z.ZodTypeDef,
+  CrmEvent5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CrmEvent1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function crmEvent5ToJSON(crmEvent5: CrmEvent5): string {
+  return JSON.stringify(CrmEvent5$outboundSchema.parse(crmEvent5));
+}
+export function crmEvent5FromJSON(
+  jsonString: string,
+): SafeParseResult<CrmEvent5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmEvent5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmEvent5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CrmEventMapped$inboundSchema: z.ZodType<
+  CrmEventMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmEvent1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CrmEventMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CrmEvent1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CrmEventMapped$outboundSchema: z.ZodType<
+  CrmEventMapped$Outbound,
+  z.ZodTypeDef,
+  CrmEventMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CrmEvent1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function crmEventMappedToJSON(crmEventMapped: CrmEventMapped): string {
+  return JSON.stringify(CrmEventMapped$outboundSchema.parse(crmEventMapped));
+}
+export function crmEventMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CrmEventMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CrmEventMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CrmEventMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CrmEventType$inboundSchema: z.ZodType<
   CrmEventType,
   z.ZodTypeDef,
@@ -180,6 +340,20 @@ export const CrmEvent$inboundSchema: z.ZodType<
     form: PropertyCrmEventForm$inboundSchema.optional(),
     id: z.string().optional(),
     lead_ids: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmEvent1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     marketing_email: PropertyCrmEventMarketingEmail$inboundSchema.optional(),
     meeting: PropertyCrmEventMeeting$inboundSchema.optional(),
     metadata: z.array(CrmMetadata$inboundSchema).optional(),
@@ -217,6 +391,13 @@ export type CrmEvent$Outbound = {
   form?: PropertyCrmEventForm$Outbound | undefined;
   id?: string | undefined;
   lead_ids?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CrmEvent1$Outbound | string | number | boolean>
+    | undefined;
   marketing_email?: PropertyCrmEventMarketingEmail$Outbound | undefined;
   meeting?: PropertyCrmEventMeeting$Outbound | undefined;
   metadata?: Array<CrmMetadata$Outbound> | undefined;
@@ -245,6 +426,20 @@ export const CrmEvent$outboundSchema: z.ZodType<
     form: PropertyCrmEventForm$outboundSchema.optional(),
     id: z.string().optional(),
     leadIds: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CrmEvent1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     marketingEmail: PropertyCrmEventMarketingEmail$outboundSchema.optional(),
     meeting: PropertyCrmEventMeeting$outboundSchema.optional(),
     metadata: z.array(CrmMetadata$outboundSchema).optional(),

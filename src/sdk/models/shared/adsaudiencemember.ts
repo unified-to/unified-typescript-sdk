@@ -60,6 +60,20 @@ export const AdUserDataConsent = {
  */
 export type AdUserDataConsent = OpenEnum<typeof AdUserDataConsent>;
 
+export type AdsAudiencemember1 = {};
+
+export type AdsAudiencemember5 = AdsAudiencemember1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsAudiencememberMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAudiencemember1 | string | number | boolean>;
+
 export type AdsAudiencemember = {
   /**
    * ADD or REMOVE, for every person in this upload
@@ -115,6 +129,16 @@ export type AdsAudiencemember = {
    */
   jobTitle?: string | undefined;
   lastName?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAudiencemember1 | string | number | boolean>
+    | undefined;
   /**
    * Number of people sent to the platform in this upload
    */
@@ -183,6 +207,158 @@ export const AdUserDataConsent$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const AdsAudiencemember1$inboundSchema: z.ZodType<
+  AdsAudiencemember1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsAudiencemember1$Outbound = {};
+
+/** @internal */
+export const AdsAudiencemember1$outboundSchema: z.ZodType<
+  AdsAudiencemember1$Outbound,
+  z.ZodTypeDef,
+  AdsAudiencemember1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsAudiencemember1ToJSON(
+  adsAudiencemember1: AdsAudiencemember1,
+): string {
+  return JSON.stringify(
+    AdsAudiencemember1$outboundSchema.parse(adsAudiencemember1),
+  );
+}
+export function adsAudiencemember1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudiencemember1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudiencemember1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudiencemember1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAudiencemember5$inboundSchema: z.ZodType<
+  AdsAudiencemember5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAudiencemember1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsAudiencemember5$Outbound =
+  | AdsAudiencemember1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsAudiencemember5$outboundSchema: z.ZodType<
+  AdsAudiencemember5$Outbound,
+  z.ZodTypeDef,
+  AdsAudiencemember5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsAudiencemember1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsAudiencemember5ToJSON(
+  adsAudiencemember5: AdsAudiencemember5,
+): string {
+  return JSON.stringify(
+    AdsAudiencemember5$outboundSchema.parse(adsAudiencemember5),
+  );
+}
+export function adsAudiencemember5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudiencemember5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudiencemember5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudiencemember5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsAudiencememberMapped$inboundSchema: z.ZodType<
+  AdsAudiencememberMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAudiencemember1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsAudiencememberMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsAudiencemember1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsAudiencememberMapped$outboundSchema: z.ZodType<
+  AdsAudiencememberMapped$Outbound,
+  z.ZodTypeDef,
+  AdsAudiencememberMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsAudiencemember1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsAudiencememberMappedToJSON(
+  adsAudiencememberMapped: AdsAudiencememberMapped,
+): string {
+  return JSON.stringify(
+    AdsAudiencememberMapped$outboundSchema.parse(adsAudiencememberMapped),
+  );
+}
+export function adsAudiencememberMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsAudiencememberMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsAudiencememberMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsAudiencememberMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AdsAudiencemember$inboundSchema: z.ZodType<
   AdsAudiencemember,
   z.ZodTypeDef,
@@ -207,6 +383,20 @@ export const AdsAudiencemember$inboundSchema: z.ZodType<
     is_hashed: z.boolean().optional(),
     job_title: z.string().optional(),
     last_name: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAudiencemember1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     member_count: z.number().optional(),
     members: z.array(AdsAudiencememberPerson$inboundSchema).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
@@ -256,6 +446,13 @@ export type AdsAudiencemember$Outbound = {
   is_hashed?: boolean | undefined;
   job_title?: string | undefined;
   last_name?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsAudiencemember1$Outbound | string | number | boolean>
+    | undefined;
   member_count?: number | undefined;
   members?: Array<AdsAudiencememberPerson$Outbound> | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
@@ -290,6 +487,20 @@ export const AdsAudiencemember$outboundSchema: z.ZodType<
     isHashed: z.boolean().optional(),
     jobTitle: z.string().optional(),
     lastName: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsAudiencemember1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     memberCount: z.number().optional(),
     members: z.array(AdsAudiencememberPerson$outboundSchema).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),

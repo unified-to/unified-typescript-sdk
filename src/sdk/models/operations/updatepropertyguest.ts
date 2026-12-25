@@ -25,6 +25,7 @@ export const UpdatePropertyGuestQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdatePropertyGuestQueryParamFields = ClosedEnum<
   typeof UpdatePropertyGuestQueryParamFields

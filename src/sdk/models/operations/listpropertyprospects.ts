@@ -29,6 +29,7 @@ export const ListPropertyProspectsQueryParamFields = {
   Notes: "notes",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPropertyProspectsQueryParamFields = ClosedEnum<
   typeof ListPropertyProspectsQueryParamFields

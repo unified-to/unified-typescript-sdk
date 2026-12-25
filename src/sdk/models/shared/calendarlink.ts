@@ -14,6 +14,20 @@ import {
   CalendarMetadata$outboundSchema,
 } from "./calendarmetadata.js";
 
+export type CalendarLink1 = {};
+
+export type CalendarLink5 = CalendarLink1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CalendarLinkMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarLink1 | string | number | boolean>;
+
 export type CalendarLink = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -26,6 +40,16 @@ export type CalendarLink = {
   duration?: number | undefined;
   id?: string | undefined;
   isActive?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarLink1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata> | undefined;
   name?: string | undefined;
   priceAmount?: number | undefined;
@@ -39,6 +63,150 @@ export type CalendarLink = {
 };
 
 /** @internal */
+export const CalendarLink1$inboundSchema: z.ZodType<
+  CalendarLink1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CalendarLink1$Outbound = {};
+
+/** @internal */
+export const CalendarLink1$outboundSchema: z.ZodType<
+  CalendarLink1$Outbound,
+  z.ZodTypeDef,
+  CalendarLink1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function calendarLink1ToJSON(calendarLink1: CalendarLink1): string {
+  return JSON.stringify(CalendarLink1$outboundSchema.parse(calendarLink1));
+}
+export function calendarLink1FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLink1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLink1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLink1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarLink5$inboundSchema: z.ZodType<
+  CalendarLink5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarLink1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CalendarLink5$Outbound =
+  | CalendarLink1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CalendarLink5$outboundSchema: z.ZodType<
+  CalendarLink5$Outbound,
+  z.ZodTypeDef,
+  CalendarLink5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CalendarLink1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function calendarLink5ToJSON(calendarLink5: CalendarLink5): string {
+  return JSON.stringify(CalendarLink5$outboundSchema.parse(calendarLink5));
+}
+export function calendarLink5FromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLink5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLink5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLink5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CalendarLinkMapped$inboundSchema: z.ZodType<
+  CalendarLinkMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarLink1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CalendarLinkMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CalendarLink1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CalendarLinkMapped$outboundSchema: z.ZodType<
+  CalendarLinkMapped$Outbound,
+  z.ZodTypeDef,
+  CalendarLinkMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CalendarLink1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function calendarLinkMappedToJSON(
+  calendarLinkMapped: CalendarLinkMapped,
+): string {
+  return JSON.stringify(
+    CalendarLinkMapped$outboundSchema.parse(calendarLinkMapped),
+  );
+}
+export function calendarLinkMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CalendarLinkMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CalendarLinkMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CalendarLinkMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CalendarLink$inboundSchema: z.ZodType<
   CalendarLink,
   z.ZodTypeDef,
@@ -50,6 +218,20 @@ export const CalendarLink$inboundSchema: z.ZodType<
     duration: z.number().optional(),
     id: z.string().optional(),
     is_active: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarLink1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     price_amount: z.number().optional(),
@@ -74,6 +256,13 @@ export type CalendarLink$Outbound = {
   duration?: number | undefined;
   id?: string | undefined;
   is_active?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CalendarLink1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CalendarMetadata$Outbound> | undefined;
   name?: string | undefined;
   price_amount?: number | undefined;
@@ -95,6 +284,20 @@ export const CalendarLink$outboundSchema: z.ZodType<
     duration: z.number().optional(),
     id: z.string().optional(),
     isActive: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CalendarLink1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CalendarMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     priceAmount: z.number().optional(),

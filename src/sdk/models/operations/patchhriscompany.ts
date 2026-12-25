@@ -17,6 +17,7 @@ export const PatchHrisCompanyQueryParamFields = {
   Address: "address",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchHrisCompanyQueryParamFields = ClosedEnum<
   typeof PatchHrisCompanyQueryParamFields

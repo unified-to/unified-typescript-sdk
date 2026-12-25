@@ -48,6 +48,24 @@ export const JurisdictionType = {
 } as const;
 export type JurisdictionType = OpenEnum<typeof JurisdictionType>;
 
+export type HrisTaxwithholding1 = {};
+
+export type HrisTaxwithholding5 =
+  | HrisTaxwithholding1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type HrisTaxwithholdingMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTaxwithholding1 | string | number | boolean>;
+
 /**
  * replaces the calculated withholding with a flat amount or percentage
  */
@@ -124,6 +142,16 @@ export type HrisTaxwithholding = {
    */
   jurisdiction?: string | undefined;
   jurisdictionType?: JurisdictionType | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTaxwithholding1 | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata> | undefined;
   /**
    * W-4 step 4b: deductions amount
@@ -194,6 +222,158 @@ export const JurisdictionType$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const HrisTaxwithholding1$inboundSchema: z.ZodType<
+  HrisTaxwithholding1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type HrisTaxwithholding1$Outbound = {};
+
+/** @internal */
+export const HrisTaxwithholding1$outboundSchema: z.ZodType<
+  HrisTaxwithholding1$Outbound,
+  z.ZodTypeDef,
+  HrisTaxwithholding1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function hrisTaxwithholding1ToJSON(
+  hrisTaxwithholding1: HrisTaxwithholding1,
+): string {
+  return JSON.stringify(
+    HrisTaxwithholding1$outboundSchema.parse(hrisTaxwithholding1),
+  );
+}
+export function hrisTaxwithholding1FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxwithholding1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxwithholding1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxwithholding1' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTaxwithholding5$inboundSchema: z.ZodType<
+  HrisTaxwithholding5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTaxwithholding1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type HrisTaxwithholding5$Outbound =
+  | HrisTaxwithholding1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const HrisTaxwithholding5$outboundSchema: z.ZodType<
+  HrisTaxwithholding5$Outbound,
+  z.ZodTypeDef,
+  HrisTaxwithholding5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => HrisTaxwithholding1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function hrisTaxwithholding5ToJSON(
+  hrisTaxwithholding5: HrisTaxwithholding5,
+): string {
+  return JSON.stringify(
+    HrisTaxwithholding5$outboundSchema.parse(hrisTaxwithholding5),
+  );
+}
+export function hrisTaxwithholding5FromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxwithholding5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxwithholding5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxwithholding5' from JSON`,
+  );
+}
+
+/** @internal */
+export const HrisTaxwithholdingMapped$inboundSchema: z.ZodType<
+  HrisTaxwithholdingMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTaxwithholding1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type HrisTaxwithholdingMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<HrisTaxwithholding1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const HrisTaxwithholdingMapped$outboundSchema: z.ZodType<
+  HrisTaxwithholdingMapped$Outbound,
+  z.ZodTypeDef,
+  HrisTaxwithholdingMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => HrisTaxwithholding1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function hrisTaxwithholdingMappedToJSON(
+  hrisTaxwithholdingMapped: HrisTaxwithholdingMapped,
+): string {
+  return JSON.stringify(
+    HrisTaxwithholdingMapped$outboundSchema.parse(hrisTaxwithholdingMapped),
+  );
+}
+export function hrisTaxwithholdingMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<HrisTaxwithholdingMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => HrisTaxwithholdingMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'HrisTaxwithholdingMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const OverrideType$inboundSchema: z.ZodType<
   OverrideType,
   z.ZodTypeDef,
@@ -234,6 +414,20 @@ export const HrisTaxwithholding$inboundSchema: z.ZodType<
     is_resident: z.boolean().optional(),
     jurisdiction: z.string().optional(),
     jurisdiction_type: JurisdictionType$inboundSchema.optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTaxwithholding1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$inboundSchema).optional(),
     other_deductions_amount: z.number().optional(),
     other_income_amount: z.number().optional(),
@@ -288,6 +482,13 @@ export type HrisTaxwithholding$Outbound = {
   is_resident?: boolean | undefined;
   jurisdiction?: string | undefined;
   jurisdiction_type?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<HrisTaxwithholding1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<HrisMetadata$Outbound> | undefined;
   other_deductions_amount?: number | undefined;
   other_income_amount?: number | undefined;
@@ -323,6 +524,20 @@ export const HrisTaxwithholding$outboundSchema: z.ZodType<
     isResident: z.boolean().optional(),
     jurisdiction: z.string().optional(),
     jurisdictionType: JurisdictionType$outboundSchema.optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => HrisTaxwithholding1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(HrisMetadata$outboundSchema).optional(),
     otherDeductionsAmount: z.number().optional(),
     otherIncomeAmount: z.number().optional(),

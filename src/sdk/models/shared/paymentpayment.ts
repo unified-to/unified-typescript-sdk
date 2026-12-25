@@ -22,6 +22,20 @@ import {
   PaymentMetadata$outboundSchema,
 } from "./paymentmetadata.js";
 
+export type PaymentPayment1 = {};
+
+export type PaymentPayment5 = PaymentPayment1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PaymentPaymentMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentPayment1 | string | number | boolean>;
+
 export const PaymentPaymentStatus = {
   Succeeded: "SUCCEEDED",
   Pending: "PENDING",
@@ -107,6 +121,16 @@ export type PaymentPayment = {
    * store/site where the payment was taken (commerce_location)
    */
   locationId?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentPayment1 | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata> | undefined;
   /**
    * total_amount minus fee_amount
@@ -144,6 +168,154 @@ export type PaymentPayment = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const PaymentPayment1$inboundSchema: z.ZodType<
+  PaymentPayment1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PaymentPayment1$Outbound = {};
+
+/** @internal */
+export const PaymentPayment1$outboundSchema: z.ZodType<
+  PaymentPayment1$Outbound,
+  z.ZodTypeDef,
+  PaymentPayment1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function paymentPayment1ToJSON(
+  paymentPayment1: PaymentPayment1,
+): string {
+  return JSON.stringify(PaymentPayment1$outboundSchema.parse(paymentPayment1));
+}
+export function paymentPayment1FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPayment1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPayment1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPayment1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentPayment5$inboundSchema: z.ZodType<
+  PaymentPayment5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentPayment1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PaymentPayment5$Outbound =
+  | PaymentPayment1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PaymentPayment5$outboundSchema: z.ZodType<
+  PaymentPayment5$Outbound,
+  z.ZodTypeDef,
+  PaymentPayment5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PaymentPayment1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function paymentPayment5ToJSON(
+  paymentPayment5: PaymentPayment5,
+): string {
+  return JSON.stringify(PaymentPayment5$outboundSchema.parse(paymentPayment5));
+}
+export function paymentPayment5FromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPayment5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPayment5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPayment5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PaymentPaymentMapped$inboundSchema: z.ZodType<
+  PaymentPaymentMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentPayment1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PaymentPaymentMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PaymentPayment1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PaymentPaymentMapped$outboundSchema: z.ZodType<
+  PaymentPaymentMapped$Outbound,
+  z.ZodTypeDef,
+  PaymentPaymentMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PaymentPayment1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function paymentPaymentMappedToJSON(
+  paymentPaymentMapped: PaymentPaymentMapped,
+): string {
+  return JSON.stringify(
+    PaymentPaymentMapped$outboundSchema.parse(paymentPaymentMapped),
+  );
+}
+export function paymentPaymentMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentPaymentMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentPaymentMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentPaymentMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const PaymentPaymentStatus$inboundSchema: z.ZodType<
@@ -217,6 +389,20 @@ export const PaymentPayment$inboundSchema: z.ZodType<
     invoice_id: z.string().optional(),
     link_id: z.string().optional(),
     location_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentPayment1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$inboundSchema).optional(),
     net_amount: z.number().optional(),
     notes: z.string().optional(),
@@ -280,6 +466,13 @@ export type PaymentPayment$Outbound = {
   invoice_id?: string | undefined;
   link_id?: string | undefined;
   location_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PaymentPayment1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<PaymentMetadata$Outbound> | undefined;
   net_amount?: number | undefined;
   notes?: string | undefined;
@@ -320,6 +513,20 @@ export const PaymentPayment$outboundSchema: z.ZodType<
     invoiceId: z.string().optional(),
     linkId: z.string().optional(),
     locationId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PaymentPayment1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(PaymentMetadata$outboundSchema).optional(),
     netAmount: z.number().optional(),
     notes: z.string().optional(),

@@ -25,6 +25,7 @@ export const PatchAdsInsertionorderQueryParamFields = {
   Reference: "reference",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAdsInsertionorderQueryParamFields = ClosedEnum<
   typeof PatchAdsInsertionorderQueryParamFields

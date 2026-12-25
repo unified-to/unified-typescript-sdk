@@ -49,6 +49,7 @@ export const GetShippingShipmentQueryParamFields = {
   Lineitems: "lineitems",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetShippingShipmentQueryParamFields = ClosedEnum<
   typeof GetShippingShipmentQueryParamFields

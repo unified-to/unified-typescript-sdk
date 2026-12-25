@@ -33,6 +33,20 @@ export const MetadataMetadataFormat = {
  */
 export type MetadataMetadataFormat = OpenEnum<typeof MetadataMetadataFormat>;
 
+export type MetadataMetadata1 = {};
+
+export type MetadataMetadata5 = MetadataMetadata1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type MetadataMetadataMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MetadataMetadata1 | string | number | boolean>;
+
 export type MetadataMetadata = {
   /**
    * (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -47,6 +61,16 @@ export type MetadataMetadata = {
    * When true, this metadata slug is required for create for this integration.
    */
   isRequired?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MetadataMetadata1 | string | number | boolean>
+    | undefined;
   /**
    * The display name of the custom field
    */
@@ -84,6 +108,158 @@ export const MetadataMetadataFormat$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const MetadataMetadata1$inboundSchema: z.ZodType<
+  MetadataMetadata1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MetadataMetadata1$Outbound = {};
+
+/** @internal */
+export const MetadataMetadata1$outboundSchema: z.ZodType<
+  MetadataMetadata1$Outbound,
+  z.ZodTypeDef,
+  MetadataMetadata1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function metadataMetadata1ToJSON(
+  metadataMetadata1: MetadataMetadata1,
+): string {
+  return JSON.stringify(
+    MetadataMetadata1$outboundSchema.parse(metadataMetadata1),
+  );
+}
+export function metadataMetadata1FromJSON(
+  jsonString: string,
+): SafeParseResult<MetadataMetadata1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MetadataMetadata1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MetadataMetadata1' from JSON`,
+  );
+}
+
+/** @internal */
+export const MetadataMetadata5$inboundSchema: z.ZodType<
+  MetadataMetadata5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MetadataMetadata1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type MetadataMetadata5$Outbound =
+  | MetadataMetadata1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const MetadataMetadata5$outboundSchema: z.ZodType<
+  MetadataMetadata5$Outbound,
+  z.ZodTypeDef,
+  MetadataMetadata5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => MetadataMetadata1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function metadataMetadata5ToJSON(
+  metadataMetadata5: MetadataMetadata5,
+): string {
+  return JSON.stringify(
+    MetadataMetadata5$outboundSchema.parse(metadataMetadata5),
+  );
+}
+export function metadataMetadata5FromJSON(
+  jsonString: string,
+): SafeParseResult<MetadataMetadata5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MetadataMetadata5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MetadataMetadata5' from JSON`,
+  );
+}
+
+/** @internal */
+export const MetadataMetadataMapped$inboundSchema: z.ZodType<
+  MetadataMetadataMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MetadataMetadata1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type MetadataMetadataMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<MetadataMetadata1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const MetadataMetadataMapped$outboundSchema: z.ZodType<
+  MetadataMetadataMapped$Outbound,
+  z.ZodTypeDef,
+  MetadataMetadataMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => MetadataMetadata1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function metadataMetadataMappedToJSON(
+  metadataMetadataMapped: MetadataMetadataMapped,
+): string {
+  return JSON.stringify(
+    MetadataMetadataMapped$outboundSchema.parse(metadataMetadataMapped),
+  );
+}
+export function metadataMetadataMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<MetadataMetadataMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MetadataMetadataMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MetadataMetadataMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const MetadataMetadata$inboundSchema: z.ZodType<
   MetadataMetadata,
   z.ZodTypeDef,
@@ -96,6 +272,20 @@ export const MetadataMetadata$inboundSchema: z.ZodType<
     format: MetadataMetadataFormat$inboundSchema.optional(),
     id: z.string().optional(),
     is_required: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MetadataMetadata1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string(),
     object_type: z.string(),
     objects: z.record(z.string()).optional(),
@@ -122,6 +312,13 @@ export type MetadataMetadata$Outbound = {
   format?: string | undefined;
   id?: string | undefined;
   is_required?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<MetadataMetadata1$Outbound | string | number | boolean>
+    | undefined;
   name: string;
   object_type: string;
   objects?: { [k: string]: string } | undefined;
@@ -143,6 +340,20 @@ export const MetadataMetadata$outboundSchema: z.ZodType<
     format: MetadataMetadataFormat$outboundSchema.optional(),
     id: z.string().optional(),
     isRequired: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => MetadataMetadata1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     name: z.string(),
     objectType: z.string(),
     objects: z.record(z.string()).optional(),

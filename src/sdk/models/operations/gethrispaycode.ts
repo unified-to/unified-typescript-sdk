@@ -23,6 +23,7 @@ export const GetHrisPaycodeQueryParamFields = {
   IsRetirementEligible: "is_retirement_eligible",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetHrisPaycodeQueryParamFields = ClosedEnum<
   typeof GetHrisPaycodeQueryParamFields

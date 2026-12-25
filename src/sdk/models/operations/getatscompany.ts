@@ -21,6 +21,7 @@ export const GetAtsCompanyQueryParamFields = {
   Fees: "fees",
   LogoUrl: "logo_url",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type GetAtsCompanyQueryParamFields = ClosedEnum<
   typeof GetAtsCompanyQueryParamFields

@@ -12,6 +12,20 @@ import {
   AnalyticsMetadata$inboundSchema,
 } from "./analyticsmetadata.js";
 
+export type AnalyticsSession1 = {};
+
+export type AnalyticsSession5 = AnalyticsSession1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AnalyticsSessionMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AnalyticsSession1 | string | number | boolean>;
+
 export type AnalyticsSession = {
   browser?: string | undefined;
   campaign?: string | undefined;
@@ -48,6 +62,16 @@ export type AnalyticsSession = {
    * Session attributes
    */
   landingPage?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AnalyticsSession1 | string | number | boolean>
+    | undefined;
   medium?: string | undefined;
   metadata?: Array<AnalyticsMetadata> | undefined;
   os?: string | undefined;
@@ -76,6 +100,79 @@ export type AnalyticsSession = {
 };
 
 /** @internal */
+export const AnalyticsSession1$inboundSchema: z.ZodType<
+  AnalyticsSession1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function analyticsSession1FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsSession1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsSession1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsSession1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsSession5$inboundSchema: z.ZodType<
+  AnalyticsSession5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AnalyticsSession1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function analyticsSession5FromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsSession5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsSession5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsSession5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AnalyticsSessionMapped$inboundSchema: z.ZodType<
+  AnalyticsSessionMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AnalyticsSession1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function analyticsSessionMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AnalyticsSessionMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AnalyticsSessionMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AnalyticsSessionMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AnalyticsSession$inboundSchema: z.ZodType<
   AnalyticsSession,
   z.ZodTypeDef,
@@ -99,6 +196,20 @@ export const AnalyticsSession$inboundSchema: z.ZodType<
     is_bounce: z.boolean().optional(),
     is_conversion: z.boolean().optional(),
     landing_page: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AnalyticsSession1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     medium: z.string().optional(),
     metadata: z.array(AnalyticsMetadata$inboundSchema).optional(),
     os: z.string().optional(),

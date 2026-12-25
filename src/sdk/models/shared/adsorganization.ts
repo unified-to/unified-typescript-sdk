@@ -22,6 +22,20 @@ import {
   AdsMetadata$outboundSchema,
 } from "./adsmetadata.js";
 
+export type AdsOrganization1 = {};
+
+export type AdsOrganization5 = AdsOrganization1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AdsOrganizationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsOrganization1 | string | number | boolean>;
+
 export const AdsOrganizationStatus = {
   Unspecified: "UNSPECIFIED",
   Active: "ACTIVE",
@@ -49,6 +63,16 @@ export type AdsOrganization = {
    * Manager/agency chain, top-most manager first, closest manager last (SA360 manager/sub_manager)
    */
   managers?: Array<AdsManager> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsOrganization1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata> | undefined;
   name?: string | undefined;
   parentId?: string | undefined;
@@ -60,6 +84,158 @@ export type AdsOrganization = {
    */
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const AdsOrganization1$inboundSchema: z.ZodType<
+  AdsOrganization1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AdsOrganization1$Outbound = {};
+
+/** @internal */
+export const AdsOrganization1$outboundSchema: z.ZodType<
+  AdsOrganization1$Outbound,
+  z.ZodTypeDef,
+  AdsOrganization1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function adsOrganization1ToJSON(
+  adsOrganization1: AdsOrganization1,
+): string {
+  return JSON.stringify(
+    AdsOrganization1$outboundSchema.parse(adsOrganization1),
+  );
+}
+export function adsOrganization1FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsOrganization1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsOrganization1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsOrganization1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsOrganization5$inboundSchema: z.ZodType<
+  AdsOrganization5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsOrganization1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AdsOrganization5$Outbound =
+  | AdsOrganization1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AdsOrganization5$outboundSchema: z.ZodType<
+  AdsOrganization5$Outbound,
+  z.ZodTypeDef,
+  AdsOrganization5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AdsOrganization1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function adsOrganization5ToJSON(
+  adsOrganization5: AdsOrganization5,
+): string {
+  return JSON.stringify(
+    AdsOrganization5$outboundSchema.parse(adsOrganization5),
+  );
+}
+export function adsOrganization5FromJSON(
+  jsonString: string,
+): SafeParseResult<AdsOrganization5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsOrganization5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsOrganization5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AdsOrganizationMapped$inboundSchema: z.ZodType<
+  AdsOrganizationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsOrganization1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AdsOrganizationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AdsOrganization1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AdsOrganizationMapped$outboundSchema: z.ZodType<
+  AdsOrganizationMapped$Outbound,
+  z.ZodTypeDef,
+  AdsOrganizationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AdsOrganization1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function adsOrganizationMappedToJSON(
+  adsOrganizationMapped: AdsOrganizationMapped,
+): string {
+  return JSON.stringify(
+    AdsOrganizationMapped$outboundSchema.parse(adsOrganizationMapped),
+  );
+}
+export function adsOrganizationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AdsOrganizationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AdsOrganizationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AdsOrganizationMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AdsOrganizationStatus$inboundSchema: z.ZodType<
@@ -92,6 +268,20 @@ export const AdsOrganization$inboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     managers: z.array(AdsManager$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsOrganization1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     parent_id: z.string().optional(),
@@ -117,6 +307,13 @@ export type AdsOrganization$Outbound = {
   currency?: string | undefined;
   id?: string | undefined;
   managers?: Array<AdsManager$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AdsOrganization1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AdsMetadata$Outbound> | undefined;
   name?: string | undefined;
   parent_id?: string | undefined;
@@ -138,6 +335,20 @@ export const AdsOrganization$outboundSchema: z.ZodType<
     currency: z.string().optional(),
     id: z.string().optional(),
     managers: z.array(AdsManager$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AdsOrganization1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AdsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     parentId: z.string().optional(),

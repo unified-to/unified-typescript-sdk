@@ -34,6 +34,7 @@ export const ListClubsEventsQueryParamFields = {
   Url: "url",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListClubsEventsQueryParamFields = ClosedEnum<
   typeof ListClubsEventsQueryParamFields

@@ -27,6 +27,7 @@ export const ListPerformanceReviewsQueryParamFields = {
   CompletedAt: "completed_at",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListPerformanceReviewsQueryParamFields = ClosedEnum<
   typeof ListPerformanceReviewsQueryParamFields

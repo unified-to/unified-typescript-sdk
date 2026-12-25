@@ -23,6 +23,7 @@ export const PatchPlmBomlineQueryParamFields = {
   ExpiresAt: "expires_at",
   Notes: "notes",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPlmBomlineQueryParamFields = ClosedEnum<
   typeof PatchPlmBomlineQueryParamFields

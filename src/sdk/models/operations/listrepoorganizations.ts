@@ -18,6 +18,7 @@ export const ListRepoOrganizationsQueryParamFields = {
   UserIds: "user_ids",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListRepoOrganizationsQueryParamFields = ClosedEnum<
   typeof ListRepoOrganizationsQueryParamFields

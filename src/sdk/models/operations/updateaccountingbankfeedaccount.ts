@@ -26,6 +26,7 @@ export const UpdateAccountingBankfeedaccountQueryParamFields = {
   Status: "status",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateAccountingBankfeedaccountQueryParamFields = ClosedEnum<
   typeof UpdateAccountingBankfeedaccountQueryParamFields

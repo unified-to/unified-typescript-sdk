@@ -34,6 +34,24 @@ import {
   AccountingMetadata$outboundSchema,
 } from "./accountingmetadata.js";
 
+export type AccountingCreditmemo1 = {};
+
+export type AccountingCreditmemo5 =
+  | AccountingCreditmemo1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AccountingCreditmemoMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingCreditmemo1 | string | number | boolean>;
+
 /**
  * When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
  */
@@ -108,6 +126,16 @@ export type AccountingCreditmemo = {
    */
   issuedAt?: Date | undefined;
   lineitems?: Array<AccountingLineitem> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingCreditmemo1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata> | undefined;
   notes?: string | undefined;
   organizationId?: string | undefined;
@@ -154,6 +182,158 @@ export type AccountingCreditmemo = {
    */
   url?: string | undefined;
 };
+
+/** @internal */
+export const AccountingCreditmemo1$inboundSchema: z.ZodType<
+  AccountingCreditmemo1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AccountingCreditmemo1$Outbound = {};
+
+/** @internal */
+export const AccountingCreditmemo1$outboundSchema: z.ZodType<
+  AccountingCreditmemo1$Outbound,
+  z.ZodTypeDef,
+  AccountingCreditmemo1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function accountingCreditmemo1ToJSON(
+  accountingCreditmemo1: AccountingCreditmemo1,
+): string {
+  return JSON.stringify(
+    AccountingCreditmemo1$outboundSchema.parse(accountingCreditmemo1),
+  );
+}
+export function accountingCreditmemo1FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCreditmemo1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCreditmemo1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCreditmemo1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCreditmemo5$inboundSchema: z.ZodType<
+  AccountingCreditmemo5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingCreditmemo1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AccountingCreditmemo5$Outbound =
+  | AccountingCreditmemo1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AccountingCreditmemo5$outboundSchema: z.ZodType<
+  AccountingCreditmemo5$Outbound,
+  z.ZodTypeDef,
+  AccountingCreditmemo5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AccountingCreditmemo1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function accountingCreditmemo5ToJSON(
+  accountingCreditmemo5: AccountingCreditmemo5,
+): string {
+  return JSON.stringify(
+    AccountingCreditmemo5$outboundSchema.parse(accountingCreditmemo5),
+  );
+}
+export function accountingCreditmemo5FromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCreditmemo5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCreditmemo5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCreditmemo5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AccountingCreditmemoMapped$inboundSchema: z.ZodType<
+  AccountingCreditmemoMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingCreditmemo1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AccountingCreditmemoMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AccountingCreditmemo1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AccountingCreditmemoMapped$outboundSchema: z.ZodType<
+  AccountingCreditmemoMapped$Outbound,
+  z.ZodTypeDef,
+  AccountingCreditmemoMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AccountingCreditmemo1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function accountingCreditmemoMappedToJSON(
+  accountingCreditmemoMapped: AccountingCreditmemoMapped,
+): string {
+  return JSON.stringify(
+    AccountingCreditmemoMapped$outboundSchema.parse(accountingCreditmemoMapped),
+  );
+}
+export function accountingCreditmemoMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AccountingCreditmemoMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AccountingCreditmemoMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AccountingCreditmemoMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const AccountingCreditmemoPaymentCollectionMethod$inboundSchema:
@@ -219,6 +399,20 @@ export const AccountingCreditmemo$inboundSchema: z.ZodType<
     issued_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     lineitems: z.array(AccountingLineitem$inboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingCreditmemo1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$inboundSchema).optional(),
     notes: z.string().optional(),
     organization_id: z.string().optional(),
@@ -296,6 +490,13 @@ export type AccountingCreditmemo$Outbound = {
   invoice_id?: string | undefined;
   issued_at?: string | undefined;
   lineitems?: Array<AccountingLineitem$Outbound> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AccountingCreditmemo1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AccountingMetadata$Outbound> | undefined;
   notes?: string | undefined;
   organization_id?: string | undefined;
@@ -341,6 +542,20 @@ export const AccountingCreditmemo$outboundSchema: z.ZodType<
     invoiceId: z.string().optional(),
     issuedAt: z.date().transform(v => v.toISOString()).optional(),
     lineitems: z.array(AccountingLineitem$outboundSchema).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AccountingCreditmemo1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AccountingMetadata$outboundSchema).optional(),
     notes: z.string().optional(),
     organizationId: z.string().optional(),

@@ -14,6 +14,20 @@ import {
   PropertyLineitem$outboundSchema,
 } from "./propertylineitem.js";
 
+export type PropertyQuote1 = {};
+
+export type PropertyQuote5 = PropertyQuote1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type PropertyQuoteMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyQuote1 | string | number | boolean>;
+
 export type PropertyQuote = {
   /**
    * number of adults
@@ -56,6 +70,16 @@ export type PropertyQuote = {
    */
   listingId?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyQuote1 | string | number | boolean>
+    | undefined;
+  /**
    * promotion or coupon code to apply
    */
   promotionCode?: string | undefined;
@@ -82,6 +106,150 @@ export type PropertyQuote = {
 };
 
 /** @internal */
+export const PropertyQuote1$inboundSchema: z.ZodType<
+  PropertyQuote1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PropertyQuote1$Outbound = {};
+
+/** @internal */
+export const PropertyQuote1$outboundSchema: z.ZodType<
+  PropertyQuote1$Outbound,
+  z.ZodTypeDef,
+  PropertyQuote1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function propertyQuote1ToJSON(propertyQuote1: PropertyQuote1): string {
+  return JSON.stringify(PropertyQuote1$outboundSchema.parse(propertyQuote1));
+}
+export function propertyQuote1FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyQuote1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyQuote1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyQuote1' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyQuote5$inboundSchema: z.ZodType<
+  PropertyQuote5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyQuote1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type PropertyQuote5$Outbound =
+  | PropertyQuote1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const PropertyQuote5$outboundSchema: z.ZodType<
+  PropertyQuote5$Outbound,
+  z.ZodTypeDef,
+  PropertyQuote5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => PropertyQuote1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function propertyQuote5ToJSON(propertyQuote5: PropertyQuote5): string {
+  return JSON.stringify(PropertyQuote5$outboundSchema.parse(propertyQuote5));
+}
+export function propertyQuote5FromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyQuote5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyQuote5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyQuote5' from JSON`,
+  );
+}
+
+/** @internal */
+export const PropertyQuoteMapped$inboundSchema: z.ZodType<
+  PropertyQuoteMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyQuote1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type PropertyQuoteMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<PropertyQuote1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const PropertyQuoteMapped$outboundSchema: z.ZodType<
+  PropertyQuoteMapped$Outbound,
+  z.ZodTypeDef,
+  PropertyQuoteMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => PropertyQuote1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function propertyQuoteMappedToJSON(
+  propertyQuoteMapped: PropertyQuoteMapped,
+): string {
+  return JSON.stringify(
+    PropertyQuoteMapped$outboundSchema.parse(propertyQuoteMapped),
+  );
+}
+export function propertyQuoteMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<PropertyQuoteMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PropertyQuoteMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PropertyQuoteMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const PropertyQuote$inboundSchema: z.ZodType<
   PropertyQuote,
   z.ZodTypeDef,
@@ -101,6 +269,20 @@ export const PropertyQuote$inboundSchema: z.ZodType<
     id: z.string().optional(),
     line_items: z.array(PropertyLineitem$inboundSchema).optional(),
     listing_id: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyQuote1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     promotion_code: z.string().optional(),
     rateplan_id: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -135,6 +317,13 @@ export type PropertyQuote$Outbound = {
   id?: string | undefined;
   line_items?: Array<PropertyLineitem$Outbound> | undefined;
   listing_id?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<PropertyQuote1$Outbound | string | number | boolean>
+    | undefined;
   promotion_code?: string | undefined;
   rateplan_id?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -160,6 +349,20 @@ export const PropertyQuote$outboundSchema: z.ZodType<
     id: z.string().optional(),
     lineItems: z.array(PropertyLineitem$outboundSchema).optional(),
     listingId: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => PropertyQuote1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     promotionCode: z.string().optional(),
     rateplanId: z.string().optional(),
     raw: z.record(z.any()).optional(),

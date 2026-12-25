@@ -27,6 +27,7 @@ export const PatchPropertyReviewQueryParamFields = {
   IsPublic: "is_public",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchPropertyReviewQueryParamFields = ClosedEnum<
   typeof PatchPropertyReviewQueryParamFields

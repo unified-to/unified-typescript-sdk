@@ -22,6 +22,7 @@ export const PatchAtsCompanyQueryParamFields = {
   Fees: "fees",
   LogoUrl: "logo_url",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type PatchAtsCompanyQueryParamFields = ClosedEnum<
   typeof PatchAtsCompanyQueryParamFields

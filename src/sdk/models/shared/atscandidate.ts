@@ -46,6 +46,20 @@ import {
   PropertyAtsCandidateAddress$outboundSchema,
 } from "./propertyatscandidateaddress.js";
 
+export type AtsCandidate1 = {};
+
+export type AtsCandidate5 = AtsCandidate1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsCandidateMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsCandidate1 | string | number | boolean>;
+
 export const Origin = {
   Agency: "AGENCY",
   Applied: "APPLIED",
@@ -99,6 +113,16 @@ export type AtsCandidate = {
    * URLs for web pages containing additional material about the candidate (LinkedIn, other social media, articles, etc.)
    */
   linkUrls?: Array<string> | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsCandidate1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   /**
    * The candidate's full name
@@ -132,6 +156,150 @@ export type AtsCandidate = {
   userIds?: Array<string> | undefined;
   webUrl?: string | undefined;
 };
+
+/** @internal */
+export const AtsCandidate1$inboundSchema: z.ZodType<
+  AtsCandidate1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsCandidate1$Outbound = {};
+
+/** @internal */
+export const AtsCandidate1$outboundSchema: z.ZodType<
+  AtsCandidate1$Outbound,
+  z.ZodTypeDef,
+  AtsCandidate1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsCandidate1ToJSON(atsCandidate1: AtsCandidate1): string {
+  return JSON.stringify(AtsCandidate1$outboundSchema.parse(atsCandidate1));
+}
+export function atsCandidate1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCandidate1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCandidate1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCandidate1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsCandidate5$inboundSchema: z.ZodType<
+  AtsCandidate5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsCandidate1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type AtsCandidate5$Outbound =
+  | AtsCandidate1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const AtsCandidate5$outboundSchema: z.ZodType<
+  AtsCandidate5$Outbound,
+  z.ZodTypeDef,
+  AtsCandidate5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsCandidate1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsCandidate5ToJSON(atsCandidate5: AtsCandidate5): string {
+  return JSON.stringify(AtsCandidate5$outboundSchema.parse(atsCandidate5));
+}
+export function atsCandidate5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCandidate5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCandidate5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCandidate5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsCandidateMapped$inboundSchema: z.ZodType<
+  AtsCandidateMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsCandidate1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsCandidateMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsCandidate1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsCandidateMapped$outboundSchema: z.ZodType<
+  AtsCandidateMapped$Outbound,
+  z.ZodTypeDef,
+  AtsCandidateMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsCandidate1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsCandidateMappedToJSON(
+  atsCandidateMapped: AtsCandidateMapped,
+): string {
+  return JSON.stringify(
+    AtsCandidateMapped$outboundSchema.parse(atsCandidateMapped),
+  );
+}
+export function atsCandidateMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsCandidateMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsCandidateMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsCandidateMapped' from JSON`,
+  );
+}
 
 /** @internal */
 export const Origin$inboundSchema: z.ZodType<Origin, z.ZodTypeDef, unknown> =
@@ -169,6 +337,20 @@ export const AtsCandidate$inboundSchema: z.ZodType<
     job_ids: z.array(z.string()).optional(),
     last_name: z.string().optional(),
     link_urls: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsCandidate1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     origin: Origin$inboundSchema.optional(),
@@ -227,6 +409,13 @@ export type AtsCandidate$Outbound = {
   job_ids?: Array<string> | undefined;
   last_name?: string | undefined;
   link_urls?: Array<string> | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsCandidate1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   name?: string | undefined;
   origin?: string | undefined;
@@ -268,6 +457,20 @@ export const AtsCandidate$outboundSchema: z.ZodType<
     jobIds: z.array(z.string()).optional(),
     lastName: z.string().optional(),
     linkUrls: z.array(z.string()).optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsCandidate1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     origin: Origin$outboundSchema.optional(),

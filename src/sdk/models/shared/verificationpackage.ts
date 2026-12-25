@@ -22,6 +22,24 @@ import {
   VerificationTime$inboundSchema,
 } from "./verificationtime.js";
 
+export type VerificationPackage1 = {};
+
+export type VerificationPackage5 =
+  | VerificationPackage1
+  | string
+  | number
+  | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type VerificationPackageMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<VerificationPackage1 | string | number | boolean>;
+
 export const VerificationPackageType = {
   IdentityVerification: "IDENTITY_VERIFICATION",
   Screening: "SCREENING",
@@ -67,6 +85,16 @@ export type VerificationPackage = {
    */
   infoUrl?: string | undefined;
   /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<VerificationPackage1 | string | number | boolean>
+    | undefined;
+  /**
    * if this verification returns a score, what is the maximum?
    */
   maxScore?: number | undefined;
@@ -97,6 +125,79 @@ export type VerificationPackage = {
 };
 
 /** @internal */
+export const VerificationPackage1$inboundSchema: z.ZodType<
+  VerificationPackage1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function verificationPackage1FromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationPackage1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationPackage1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationPackage1' from JSON`,
+  );
+}
+
+/** @internal */
+export const VerificationPackage5$inboundSchema: z.ZodType<
+  VerificationPackage5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => VerificationPackage1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function verificationPackage5FromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationPackage5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationPackage5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationPackage5' from JSON`,
+  );
+}
+
+/** @internal */
+export const VerificationPackageMapped$inboundSchema: z.ZodType<
+  VerificationPackageMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => VerificationPackage1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function verificationPackageMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<VerificationPackageMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VerificationPackageMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VerificationPackageMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const VerificationPackageType$inboundSchema: z.ZodType<
   VerificationPackageType,
   z.ZodTypeDef,
@@ -125,6 +226,20 @@ export const VerificationPackage$inboundSchema: z.ZodType<
     has_target_url: z.boolean().optional(),
     id: z.string().optional(),
     info_url: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => VerificationPackage1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     max_score: z.number().optional(),
     metadata: z.array(VerificationMetadata$inboundSchema).optional(),
     name: z.string(),

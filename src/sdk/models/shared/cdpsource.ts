@@ -29,6 +29,20 @@ export const CdpSourceDirection = {
  */
 export type CdpSourceDirection = OpenEnum<typeof CdpSourceDirection>;
 
+export type CdpSource1 = {};
+
+export type CdpSource5 = CdpSource1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CdpSourceMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpSource1 | string | number | boolean>;
+
 export type CdpSource = {
   /**
    * The date that this source object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -46,6 +60,16 @@ export type CdpSource = {
    * Whether the source is active/enabled
    */
   isEnabled?: boolean | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpSource1 | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata> | undefined;
   /**
    * The name of the inbound data source
@@ -87,6 +111,148 @@ export const CdpSourceDirection$outboundSchema: z.ZodType<
 );
 
 /** @internal */
+export const CdpSource1$inboundSchema: z.ZodType<
+  CdpSource1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CdpSource1$Outbound = {};
+
+/** @internal */
+export const CdpSource1$outboundSchema: z.ZodType<
+  CdpSource1$Outbound,
+  z.ZodTypeDef,
+  CdpSource1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function cdpSource1ToJSON(cdpSource1: CdpSource1): string {
+  return JSON.stringify(CdpSource1$outboundSchema.parse(cdpSource1));
+}
+export function cdpSource1FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSource1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSource1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSource1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpSource5$inboundSchema: z.ZodType<
+  CdpSource5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpSource1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CdpSource5$Outbound =
+  | CdpSource1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CdpSource5$outboundSchema: z.ZodType<
+  CdpSource5$Outbound,
+  z.ZodTypeDef,
+  CdpSource5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CdpSource1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function cdpSource5ToJSON(cdpSource5: CdpSource5): string {
+  return JSON.stringify(CdpSource5$outboundSchema.parse(cdpSource5));
+}
+export function cdpSource5FromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSource5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSource5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSource5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CdpSourceMapped$inboundSchema: z.ZodType<
+  CdpSourceMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpSource1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CdpSourceMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CdpSource1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CdpSourceMapped$outboundSchema: z.ZodType<
+  CdpSourceMapped$Outbound,
+  z.ZodTypeDef,
+  CdpSourceMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CdpSource1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function cdpSourceMappedToJSON(
+  cdpSourceMapped: CdpSourceMapped,
+): string {
+  return JSON.stringify(CdpSourceMapped$outboundSchema.parse(cdpSourceMapped));
+}
+export function cdpSourceMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CdpSourceMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CdpSourceMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CdpSourceMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CdpSource$inboundSchema: z.ZodType<
   CdpSource,
   z.ZodTypeDef,
@@ -99,6 +265,20 @@ export const CdpSource$inboundSchema: z.ZodType<
     direction: CdpSourceDirection$inboundSchema.optional(),
     id: z.string().optional(),
     is_enabled: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpSource1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$inboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),
@@ -121,6 +301,13 @@ export type CdpSource$Outbound = {
   direction?: string | undefined;
   id?: string | undefined;
   is_enabled?: boolean | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CdpSource1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<CdpMetadata$Outbound> | undefined;
   name?: string | undefined;
   raw?: { [k: string]: any } | undefined;
@@ -140,6 +327,20 @@ export const CdpSource$outboundSchema: z.ZodType<
     direction: CdpSourceDirection$outboundSchema.optional(),
     id: z.string().optional(),
     isEnabled: z.boolean().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CdpSource1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(CdpMetadata$outboundSchema).optional(),
     name: z.string().optional(),
     raw: z.record(z.any()).optional(),

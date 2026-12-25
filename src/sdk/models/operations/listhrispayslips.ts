@@ -36,6 +36,7 @@ export const ListHrisPayslipsQueryParamFields = {
   YtdHours: "ytd_hours",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListHrisPayslipsQueryParamFields = ClosedEnum<
   typeof ListHrisPayslipsQueryParamFields

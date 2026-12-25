@@ -31,9 +31,11 @@ const value: number = 1284.03;
 const value: boolean = true;
 ```
 
-### `shared.Five[]`
+### `shared.AccountingMetadata5[]`
 
 ```typescript
-const value: shared.Five[] = [];
+const value: shared.AccountingMetadata5[] = [
+  "<value>",
+];
 ```
 

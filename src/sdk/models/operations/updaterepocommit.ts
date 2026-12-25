@@ -22,6 +22,7 @@ export const UpdateRepoCommitQueryParamFields = {
   LinesChanged: "lines_changed",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type UpdateRepoCommitQueryParamFields = ClosedEnum<
   typeof UpdateRepoCommitQueryParamFields

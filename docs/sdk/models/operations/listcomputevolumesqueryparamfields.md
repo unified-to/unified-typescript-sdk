@@ -11,5 +11,5 @@ let value: ListComputeVolumesQueryParamFields = "type";
 ## Values
 
 ```typescript
-"id" | "created_at" | "updated_at" | "name" | "type" | "status" | "size_mb" | "used_mb" | "region_id" | "availability_zone" | "instance_ids" | "metadata" | "raw"
+"id" | "created_at" | "updated_at" | "name" | "type" | "status" | "size_mb" | "used_mb" | "region_id" | "availability_zone" | "instance_ids" | "metadata" | "raw" | "mapped"
 ```

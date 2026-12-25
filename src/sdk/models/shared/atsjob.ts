@@ -78,6 +78,20 @@ export const EmploymentType = {
 } as const;
 export type EmploymentType = OpenEnum<typeof EmploymentType>;
 
+export type AtsJob1 = {};
+
+export type AtsJob5 = AtsJob1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type AtsJobMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsJob1 | string | number | boolean>;
+
 export const AtsJobStatus = {
   Archived: "ARCHIVED",
   Pending: "PENDING",
@@ -120,6 +134,16 @@ export type AtsJob = {
    * Preferred language for the job, in ISO 639-1 format (e.g., U.S. English is en-us)
    */
   languageLocale?: string | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsJob1 | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata> | undefined;
   minimumDegree?: string | undefined;
   minimumExperienceYears?: number | undefined;
@@ -174,6 +198,136 @@ export const EmploymentType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(EmploymentType));
 
 /** @internal */
+export const AtsJob1$inboundSchema: z.ZodType<AtsJob1, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type AtsJob1$Outbound = {};
+
+/** @internal */
+export const AtsJob1$outboundSchema: z.ZodType<
+  AtsJob1$Outbound,
+  z.ZodTypeDef,
+  AtsJob1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function atsJob1ToJSON(atsJob1: AtsJob1): string {
+  return JSON.stringify(AtsJob1$outboundSchema.parse(atsJob1));
+}
+export function atsJob1FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsJob1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsJob1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsJob1' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsJob5$inboundSchema: z.ZodType<AtsJob5, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      z.lazy(() => AtsJob1$inboundSchema),
+      z.string(),
+      z.number(),
+      z.boolean(),
+    ])
+  );
+/** @internal */
+export type AtsJob5$Outbound = AtsJob1$Outbound | string | number | boolean;
+
+/** @internal */
+export const AtsJob5$outboundSchema: z.ZodType<
+  AtsJob5$Outbound,
+  z.ZodTypeDef,
+  AtsJob5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => AtsJob1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function atsJob5ToJSON(atsJob5: AtsJob5): string {
+  return JSON.stringify(AtsJob5$outboundSchema.parse(atsJob5));
+}
+export function atsJob5FromJSON(
+  jsonString: string,
+): SafeParseResult<AtsJob5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsJob5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsJob5' from JSON`,
+  );
+}
+
+/** @internal */
+export const AtsJobMapped$inboundSchema: z.ZodType<
+  AtsJobMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsJob1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type AtsJobMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<AtsJob1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const AtsJobMapped$outboundSchema: z.ZodType<
+  AtsJobMapped$Outbound,
+  z.ZodTypeDef,
+  AtsJobMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => AtsJob1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function atsJobMappedToJSON(atsJobMapped: AtsJobMapped): string {
+  return JSON.stringify(AtsJobMapped$outboundSchema.parse(atsJobMapped));
+}
+export function atsJobMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<AtsJobMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AtsJobMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AtsJobMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const AtsJobStatus$inboundSchema: z.ZodType<
   AtsJobStatus,
   z.ZodTypeDef,
@@ -208,6 +362,20 @@ export const AtsJob$inboundSchema: z.ZodType<AtsJob, z.ZodTypeDef, unknown> =
       id: z.string().optional(),
       industry: z.string().optional(),
       language_locale: z.string().optional(),
+      mapped: z.union([
+        z.record(z.any()),
+        z.string(),
+        z.number(),
+        z.boolean(),
+        z.array(
+          z.union([
+            z.lazy(() => AtsJob1$inboundSchema),
+            z.string(),
+            z.number(),
+            z.boolean(),
+          ]),
+        ),
+      ]).optional(),
       metadata: z.array(AtsMetadata$inboundSchema).optional(),
       minimum_degree: z.string().optional(),
       minimum_experience_years: z.number().optional(),
@@ -262,6 +430,13 @@ export type AtsJob$Outbound = {
   id?: string | undefined;
   industry?: string | undefined;
   language_locale?: string | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<AtsJob1$Outbound | string | number | boolean>
+    | undefined;
   metadata?: Array<AtsMetadata$Outbound> | undefined;
   minimum_degree?: string | undefined;
   minimum_experience_years?: number | undefined;
@@ -302,6 +477,20 @@ export const AtsJob$outboundSchema: z.ZodType<
     id: z.string().optional(),
     industry: z.string().optional(),
     languageLocale: z.string().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => AtsJob1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     metadata: z.array(AtsMetadata$outboundSchema).optional(),
     minimumDegree: z.string().optional(),
     minimumExperienceYears: z.number().optional(),

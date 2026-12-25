@@ -27,6 +27,7 @@ export const GetCrmContactQueryParamFields = {
   Department: "department",
   ImageUrl: "image_url",
   Raw: "raw",
+  Mapped: "mapped",
   UnifiedPersonIds: "__unified_person_ids",
 } as const;
 export type GetCrmContactQueryParamFields = ClosedEnum<

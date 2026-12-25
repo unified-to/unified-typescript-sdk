@@ -49,6 +49,7 @@ export const ListDmsRepairordersQueryParamFields = {
   Jobs: "jobs",
   Metadata: "metadata",
   Raw: "raw",
+  Mapped: "mapped",
 } as const;
 export type ListDmsRepairordersQueryParamFields = ClosedEnum<
   typeof ListDmsRepairordersQueryParamFields

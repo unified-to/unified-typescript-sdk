@@ -43,6 +43,20 @@ export const LocationType = {
 } as const;
 export type LocationType = OpenEnum<typeof LocationType>;
 
+export type CommerceLocation1 = {};
+
+export type CommerceLocation5 = CommerceLocation1 | string | number | boolean;
+
+/**
+ * Values from this connection's saved field mappings, keyed by the mapping's name
+ */
+export type CommerceLocationMapped =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceLocation1 | string | number | boolean>;
+
 export type CommerceLocation = {
   address?: PropertyCommerceLocationAddress | undefined;
   categories?: Array<string> | undefined;
@@ -59,6 +73,16 @@ export type CommerceLocation = {
   latitude?: number | undefined;
   locationType?: LocationType | undefined;
   longitude?: number | undefined;
+  /**
+   * Values from this connection's saved field mappings, keyed by the mapping's name
+   */
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceLocation1 | string | number | boolean>
+    | undefined;
   media?: Array<CommerceItemMedia> | undefined;
   metadata?: Array<CommerceMetadata> | undefined;
   name?: string | undefined;
@@ -89,6 +113,158 @@ export const LocationType$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(LocationType));
 
 /** @internal */
+export const CommerceLocation1$inboundSchema: z.ZodType<
+  CommerceLocation1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CommerceLocation1$Outbound = {};
+
+/** @internal */
+export const CommerceLocation1$outboundSchema: z.ZodType<
+  CommerceLocation1$Outbound,
+  z.ZodTypeDef,
+  CommerceLocation1
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function commerceLocation1ToJSON(
+  commerceLocation1: CommerceLocation1,
+): string {
+  return JSON.stringify(
+    CommerceLocation1$outboundSchema.parse(commerceLocation1),
+  );
+}
+export function commerceLocation1FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceLocation1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceLocation1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceLocation1' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceLocation5$inboundSchema: z.ZodType<
+  CommerceLocation5,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceLocation1$inboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+/** @internal */
+export type CommerceLocation5$Outbound =
+  | CommerceLocation1$Outbound
+  | string
+  | number
+  | boolean;
+
+/** @internal */
+export const CommerceLocation5$outboundSchema: z.ZodType<
+  CommerceLocation5$Outbound,
+  z.ZodTypeDef,
+  CommerceLocation5
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => CommerceLocation1$outboundSchema),
+    z.string(),
+    z.number(),
+    z.boolean(),
+  ])
+);
+
+export function commerceLocation5ToJSON(
+  commerceLocation5: CommerceLocation5,
+): string {
+  return JSON.stringify(
+    CommerceLocation5$outboundSchema.parse(commerceLocation5),
+  );
+}
+export function commerceLocation5FromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceLocation5, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceLocation5$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceLocation5' from JSON`,
+  );
+}
+
+/** @internal */
+export const CommerceLocationMapped$inboundSchema: z.ZodType<
+  CommerceLocationMapped,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceLocation1$inboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+/** @internal */
+export type CommerceLocationMapped$Outbound =
+  | { [k: string]: any }
+  | string
+  | number
+  | boolean
+  | Array<CommerceLocation1$Outbound | string | number | boolean>;
+
+/** @internal */
+export const CommerceLocationMapped$outboundSchema: z.ZodType<
+  CommerceLocationMapped$Outbound,
+  z.ZodTypeDef,
+  CommerceLocationMapped
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.record(z.any()),
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.array(
+      z.union([
+        z.lazy(() => CommerceLocation1$outboundSchema),
+        z.string(),
+        z.number(),
+        z.boolean(),
+      ]),
+    ),
+  ])
+);
+
+export function commerceLocationMappedToJSON(
+  commerceLocationMapped: CommerceLocationMapped,
+): string {
+  return JSON.stringify(
+    CommerceLocationMapped$outboundSchema.parse(commerceLocationMapped),
+  );
+}
+export function commerceLocationMappedFromJSON(
+  jsonString: string,
+): SafeParseResult<CommerceLocationMapped, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CommerceLocationMapped$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CommerceLocationMapped' from JSON`,
+  );
+}
+
+/** @internal */
 export const CommerceLocation$inboundSchema: z.ZodType<
   CommerceLocation,
   z.ZodTypeDef,
@@ -109,6 +285,20 @@ export const CommerceLocation$inboundSchema: z.ZodType<
     latitude: z.number().optional(),
     location_type: LocationType$inboundSchema.optional(),
     longitude: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceLocation1$inboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(CommerceItemMedia$inboundSchema).optional(),
     metadata: z.array(CommerceMetadata$inboundSchema).optional(),
     name: z.string().optional(),
@@ -151,6 +341,13 @@ export type CommerceLocation$Outbound = {
   latitude?: number | undefined;
   location_type?: string | undefined;
   longitude?: number | undefined;
+  mapped?:
+    | { [k: string]: any }
+    | string
+    | number
+    | boolean
+    | Array<CommerceLocation1$Outbound | string | number | boolean>
+    | undefined;
   media?: Array<CommerceItemMedia$Outbound> | undefined;
   metadata?: Array<CommerceMetadata$Outbound> | undefined;
   name?: string | undefined;
@@ -183,6 +380,20 @@ export const CommerceLocation$outboundSchema: z.ZodType<
     latitude: z.number().optional(),
     locationType: LocationType$outboundSchema.optional(),
     longitude: z.number().optional(),
+    mapped: z.union([
+      z.record(z.any()),
+      z.string(),
+      z.number(),
+      z.boolean(),
+      z.array(
+        z.union([
+          z.lazy(() => CommerceLocation1$outboundSchema),
+          z.string(),
+          z.number(),
+          z.boolean(),
+        ]),
+      ),
+    ]).optional(),
     media: z.array(CommerceItemMedia$outboundSchema).optional(),
     metadata: z.array(CommerceMetadata$outboundSchema).optional(),
     name: z.string().optional(),
