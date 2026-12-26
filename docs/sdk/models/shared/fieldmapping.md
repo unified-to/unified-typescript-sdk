@@ -1,0 +1,31 @@
+# Fieldmapping
+
+## Example Usage
+
+```typescript
+import { Fieldmapping } from "@unified-api/typescript-sdk/sdk/models/shared";
+
+let value: Fieldmapping = {
+  integrationType: "<value>",
+  mappings: [
+    {
+      name: "<value>",
+      source: "<value>",
+    },
+  ],
+  objectType: "accounting_cashflow",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                              | Type                                                                                                                                               | Required                                                                                                                                           | Description                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `connectionId`                                                                                                                                     | *string*                                                                                                                                           | :heavy_minus_sign:                                                                                                                                 | Apply only to this connection. Leave empty for the workspace default for the integration; a connection's own mappings override the default by name |
+| `createdAt`                                                                                                                                        | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                      | :heavy_minus_sign:                                                                                                                                 | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                                                                           |
+| `id`                                                                                                                                               | *string*                                                                                                                                           | :heavy_minus_sign:                                                                                                                                 | N/A                                                                                                                                                |
+| `integrationType`                                                                                                                                  | *string*                                                                                                                                           | :heavy_check_mark:                                                                                                                                 | The integration these mappings apply to (eg. hubspot)                                                                                              |
+| `mappings`                                                                                                                                         | [shared.FieldmappingMapping](../../../sdk/models/shared/fieldmappingmapping.md)[]                                                                  | :heavy_check_mark:                                                                                                                                 | N/A                                                                                                                                                |
+| `objectType`                                                                                                                                       | [shared.FieldmappingObjectType](../../../sdk/models/shared/fieldmappingobjecttype.md)                                                              | :heavy_check_mark:                                                                                                                                 | The unified object these mappings fill (eg. crm_contact)                                                                                           |
+| `updatedAt`                                                                                                                                        | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                      | :heavy_minus_sign:                                                                                                                                 | (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                                                                                                           |
+| `workspaceId`                                                                                                                                      | *string*                                                                                                                                           | :heavy_minus_sign:                                                                                                                                 | (reference to KmsSpace)                                                                                                                            |

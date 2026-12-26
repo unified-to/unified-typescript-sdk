@@ -321,6 +321,8 @@ export * from "./fhirprocedure.js";
 export * from "./fhirprocedureperformer.js";
 export * from "./fhirreference.js";
 export * from "./fhirsubextension.js";
+export * from "./fieldmapping.js";
+export * from "./fieldmappingmapping.js";
 export * from "./formanswer.js";
 export * from "./formfield.js";
 export * from "./formsform.js";

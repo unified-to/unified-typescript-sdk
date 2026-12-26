@@ -68,6 +68,26 @@ const unifiedCreateUnifiedEnvironment =
       ),
     )) as typeof import("../funcs/unifiedCreateUnifiedEnvironment.js").unifiedCreateUnifiedEnvironment;
 
+let unifiedCreateUnifiedFieldmapping$module:
+  | Promise<typeof import("../funcs/unifiedCreateUnifiedFieldmapping.js")>
+  | undefined;
+const unifiedCreateUnifiedFieldmapping =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedCreateUnifiedFieldmapping.js").unifiedCreateUnifiedFieldmapping
+    >
+  ) =>
+    new APIPromise(
+      (unifiedCreateUnifiedFieldmapping$module ??= import(
+        "../funcs/unifiedCreateUnifiedFieldmapping.js"
+      ).catch((error: unknown) => {
+        unifiedCreateUnifiedFieldmapping$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedCreateUnifiedFieldmapping(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedCreateUnifiedFieldmapping.js").unifiedCreateUnifiedFieldmapping;
+
 let unifiedCreateUnifiedSecretsmanager$module:
   | Promise<typeof import("../funcs/unifiedCreateUnifiedSecretsmanager.js")>
   | undefined;
@@ -167,6 +187,26 @@ const unifiedGetUnifiedConnection =
         module.unifiedGetUnifiedConnection(...args).$inspect()
       ),
     )) as typeof import("../funcs/unifiedGetUnifiedConnection.js").unifiedGetUnifiedConnection;
+
+let unifiedGetUnifiedFieldmapping$module:
+  | Promise<typeof import("../funcs/unifiedGetUnifiedFieldmapping.js")>
+  | undefined;
+const unifiedGetUnifiedFieldmapping =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedGetUnifiedFieldmapping.js").unifiedGetUnifiedFieldmapping
+    >
+  ) =>
+    new APIPromise(
+      (unifiedGetUnifiedFieldmapping$module ??= import(
+        "../funcs/unifiedGetUnifiedFieldmapping.js"
+      ).catch((error: unknown) => {
+        unifiedGetUnifiedFieldmapping$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedGetUnifiedFieldmapping(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedGetUnifiedFieldmapping.js").unifiedGetUnifiedFieldmapping;
 
 let unifiedGetUnifiedIntegrationAuth$module:
   | Promise<typeof import("../funcs/unifiedGetUnifiedIntegrationAuth.js")>
@@ -361,6 +401,26 @@ const unifiedListUnifiedEnvironments =
         module.unifiedListUnifiedEnvironments(...args).$inspect()
       ),
     )) as typeof import("../funcs/unifiedListUnifiedEnvironments.js").unifiedListUnifiedEnvironments;
+
+let unifiedListUnifiedFieldmappings$module:
+  | Promise<typeof import("../funcs/unifiedListUnifiedFieldmappings.js")>
+  | undefined;
+const unifiedListUnifiedFieldmappings =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedListUnifiedFieldmappings.js").unifiedListUnifiedFieldmappings
+    >
+  ) =>
+    new APIPromise(
+      (unifiedListUnifiedFieldmappings$module ??= import(
+        "../funcs/unifiedListUnifiedFieldmappings.js"
+      ).catch((error: unknown) => {
+        unifiedListUnifiedFieldmappings$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedListUnifiedFieldmappings(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedListUnifiedFieldmappings.js").unifiedListUnifiedFieldmappings;
 
 let unifiedListUnifiedIntegrationWorkspaces$module:
   | Promise<
@@ -586,6 +646,26 @@ const unifiedPatchUnifiedConnection =
       ),
     )) as typeof import("../funcs/unifiedPatchUnifiedConnection.js").unifiedPatchUnifiedConnection;
 
+let unifiedPatchUnifiedFieldmapping$module:
+  | Promise<typeof import("../funcs/unifiedPatchUnifiedFieldmapping.js")>
+  | undefined;
+const unifiedPatchUnifiedFieldmapping =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedPatchUnifiedFieldmapping.js").unifiedPatchUnifiedFieldmapping
+    >
+  ) =>
+    new APIPromise(
+      (unifiedPatchUnifiedFieldmapping$module ??= import(
+        "../funcs/unifiedPatchUnifiedFieldmapping.js"
+      ).catch((error: unknown) => {
+        unifiedPatchUnifiedFieldmapping$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedPatchUnifiedFieldmapping(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedPatchUnifiedFieldmapping.js").unifiedPatchUnifiedFieldmapping;
+
 let unifiedPatchUnifiedSecretsmanager$module:
   | Promise<typeof import("../funcs/unifiedPatchUnifiedSecretsmanager.js")>
   | undefined;
@@ -728,6 +808,26 @@ const unifiedRemoveUnifiedEnvironment =
       ),
     )) as typeof import("../funcs/unifiedRemoveUnifiedEnvironment.js").unifiedRemoveUnifiedEnvironment;
 
+let unifiedRemoveUnifiedFieldmapping$module:
+  | Promise<typeof import("../funcs/unifiedRemoveUnifiedFieldmapping.js")>
+  | undefined;
+const unifiedRemoveUnifiedFieldmapping =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedRemoveUnifiedFieldmapping.js").unifiedRemoveUnifiedFieldmapping
+    >
+  ) =>
+    new APIPromise(
+      (unifiedRemoveUnifiedFieldmapping$module ??= import(
+        "../funcs/unifiedRemoveUnifiedFieldmapping.js"
+      ).catch((error: unknown) => {
+        unifiedRemoveUnifiedFieldmapping$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedRemoveUnifiedFieldmapping(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedRemoveUnifiedFieldmapping.js").unifiedRemoveUnifiedFieldmapping;
+
 let personRemoveUnifiedPerson$module:
   | Promise<typeof import("../funcs/personRemoveUnifiedPerson.js")>
   | undefined;
@@ -829,6 +929,26 @@ const unifiedUpdateUnifiedConnection =
         module.unifiedUpdateUnifiedConnection(...args).$inspect()
       ),
     )) as typeof import("../funcs/unifiedUpdateUnifiedConnection.js").unifiedUpdateUnifiedConnection;
+
+let unifiedUpdateUnifiedFieldmapping$module:
+  | Promise<typeof import("../funcs/unifiedUpdateUnifiedFieldmapping.js")>
+  | undefined;
+const unifiedUpdateUnifiedFieldmapping =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/unifiedUpdateUnifiedFieldmapping.js").unifiedUpdateUnifiedFieldmapping
+    >
+  ) =>
+    new APIPromise(
+      (unifiedUpdateUnifiedFieldmapping$module ??= import(
+        "../funcs/unifiedUpdateUnifiedFieldmapping.js"
+      ).catch((error: unknown) => {
+        unifiedUpdateUnifiedFieldmapping$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.unifiedUpdateUnifiedFieldmapping(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/unifiedUpdateUnifiedFieldmapping.js").unifiedUpdateUnifiedFieldmapping;
 
 let unifiedUpdateUnifiedSecretsmanager$module:
   | Promise<typeof import("../funcs/unifiedUpdateUnifiedSecretsmanager.js")>
@@ -982,6 +1102,20 @@ export class Unified extends ClientSDK {
   }
 
   /**
+   * Create field mappings for an integration and object
+   */
+  async createUnifiedFieldmapping(
+    request: shared.Fieldmapping,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedCreateUnifiedFieldmapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create secrets manager
    */
   async createUnifiedSecretsmanager(
@@ -1048,6 +1182,20 @@ export class Unified extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.Connection> {
     return unwrapAsync(unifiedGetUnifiedConnection(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve field mappings
+   */
+  async getUnifiedFieldmapping(
+    request: operations.GetUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedGetUnifiedFieldmapping(
       this,
       request,
       options,
@@ -1194,6 +1342,20 @@ export class Unified extends ClientSDK {
   ): Promise<Array<string>> {
     return unwrapAsync(unifiedListUnifiedEnvironments(
       this,
+      options,
+    ));
+  }
+
+  /**
+   * List field mappings
+   */
+  async listUnifiedFieldmappings(
+    request: operations.ListUnifiedFieldmappingsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.Fieldmapping>> {
+    return unwrapAsync(unifiedListUnifiedFieldmappings(
+      this,
+      request,
       options,
     ));
   }
@@ -1354,6 +1516,20 @@ export class Unified extends ClientSDK {
   }
 
   /**
+   * Update field mappings
+   */
+  async patchUnifiedFieldmapping(
+    request: operations.PatchUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedPatchUnifiedFieldmapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update secrets manager
    */
   async patchUnifiedSecretsmanager(
@@ -1455,6 +1631,20 @@ export class Unified extends ClientSDK {
   }
 
   /**
+   * Remove field mappings
+   */
+  async removeUnifiedFieldmapping(
+    request: operations.RemoveUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveUnifiedFieldmappingResponse | undefined> {
+    return unwrapAsync(unifiedRemoveUnifiedFieldmapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Erase email addresses from the unified persons
    */
   async removeUnifiedPerson(
@@ -1518,6 +1708,20 @@ export class Unified extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.Connection> {
     return unwrapAsync(unifiedUpdateUnifiedConnection(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update field mappings
+   */
+  async updateUnifiedFieldmapping(
+    request: operations.UpdateUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedUpdateUnifiedFieldmapping(
       this,
       request,
       options,

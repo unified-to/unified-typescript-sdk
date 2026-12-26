@@ -101,6 +101,7 @@ import { Expensereport } from "./expensereport.lazy.js";
 import { Fax } from "./fax.lazy.js";
 import { Feedback } from "./feedback.lazy.js";
 import { Fhir } from "./fhir.lazy.js";
+import { Fieldmapping } from "./fieldmapping.lazy.js";
 import { FileT } from "./file.lazy.js";
 import { Form } from "./form.lazy.js";
 import { Forms } from "./forms.lazy.js";
@@ -1521,6 +1522,11 @@ export class UnifiedTo extends ClientSDK {
   private _environment?: Environment;
   get environment(): Environment {
     return (this._environment ??= new Environment(this._options));
+  }
+
+  private _fieldmapping?: Fieldmapping;
+  get fieldmapping(): Fieldmapping {
+    return (this._fieldmapping ??= new Fieldmapping(this._options));
   }
 
   private _integration?: Integration;

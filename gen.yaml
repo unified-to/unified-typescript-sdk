@@ -31,7 +31,7 @@ generation:
   baseServerURL: ""
   flattenGlobalSecurity: true
 typescript:
-  version: 2.86.57
+  version: 2.86.58
   acceptHeaderEnum: true
   additionalDependencies:
     dependencies: {}

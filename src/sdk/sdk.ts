@@ -101,6 +101,7 @@ import { Expensereport } from "./expensereport.js";
 import { Fax } from "./fax.js";
 import { Feedback } from "./feedback.js";
 import { Fhir } from "./fhir.js";
+import { Fieldmapping } from "./fieldmapping.js";
 import { FileT } from "./file.js";
 import { Form } from "./form.js";
 import { Forms } from "./forms.js";
@@ -1521,6 +1522,11 @@ export class UnifiedTo extends ClientSDK {
   private _environment?: Environment;
   get environment(): Environment {
     return (this._environment ??= new Environment(this._options));
+  }
+
+  private _fieldmapping?: Fieldmapping;
+  get fieldmapping(): Fieldmapping {
+    return (this._fieldmapping ??= new Fieldmapping(this._options));
   }
 
   private _integration?: Integration;

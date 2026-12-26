@@ -10,11 +10,13 @@ import { personRemoveUnifiedPerson } from "../funcs/personRemoveUnifiedPerson.js
 import { unifiedCreateUnifiedConnection } from "../funcs/unifiedCreateUnifiedConnection.js";
 import { unifiedCreateUnifiedConnectionReauth } from "../funcs/unifiedCreateUnifiedConnectionReauth.js";
 import { unifiedCreateUnifiedEnvironment } from "../funcs/unifiedCreateUnifiedEnvironment.js";
+import { unifiedCreateUnifiedFieldmapping } from "../funcs/unifiedCreateUnifiedFieldmapping.js";
 import { unifiedCreateUnifiedSecretsmanager } from "../funcs/unifiedCreateUnifiedSecretsmanager.js";
 import { unifiedCreateUnifiedWebhook } from "../funcs/unifiedCreateUnifiedWebhook.js";
 import { unifiedCreateUnifiedWorkspaceintegration } from "../funcs/unifiedCreateUnifiedWorkspaceintegration.js";
 import { unifiedGetUnifiedApicall } from "../funcs/unifiedGetUnifiedApicall.js";
 import { unifiedGetUnifiedConnection } from "../funcs/unifiedGetUnifiedConnection.js";
+import { unifiedGetUnifiedFieldmapping } from "../funcs/unifiedGetUnifiedFieldmapping.js";
 import { unifiedGetUnifiedIntegrationAuth } from "../funcs/unifiedGetUnifiedIntegrationAuth.js";
 import { unifiedGetUnifiedSecretsmanager } from "../funcs/unifiedGetUnifiedSecretsmanager.js";
 import { unifiedGetUnifiedWebhook } from "../funcs/unifiedGetUnifiedWebhook.js";
@@ -23,6 +25,7 @@ import { unifiedListUnifiedApicalls } from "../funcs/unifiedListUnifiedApicalls.
 import { unifiedListUnifiedApicallusages } from "../funcs/unifiedListUnifiedApicallusages.js";
 import { unifiedListUnifiedConnections } from "../funcs/unifiedListUnifiedConnections.js";
 import { unifiedListUnifiedEnvironments } from "../funcs/unifiedListUnifiedEnvironments.js";
+import { unifiedListUnifiedFieldmappings } from "../funcs/unifiedListUnifiedFieldmappings.js";
 import { unifiedListUnifiedIntegrations } from "../funcs/unifiedListUnifiedIntegrations.js";
 import { unifiedListUnifiedIntegrationWorkspaces } from "../funcs/unifiedListUnifiedIntegrationWorkspaces.js";
 import { unifiedListUnifiedNotifications } from "../funcs/unifiedListUnifiedNotifications.js";
@@ -32,6 +35,7 @@ import { unifiedListUnifiedSecretsmanagerSecrets } from "../funcs/unifiedListUni
 import { unifiedListUnifiedWebhooks } from "../funcs/unifiedListUnifiedWebhooks.js";
 import { unifiedListUnifiedWorkspaceintegrations } from "../funcs/unifiedListUnifiedWorkspaceintegrations.js";
 import { unifiedPatchUnifiedConnection } from "../funcs/unifiedPatchUnifiedConnection.js";
+import { unifiedPatchUnifiedFieldmapping } from "../funcs/unifiedPatchUnifiedFieldmapping.js";
 import { unifiedPatchUnifiedSecretsmanager } from "../funcs/unifiedPatchUnifiedSecretsmanager.js";
 import { unifiedPatchUnifiedWebhook } from "../funcs/unifiedPatchUnifiedWebhook.js";
 import { unifiedPatchUnifiedWebhookResume } from "../funcs/unifiedPatchUnifiedWebhookResume.js";
@@ -39,10 +43,12 @@ import { unifiedPatchUnifiedWebhookTrigger } from "../funcs/unifiedPatchUnifiedW
 import { unifiedPatchUnifiedWorkspaceintegration } from "../funcs/unifiedPatchUnifiedWorkspaceintegration.js";
 import { unifiedRemoveUnifiedConnection } from "../funcs/unifiedRemoveUnifiedConnection.js";
 import { unifiedRemoveUnifiedEnvironment } from "../funcs/unifiedRemoveUnifiedEnvironment.js";
+import { unifiedRemoveUnifiedFieldmapping } from "../funcs/unifiedRemoveUnifiedFieldmapping.js";
 import { unifiedRemoveUnifiedSecretsmanager } from "../funcs/unifiedRemoveUnifiedSecretsmanager.js";
 import { unifiedRemoveUnifiedWebhook } from "../funcs/unifiedRemoveUnifiedWebhook.js";
 import { unifiedRemoveUnifiedWorkspaceintegration } from "../funcs/unifiedRemoveUnifiedWorkspaceintegration.js";
 import { unifiedUpdateUnifiedConnection } from "../funcs/unifiedUpdateUnifiedConnection.js";
+import { unifiedUpdateUnifiedFieldmapping } from "../funcs/unifiedUpdateUnifiedFieldmapping.js";
 import { unifiedUpdateUnifiedSecretsmanager } from "../funcs/unifiedUpdateUnifiedSecretsmanager.js";
 import { unifiedUpdateUnifiedWebhook } from "../funcs/unifiedUpdateUnifiedWebhook.js";
 import { unifiedUpdateUnifiedWebhookResume } from "../funcs/unifiedUpdateUnifiedWebhookResume.js";
@@ -96,6 +102,20 @@ export class Unified extends ClientSDK {
     options?: RequestOptions,
   ): Promise<Array<string>> {
     return unwrapAsync(unifiedCreateUnifiedEnvironment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create field mappings for an integration and object
+   */
+  async createUnifiedFieldmapping(
+    request: shared.Fieldmapping,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedCreateUnifiedFieldmapping(
       this,
       request,
       options,
@@ -169,6 +189,20 @@ export class Unified extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.Connection> {
     return unwrapAsync(unifiedGetUnifiedConnection(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve field mappings
+   */
+  async getUnifiedFieldmapping(
+    request: operations.GetUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedGetUnifiedFieldmapping(
       this,
       request,
       options,
@@ -315,6 +349,20 @@ export class Unified extends ClientSDK {
   ): Promise<Array<string>> {
     return unwrapAsync(unifiedListUnifiedEnvironments(
       this,
+      options,
+    ));
+  }
+
+  /**
+   * List field mappings
+   */
+  async listUnifiedFieldmappings(
+    request: operations.ListUnifiedFieldmappingsRequest,
+    options?: RequestOptions,
+  ): Promise<Array<shared.Fieldmapping>> {
+    return unwrapAsync(unifiedListUnifiedFieldmappings(
+      this,
+      request,
       options,
     ));
   }
@@ -475,6 +523,20 @@ export class Unified extends ClientSDK {
   }
 
   /**
+   * Update field mappings
+   */
+  async patchUnifiedFieldmapping(
+    request: operations.PatchUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedPatchUnifiedFieldmapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Update secrets manager
    */
   async patchUnifiedSecretsmanager(
@@ -576,6 +638,20 @@ export class Unified extends ClientSDK {
   }
 
   /**
+   * Remove field mappings
+   */
+  async removeUnifiedFieldmapping(
+    request: operations.RemoveUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveUnifiedFieldmappingResponse | undefined> {
+    return unwrapAsync(unifiedRemoveUnifiedFieldmapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Erase email addresses from the unified persons
    */
   async removeUnifiedPerson(
@@ -639,6 +715,20 @@ export class Unified extends ClientSDK {
     options?: RequestOptions,
   ): Promise<shared.Connection> {
     return unwrapAsync(unifiedUpdateUnifiedConnection(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update field mappings
+   */
+  async updateUnifiedFieldmapping(
+    request: operations.UpdateUnifiedFieldmappingRequest,
+    options?: RequestOptions,
+  ): Promise<shared.Fieldmapping> {
+    return unwrapAsync(unifiedUpdateUnifiedFieldmapping(
       this,
       request,
       options,

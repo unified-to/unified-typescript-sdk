@@ -114,7 +114,7 @@ async function run() {
       createdAt: new Date("2019-01-02T03:42:06.944Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "2535e097-5d78-48de-a79e-28dad195556a",
+      id: "cc6546eb-f1ef-4624-acc2-9e82873481a9",
       lineitems: [
         {
           files: [
@@ -215,7 +215,7 @@ async function run() {
       createdAt: new Date("2019-01-02T03:42:06.944Z"),
       currency: "USD",
       discountAmount: 0,
-      id: "2535e097-5d78-48de-a79e-28dad195556a",
+      id: "cc6546eb-f1ef-4624-acc2-9e82873481a9",
       lineitems: [
         {
           files: [
@@ -341,9 +341,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2027-01-08"),
+      endAt: new Date("2027-01-09"),
       guests: 2,
-      id: "4b39ee0c-85ab-419e-a2c5-b3188423444b",
+      id: "6c3351bb-7a44-4a37-9f4e-42e126f1e0d5",
       lineItems: [
         {
           amount: 1665,
@@ -365,7 +365,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-30"),
+      startAt: new Date("2026-12-31"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",
@@ -401,9 +401,9 @@ async function run() {
       createdAt: new Date("2020-12-18T19:14:11.415Z"),
       currency: "USD",
       depositAmount: 594.54,
-      endAt: new Date("2027-01-08"),
+      endAt: new Date("2027-01-09"),
       guests: 2,
-      id: "4b39ee0c-85ab-419e-a2c5-b3188423444b",
+      id: "6c3351bb-7a44-4a37-9f4e-42e126f1e0d5",
       lineItems: [
         {
           amount: 1665,
@@ -425,7 +425,7 @@ async function run() {
           type: "TAX",
         },
       ],
-      startAt: new Date("2026-12-30"),
+      startAt: new Date("2026-12-31"),
       totalAmount: 1981.8,
     },
     connectionId: "<id>",

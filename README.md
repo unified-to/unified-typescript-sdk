@@ -105,7 +105,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+      id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -118,7 +118,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+      updatedAt: new Date("2023-08-23T15:36:13.964Z"),
     },
     connectionId: "<id>",
   });
@@ -151,7 +151,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+      id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -164,7 +164,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+      updatedAt: new Date("2023-08-23T15:36:13.964Z"),
     },
     connectionId: "<id>",
   });
@@ -263,7 +263,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+      id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -276,7 +276,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+      updatedAt: new Date("2023-08-23T15:36:13.964Z"),
     },
     connectionId: "<id>",
   });
@@ -325,7 +325,7 @@ async function run() {
         currency: "CAD",
         customerDefinedCode: "6170",
         description: "Comedo vilitas harum cupiditate animus quo iste.",
-        id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+        id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
         isPayable: false,
         metadata: [],
         name: "Savings Account",
@@ -338,7 +338,7 @@ async function run() {
           },
         ],
         type: "ACCOUNTS_RECEIVABLE",
-        updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+        updatedAt: new Date("2023-08-23T15:36:13.964Z"),
       },
       connectionId: "<id>",
     });
@@ -466,7 +466,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+      id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -479,7 +479,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+      updatedAt: new Date("2023-08-23T15:36:13.964Z"),
     },
     connectionId: "<id>",
   }, {
@@ -530,7 +530,7 @@ async function run() {
       currency: "CAD",
       customerDefinedCode: "6170",
       description: "Comedo vilitas harum cupiditate animus quo iste.",
-      id: "edb0d2e3-0423-41cd-a625-31ad3cf590e1",
+      id: "9e54d191-652e-4a95-9463-c6c6e23cf30d",
       isPayable: false,
       metadata: [],
       name: "Savings Account",
@@ -543,7 +543,7 @@ async function run() {
         },
       ],
       type: "ACCOUNTS_RECEIVABLE",
-      updatedAt: new Date("2023-08-23T09:45:13.028Z"),
+      updatedAt: new Date("2023-08-23T15:36:13.964Z"),
     },
     connectionId: "<id>",
   });
@@ -3148,6 +3148,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedCreateUnifiedConnectionReauth`](docs/sdks/unified/README.md#createunifiedconnectionreauth) - Create a re-authorization token for a connection
 - [`unifiedCreateUnifiedEnvironment`](docs/sdks/environment/README.md#createunifiedenvironment) - Create new environments
 - [`unifiedCreateUnifiedEnvironment`](docs/sdks/unified/README.md#createunifiedenvironment) - Create new environments
+- [`unifiedCreateUnifiedFieldmapping`](docs/sdks/fieldmapping/README.md#createunifiedfieldmapping) - Create field mappings for an integration and object
+- [`unifiedCreateUnifiedFieldmapping`](docs/sdks/unified/README.md#createunifiedfieldmapping) - Create field mappings for an integration and object
 - [`unifiedCreateUnifiedSecretsmanager`](docs/sdks/secretsmanager/README.md#createunifiedsecretsmanager) - Create secrets manager
 - [`unifiedCreateUnifiedSecretsmanager`](docs/sdks/unified/README.md#createunifiedsecretsmanager) - Create secrets manager
 - [`unifiedCreateUnifiedWebhook`](docs/sdks/unified/README.md#createunifiedwebhook) - Create webhook subscription
@@ -3158,6 +3160,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedGetUnifiedApicall`](docs/sdks/unified/README.md#getunifiedapicall) - Retrieve specific API Call by its ID
 - [`unifiedGetUnifiedConnection`](docs/sdks/connection/README.md#getunifiedconnection) - Retrieve connection
 - [`unifiedGetUnifiedConnection`](docs/sdks/unified/README.md#getunifiedconnection) - Retrieve connection
+- [`unifiedGetUnifiedFieldmapping`](docs/sdks/fieldmapping/README.md#getunifiedfieldmapping) - Retrieve field mappings
+- [`unifiedGetUnifiedFieldmapping`](docs/sdks/unified/README.md#getunifiedfieldmapping) - Retrieve field mappings
 - [`unifiedGetUnifiedIntegrationAuth`](docs/sdks/auth/README.md#getunifiedintegrationauth) - Authorize or re-authorize a connection
 - [`unifiedGetUnifiedIntegrationAuth`](docs/sdks/integration/README.md#getunifiedintegrationauth) - Authorize or re-authorize a connection
 - [`unifiedGetUnifiedIntegrationAuth`](docs/sdks/unified/README.md#getunifiedintegrationauth) - Authorize or re-authorize a connection
@@ -3175,6 +3179,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedListUnifiedConnections`](docs/sdks/unified/README.md#listunifiedconnections) - List all connections
 - [`unifiedListUnifiedEnvironments`](docs/sdks/environment/README.md#listunifiedenvironments) - Returns all environments
 - [`unifiedListUnifiedEnvironments`](docs/sdks/unified/README.md#listunifiedenvironments) - Returns all environments
+- [`unifiedListUnifiedFieldmappings`](docs/sdks/fieldmapping/README.md#listunifiedfieldmappings) - List field mappings
+- [`unifiedListUnifiedFieldmappings`](docs/sdks/unified/README.md#listunifiedfieldmappings) - List field mappings
 - [`unifiedListUnifiedIntegrations`](docs/sdks/integration/README.md#listunifiedintegrations) - Returns all integrations
 - [`unifiedListUnifiedIntegrations`](docs/sdks/unified/README.md#listunifiedintegrations) - Returns all integrations
 - [`unifiedListUnifiedIntegrationWorkspaces`](docs/sdks/integration/README.md#listunifiedintegrationworkspaces) - Returns all activated integrations in a workspace
@@ -3193,6 +3199,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedListUnifiedWorkspaceintegrations`](docs/sdks/workspaceintegration/README.md#listunifiedworkspaceintegrations) - List workspace integrations
 - [`unifiedPatchUnifiedConnection`](docs/sdks/connection/README.md#patchunifiedconnection) - Update connection
 - [`unifiedPatchUnifiedConnection`](docs/sdks/unified/README.md#patchunifiedconnection) - Update connection
+- [`unifiedPatchUnifiedFieldmapping`](docs/sdks/fieldmapping/README.md#patchunifiedfieldmapping) - Update field mappings
+- [`unifiedPatchUnifiedFieldmapping`](docs/sdks/unified/README.md#patchunifiedfieldmapping) - Update field mappings
 - [`unifiedPatchUnifiedSecretsmanager`](docs/sdks/secretsmanager/README.md#patchunifiedsecretsmanager) - Update secrets manager
 - [`unifiedPatchUnifiedSecretsmanager`](docs/sdks/unified/README.md#patchunifiedsecretsmanager) - Update secrets manager
 - [`unifiedPatchUnifiedWebhook`](docs/sdks/unified/README.md#patchunifiedwebhook) - Update webhook subscription
@@ -3207,6 +3215,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedRemoveUnifiedConnection`](docs/sdks/unified/README.md#removeunifiedconnection) - Remove connection
 - [`unifiedRemoveUnifiedEnvironment`](docs/sdks/environment/README.md#removeunifiedenvironment) - Remove an environment
 - [`unifiedRemoveUnifiedEnvironment`](docs/sdks/unified/README.md#removeunifiedenvironment) - Remove an environment
+- [`unifiedRemoveUnifiedFieldmapping`](docs/sdks/fieldmapping/README.md#removeunifiedfieldmapping) - Remove field mappings
+- [`unifiedRemoveUnifiedFieldmapping`](docs/sdks/unified/README.md#removeunifiedfieldmapping) - Remove field mappings
 - [`unifiedRemoveUnifiedSecretsmanager`](docs/sdks/secretsmanager/README.md#removeunifiedsecretsmanager) - Remove secrets manager
 - [`unifiedRemoveUnifiedSecretsmanager`](docs/sdks/unified/README.md#removeunifiedsecretsmanager) - Remove secrets manager
 - [`unifiedRemoveUnifiedWebhook`](docs/sdks/unified/README.md#removeunifiedwebhook) - Remove webhook subscription
@@ -3215,6 +3225,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`unifiedRemoveUnifiedWorkspaceintegration`](docs/sdks/workspaceintegration/README.md#removeunifiedworkspaceintegration) - Remove workspace integration
 - [`unifiedUpdateUnifiedConnection`](docs/sdks/connection/README.md#updateunifiedconnection) - Update connection
 - [`unifiedUpdateUnifiedConnection`](docs/sdks/unified/README.md#updateunifiedconnection) - Update connection
+- [`unifiedUpdateUnifiedFieldmapping`](docs/sdks/fieldmapping/README.md#updateunifiedfieldmapping) - Update field mappings
+- [`unifiedUpdateUnifiedFieldmapping`](docs/sdks/unified/README.md#updateunifiedfieldmapping) - Update field mappings
 - [`unifiedUpdateUnifiedSecretsmanager`](docs/sdks/secretsmanager/README.md#updateunifiedsecretsmanager) - Update secrets manager
 - [`unifiedUpdateUnifiedSecretsmanager`](docs/sdks/unified/README.md#updateunifiedsecretsmanager) - Update secrets manager
 - [`unifiedUpdateUnifiedWebhook`](docs/sdks/unified/README.md#updateunifiedwebhook) - Update webhook subscription
