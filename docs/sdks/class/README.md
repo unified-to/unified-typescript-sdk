@@ -32,7 +32,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "0b1c6350-fd6b-4540-ac27-157c20a12236",
+      id: "4064777d-9b98-437d-8b51-0763e7817573",
       instructors: [],
       languages: [
         "in",
@@ -54,7 +54,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.109Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.197Z"),
     },
     connectionId: "<id>",
   });
@@ -86,7 +86,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "0b1c6350-fd6b-4540-ac27-157c20a12236",
+      id: "4064777d-9b98-437d-8b51-0763e7817573",
       instructors: [],
       languages: [
         "in",
@@ -108,7 +108,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.109Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.197Z"),
     },
     connectionId: "<id>",
   });
@@ -319,7 +319,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "01c6fd86-e177-44d7-89b1-a39cfed99d16",
+      id: "2a23a714-c8b9-4917-814c-450b0f615861",
       instructors: [],
       languages: [
         "in",
@@ -341,7 +341,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.117Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.203Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -374,7 +374,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "01c6fd86-e177-44d7-89b1-a39cfed99d16",
+      id: "2a23a714-c8b9-4917-814c-450b0f615861",
       instructors: [],
       languages: [
         "in",
@@ -396,7 +396,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.117Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.203Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -531,7 +531,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "01c6fd86-e177-44d7-89b1-a39cfed99d16",
+      id: "2a23a714-c8b9-4917-814c-450b0f615861",
       instructors: [],
       languages: [
         "in",
@@ -553,7 +553,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.117Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.203Z"),
     },
     connectionId: "<id>",
     id: "<id>",
@@ -586,7 +586,7 @@ async function run() {
     lmsClass: {
       createdAt: new Date("2020-02-20T14:48:51.845Z"),
       description: "Animus callide corpus.",
-      id: "01c6fd86-e177-44d7-89b1-a39cfed99d16",
+      id: "2a23a714-c8b9-4917-814c-450b0f615861",
       instructors: [],
       languages: [
         "in",
@@ -608,7 +608,7 @@ async function run() {
       metadata: [],
       name: "sperno",
       students: [],
-      updatedAt: new Date("2025-09-26T18:50:51.117Z"),
+      updatedAt: new Date("2025-09-27T11:14:03.203Z"),
     },
     connectionId: "<id>",
     id: "<id>",

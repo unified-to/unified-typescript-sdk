@@ -37,7 +37,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "e93c37b1-b854-48c4-aeb0-9a53a94175f5",
+      id: "0ce6d9ea-4c0e-43d7-82d2-04a6e740fe82",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -69,7 +69,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.242Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.550Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",
@@ -119,7 +119,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "e93c37b1-b854-48c4-aeb0-9a53a94175f5",
+      id: "0ce6d9ea-4c0e-43d7-82d2-04a6e740fe82",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -151,7 +151,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.242Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.550Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",
@@ -380,7 +380,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "954f86ea-0fa9-4a60-a96d-dc1fc9198cd1",
+      id: "889fb9fe-c6b3-4a59-90ec-be5e7a2e576a",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -412,7 +412,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.248Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.557Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",
@@ -463,7 +463,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "954f86ea-0fa9-4a60-a96d-dc1fc9198cd1",
+      id: "889fb9fe-c6b3-4a59-90ec-be5e7a2e576a",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -495,7 +495,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.248Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.557Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",
@@ -569,7 +569,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "954f86ea-0fa9-4a60-a96d-dc1fc9198cd1",
+      id: "889fb9fe-c6b3-4a59-90ec-be5e7a2e576a",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -601,7 +601,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.248Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.557Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",
@@ -652,7 +652,7 @@ async function run() {
       description: "2023 Citroën Silverado",
       exteriorColor: "lavender",
       fuelType: "LPG",
-      id: "954f86ea-0fa9-4a60-a96d-dc1fc9198cd1",
+      id: "889fb9fe-c6b3-4a59-90ec-be5e7a2e576a",
       imageUrls: [
         "https://picsum.photos/seed/ltdtOU/497/577",
       ],
@@ -684,7 +684,7 @@ async function run() {
       stockNumber: "N12500",
       transmission: "Automatic",
       type: "TRUCK",
-      updatedAt: new Date("2023-01-21T20:38:41.248Z"),
+      updatedAt: new Date("2023-01-22T03:19:32.557Z"),
       vin: "C29ZDU474DDR70955",
       vinDecoded: {
         bodyStyle: "Pickup",

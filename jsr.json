@@ -2,7 +2,7 @@
 
 {
   "name": "@unified-api/typescript-sdk",
-  "version": "2.86.58",
+  "version": "2.86.59",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
