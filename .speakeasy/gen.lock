@@ -5,16 +5,16 @@ management:
   docVersion: "1.0"
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 2.86.59
-  configChecksum: f487b1037f446ddf72787db6b4b433e7
+  releaseVersion: 2.86.60
+  configChecksum: dd82fd28e7e78fd269a92eb1a6a593c6
   repoURL: https://github.com/unified-to/unified-typescript-sdk.git
   repoSubDirectory: .
   installationURL: https://github.com/unified-to/unified-typescript-sdk
   published: true
 persistentEdits:
-  generation_id: 48e0a53a-450e-4d36-b4dc-7a00a513c469
-  pristine_commit_hash: e59f2aa03583c4808c0bdafcb0c10055e317ea24
-  pristine_tree_hash: 9af69c2ff9b5c5f6b6301ce3467683afb7593d13
+  generation_id: 8cad4228-84a0-4574-8fba-10946c19b935
+  pristine_commit_hash: fa50875d6e730a13f303efb83f6d2fd25750ea18
+  pristine_tree_hash: fd9c200f5cfff6fb65f594c9eb92244f1abdbcf0
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -23711,12 +23711,12 @@ trackedFiles:
     pristine_git_object: ca6070d1cd648d054b83c5cceba2c1e116735959
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:ad7af5ff3816588dd6e5b2f7bb232d702511b700
-    pristine_git_object: 14145474400ea67d3cbfbb422c12443b54bcb966
+    last_write_checksum: sha1:ef1d4a25b27452ae0030751afc737901d450590d
+    pristine_git_object: b8b86b6d54a4610c3ce2a55b5025a00623c00453
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:7bea84fcfc0660e510b322123b06efd9cc1ed119
-    pristine_git_object: 1025b9e874f37e18127e5ff424ab300f6b0c3a17
+    last_write_checksum: sha1:f8f4b753921911322c02b01f76064f608cfb065d
+    pristine_git_object: 66ed19c0fcc173ca8978bed3618aaade743bec7e
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:a1af7e87fc47f629e14f8836be0d97c74986d242
@@ -29151,8 +29151,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f34b7b8ecf6d03da5e996427a29b5836a8cd6b05
-    pristine_git_object: c9e5422ac88cdc8fa62f9da7468f0267bc821d0e
+    last_write_checksum: sha1:4a456093f5835f088e132b5d086b750be9c8c5bd
+    pristine_git_object: a05503d99397b3396fd3f4d6205f4c05f5550f98
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
